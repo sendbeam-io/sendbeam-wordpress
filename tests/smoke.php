@@ -255,6 +255,27 @@ $_SERVER['REQUEST_URI'] = '/pricing/plans';
 sendbeam_print_popup_loader();
 has( $GLOBALS['stub']['printed'], '/f/' . $other . '/popup.js', 'address rule matches /pricing/plans' );
 
+// A pop-up whose form has left the workspace is never served: the cached form list says it is gone.
+$sb_conn_before = get_transient( 'sendbeam_connection' );
+$sb_settings_before = sendbeam_settings();
+sb_seed_settings( array_merge( $sb_settings_before, array( 'api_key' => 'sb_smoke_key' ) ) );
+set_transient( 'sendbeam_connection', array( 'state' => 'ok', 'message' => '', 'count' => 1 ) );
+set_transient( SENDBEAM_CACHE_FORMS, array( array( 'id' => $form, 'name' => 'Still here' ) ) );
+$GLOBALS['stub']['printed'] = '';
+sendbeam_print_popup_loader();
+ok( $GLOBALS['stub']['printed'] === '', 'no loader for a pop-up whose form is not in the workspace any more' );
+set_transient( SENDBEAM_CACHE_FORMS, array( array( 'id' => $other, 'name' => 'Back' ) ) );
+$GLOBALS['stub']['printed'] = '';
+sendbeam_print_popup_loader();
+has( $GLOBALS['stub']['printed'], '/f/' . $other . '/popup.js', 'and served again once the form is in the list' );
+delete_transient( SENDBEAM_CACHE_FORMS );
+sb_seed_settings( $sb_settings_before );
+if ( false === $sb_conn_before ) {
+	delete_transient( 'sendbeam_connection' );
+} else {
+	set_transient( 'sendbeam_connection', $sb_conn_before );
+}
+
 // Upgrading from the single pop-up: the old settings become rule one.
 delete_option( 'sendbeam_popups' );
 sb_seed_settings( array( 'popup_form' => $form, 'popup_where' => 'home', 'popup_trigger' => 'button', 'popup_delay' => 3, 'popup_once' => 'week', 'popup_label' => 'Join us' ) );
@@ -1215,7 +1236,7 @@ $sb_pasted_settings = array(
 $ov = sb_overview( $sb_pasted_settings, array( 'workspace' => array( 'id' => 'w1' ), 'domain_state' => 'no_site' ) );
 has( $ov, 'Switch to one-click Connect', 'pasted key: the domain step with no site host offers the upgrade' );
 has( $ov, 'action=sendbeam_connect_start', 'pasted key: which starts the Connect flow' );
-has( $ov, 'sendbeam_scopes=forms,contacts:write,transactional:send,ecommerce,domain', 'pasted key: with every permission preselected' );
+has( $ov, 'sendbeam_scopes=forms,forms:manage,contacts:write,transactional:send,ecommerce,posts:email,domain', 'pasted key: with every permission preselected' );
 lacks( $ov, 'Reconnect with more permissions', 'pasted key: worded as an upgrade, not as re-doing something' );
 /*
  * Twice, and both of them earned: the domain step cannot name a sending
@@ -1560,8 +1581,8 @@ foreach ( glob( dirname( __DIR__ ) . '/includes/*.php' ) as $sb_file ) {
 // Calls, not mentions: the docblocks talk about both of these.
 ok( 1 === preg_match_all( '/^\\t*register_setting\\(/m', $sb_src ), 'audit: one registered option, so one place this trap exists' );
 ok( 1 === substr_count( $sb_src, '$ok = update_option( ' . "'sendbeam_settings'" ), 'audit: and exactly one update_option() on it, inside the helper' );
-// Five occurrences: four calls and the declaration.
-ok( 4 === substr_count( $sb_src, 'sendbeam_write_settings( $' ) - substr_count( $sb_src, 'function sendbeam_write_settings(' ), 'audit: every programmatic writer goes through that helper' );
+// Seven occurrences: six calls and the declaration (1.8.6 added the From address moving to a verified domain, and a created form being chosen).
+ok( 6 === substr_count( $sb_src, 'sendbeam_write_settings( $' ) - substr_count( $sb_src, 'function sendbeam_write_settings(' ), 'audit: every programmatic writer goes through that helper' );
 $sb_form = sendbeam_sanitize_settings( array( '_tab' => 'connect', 'api_key' => '', 'api_key_remove' => '1' ) );
 ok( '' === $sb_form['api_key'], 'form: and "remove the saved key" still removes it' );
 
@@ -1786,7 +1807,7 @@ function sb_connect_reset() {
 // Only the scopes we offer survive, and `forms` is not optional.
 ok( sendbeam_connect_clean_scopes( array( 'transactional:send', 'sudo' ) ) === array( 'forms', 'transactional:send' ), 'connect: unknown scopes are dropped and forms is always asked for' );
 ok( sendbeam_connect_clean_scopes( null ) === array( 'forms' ), 'connect: ticking nothing still asks for forms' );
-ok( array_keys( sendbeam_connect_scopes() ) === array( 'forms', 'contacts:write', 'transactional:send', 'ecommerce', 'domain' ), 'connect: the five scopes, in the order the consent page shows them' );
+ok( array_keys( sendbeam_connect_scopes() ) === array( 'forms', 'forms:manage', 'contacts:write', 'transactional:send', 'ecommerce', 'posts:email', 'domain' ), 'connect: the seven scopes, in the order the consent page shows them' );
 
 // The domain scope names the domain, not "your domain": a site owner has to
 // recognise it to decide whether to tick it.
@@ -1936,7 +1957,7 @@ $GLOBALS['stub']['remote_reply'] = array(
 $_GET          = array( 'state' => $sendbeam_good_state, 'grant' => $sendbeam_good_grant );
 $sendbeam_html = sb_connect_run( 'sendbeam_connect_return' );
 
-ok( 1 === count( $GLOBALS['stub']['remote'] ), 'connect: exactly one call is made to exchange the grant' );
+ok( 1 === count( array_filter( $GLOBALS['stub']['remote'], function ( $c ) { return false !== strpos( $c['url'], '/api/v1/connect/exchange' ); } ) ), 'connect: exactly one call is made to exchange the grant' );
 $sendbeam_req = $GLOBALS['stub']['remote'][0];
 ok( 'POST' === $sendbeam_req['method'], 'connect: the exchange is a POST' );
 ok( 'https://sendbeam.io/api/v1/connect/exchange' === $sendbeam_req['url'], 'connect: the exchange goes to the contract URL' );
@@ -2380,7 +2401,7 @@ sb_seed_settings( array( 'api_key' => 'sb_live_connectedconnectedxx', 'sendbeam_
 $sb_all = sendbeam_connect_start_url( true );
 has( $sb_all, 'action=sendbeam_connect_start', 'reconnect: the link starts the ordinary Connect flow' );
 has( $sb_all, 'nonce:sendbeam_connect_start', 'reconnect: the link carries the same nonce the panel does' );
-has( rawurldecode( $sb_all ), 'forms,contacts:write,transactional:send,ecommerce,domain', 'reconnect: with more permissions preselects every scope' );
+has( rawurldecode( $sb_all ), 'forms,forms:manage,contacts:write,transactional:send,ecommerce,posts:email,domain', 'reconnect: with more permissions preselects every scope' );
 $sb_same = sendbeam_connect_start_url();
 has( rawurldecode( $sb_same ), 'sendbeam_scopes=forms,contacts:write', 'reconnect: a plain Reconnect asks for what the key already has' );
 sb_seed_settings( array( 'api_key' => 'sb_live_pastedpastedpasted' ) );
@@ -4971,6 +4992,348 @@ $sendbeam_readme = file_get_contents( $sendbeam_root . '/readme.txt' );
 $sendbeam_log    = substr( $sendbeam_readme, (int) strpos( $sendbeam_readme, '== Changelog ==' ) );
 preg_match( '/^= (\\S+) =$/m', $sendbeam_log, $m3 );
 ok( ( $m3[1] ?? '' ) === $declared, "readme.txt changelog opens with $declared" );
+
+
+/*
+ * Connect without leaving wp-admin (1.8.6): SendBeam proves the site by asking
+ * /wp-json/sendbeam/v1/connect-proof for an answer only this site holds.
+ * It reveals nothing to a guess, and each answer is given exactly once.
+ */
+$sb_state = str_repeat( 'S', 43 );
+$sb_hash  = hash( 'sha256', $sb_state );
+set_transient( sendbeam_native_proof_key( $sb_hash ), 'the-proof', 300 );
+$sb_r = sendbeam_native_proof( new WP_REST_Request( array( 'sendbeam_state_hash' => str_repeat( 'a', 64 ) ) ) );
+ok( 404 === $sb_r->get_status() && null === $sb_r->data['proof'], 'native: an unknown state hash gets nothing' );
+$sb_r = sendbeam_native_proof( new WP_REST_Request( array( 'sendbeam_state_hash' => 'not-hex' ) ) );
+ok( 404 === $sb_r->get_status(), 'native: a malformed hash gets nothing' );
+$sb_r = sendbeam_native_proof( new WP_REST_Request( array( 'sendbeam_state_hash' => strtoupper( $sb_hash ) ) ) );
+ok( 200 === $sb_r->get_status() && 'the-proof' === $sb_r->data['proof'], 'native: the right hash gets the answer' );
+ok( 'no-store' === $sb_r->headers['Cache-Control'], 'native: the answer is never cached' );
+$sb_r = sendbeam_native_proof( new WP_REST_Request( array( 'sendbeam_state_hash' => $sb_hash ) ) );
+ok( 404 === $sb_r->get_status(), 'native: and only once' );
+$sb_src = file_get_contents( dirname( __DIR__ ) . '/includes/connect-native.php' );
+has( $sb_src, "if ( ! current_user_can( 'manage_options' ) ) {", 'native: begin and finish are for administrators only' );
+has( $sb_src, "check_ajax_referer( 'sendbeam_native', 'nonce' );", 'native: with a nonce' );
+has( $sb_src, 'if ( ! is_array( $stored ) || empty( $stored[\'native\'] ) || empty( $stored[\'state\'] ) ) {', 'native: finish only completes a connection started here' );
+has( $sb_src, 'sendbeam_connect_exchange( $grant, (string) $stored[\'state\'] )', 'native: the key is swapped server to server, against the state kept here' );
+has( $sb_src, '! empty( $pending[\'native\'] ) && isset( $pending[\'state\'] ) && hash_equals( (string) $pending[\'state\'], $state )', 'native: a refused session takes back only its own pending connection, never the pop-up\'s' );
+lacks( $sb_src, "delete_transient( sendbeam_connect_transient_key( get_current_user_id() ) );\n\t\twp_send_json_success", 'native: no blind delete when SendBeam says no' );
+$sb_c = file_get_contents( dirname( __DIR__ ) . '/includes/connect.php' );
+has( $sb_c, 'if ( is_array( $stored ) && ! empty( $stored[\'native\'] ) ) {', 'native: the pop-up return can never finish a connection started on the screens' );
+$sb_js = file_get_contents( dirname( __DIR__ ) . '/assets/connect-native.js' );
+lacks( $sb_js, 'innerHTML', 'native: the screens never parse server text as HTML' );
+has( $sb_js, "credentials: 'omit'", 'native: no cookies go to SendBeam' );
+has( $sb_js, 'e.source !== frame.contentWindow || e.origin !== s.api', 'native: the bot-check pass is taken only from SendBeam\'s own frame' );
+$sb_cr = file_get_contents( dirname( __DIR__ ) . '/includes/create.php' );
+lacks( $sb_cr, 'formaction=', 'create: no formaction inside the settings form (its action=update field wins in admin-post.php)' );
+has( $sb_cr, 'form="%1$s"', 'create: the nested button names a form of its own' );
+has( $sb_cr, "add_action( 'admin_footer', 'sendbeam_print_create_forms' );", 'create: that form is printed after the page, outside every other form' );
+has( $sb_cr, '$body[\'notify_email\'] = $notify;', 'create: a contact form says who gets its messages (SendBeam refuses one that does not)' );
+has( $sb_cr, "strtolower( (string) get_option( 'admin_email' ) )", 'create: the site admin address is tried when the person pressing is not a member' );
+has( $sb_cr, "strtolower( (string) get_option( 'sendbeam_account_email', '' ) )", 'create: the SendBeam account address is tried first' );
+has( $sb_src, 'update_option( \'sendbeam_account_email\', strtolower( $account_email ), false );', 'native: the account address is remembered on finish' );
+$sb_un = file_get_contents( dirname( __DIR__ ) . '/uninstall.php' );
+foreach ( array( 'sendbeam_placements', 'sendbeam_topic_tags', 'sendbeam_posts_email', 'sendbeam_import', 'sendbeam_account_email', '_sendbeam_no_form', 'sendbeam_import_tick', 'sendbeam_posts_email_feed', 'sendbeam_posts_error_' ) as $sb_left ) {
+	has( $sb_un, "'" . $sb_left . "'", 'uninstall: removes ' . $sb_left );
+}
+$GLOBALS['sendbeam_create_forms'] = array( 'sb-create-contact-contact_form' => 'https://example.test/wp-admin/admin-post.php?action=sendbeam_create_form&kind=contact' );
+ob_start();
+sendbeam_print_create_forms();
+$sb_footer = ob_get_clean();
+has( $sb_footer, '<form id="sb-create-contact-contact_form" method="post"', 'create: the footer form carries the button\'s id' );
+has( $sb_footer, 'action=sendbeam_create_form', 'create: and posts to the create handler' );
+
+ok( 2 === substr_count( $sb_cr, "check_admin_referer( 'sendbeam_create_" ), 'create: both handlers check a nonce' );
+has( $sb_cr, "return sendbeam_is_connected() && sendbeam_connect_granted( 'forms:manage' );", 'create: only with the forms:manage permission' );
+
+
+/*
+ * 1.8.6: a form this site was set to that the new workspace does not have is
+ * replaced on Connect (the sign-up form by SendBeam's ready one, the contact
+ * form by nothing); one it does have is never touched; and when the list
+ * cannot be read, nothing changes.
+ */
+function sb_v2_exchange_with_forms( $owned, $settings ) {
+	global $sendbeam_good_state, $sendbeam_good_grant;
+	sb_connect_reset();
+	sendbeam_connect_forget_status();
+	sb_seed_settings( $settings );
+	sb_connect_pending( $sendbeam_good_state );
+	$GLOBALS['stub']['remote_reply'] = function ( $url ) use ( $owned ) {
+		if ( false !== strpos( $url, '/api/v1/forms' ) ) {
+			if ( null === $owned ) {
+				return array( 'response' => array( 'code' => 503 ), 'body' => '{}' );
+			}
+			return array( 'response' => array( 'code' => 200 ), 'body' => json_encode( array( 'forms' => array_map( function ( $id ) { return array( 'id' => $id ); }, $owned ) ) ) );
+		}
+		return array( 'response' => array( 'code' => 200 ), 'body' => sb_v2_body() );
+	};
+	$_GET = array( 'state' => $sendbeam_good_state, 'grant' => $sendbeam_good_grant );
+	return sb_connect_run( 'sendbeam_connect_return' );
+}
+$sb_old_form  = '11111111-2222-4333-8444-555555555555';
+$sb_mine_form = '66666666-7777-4888-8999-aaaaaaaaaaaa';
+sb_v2_exchange_with_forms( array( $form ), array( 'default_form' => $sb_old_form, 'contact_form' => $sb_old_form ) );
+$sb_m = sendbeam_settings();
+ok( $form === $sb_m['default_form'], 'connect: a sign-up form the new workspace does not have is replaced by the one SendBeam made' );
+ok( '' === $sb_m['contact_form'], 'connect: a contact form it does not have is cleared, not left broken' );
+ok( in_array( 'default_form', $sb_m['sendbeam_connect_filled'], true ), 'connect: and the replacement is Connect\'s, so Disconnect can release it' );
+sb_v2_exchange_with_forms( array( $form, $sb_mine_form ), array( 'default_form' => $sb_mine_form, 'contact_form' => $sb_mine_form ) );
+$sb_m = sendbeam_settings();
+ok( $sb_mine_form === $sb_m['default_form'] && $sb_mine_form === $sb_m['contact_form'], 'connect: a form the workspace has is never repointed' );
+sb_v2_exchange_with_forms( null, array( 'default_form' => $sb_old_form ) );
+ok( $sb_old_form === sendbeam_settings()['default_form'], 'connect: when the form list cannot be read, nothing changes' );
+unset( $GLOBALS['stub']['remote_reply'] );
+
+
+/*
+ * Forms inside posts (issue #7, 1.8.6): paragraph counting, the one rule a
+ * post gets, the posts it never touches, and the post's category as topic.
+ */
+$sb_ip = '<p>One</p><h2>Heading</h2><p>Two</p><figure class="wp-block-image"><img src="x.jpg" alt="" /><figcaption><p>Caption</p></figcaption></figure><blockquote><p>Quoted</p><p>Quoted too</p></blockquote><div class="wp-block-columns"><div class="wp-block-column"><p>In a column</p></div></div><p>Three</p><ul><li><p>Listed</p></li></ul><p>Four</p>';
+ok( 4 === count( sendbeam_paragraph_ends( $sb_ip ) ), 'in-post: only top-level paragraphs count (headings, images, quotes, columns and lists do not)' );
+$sb_out = sendbeam_insert_into_content( $sb_ip, '[FORM]', 'after', 2 );
+ok( false !== strpos( $sb_out, "<p>Two</p>\n[FORM]\n<figure" ), 'in-post: after paragraph 2 means after the second top-level paragraph' );
+lacks( substr( $sb_out, 0, (int) strpos( $sb_out, '[FORM]' ) ), 'Quoted', 'in-post: and never inside a quote or a column' );
+ok( "$sb_ip\n[FORM]" === sendbeam_insert_into_content( $sb_ip, '[FORM]', 'after', 9 ), 'in-post: a post with fewer paragraphs than N gets the form at the end' );
+ok( false !== strpos( sendbeam_insert_into_content( $sb_ip, '[FORM]', 'middle' ), "<p>Two</p>\n[FORM]" ), 'in-post: the middle of four paragraphs is after the second' );
+ok( "<p>Only</p>\n[FORM]" === sendbeam_insert_into_content( '<p>Only</p>', '[FORM]', 'middle' ), 'in-post: the middle of a one-paragraph post is its end' );
+ok( "<p>A</p><p>B</p>\n[FORM]" === sendbeam_insert_into_content( '<p>A</p><p>B</p>', '[FORM]', 'end' ), 'in-post: at the end' );
+ok( "\n[FORM]" === sendbeam_insert_into_content( '', '[FORM]', 'after', 1 ), 'in-post: an empty post still gets it, at the end' );
+$sb_tricky = '<p>A</p><script>var s = "</p><p>";</script><pre><p>code</p></pre><p>B</p>';
+ok( 2 === count( sendbeam_paragraph_ends( $sb_tricky ) ), 'in-post: script and pre contents are not paragraphs' );
+ok( 2 === count( sendbeam_paragraph_ends( '<P class="x">A</P><p>B</p>' ) ), 'in-post: tags in capitals count too' );
+
+// Which rule: Recipes (10) > Desserts (11, child of Recipes); News (20).
+$GLOBALS['stub']['cats']      = array(
+	1  => array( 'name' => 'Uncategorized', 'parent' => 0 ),
+	10 => array( 'name' => 'Recipes', 'parent' => 0 ),
+	11 => array( 'name' => 'Desserts', 'parent' => 10 ),
+	20 => array( 'name' => 'News', 'parent' => 0 ),
+);
+$GLOBALS['stub']['post_cats'] = array( 501 => array( 11 ), 502 => array( 20 ), 503 => array( 1 ), 504 => array( 10 ) );
+$sb_fa = '0a0a0a0a-0000-4000-8000-00000000000a';
+$sb_fb = '0b0b0b0b-0000-4000-8000-00000000000b';
+$sb_fc = '0c0c0c0c-0000-4000-8000-00000000000c';
+$sb_fd = '0d0d0d0d-0000-4000-8000-00000000000d';
+update_option(
+	SENDBEAM_PLACEMENTS_OPTION,
+	array(
+		array_merge( sendbeam_placement_defaults(), array( 'form' => $sb_fa, 'scope' => 'all' ) ),
+		array_merge( sendbeam_placement_defaults(), array( 'form' => $sb_fb, 'scope' => 'cats', 'cats' => array( 10 ), 'children' => 1 ) ),
+		array_merge( sendbeam_placement_defaults(), array( 'form' => $sb_fc, 'scope' => 'cats', 'cats' => array( 11 ) ) ),
+		array_merge( sendbeam_placement_defaults(), array( 'form' => $sb_fd, 'scope' => 'cats', 'cats' => array( 20 ), 'enabled' => 0 ) ),
+	)
+);
+ok( $sb_fc === sendbeam_placement_for_post( 501 )['form'], 'in-post: a rule for the post\'s own category beats one for its parent' );
+ok( $sb_fb === sendbeam_placement_for_post( 504 )['form'], 'in-post: a category rule beats "every post"' );
+ok( $sb_fa === sendbeam_placement_for_post( 502 )['form'], 'in-post: a switched-off rule is skipped, so "every post" applies' );
+ok( $sb_fa === sendbeam_placement_for_post( 503 )['form'], 'in-post: an uncategorised post gets the every-post rule' );
+$sb_noch = sendbeam_placements();
+$sb_noch[1]['children'] = 0;
+$sb_noch[2]['enabled']  = 0;
+update_option( SENDBEAM_PLACEMENTS_OPTION, $sb_noch );
+ok( $sb_fa === sendbeam_placement_for_post( 501 )['form'], 'in-post: without "include subcategories" a parent rule does not reach a child' );
+update_option( SENDBEAM_PLACEMENTS_OPTION, array( array_merge( sendbeam_placement_defaults(), array( 'form' => $sb_fb, 'scope' => 'cats', 'cats' => array( 10 ) ) ) ) );
+ok( null === sendbeam_placement_for_post( 502 ), 'in-post: no rule for the post, no form' );
+$sb_clean = sendbeam_clean_placement( array( 'form' => $sb_fb, 'scope' => 'cats', 'cats' => array( '10', '999', 'x' ), 'where' => 'sideways', 'n' => '500', 'enabled' => '1' ) );
+ok( array( 10 ) === $sb_clean['cats'] && 'after' === $sb_clean['where'] && 50 === $sb_clean['n'], 'in-post: a posted rule keeps only real categories and sane values' );
+ok( 0 === sendbeam_clean_placement( array( 'form' => $sb_fb, 'scope' => 'cats', 'enabled' => '1' ) )['enabled'], 'in-post: "these categories" with none ticked is switched off' );
+
+// The filter: the main post of a single-post page only, and never twice.
+$GLOBALS['stub']['query']['singular:post'] = true;
+$GLOBALS['stub']['in_loop']                = true;
+$GLOBALS['stub']['queried']                = 504;
+$GLOBALS['stub']['post']                   = (object) array( 'ID' => 504, 'post_content' => '<p>a</p>' );
+update_option( SENDBEAM_PLACEMENTS_OPTION, array( array_merge( sendbeam_placement_defaults(), array( 'form' => $sb_fb, 'where' => 'end' ) ) ) );
+has( sendbeam_placement_filter( '<p>a</p>' ), 'sendbeam-inpost', 'in-post: a single post gets its form' );
+$GLOBALS['stub']['is_feed'] = true;
+lacks( sendbeam_placement_filter( '<p>a</p>' ), 'sendbeam-inpost', 'in-post: never in a feed' );
+$GLOBALS['stub']['is_feed'] = false;
+$GLOBALS['stub']['doing']   = array( 'get_the_excerpt' );
+lacks( sendbeam_placement_filter( '<p>a</p>' ), 'sendbeam-inpost', 'in-post: never in an excerpt' );
+$GLOBALS['stub']['doing'] = array();
+$GLOBALS['stub']['post']  = (object) array( 'ID' => 504, 'post_content' => '<!-- wp:sendbeam/form {"formId":"x"} /-->' );
+lacks( sendbeam_placement_filter( '<p>a</p>' ), 'sendbeam-inpost', 'in-post: a post with its own SendBeam block is left alone' );
+$GLOBALS['stub']['post'] = (object) array( 'ID' => 504, 'post_content' => 'Hi [sendbeam_form id="x"]' );
+lacks( sendbeam_placement_filter( '<p>a</p>' ), 'sendbeam-inpost', 'in-post: and one with its own shortcode' );
+$GLOBALS['stub']['post'] = (object) array( 'ID' => 504, 'post_content' => '<p>a</p>' );
+update_post_meta( 504, SENDBEAM_NO_FORM_META, true );
+lacks( sendbeam_placement_filter( '<p>a</p>' ), 'sendbeam-inpost', 'in-post: a post marked "no form here" is left alone' );
+unset( $GLOBALS['stub']['postmeta'][504] );
+$GLOBALS['stub']['queried'] = 999;
+lacks( sendbeam_placement_filter( '<p>a</p>' ), 'sendbeam-inpost', 'in-post: a post shown in a sidebar loop on another post is left alone' );
+$GLOBALS['stub']['queried'] = 504;
+$GLOBALS['stub']['query']['singular:post'] = false;
+lacks( sendbeam_placement_filter( '<p>a</p>' ), 'sendbeam-inpost', 'in-post: never on a page or an archive' );
+
+// The topic: the post's main category, never Uncategorized, held to SendBeam's tag rules.
+$GLOBALS['stub']['query']['singular:post'] = true;
+$GLOBALS['stub']['options']['default_category'] = 1;
+ok( 'Recipes' === sendbeam_page_topic(), 'topic: a post\'s category is its topic' );
+$GLOBALS['stub']['queried'] = 503;
+ok( '' === sendbeam_page_topic(), 'topic: Uncategorized is not a topic' );
+$GLOBALS['stub']['queried'] = 501;
+$GLOBALS['stub']['postmeta'][501]['_yoast_wpseo_primary_category'] = 11;
+ok( 'Desserts' === sendbeam_page_topic(), 'topic: the SEO plugin\'s primary category wins' );
+has( sendbeam_form_url( $sb_fb ), 'topic=Desserts', 'topic: it rides on the form\'s address' );
+update_option( SENDBEAM_TOPIC_OPTION, 0 );
+lacks( sendbeam_form_url( $sb_fb ), 'topic=', 'topic: and not when the owner switched it off' );
+update_option( SENDBEAM_TOPIC_OPTION, 1 );
+ok( "Women's health" === sendbeam_clean_topic( "Women's health" ), 'topic: a straight apostrophe is kept' );
+ok( "Women's health" === sendbeam_clean_topic( 'Women&#8217;s health' ), 'topic: a curly one is sent as the plain one SendBeam takes' );
+ok( 'Food & drink' === sendbeam_clean_topic( 'Food &amp; drink' ), 'topic: entities are decoded' );
+ok( '' === sendbeam_clean_topic( '<b>Bold</b> "quoted"' ) && '' === sendbeam_clean_topic( str_repeat( 'x', 41 ) ), 'topic: anything SendBeam would refuse is not sent' );
+$GLOBALS['stub']['query']['singular:post'] = false;
+$GLOBALS['stub']['in_loop'] = false;
+unset( $GLOBALS['stub']['post'], $GLOBALS['stub']['queried'] );
+delete_option( SENDBEAM_PLACEMENTS_OPTION );
+
+
+/*
+ * Email new posts (1.8.6): one SendBeam feed of this site's posts. Starting
+ * it never mails the archive; a key without the permission is not even asked.
+ */
+$sb_pe_feed = 'fe0dfe0d-0000-4000-8000-0000000000fe';
+$sb_pe_list = '11111111-2222-4333-8444-555555555555';
+/** The calls that reached the feed API (the connection check is not one). */
+function sb_feed_calls() {
+	return array_values( array_filter( $GLOBALS['stub']['remote'], static function ( $c ) { return false !== strpos( $c['url'], '/api/v1/rss-feeds' ); } ) );
+}
+function sb_posts_site( $granted ) {
+	sb_connect_reset();
+	sendbeam_connect_forget_status();
+	sb_seed_settings( array( 'api_key' => 'sb_live_connectedconnectedxx', 'sendbeam_connected_via' => 'connect', 'sendbeam_connect_granted' => $granted ) );
+	$GLOBALS['stub']['remote']       = array();
+	$GLOBALS['stub']['redirect']     = array();
+	$GLOBALS['stub']['caps']['manage_options'] = true;
+}
+sb_posts_site( 'forms' );
+$_POST    = array( '_wpnonce' => 'nonce:sendbeam_posts_email', 'op' => 'save', 'sendbeam_posts' => array( 'frequency' => 'immediate' ) );
+$_REQUEST = $_POST;
+has( sb_run_admin_post( 'sendbeam_handle_posts_email' ), 'sendbeam_posts=noscope', 'new posts: refused without the permission' );
+ok( empty( $GLOBALS['stub']['remote'] ), 'new posts: and SendBeam is not even asked (not even the connection check)' );
+
+sb_posts_site( 'forms,posts:email' );
+delete_option( SENDBEAM_POSTS_EMAIL_OPTION );
+$GLOBALS['stub']['remote_reply'] = array( 'response' => array( 'code' => 201 ), 'body' => wp_json_encode( array( 'feed' => array( 'id' => $sb_pe_feed ) ) ) );
+$_POST    = array( '_wpnonce' => 'nonce:sendbeam_posts_email', 'op' => 'save', 'sendbeam_posts' => array( 'frequency' => 'weekly', 'hour' => '8', 'weekday' => '5', 'list' => $sb_pe_list ) );
+$_REQUEST = $_POST;
+has( sb_run_admin_post( 'sendbeam_handle_posts_email' ), 'sendbeam_posts=started', 'new posts: started' );
+$sb_pe_sent = json_decode( sb_feed_calls()[0]['args']['body'], true );
+ok( 'now' === $sb_pe_sent['start'], 'new posts: starts from now, so old posts are never mailed' );
+ok( home_url( '/feed/' ) === $sb_pe_sent['feed_url'], 'new posts: the feed is this site\'s own' );
+ok( 'list' === $sb_pe_sent['send_to_type'] && $sb_pe_list === $sb_pe_sent['send_to_id'], 'new posts: to the chosen list' );
+ok( 'weekly' === $sb_pe_sent['frequency'] && 8 === $sb_pe_sent['send_hour'] && 5 === $sb_pe_sent['send_weekday'], 'new posts: a UTC site sends at the hour and day chosen' );
+ok( $sb_pe_feed === sendbeam_posts_email_id(), 'new posts: the feed is remembered' );
+
+$GLOBALS['stub']['remote']       = array();
+$GLOBALS['stub']['remote_reply'] = array( 'response' => array( 'code' => 200 ), 'body' => '{"feed":{}}' );
+$_POST    = array( '_wpnonce' => 'nonce:sendbeam_posts_email', 'op' => 'pause' );
+$_REQUEST = $_POST;
+has( sb_run_admin_post( 'sendbeam_handle_posts_email' ), 'sendbeam_posts=paused', 'new posts: paused' );
+ok( 'PATCH' === sb_feed_calls()[0]['method'] && '{"status":"paused"}' === sb_feed_calls()[0]['args']['body'], 'new posts: pausing changes only the status' );
+
+$GLOBALS['stub']['remote'] = array();
+$_POST    = array( '_wpnonce' => 'nonce:sendbeam_posts_email', 'op' => 'save', 'sendbeam_posts' => array( 'frequency' => 'immediate' ) );
+$_REQUEST = $_POST;
+sb_run_admin_post( 'sendbeam_handle_posts_email' );
+lacks( sb_feed_calls()[0]['args']['body'], 'feed_url', 'new posts: saving never moves the feed to another address' );
+
+$GLOBALS['stub']['remote']       = array();
+$GLOBALS['stub']['remote_reply'] = array( 'response' => array( 'code' => 422 ), 'body' => '{"error":"The feed answered HTTP 403."}' );
+$GLOBALS['stub']['user_id']      = 1;
+$_POST    = array( '_wpnonce' => 'nonce:sendbeam_posts_email', 'op' => 'save', 'sendbeam_posts' => array( 'frequency' => 'daily' ) );
+$_REQUEST = $_POST;
+has( sb_run_admin_post( 'sendbeam_handle_posts_email' ), 'sendbeam_posts=failed', 'new posts: a refusal is reported' );
+ok( 'The feed answered HTTP 403.' === get_transient( 'sendbeam_posts_error_1' ), 'new posts: with SendBeam\'s own reason' );
+
+$GLOBALS['stub']['remote_reply'] = array( 'response' => array( 'code' => 204 ), 'body' => '' );
+$_POST    = array( '_wpnonce' => 'nonce:sendbeam_posts_email', 'op' => 'stop' );
+$_REQUEST = $_POST;
+has( sb_run_admin_post( 'sendbeam_handle_posts_email' ), 'sendbeam_posts=stopped', 'new posts: stopped' );
+ok( '' === sendbeam_posts_email_id(), 'new posts: and forgotten here' );
+
+$GLOBALS['stub']['caps']['manage_options'] = false;
+$_POST    = array( '_wpnonce' => 'nonce:sendbeam_posts_email', 'op' => 'stop' );
+$_REQUEST = $_POST;
+sb_run_admin_post( 'sendbeam_handle_posts_email' );
+ok( 403 === $GLOBALS['stub']['died']['status'], 'new posts: administrators only' );
+$GLOBALS['stub']['caps']['manage_options'] = true;
+
+$GLOBALS['stub']['timezone'] = 'Asia/Tokyo';
+ok( array( 23, 4 ) === sendbeam_posts_email_to_utc( 8, 5 ), 'new posts: 08:00 Friday in Tokyo is 23:00 Thursday UTC' );
+ok( array( 8, 5 ) === sendbeam_posts_email_from_utc( 23, 4 ), 'new posts: and shown back as 08:00 Friday' );
+$GLOBALS['stub']['timezone'] = 'UTC';
+$_POST    = array();
+$_REQUEST = array();
+sb_connect_reset();
+
+
+// Form numbers (1.8.6): the rate, and the Dashboard widget for administrators.
+ok( '4.2%' === sendbeam_form_rate( array( 'conversion_rate' => 0.0417 ) ), 'stats: the rate as a percentage' );
+ok( '—' === sendbeam_form_rate( array( 'conversion_rate' => null ) ) && '—' === sendbeam_form_rate( array() ), 'stats: a dash for a form nobody has seen' );
+set_transient( SENDBEAM_CACHE_FORMS, array( array( 'id' => 'a', 'name' => 'Quiet', 'views' => 10, 'submissions' => 1, 'conversion_rate' => 0.1 ), array( 'id' => 'b', 'name' => '<b>Busy</b>', 'views' => 200, 'submissions' => 30, 'conversion_rate' => 0.15 ) ) );
+ob_start();
+sendbeam_dashboard_widget();
+$sb_dw = ob_get_clean();
+has( $sb_dw, '<strong>31</strong> sign-ups', 'stats: the widget totals sign-ups' );
+ok( strpos( $sb_dw, 'Busy' ) < strpos( $sb_dw, 'Quiet' ), 'stats: busiest form first' );
+lacks( $sb_dw, '<b>Busy', 'stats: form names are escaped' );
+delete_transient( SENDBEAM_CACHE_FORMS );
+
+
+// WordPress privacy tools (1.8.6): this plugin's own records of a person, exported and erased.
+ok( sendbeam_privacy_to_has( 'Ann <ann@x.test>, bob@y.test', 'ann@x.test' ) && ! sendbeam_privacy_to_has( 'joann@x.test', 'ann@x.test' ), 'privacy: whole addresses only, never a part of another' );
+update_option( SENDBEAM_SYNC_LOG, array( array( 'at' => 1, 'email' => 'Ann@X.test', 'source' => 'comment', 'ok' => 1, 'note' => '' ), array( 'at' => 2, 'email' => 'bob@y.test', 'source' => 'register', 'ok' => 1, 'note' => '' ) ) );
+update_option( SENDBEAM_ECOMMERCE_LOG, array( array( 'at' => 3, 'type' => 'order_placed', 'email' => 'ann@x.test', 'ok' => 1, 'note' => '' ) ) );
+$sb_px = sendbeam_privacy_export( 'ann@x.test', 1 );
+$sb_px_groups = array_column( $sb_px['data'], 'group_id' );
+ok( in_array( 'sendbeam-' . SENDBEAM_SYNC_LOG, $sb_px_groups, true ) && in_array( 'sendbeam-' . SENDBEAM_ECOMMERCE_LOG, $sb_px_groups, true ), 'privacy: export finds the sign-up and the store event' );
+$sb_pe = sendbeam_privacy_erase( 'ann@x.test', 1 );
+ok( $sb_pe['items_removed'] >= 2, 'privacy: erase removes them' );
+ok( 1 === count( get_option( SENDBEAM_SYNC_LOG ) ) && 'bob@y.test' === get_option( SENDBEAM_SYNC_LOG )[0]['email'], 'privacy: and leaves everyone else' );
+ok( array() === get_option( SENDBEAM_ECOMMERCE_LOG ), 'privacy: from the store log too' );
+has( implode( ' ', $sb_pe['messages'] ), 'delete the contact in SendBeam', 'privacy: and says what it cannot do from here' );
+ok( isset( sendbeam_register_privacy_exporter( array() )['sendbeam'], sendbeam_register_privacy_eraser( array() )['sendbeam'] ), 'privacy: registered with WordPress' );
+delete_option( SENDBEAM_SYNC_LOG );
+delete_option( SENDBEAM_ECOMMERCE_LOG );
+
+
+// Bring subscribers from another plugin (1.8.6): confirmed people with their
+// consent record; people who said no, kept unsubscribed; nobody emailed.
+$sb_csv = sendbeam_import_csv(
+	array(
+		array( 'email' => 'ann@x.test', 'first_name' => 'Ann, "A"', 'last_name' => 'Lee', 'consent_at' => '2024-01-02 03:04:05', 'consent_ip' => '203.0.113.9', 'subscribed_at' => '2024-01-01 00:00:00' ),
+		array( 'email' => 'not an email', 'first_name' => '', 'last_name' => '', 'consent_at' => '', 'consent_ip' => '', 'subscribed_at' => '' ),
+		array( 'email' => 'bo@y.test', 'first_name' => "Bo\nX", 'last_name' => '', 'consent_at' => '', 'consent_ip' => 'junk', 'subscribed_at' => '' ),
+	),
+	'subscribed',
+	'MailPoet'
+);
+$sb_lines = explode( "\n", trim( $sb_csv ) );
+ok( 'email,first_name,last_name,status,subscribed_at,consent_at,consent_ip,consent_source' === $sb_lines[0], 'import: the columns SendBeam reads, consent included' );
+ok( 3 === count( $sb_lines ), 'import: a row that is not an address is left out' );
+has( $sb_lines[1], '"Ann, ""A"""', 'import: commas and quotes in a name stay in their cell' );
+has( $sb_lines[1], '"203.0.113.9","MailPoet"', 'import: when, where from and which plugin travel with each person' );
+has( $sb_lines[2], '"Bo X"', 'import: a line break cannot start a new row' );
+has( $sb_lines[2], '"","MailPoet"', 'import: an IP that is not one is not sent' );
+$sb_no = sendbeam_import_csv( array( array( 'email' => 'cy@z.test', 'consent_at' => '2024-01-01', 'consent_ip' => '203.0.113.1' ) ), 'unsubscribed', 'MailPoet' );
+has( $sb_no, '"unsubscribed","","","",""', 'import: an unsubscribed person carries no consent record' );
+
+// Refusals before anything is read or sent.
+sb_posts_site( 'forms' );
+$_POST    = array( '_wpnonce' => 'nonce:sendbeam_import', 'source' => 'mailpoet', 'consent' => '1' );
+$_REQUEST = $_POST;
+has( sb_run_admin_post( 'sendbeam_handle_import' ), 'sendbeam_import=noscope', 'import: refused without the permission to add people' );
+ok( empty( $GLOBALS['stub']['remote'] ), 'import: and nothing is sent' );
+$GLOBALS['stub']['caps']['manage_options'] = false;
+sb_run_admin_post( 'sendbeam_handle_import' );
+ok( 403 === $GLOBALS['stub']['died']['status'], 'import: administrators only' );
+$GLOBALS['stub']['caps']['manage_options'] = true;
+$_POST    = array();
+$_REQUEST = array();
+sb_connect_reset();
 
 echo "smoke: $pass checks passed\n";
 

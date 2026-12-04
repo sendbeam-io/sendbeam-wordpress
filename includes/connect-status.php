@@ -737,6 +737,7 @@ function sendbeam_connect_finish_deferred( $status ) {
 	}
 
 	sendbeam_connect_unschedule_recheck();
+	sendbeam_connect_adopt_own_domain( $status );
 
 	$settings = sendbeam_settings();
 	if ( empty( $settings['sendbeam_mail_deferred'] )
@@ -746,6 +747,42 @@ function sendbeam_connect_finish_deferred( $status ) {
 	}
 
 	sendbeam_connect_enable_mail( $status );
+	return true;
+}
+
+/**
+ * The domain is verified: send from it, without being asked.
+ *
+ * The From address Connect filled in before the domain was verified is
+ * SendBeam's shared one — the only thing that could send at the time. Once
+ * the domain verifies, keeping it is not a choice anybody made; it is a step
+ * nobody told them about (owner's test site, 4 Dec 2026: still sending as
+ * ws-…@post… after verifying). So the address moves to the verified domain
+ * here, but only when Connect put it there or there is none: an address the
+ * owner typed is theirs and is never touched.
+ *
+ * @param array $status Fresh normalised status, domain verified.
+ * @return bool Whether the address changed.
+ */
+function sendbeam_connect_adopt_own_domain( $status ) {
+	$own = sendbeam_own_domain_sender( $status );
+	if ( '' === $own ) {
+		return false;
+	}
+	$settings = sendbeam_settings();
+	$current  = strtolower( trim( (string) $settings['mail_from_email'] ) );
+	if ( '' !== $current && ! sendbeam_connect_filled( 'mail_from_email' ) ) {
+		return false;
+	}
+	$domain = strtolower( (string) $status['domain']['name'] );
+	if ( '' !== $current && false !== strpos( $current, '@' ) && sendbeam_host_is_within( substr( strrchr( $current, '@' ), 1 ), $domain ) ) {
+		return false;
+	}
+	$settings['mail_from_email']         = $own;
+	$filled                              = isset( $settings['sendbeam_connect_filled'] ) && is_array( $settings['sendbeam_connect_filled'] ) ? $settings['sendbeam_connect_filled'] : array();
+	$filled[]                            = 'mail_from_email';
+	$settings['sendbeam_connect_filled'] = array_values( array_unique( $filled ) );
+	sendbeam_write_settings( $settings );
 	return true;
 }
 

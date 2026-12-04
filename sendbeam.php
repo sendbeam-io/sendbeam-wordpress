@@ -3,7 +3,7 @@
  * Plugin Name:       SendBeam
  * Plugin URI:        https://sendbeam.io/docs/wordpress
  * Description:       Newsletter signup forms, pop-ups, opt-ins at registration and checkout, and your site's own email, from your SendBeam account.
- * Version:           1.8.5
+ * Version:           1.8.6
  * Requires at least: 6.1
  * Requires PHP:      7.4
  * Author:            SendBeam
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SENDBEAM_VERSION', '1.8.5' );
+define( 'SENDBEAM_VERSION', '1.8.6' );
 define( 'SENDBEAM_FILE', __FILE__ );
 define( 'SENDBEAM_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -40,4 +40,12 @@ require SENDBEAM_DIR . 'includes/onboarding.php';
 require SENDBEAM_DIR . 'includes/wizard.php';
 require SENDBEAM_DIR . 'includes/site-health.php';
 require SENDBEAM_DIR . 'includes/connect.php';
+require SENDBEAM_DIR . 'includes/connect-native.php';
+require SENDBEAM_DIR . 'includes/create.php';
+require SENDBEAM_DIR . 'includes/placement.php';
+require SENDBEAM_DIR . 'includes/placement-screen.php';
+require SENDBEAM_DIR . 'includes/posts-email.php';
+require SENDBEAM_DIR . 'includes/form-stats.php';
+require SENDBEAM_DIR . 'includes/privacy.php';
+require SENDBEAM_DIR . 'includes/import.php';
 require SENDBEAM_DIR . 'includes/connect-status.php';

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.8.6
+
+- Create your SendBeam account, or sign in, without leaving WordPress. The Connect window is still there for passkeys and single sign-on.
+- A new permission you can tick when connecting: create forms, lists and pop-ups from WordPress. It can only create, never change or delete what you already have.
+- Create a sign-up form, a contact form or a sign-up page from the plugin's own screens.
+- Once your sending domain is verified, the site's email is sent from it automatically.
+- A pop-up whose form is no longer in your workspace is not shown, and the Pop-ups screen says so; Setup no longer ticks it as live.
+- The contact form setting says when there is no contact form, rather than that there are no forms.
+- The Connect request lasts an hour, not 15 minutes, and a failed connection stays on screen instead of closing.
+
 ## 1.8.5
 
 - Refunds and cancellations: a refund recorded in WooCommerce is netted off the order in SendBeam's revenue figures and the customer's lifetime value, and a cancelled order drops out of them. Only for orders the plugin reported.

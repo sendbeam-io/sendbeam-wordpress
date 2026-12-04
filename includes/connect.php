@@ -30,7 +30,7 @@ add_action( 'admin_post_sendbeam_connect_return', 'sendbeam_connect_return' );
 add_action( 'admin_post_sendbeam_disconnect', 'sendbeam_connect_disconnect' );
 
 /** How long the person has to finish signing up in the pop-up. */
-const SENDBEAM_CONNECT_TTL = 15 * MINUTE_IN_SECONDS;
+const SENDBEAM_CONNECT_TTL = HOUR_IN_SECONDS;
 
 /**
  * What the site can ask SendBeam for, in the words the consent page uses.
@@ -47,6 +47,10 @@ function sendbeam_connect_scopes() {
 			'label'  => __( 'Show your forms on the site', 'sendbeam' ),
 			'always' => true,
 		),
+		'forms:manage'       => array(
+			'label'  => __( 'Create forms, lists and pop-ups from WordPress', 'sendbeam' ),
+			'always' => false,
+		),
 		'contacts:write'     => array(
 			'label'  => __( 'Add people who tick an opt-in box at registration, in comments or at checkout', 'sendbeam' ),
 			'always' => false,
@@ -57,6 +61,10 @@ function sendbeam_connect_scopes() {
 		),
 		'ecommerce'          => array(
 			'label'  => __( 'Send WooCommerce order, cart and product events to SendBeam', 'sendbeam' ),
+			'always' => false,
+		),
+		'posts:email'        => array(
+			'label'  => __( "Email this site's new posts to your subscribers", 'sendbeam' ),
 			'always' => false,
 		),
 		'domain'             => array(
@@ -413,6 +421,11 @@ function sendbeam_connect_return() {
 	// underneath is there either way.
 	$is_popup = ! is_array( $stored ) || ! isset( $stored['popup'] ) || ! empty( $stored['popup'] );
 
+	// A connection started from the screens in wp-admin finishes there (connect-native.php), never here.
+	if ( is_array( $stored ) && ! empty( $stored['native'] ) ) {
+		$expected = '';
+	}
+
 	if ( '' === $expected || '' === $state || ! hash_equals( $expected, $state ) ) {
 		sendbeam_connect_render_result(
 			false,
@@ -623,6 +636,26 @@ function sendbeam_connect_store_key( $api_key, $workspace, $data = array() ) {
 	// only when the site has not already chosen one: a reconnect must not
 	// quietly repoint an embed that is already live on a page.
 	$clean['sendbeam_connect_notes'] = isset( $status['notes'] ) && is_array( $status['notes'] ) ? array_values( $status['notes'] ) : array();
+
+	/*
+	 * A form this site was set to that the workspace it now belongs to does
+	 * not have — chosen by hand for a workspace it left, or before a
+	 * disconnect — is already broken on every page that shows it. It is the
+	 * one case where Connect repoints a choice: the sign-up form falls to the
+	 * one SendBeam has ready, the contact form to empty (the Forms screen then
+	 * offers to create one). A form the workspace does have is never touched.
+	 * Asked with the new key; when the list cannot be read, nothing changes.
+	 */
+	$owned = sendbeam_connect_workspace_forms( $api_key );
+	if ( is_array( $owned ) ) {
+		foreach ( array( 'default_form', 'contact_form' ) as $key ) {
+			$current = strtolower( trim( (string) $clean[ $key ] ) );
+			if ( '' !== $current && ! in_array( $current, $owned, true ) ) {
+				$clean[ $key ] = '';
+			}
+		}
+	}
+
 	if ( '' === trim( (string) $clean['default_form'] ) && sendbeam_is_form_id( $status['default_form']['id'] ) ) {
 		$clean['default_form'] = strtolower( $status['default_form']['id'] );
 		$filled[]              = 'default_form';
@@ -665,6 +698,39 @@ function sendbeam_connect_store_key( $api_key, $workspace, $data = array() ) {
 	sendbeam_connect_cache_status( $status );
 	sendbeam_connect_schedule_recheck( $status );
 	return true;
+}
+
+/**
+ * The IDs of the forms a key's workspace has, or null when they cannot be read.
+ *
+ * @param string $key The API key the exchange just returned.
+ * @return string[]|null
+ */
+function sendbeam_connect_workspace_forms( $key ) {
+	$response = wp_remote_get(
+		sendbeam_app_url() . '/api/v1/forms',
+		array(
+			'timeout' => 10,
+			'headers' => array(
+				'x-api-key' => (string) $key,
+				'Accept'    => 'application/json',
+			),
+		)
+	);
+	if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
+		return null;
+	}
+	$body = json_decode( (string) wp_remote_retrieve_body( $response ), true );
+	if ( ! is_array( $body ) || ! isset( $body['forms'] ) || ! is_array( $body['forms'] ) ) {
+		return null;
+	}
+	$ids = array();
+	foreach ( $body['forms'] as $form ) {
+		if ( is_array( $form ) && isset( $form['id'] ) && sendbeam_is_form_id( (string) $form['id'] ) ) {
+			$ids[] = strtolower( (string) $form['id'] );
+		}
+	}
+	return $ids;
 }
 
 /**
@@ -804,6 +870,7 @@ function sendbeam_connect_disconnect() {
 	$settings['sendbeam_connect_granted']      = '';
 	$settings['sendbeam_connect_filled']       = array();
 	$settings['sendbeam_mail_deferred']        = 0;
+	delete_option( 'sendbeam_account_email' );
 
 	// Before the key is forgotten, not after: the cached answer is filed
 	// under that key, and a site that has just let go of it can no longer
@@ -943,9 +1010,10 @@ function sendbeam_connect_render_result( $connected, $heading, $detail, $is_popu
 				'<script>try{window.opener&&window.opener.postMessage({sendbeam:"connected"},%s);}catch(e){}window.close();</script>',
 				wp_json_encode( $origin, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT )
 			);
-		} else {
-			echo '<script>window.close();</script>';
 		}
+		// A failure is NOT closed: the sentence above is the only place the
+		// person learns what went wrong (an expired request, a refusal), and
+		// closing the window threw it away before anyone could read it.
 	}
 
 	echo '</body></html>';
@@ -992,7 +1060,7 @@ function sendbeam_connect_panel() {
 		return;
 	}
 
-	echo '<p style="margin-top:8px">' . esc_html__( 'Create your SendBeam account, or sign in, and this site is connected — no key to copy.', 'sendbeam' ) . '</p>';
+	echo '<p style="margin-top:8px">' . esc_html__( 'Create your SendBeam account, or sign in, right here, and this site is connected — no key to copy.', 'sendbeam' ) . '</p>';
 
 	printf( '<form id="sb-connect-form" method="post" action="%s">', esc_url( admin_url( 'admin-post.php' ) ) );
 	wp_nonce_field( 'sendbeam_connect_start' );
@@ -1027,6 +1095,7 @@ function sendbeam_connect_panel() {
 		esc_html__( 'Connect SendBeam', 'sendbeam' )
 	);
 	echo '</form>';
+	sendbeam_native_panel();
 	echo '</div>';
 }
 

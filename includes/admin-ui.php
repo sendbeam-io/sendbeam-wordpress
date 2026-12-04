@@ -484,6 +484,7 @@ function sendbeam_admin_css() {
 		border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:0 0 14px;
 		display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
 	.sb-msg--ok{border-left-color:var(--m)} .sb-msg--warn{border-left-color:var(--a)}
+	.sendbeam-app .sb-inline-form{display:inline-block;margin:0}.sendbeam-app .sb-when-cats{border:0;margin:14px 0 0;padding:0}.sendbeam-app .sb-catlist{max-height:220px;overflow:auto;border:1px solid #dcdcde;border-radius:6px;padding:8px 10px;margin:6px 0 8px;background:#fff}.sendbeam-app .sb-cat{display:block;padding-top:3px;padding-bottom:3px}.sendbeam-app .sb-placement .sb-move{min-width:32px}
 	.sb-msg--bad{border-left-color:var(--v)}
 
 	.sb-scopes{list-style:none;margin:0 0 14px;padding:0}

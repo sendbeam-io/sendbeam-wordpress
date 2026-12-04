@@ -18,6 +18,7 @@ function apply_filters( $tag, $value, ...$args ) { return isset( $GLOBALS['stub'
  */
 function add_filter( $tag, $fn, $p = 10, $a = 1 ) { $GLOBALS['stub']['hooks'][ $tag ] = $fn; $GLOBALS['stub']['callbacks'][] = array( $tag, $fn ); }
 function add_action( $tag, $fn, $p = 10, $a = 1 ) { $GLOBALS['stub']['hooks'][ $tag ] = $fn; $GLOBALS['stub']['callbacks'][] = array( $tag, $fn ); }
+function has_action( $tag, $fn = false ) { foreach ( (array) ( $GLOBALS['stub']['callbacks'] ?? array() ) as $c ) { if ( $c[0] === $tag && ( false === $fn || $c[1] === $fn ) ) { return 10; } } return false; }
 function add_shortcode( $tag, $fn ) { $GLOBALS['stub']['shortcodes'][ $tag ] = $fn; }
 function do_shortcode_tag( $tag, $atts = array() ) { return call_user_func( $GLOBALS['stub']['shortcodes'][ $tag ], $atts ); }
 function untrailingslashit( $s ) { return rtrim( $s, '/' ); }
@@ -630,3 +631,51 @@ class SendBeam_Stub_MailDb extends SendBeam_Stub_Db {
 }
 if ( ! defined( 'OBJECT' ) ) { define( 'OBJECT', 'OBJECT' ); }
 if ( ! defined( 'ARRAY_A' ) ) { define( 'ARRAY_A', 'ARRAY_A' ); }
+
+// Connect without leaving wp-admin (includes/connect-native.php) and the create buttons (includes/create.php).
+if ( ! function_exists( 'wp_create_nonce' ) ) { function wp_create_nonce( $a = -1 ) { return 'nonce:' . $a; } }
+if ( ! function_exists( 'get_locale' ) ) { function get_locale() { return 'en_GB'; } }
+if ( ! function_exists( 'rest_url' ) ) { function rest_url( $p = '' ) { return 'https://www.example-site.test/wp-json/' . ltrim( $p, '/' ); } }
+if ( ! function_exists( 'plugins_url' ) ) { function plugins_url( $p = '', $f = '' ) { return 'https://www.example-site.test/wp-content/plugins/sendbeam/' . ltrim( $p, '/' ); } }
+if ( ! function_exists( 'wp_enqueue_style' ) ) { function wp_enqueue_style( $h ) { $GLOBALS['stub']['styles'][ $h . ':enqueued' ] = true; } }
+if ( ! class_exists( 'WP_REST_Response' ) ) {
+	class WP_REST_Response {
+		public $data; public $status; public $headers = array();
+		public function __construct( $data = null, $status = 200 ) { $this->data = $data; $this->status = $status; }
+		public function header( $k, $v ) { $this->headers[ $k ] = $v; }
+		public function get_status() { return $this->status; }
+		public function get_data() { return $this->data; }
+	}
+}
+if ( ! class_exists( 'WP_REST_Request' ) ) {
+	class WP_REST_Request {
+		private $p;
+		public function __construct( $p = array() ) { $this->p = $p; }
+		public function get_param( $k ) { return isset( $this->p[ $k ] ) ? $this->p[ $k ] : null; }
+	}
+}
+
+// Forms inside posts (includes/placement.php). Categories live in $GLOBALS['stub']['cats']
+// as id => array( 'name' => …, 'parent' => id ); a post's in $GLOBALS['stub']['post_cats'][ post id ].
+if ( ! function_exists( 'get_categories' ) ) { function get_categories( $args = array() ) { $out = array(); foreach ( (array) ( $GLOBALS['stub']['cats'] ?? array() ) as $id => $c ) { $out[] = (object) array( 'term_id' => $id, 'name' => $c['name'], 'parent' => $c['parent'] ); } return $out; } }
+if ( ! function_exists( 'wp_get_post_categories' ) ) { function wp_get_post_categories( $id ) { return $GLOBALS['stub']['post_cats'][ $id ] ?? array(); } }
+if ( ! function_exists( 'get_ancestors' ) ) { function get_ancestors( $id, $tax = '', $type = '' ) { $out = array(); $c = $GLOBALS['stub']['cats'] ?? array(); while ( isset( $c[ $id ] ) && $c[ $id ]['parent'] ) { $id = $c[ $id ]['parent']; $out[] = $id; } return $out; } }
+if ( ! function_exists( 'term_exists' ) ) { function term_exists( $id, $tax = '' ) { return isset( $GLOBALS['stub']['cats'][ $id ] ) ? array( 'term_id' => $id ) : null; } }
+if ( ! function_exists( 'get_term' ) ) { function get_term( $id, $tax = '' ) { $c = $GLOBALS['stub']['cats'][ $id ] ?? null; return $c ? (object) array( 'term_id' => $id, 'name' => $c['name'], 'parent' => $c['parent'] ) : null; } }
+if ( ! function_exists( 'has_block' ) ) { function has_block( $name, $post = null ) { $c = is_object( $post ) ? $post->post_content : (string) $post; return false !== strpos( $c, '<!-- wp:' . $name ); } }
+if ( ! function_exists( 'has_shortcode' ) ) { function has_shortcode( $content, $tag ) { return (bool) preg_match( '/\[' . preg_quote( $tag, '/' ) . '[\s\]]/', (string) $content ); } }
+if ( ! function_exists( 'register_post_meta' ) ) { function register_post_meta( $type, $key, $args ) { $GLOBALS['stub']['post_meta_registered'][ $key ] = $args; return true; } }
+if ( ! function_exists( 'add_meta_box' ) ) { function add_meta_box( $id ) { $GLOBALS['stub']['meta_boxes'][] = $id; } }
+if ( ! function_exists( 'is_feed' ) ) { function is_feed() { return ! empty( $GLOBALS['stub']['is_feed'] ); } }
+if ( ! function_exists( 'in_the_loop' ) ) { function in_the_loop() { return ! empty( $GLOBALS['stub']['in_loop'] ); } }
+if ( ! function_exists( 'is_main_query' ) ) { function is_main_query() { return true; } }
+if ( ! function_exists( 'doing_filter' ) ) { function doing_filter( $f = null ) { return in_array( $f, (array) ( $GLOBALS['stub']['doing'] ?? array() ), true ); } }
+if ( ! function_exists( 'get_queried_object_id' ) ) { function get_queried_object_id() { return (int) ( $GLOBALS['stub']['queried'] ?? 0 ); } }
+if ( ! function_exists( 'post_password_required' ) ) { function post_password_required( $p = null ) { return false; } }
+if ( ! function_exists( 'get_post' ) ) { function get_post( $p = null ) { return $GLOBALS['stub']['post'] ?? null; } }
+
+// Email new posts (includes/posts-email.php).
+if ( ! function_exists( 'wp_remote_request' ) ) { function wp_remote_request( $url, $args = array() ) { $GLOBALS['stub']['remote'][] = array( 'url' => $url, 'args' => $args, 'method' => $args['method'] ?? 'GET' ); $r = $GLOBALS['stub']['remote_reply'] ?? array( 'response' => array( 'code' => 200 ), 'body' => '{}' ); return ( $r instanceof Closure ) ? $r( $url, $args ) : $r; } }
+if ( ! function_exists( 'get_feed_link' ) ) { function get_feed_link( $feed = '' ) { return home_url( '/feed/' ); } }
+if ( ! function_exists( 'wp_timezone' ) ) { function wp_timezone() { return new DateTimeZone( $GLOBALS['stub']['timezone'] ?? 'UTC' ); } }
+if ( ! function_exists( 'wp_add_dashboard_widget' ) ) { function wp_add_dashboard_widget( $id ) { $GLOBALS['stub']['widgets'][] = $id; } }

@@ -731,10 +731,17 @@ function sendbeam_overview_form_panel( $step, $connected ) {
 	 * is enough of a reason to offer it.
 	 */
 	if ( ! $chosen && ! ( is_array( $forms ) && $forms ) ) {
+		// Nothing to place yet: make one here.
+		echo '<div class="sb-actions">';
+		sendbeam_create_form_button( 'signup', 'default_form', 'sendbeam', false );
+		echo '</div>';
 		return;
 	}
 
 	echo '<div class="sb-actions">';
+	if ( '' !== (string) $settings['default_form'] && ! sendbeam_form_gone( $settings['default_form'] ) ) {
+		sendbeam_create_page_button();
+	}
 	if ( $chosen ) {
 		echo '<code>[sendbeam_form]</code>';
 		printf(
@@ -1086,6 +1093,8 @@ function sendbeam_screen_forms() {
 	sendbeam_form_close();
 	sendbeam_card_close();
 
+	sendbeam_inpost_card();
+
 	sendbeam_list_card(
 		__( 'Your forms', 'sendbeam' ),
 		__( 'Every form in this workspace, ready to drop into a page.', 'sendbeam' ),
@@ -1102,6 +1111,9 @@ function sendbeam_screen_forms() {
  */
 function sendbeam_screen_audience() {
 	$lists = sendbeam_lists();
+
+	sendbeam_posts_email_card();
+	sendbeam_import_card();
 
 	sendbeam_list_card(
 		__( 'Lists', 'sendbeam' ),
@@ -1396,9 +1408,12 @@ function sendbeam_popup_row( $i, $rule ) {
 							<option value="<?php echo esc_attr( $id ); ?>" <?php selected( $rule['form'], $id ); ?>><?php echo esc_html( $label ); ?></option>
 						<?php endforeach; ?>
 						<?php if ( '' !== $rule['form'] && ! isset( $choices[ $rule['form'] ] ) ) : ?>
-							<option value="<?php echo esc_attr( $rule['form'] ); ?>" selected><?php echo esc_html( sprintf( /* translators: %s: id */ __( 'Saved form %s', 'sendbeam' ), substr( $rule['form'], 0, 8 ) ) ); ?></option>
+							<option value="<?php echo esc_attr( $rule['form'] ); ?>" selected><?php echo esc_html( sendbeam_form_gone( $rule['form'] ) ? __( 'A form that is not in your workspace any more', 'sendbeam' ) : sprintf( /* translators: %s: id */ __( 'Saved form %s', 'sendbeam' ), substr( $rule['form'], 0, 8 ) ) ); ?></option>
 						<?php endif; ?>
 					</select>
+					<?php if ( '' !== $rule['form'] && sendbeam_form_gone( $rule['form'] ) ) : ?>
+						<span class="sb-msg sb-msg--warn" role="status"><?php esc_html_e( 'This pop-up is not showing: its form is not in the connected workspace. Choose another form.', 'sendbeam' ); ?></span>
+					<?php endif; ?>
 				<?php endif; ?>
 			</label>
 
@@ -2175,6 +2190,7 @@ function sendbeam_help_permissions_card() {
 		'tags:read, tags:write'                      => __( 'A form plugin form that adds a tag', 'sendbeam' ),
 		'transactional:send'                         => __( 'Site email', 'sendbeam' ),
 		'ecommerce:write'                            => __( 'E-commerce events: Cart Abandoned, Product Viewed, Order Placed', 'sendbeam' ),
+		'campaigns:read, campaigns:write'            => __( 'Email new posts (Audience screen)', 'sendbeam' ),
 	) as $perm => $why ) {
 		printf( '<tr><td><code>%s</code></td><td>%s</td></tr>', esc_html( $perm ), esc_html( $why ) );
 	}

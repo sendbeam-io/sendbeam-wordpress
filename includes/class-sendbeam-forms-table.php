@@ -45,6 +45,9 @@ class SendBeam_Forms_Table extends WP_List_Table {
 		return array(
 			'name'      => __( 'Form', 'sendbeam' ),
 			'kind'      => __( 'Kind', 'sendbeam' ),
+			'views'     => __( 'Views', 'sendbeam' ),
+			'signups'   => __( 'Sign-ups', 'sendbeam' ),
+			'rate'      => __( 'Rate', 'sendbeam' ),
 			'shortcode' => __( 'Shortcode', 'sendbeam' ),
 			'placed'    => __( 'Placed on', 'sendbeam' ),
 		);
@@ -180,6 +183,36 @@ class SendBeam_Forms_Table extends WP_List_Table {
 	public function column_kind( $item ) {
 		$kind = isset( $item['kind'] ) ? (string) $item['kind'] : 'signup';
 		return '<span class="sb-chip sb-chip--' . esc_attr( 'contact' === $kind ? 'contact' : 'signup' ) . '">' . esc_html( $kind ) . '</span>';
+	}
+
+	/**
+	 * How many times the form was seen, from SendBeam.
+	 *
+	 * @param array $item One form.
+	 * @return string
+	 */
+	public function column_views( $item ) {
+		return isset( $item['views'] ) ? esc_html( number_format_i18n( (int) $item['views'] ) ) : '&mdash;';
+	}
+
+	/**
+	 * How many people sent it.
+	 *
+	 * @param array $item One form.
+	 * @return string
+	 */
+	public function column_signups( $item ) {
+		return isset( $item['submissions'] ) ? esc_html( number_format_i18n( (int) $item['submissions'] ) ) : '&mdash;';
+	}
+
+	/**
+	 * Sign-ups as a share of views; a dash until the form has been seen.
+	 *
+	 * @param array $item One form.
+	 * @return string
+	 */
+	public function column_rate( $item ) {
+		return esc_html( sendbeam_form_rate( $item ) );
 	}
 
 	/**

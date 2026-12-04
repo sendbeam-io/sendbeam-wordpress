@@ -1041,7 +1041,15 @@ function sendbeam_shared_sender_hosts() {
 		$hosts[] = 'mail.' . $app;
 	}
 
-	return array_values( array_unique( $hosts ) );
+	/**
+	 * Filters the hosts SendBeam sends shared mail from. A test site pointed at
+	 * a SendBeam that sends from another domain adds that domain's hosts here.
+	 *
+	 * @param string[] $hosts Hosts, lowercase.
+	 */
+	$hosts = (array) apply_filters( 'sendbeam_shared_sender_hosts', $hosts );
+
+	return array_values( array_unique( array_map( 'strtolower', array_map( 'strval', $hosts ) ) ) );
 }
 
 /**

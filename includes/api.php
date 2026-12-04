@@ -171,6 +171,34 @@ function sendbeam_remote_forms( $force = false ) {
 }
 
 /**
+ * Is this form known NOT to be in the connected workspace any more?
+ *
+ * Read from the cached list only, never the network, so it is cheap enough
+ * for the front end. True only when the list is known and the form is not on
+ * it: a form this site cannot check (no cache yet, SendBeam unreachable) is
+ * given the benefit of the doubt, as before.
+ *
+ * @param string $id Form ID.
+ * @return bool
+ */
+function sendbeam_form_gone( $id ) {
+	$id = strtolower( trim( (string) $id ) );
+	if ( '' === $id ) {
+		return false;
+	}
+	$cached = get_transient( SENDBEAM_CACHE_FORMS );
+	if ( ! is_array( $cached ) || ! sendbeam_is_connected() ) {
+		return false;
+	}
+	foreach ( $cached as $form ) {
+		if ( isset( $form['id'] ) && strtolower( (string) $form['id'] ) === $id ) {
+			return false;
+		}
+	}
+	return true;
+}
+
+/**
  * Forms of one kind, as id => label, ready for a <select>.
  *
  * @param string $kind 'signup' or 'contact'. Empty for all.

@@ -4,7 +4,7 @@ Tags: newsletter, email marketing, signup form, popup, contact form
 Requires at least: 6.1
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.8.5
+Stable tag: 1.8.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,6 +20,11 @@ This plugin puts your SendBeam forms on a WordPress site without copying embed c
 * **Shortcodes** — `[sendbeam_form id="…"]`, `[sendbeam_contact id="…"]` and `[sendbeam_popup_button]` for widgets, page builders and the classic editor.
 * **Pop-up** — show a signup form in a modal after a delay or from a floating button, on every page, posts only, pages only or the home page; hidden for a day, a week or for good once a visitor closes it.
 * **Pop-up styles** — four looks for the modal: split with image, editorial, bold colour and slide-in, each with its own image, eyebrow, button label and optional subscriber count, chosen per pop-up.
+* **Forms inside posts** — add a sign-up form to every post, or to the posts in chosen categories, after a paragraph you pick, in the middle or at the end. No post is edited, the rule for a post's own category wins, and a post that already has a SendBeam form, or that you mark "Do not add a sign-up form", is left alone.
+* **Interest tags from categories** — people who sign up on a post can be tagged with that post's category (or the primary category Yoast SEO or Rank Math set), so you can email the people who read about one subject.
+* **Email new posts** — SendBeam emails each new post to your subscribers as it is published, or sends a daily or weekly round-up, to everyone or to one list. It starts with your next post; nothing already published is sent.
+* **Bring your subscribers** — move confirmed subscribers over from MailPoet, The Newsletter Plugin or Email Subscribers & Newsletters, with when and where each one signed up. People who unsubscribed come over unsubscribed; anyone unconfirmed is left behind; nobody is emailed by the move.
+* **Form numbers** — views, sign-ups and the sign-up rate of each form on the Forms screen, and the busiest forms on the WordPress Dashboard.
 * **A default form** — set it once under SendBeam → Forms and every block and shortcode without an ID uses it.
 * **Form plugins** — send the people who fill in forms built with Contact Form 7, Elementor Pro, WPForms, Gravity Forms or Fluent Forms to SendBeam, onto the list and with the tag you choose. Switched on form by form, and only for people who ticked your consent field or filled in a form you marked as a signup form.
 * **Site email** — send everything WordPress sends with `wp_mail()` (WooCommerce order confirmations, password resets, form and comment notifications, plugin alerts) through your verified SendBeam domain. No SMTP host, port or password: one API key, one switch, a test button, and a searchable log of every message with what became of it and which plugin asked for it.
@@ -37,21 +42,27 @@ A site can listen for `sendbeam:submitted` on `document` to track a signup as an
 
 = External service =
 
-This plugin talks to SendBeam (sendbeam.io) in six distinct ways. Nothing is sent anywhere else.
+This plugin talks to SendBeam (sendbeam.io) in the ways below. The only other service involved is Cloudflare Turnstile, the security check SendBeam shows during sign-up and sign-in (see 6).
 
-**1. Showing a form or pop-up.** The visitor's browser loads the form from `https://sendbeam.io/f/<form id>` and, for the pop-up, the script `https://sendbeam.io/f/<form id>/popup.js`. The URL carries the appearance you chose (colours, corner radius, text size, typeface) so the form matches your theme, and for a pop-up its headline, line underneath, style, image address, eyebrow, button label and whether to show the subscriber count; these are your settings, not anything about the visitor. Your server makes no request to show a form.
+**1. Showing a form or pop-up.** The visitor's browser loads the form from `https://sendbeam.io/f/<form id>` and, for the pop-up, the script `https://sendbeam.io/f/<form id>/popup.js`. The URL carries the appearance you chose (colours, corner radius, text size, typeface) so the form matches your theme, on a single post the name of the post's category if you left "Tag people with the category of the post they signed up from" on, and for a pop-up its headline, line underneath, style, image address, eyebrow, button label and whether to show the subscriber count; these are your settings, not anything about the visitor. Your server makes no request to show a form.
 
 **2. A visitor submitting a form.** What they typed — their email address and any other fields on that form — is sent to SendBeam to create the subscriber or deliver the message.
 
-**3. The plugin's settings screens.** While a site administrator has the SendBeam settings page open, your server calls SendBeam with your API key to list your forms (`/api/v1/forms`), your lists (`/api/v1/lists`), the number of people on each list (`/api/v1/lists/<id>/contacts`) and your subscriber total (`/api/v1/contacts`). This is what lets the plugin offer your forms in a dropdown instead of asking you to paste an ID. The results are cached for five minutes. No visitor data is involved and nothing is sent on front-end page loads.
+**3. The plugin's settings screens.** While a site administrator has the SendBeam settings page open, your server calls SendBeam with your API key to list your forms (`/api/v1/forms`), your lists (`/api/v1/lists`), the number of people on each list (`/api/v1/lists/<id>/contacts`) and your subscriber total (`/api/v1/contacts`). The forms list includes how many times each form was viewed and sent, which the Forms screen and the Dashboard widget show. This is what lets the plugin offer your forms in a dropdown instead of asking you to paste an ID. The results are cached for five minutes. No visitor data is involved and nothing is sent on front-end page loads.
 
 **4. Subscribing someone who ticked the opt-in box** (off by default). When a visitor registers an account, leaves a comment or checks out in WooCommerce (the classic or the block checkout) *and* ticks the subscribe box, their email address, first and last name and which of those three things they were doing are sent to `/api/v1/contacts` and added to the lists you chose. Nobody who has not ticked the box is ever sent, and the box is never pre-ticked.
 
 **5. Forms built with another form plugin** (off by default, and off for every form until you switch it on for that form). When someone submits a Contact Form 7, Elementor Pro, WPForms, Gravity Forms or Fluent Forms form you have connected, and either ticked the consent field you named or filled in a form you marked as a signup form, their email address, first and last name and the name of the form plugin are sent from your server to `/api/v1/contacts`, added to the list you chose (`/api/v1/lists/<id>/contacts`) and, if you set one, given a tag (`/api/v1/tags` and `/api/v1/contacts/<id>/tags`). Nothing else from the form is sent.
 
-**6. Connecting this site to SendBeam** (only when you press the Connect SendBeam button). A window opens on `https://sendbeam.io/connect/wordpress` carrying this site's address, its title, your WordPress administrator email address — used only to fill in the signup or sign-in form, so you do not type it again — and the list of permissions this site is asking for. If you do not already have a SendBeam account you create one there, on sendbeam.io; account creation never happens on your site and your SendBeam password is never seen by WordPress. When you approve, your server makes one call to `https://sendbeam.io/api/v1/connect/exchange` and receives an API key for this site with exactly the permissions you ticked. The key is stored in this site's options table, the same place a pasted key goes. Press nothing and nothing is sent.
+**6. Connecting this site to SendBeam** (only when you press Connect). You create your SendBeam account, or sign in, on the plugin's own screen. What you type there — your name, email address, password, the one-time code SendBeam emails you and your answers to the set-up questions — goes from your browser straight to `https://sendbeam.io`; WordPress never receives or stores your SendBeam password. Before showing that screen your server opens the request with `https://sendbeam.io/api/v1/connect/wordpress/session`, sending this site's address and title, and SendBeam confirms the site is real by calling back once to `/wp-json/sendbeam/v1/connect-proof` on your site. A small frame from `https://sendbeam.io/connect/wordpress/check` runs Cloudflare Turnstile to tell people from bots ([Cloudflare privacy policy](https://www.cloudflare.com/privacypolicy/)). For a passkey or single sign-on, a window on `https://sendbeam.io/connect/wordpress` does the same instead. When you approve, your server makes one call to `https://sendbeam.io/api/v1/connect/exchange` and receives an API key for this site with exactly the permissions you ticked. The key is stored in this site's options table, the same place a pasted key goes. Press nothing and nothing is sent.
 
 What SendBeam does at that moment, in your workspace, is decided by the boxes you tick: if you leave the sending-domain box ticked it adds this site's domain as a sending domain so its DNS records exist for you to copy, and if the workspace has no signup form yet it creates a list called Subscribers and a form called Newsletter signup on it. Afterwards, while a site administrator has the SendBeam settings page open, your server reads `https://sendbeam.io/api/v1/connect/status` with this site's key to show the domain's records and whether it is verified; the answer is cached for a minute. Pressing **Check now** posts to the same address to ask for the DNS to be looked up again. Pressing **Disconnect** posts to `https://sendbeam.io/api/v1/connect/disconnect`, which revokes this site's key in SendBeam, and then the key is deleted from this site.
+
+**Creating forms and lists** (only with the "Create forms, lists and pop-ups" permission, and only when you press a Create button) posts the new list's and form's names, named after your site, to `https://sendbeam.io/api/v1/lists` and `https://sendbeam.io/api/v1/forms`.
+
+**Email new posts** (off until you switch it on) sends your site's feed address (`/feed/`), when to send and which list to `https://sendbeam.io/api/v1/rss-feeds`; pausing, resuming and stopping change or delete that feed there. SendBeam then reads your public feed to find new posts. Nothing about your visitors is sent.
+
+**Bring your subscribers** (only when you press Import) reads the subscribers another newsletter plugin keeps in this site's database and sends confirmed ones — email address, name, when they signed up and confirmed, the IP address they confirmed from, and which plugin they came from — and people who unsubscribed or bounced (email address and name only, to keep them unsubscribed) to `https://sendbeam.io/api/v1/contacts/import`, in batches. Unconfirmed people are not sent.
 
 **Site email** (off by default) posts each email your site sends from your server to `https://sendbeam.io/api/v1/transactional` with your API key: the recipient addresses, subject, body and reply-to, so SendBeam can deliver it from your verified domain. Messages with attachments are left to the server's own mailer.
 
@@ -180,6 +191,21 @@ Yes. The form is an iframe and the pop-up is a script tag, both cache-safe.
 9. SendBeam → Help: a system-status block that copies for support, and where to get help.
 
 == Changelog ==
+
+= 1.8.6 =
+* Forms inside posts: add a form to every post or to chosen categories, after a paragraph, in the middle or at the end, without editing a post. One form per post, the most specific rule wins, and any post can opt out.
+* Tag people with the category of the post they signed up from.
+* Email new posts: each post as it is published, or a daily or weekly round-up, to everyone or one list. Starts with your next post.
+* Bring confirmed subscribers over from MailPoet, The Newsletter Plugin or Email Subscribers & Newsletters, with their consent record. Unsubscribes stay unsubscribed.
+* Views, sign-ups and sign-up rate for each form, on the Forms screen and the Dashboard.
+* Works with WordPress's Export and Erase Personal Data tools, and suggests a paragraph for your privacy policy.
+* Create your SendBeam account, or sign in, without leaving WordPress. The Connect window is still there for passkeys and single sign-on.
+* A new permission you can tick when connecting: create forms, lists and pop-ups from WordPress. It can only create, never change or delete what you already have.
+* Create a sign-up form, a contact form or a sign-up page from the plugin's own screens.
+* Once your sending domain is verified, the site's email is sent from it automatically.
+* A pop-up whose form is no longer in your workspace is not shown, and the Pop-ups screen says so; Setup no longer ticks it as live.
+* The contact form setting says when there is no contact form, rather than that there are no forms.
+* The Connect request lasts an hour, not 15 minutes, and a failed connection stays on screen instead of closing.
 
 = 1.8.5 =
 * Refunds and cancellations: a refund recorded in WooCommerce is netted off the order in SendBeam's revenue figures and the customer's lifetime value, and a cancelled order drops out of them. Only for orders the plugin reported.

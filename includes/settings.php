@@ -541,10 +541,31 @@ function sendbeam_field_form_id( $args ) {
 	}
 
 	if ( ! $choices ) {
+		// "No forms" was wrong for a workspace with sign-up forms but no
+		// contact form: it is this KIND that is missing, and the sentence says so.
+		$can = sendbeam_can_create();
+		if ( 'contact' === $kind ) {
+			$none = $can
+				/* translators: %s: link to create a form in SendBeam */
+				? __( 'This workspace has no contact form yet. %s, or create one here.', 'sendbeam' )
+				/* translators: %s: link to create a form in SendBeam */
+				: __( 'This workspace has no contact form yet. %s, then come back and refresh.', 'sendbeam' );
+		} elseif ( 'signup' === $kind ) {
+			$none = $can
+				/* translators: %s: link to create a form in SendBeam */
+				? __( 'This workspace has no sign-up form yet. %s, or create one here.', 'sendbeam' )
+				/* translators: %s: link to create a form in SendBeam */
+				: __( 'This workspace has no sign-up form yet. %s, then come back and refresh.', 'sendbeam' );
+		} else {
+			$none = $can
+				/* translators: %s: link to create a form in SendBeam */
+				? __( 'This workspace has no forms yet. %s, or create one here.', 'sendbeam' )
+				/* translators: %s: link to create a form in SendBeam */
+				: __( 'This workspace has no forms yet. %s, then come back and refresh.', 'sendbeam' );
+		}
 		echo '<p class="description">' . wp_kses(
 			sprintf(
-				/* translators: %s: link to create a form */
-				__( 'This workspace has no forms yet. %s, then come back and refresh.', 'sendbeam' ),
+				$none,
 				'<a href="' . esc_url( sendbeam_app_link( '/forms' ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Create one in SendBeam', 'sendbeam' ) . '</a>'
 			),
 			array(
@@ -555,6 +576,7 @@ function sendbeam_field_form_id( $args ) {
 				),
 			)
 		) . '</p>';
+		sendbeam_create_form_button( 'contact' === $kind ? 'contact' : 'signup', $key, sendbeam_current_page() );
 		printf( '<input type="hidden" name="sendbeam_settings[%1$s]" value="%2$s" />', esc_attr( $key ), esc_attr( $current ) );
 		return;
 	}
@@ -579,10 +601,18 @@ function sendbeam_field_form_id( $args ) {
 		printf(
 			'<option value="%s" selected>%s</option>',
 			esc_attr( $current ),
-			esc_html( sprintf( /* translators: %s: form ID */ __( 'Saved form %s', 'sendbeam' ), substr( $current, 0, 8 ) ) )
+			esc_html(
+				sendbeam_form_gone( $current )
+					? __( 'A form that is not in your workspace any more', 'sendbeam' )
+					/* translators: %s: form ID */
+					: sprintf( __( 'Saved form %s', 'sendbeam' ), substr( $current, 0, 8 ) )
+			)
 		);
 	}
 	echo '</select>';
+	if ( '' !== $current && ! isset( $choices[ $current ] ) && sendbeam_form_gone( $current ) ) {
+		echo '<p class="description sb-msg sb-msg--warn">' . esc_html__( 'The form saved here is not in the connected workspace, so nothing shows where it is used. Choose another.', 'sendbeam' ) . '</p>';
+	}
 
 	if ( ! empty( $args['help'] ) ) {
 		echo '<p class="description">' . esc_html( $args['help'] ) . '</p>';
@@ -738,6 +768,9 @@ function sendbeam_admin_assets( $hook ) {
 	if ( 'sendbeam-popups' === sendbeam_current_page() ) {
 		wp_enqueue_media();
 	}
+	if ( 'sendbeam-forms' === sendbeam_current_page() ) {
+		wp_enqueue_script( 'sendbeam-placements', plugins_url( 'assets/placements.js', SENDBEAM_FILE ), array(), SENDBEAM_VERSION, true );
+	}
 
 	wp_register_style( 'sendbeam-admin', false, array(), SENDBEAM_VERSION );
 	wp_enqueue_style( 'sendbeam-admin' );
@@ -765,6 +798,16 @@ function sendbeam_admin_assets( $hook ) {
 		}
 		if ( mail ) { mail.addEventListener( "change", sync ); }
 		sync();
+
+		// Email new posts: the time only for a round-up, the day only for a weekly one.
+		var freq = document.querySelector( ".sb-posts-freq" );
+		function syncPosts() {
+			var w = document.querySelector( ".sb-posts-weekly" );
+			var r = document.querySelector( ".sb-posts-roundup" );
+			if ( w ) { w.hidden = freq.value !== "weekly"; }
+			if ( r ) { r.hidden = freq.value === "immediate"; }
+		}
+		if ( freq ) { freq.addEventListener( "change", syncPosts ); }
 
 		// Repeatable pop-up rules.
 		var host = document.getElementById( "sb-popups" );
@@ -905,4 +948,9 @@ function sendbeam_admin_assets( $hook ) {
 	wp_register_script( 'sendbeam-admin', '', array(), SENDBEAM_VERSION, true );
 	wp_enqueue_script( 'sendbeam-admin' );
 	wp_add_inline_script( 'sendbeam-admin', $js . sendbeam_connect_admin_js() );
+
+	// The sign-up and sign-in screens, only where the Connect panel is drawn.
+	if ( ! sendbeam_is_connected() ) {
+		sendbeam_native_enqueue();
+	}
 }

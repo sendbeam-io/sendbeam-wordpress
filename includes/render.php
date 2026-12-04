@@ -180,7 +180,7 @@ function sendbeam_shortcode_popup_button( $atts ) {
 	}
 	if ( ! sendbeam_is_form_id( $form_id ) ) {
 		foreach ( sendbeam_popups() as $rule ) {
-			if ( sendbeam_is_form_id( $rule['form'] ) ) {
+			if ( sendbeam_is_form_id( $rule['form'] ) && ! sendbeam_form_gone( $rule['form'] ) ) {
 				$form_id = $rule['form'];
 				break;
 			}
