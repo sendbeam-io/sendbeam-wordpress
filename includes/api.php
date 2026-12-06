@@ -444,3 +444,66 @@ function sendbeam_subscriber_count( $force = false ) {
 	set_transient( SENDBEAM_CACHE_SUBS, $total, SENDBEAM_CACHE_TTL );
 	return $total;
 }
+
+/**
+ * Any method, with the saved key, saying how long SendBeam asked us to wait.
+ *
+ * The catalogue sync needs what the two helpers above leave out: DELETE, and
+ * the Retry-After that comes with a 429 when the workspace has spent its hour
+ * of API writes.
+ *
+ * @param string     $method  GET, POST or DELETE.
+ * @param string     $path    Path beginning with a slash.
+ * @param array|null $body    JSON payload, or null for none.
+ * @param int        $timeout Seconds to wait.
+ * @return array{ok:bool,status:int,data:array<mixed>,error:string,retry_after:int}
+ */
+function sendbeam_api_request( $method, $path, $body = null, $timeout = 20 ) {
+	$key = sendbeam_api_key();
+	if ( '' === $key ) {
+		return array(
+			'ok'          => false,
+			'status'      => 0,
+			'data'        => array(),
+			'error'       => __( 'No API key saved.', 'sendbeam' ),
+			'retry_after' => 0,
+		);
+	}
+
+	$args = array(
+		'method'  => strtoupper( (string) $method ),
+		'timeout' => max( 1, (int) $timeout ),
+		'headers' => array(
+			'x-api-key' => $key,
+			'Accept'    => 'application/json',
+		),
+	);
+	if ( null !== $body ) {
+		$args['headers']['Content-Type'] = 'application/json';
+		$args['body']                    = wp_json_encode( $body );
+	}
+
+	$response = wp_remote_request( sendbeam_app_url() . $path, $args );
+	if ( is_wp_error( $response ) ) {
+		return array(
+			'ok'          => false,
+			'status'      => 0,
+			'data'        => array(),
+			'error'       => $response->get_error_message(),
+			'retry_after' => 0,
+		);
+	}
+
+	$status = (int) wp_remote_retrieve_response_code( $response );
+	$parsed = json_decode( wp_remote_retrieve_body( $response ), true );
+	$data   = is_array( $parsed ) ? $parsed : array();
+	$wait   = wp_remote_retrieve_header( $response, 'retry-after' );
+
+	return array(
+		'ok'          => $status >= 200 && $status < 300,
+		'status'      => $status,
+		'data'        => $data,
+		'error'       => isset( $data['error'] ) ? (string) $data['error'] : '',
+		'retry_after' => is_numeric( $wait ) ? max( 0, (int) $wait ) : 0,
+	);
+}
