@@ -671,7 +671,7 @@ if ( ! function_exists( 'in_the_loop' ) ) { function in_the_loop() { return ! em
 if ( ! function_exists( 'is_main_query' ) ) { function is_main_query() { return true; } }
 if ( ! function_exists( 'doing_filter' ) ) { function doing_filter( $f = null ) { return in_array( $f, (array) ( $GLOBALS['stub']['doing'] ?? array() ), true ); } }
 if ( ! function_exists( 'get_queried_object_id' ) ) { function get_queried_object_id() { return (int) ( $GLOBALS['stub']['queried'] ?? 0 ); } }
-if ( ! function_exists( 'post_password_required' ) ) { function post_password_required( $p = null ) { return false; } }
+if ( ! function_exists( 'post_password_required' ) ) { function post_password_required( $p = null ) { return ! empty( $GLOBALS['stub']['password_required'] ); } }
 if ( ! function_exists( 'get_post' ) ) { function get_post( $p = null ) { return $GLOBALS['stub']['post'] ?? null; } }
 
 // Email new posts (includes/posts-email.php).
@@ -679,3 +679,13 @@ if ( ! function_exists( 'wp_remote_request' ) ) { function wp_remote_request( $u
 if ( ! function_exists( 'get_feed_link' ) ) { function get_feed_link( $feed = '' ) { return home_url( '/feed/' ); } }
 if ( ! function_exists( 'wp_timezone' ) ) { function wp_timezone() { return new DateTimeZone( $GLOBALS['stub']['timezone'] ?? 'UTC' ); } }
 if ( ! function_exists( 'wp_add_dashboard_widget' ) ) { function wp_add_dashboard_widget( $id ) { $GLOBALS['stub']['widgets'][] = $id; } }
+
+// The product catalogue (includes/catalogue.php). Products' categories live in
+// $GLOBALS['stub']['product_cats'][ product id ] as a list of term_id => name;
+// a post's type in $GLOBALS['stub']['post_types_by_id'], its parent in ['post_parents'].
+if ( ! function_exists( 'wp_remote_retrieve_header' ) ) { function wp_remote_retrieve_header( $r, $name ) { return isset( $r['headers'][ $name ] ) ? $r['headers'][ $name ] : ''; } }
+if ( ! function_exists( 'get_the_terms' ) ) { function get_the_terms( $id, $tax ) { $out = array(); foreach ( (array) ( $GLOBALS['stub']['product_cats'][ $id ] ?? array() ) as $tid => $name ) { $out[] = (object) array( 'term_id' => $tid, 'name' => $name ); } return $out ? $out : false; } }
+if ( ! function_exists( 'get_permalink' ) ) { function get_permalink( $id = 0 ) { return 'https://www.example-site.test/product/p-' . (int) $id . '/'; } }
+if ( ! function_exists( 'wp_get_attachment_image_url' ) ) { function wp_get_attachment_image_url( $id, $size = 'thumbnail' ) { return $id ? 'https://www.example-site.test/wp-content/uploads/img-' . (int) $id . '.jpg' : false; } }
+if ( ! function_exists( 'get_post_type' ) ) { function get_post_type( $id = null ) { return $GLOBALS['stub']['post_types_by_id'][ (int) $id ] ?? false; } }
+if ( ! function_exists( 'wp_get_post_parent_id' ) ) { function wp_get_post_parent_id( $id = null ) { return (int) ( $GLOBALS['stub']['post_parents'][ (int) $id ] ?? 0 ); } }

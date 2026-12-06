@@ -566,7 +566,7 @@ ok( 'feed_condition' === end( $fields_setting )['type'], 'Gravity Forms: feeds o
 
 // Settings: defaults, clamping, and the sanitised save.
 $sendbeam_defaults = sendbeam_ecommerce_settings();
-ok( array( 'order_placed' => 0, 'product_viewed' => 0, 'cart_abandoned' => 0, 'cart_abandoned_window' => 60 ) === $sendbeam_defaults, 'e-commerce: defaults are everything off, 60-minute window' );
+ok( array( 'order_placed' => 0, 'product_viewed' => 0, 'cart_abandoned' => 0, 'cart_abandoned_window' => 60, 'catalogue' => 1 ) === $sendbeam_defaults, 'e-commerce: defaults are every event off, 60-minute window, the catalogue on (#979)' );
 update_option( SENDBEAM_ECOMMERCE_OPTION, array( 'cart_abandoned_window' => 999999 ) );
 ok( 10080 === sendbeam_ecommerce_settings()['cart_abandoned_window'], 'e-commerce: an absurd window is clamped to the 7-day maximum' );
 update_option( SENDBEAM_ECOMMERCE_OPTION, array() );
@@ -582,6 +582,10 @@ sendbeam_ecommerce_on_order_placed( 1 );
 sendbeam_ecommerce_on_product_viewed();
 sendbeam_ecommerce_on_add_to_cart( 'key', 1, 1, 0, array(), array() );
 ok( empty( $stub['cron'] ), 'e-commerce: nothing is queued without WooCommerce active' );
+sendbeam_catalogue_on_product_saved( 5 );
+sendbeam_catalogue_on_post_deleted( 5, (object) array( 'post_type' => 'product', 'post_parent' => 0 ) );
+ok( false === get_option( SENDBEAM_CATALOGUE_PENDING ) && empty( $stub['cron'] ), 'catalogue: a product saved without WooCommerce active is never noted or sent' );
+ok( false === sendbeam_catalogue_start_backfill(), 'catalogue: and there is no backfill to start' );
 
 require __DIR__ . '/woocommerce-stubs.php';
 update_option( SENDBEAM_ECOMMERCE_OPTION, array( 'order_placed' => 1, 'product_viewed' => 1, 'cart_abandoned' => 1, 'cart_abandoned_window' => 60 ) );
@@ -667,6 +671,331 @@ ok( empty( $stub['cron'] ), 'cart abandoned: a cart nobody\'s email was ever kno
 $stub['cron'] = array( array( 'hook' => SENDBEAM_CART_CHECK_HOOK, 'args' => array( 'x' ) ), array( 'hook' => 'something_else', 'args' => array() ) );
 sendbeam_ecommerce_clear_scheduled();
 ok( 1 === count( $stub['cron'] ) && 'something_else' === $stub['cron'][0]['hook'], 'deactivation: only this plugin\'s own scheduled checks are cleared' );
+
+// ── Order lines and the product catalogue (sendbeam-io/sendbeam #979) ────
+update_option( SENDBEAM_ECOMMERCE_OPTION, array( 'order_placed' => 1, 'product_viewed' => 0, 'cart_abandoned' => 0, 'cart_abandoned_window' => 60, 'catalogue' => 1 ) );
+$GLOBALS['stub']['options']['default_product_cat'] = 15;
+$stub['product_cats'] = array(
+	11 => array( 15 => 'Uncategorized', 40 => 'Sale', 41 => 'Shirts' ),
+	12 => array( 42 => 'Hoodies' ),
+);
+$stub['postmeta'][11]['_yoast_wpseo_primary_product_cat'] = 41;
+$stub['wc_products'] = array(
+	11 => new WC_Product( 'Linen shirt', array( 'id' => 11, 'sku' => 'SHIRT-1', 'price' => '19.99', 'image' => 5 ) ),
+	12 => new WC_Product( 'Hoodie', array( 'id' => 12, 'price' => '30', 'type' => 'variable', 'children' => array( 13, 14, 16 ) ) ),
+	13 => new WC_Product( 'Hoodie - Large', array( 'id' => 13, 'sku' => 'HOOD-L', 'price' => '32.5', 'type' => 'variation' ) ),
+	14 => new WC_Product( 'Hoodie - Small', array( 'id' => 14, 'price' => '30', 'type' => 'variation' ) ),
+	16 => new WC_Product( 'Hoodie - Hidden', array( 'id' => 16, 'price' => '30', 'type' => 'variation', 'status' => 'private' ) ),
+	17 => new WC_Product( 'Draft thing', array( 'id' => 17, 'price' => '5', 'status' => 'draft' ) ),
+);
+
+// Order lines: a simple product twice, a variation once, a deleted product, and a zero-quantity line.
+$stub['wc_orders'][601] = array(
+	'email'    => 'lines@example.test',
+	'total'    => 60.5,
+	'currency' => 'GBP',
+	'items'    => array(
+		array( 'product_id' => 11, 'name' => 'Linen shirt', 'qty' => 2, 'total' => 18.0, 'tax' => 3.6 ),
+		array( 'product_id' => 12, 'variation_id' => 13, 'name' => 'Hoodie - Large', 'qty' => 1, 'total' => 32.5, 'tax' => 6.5 ),
+		array( 'product_id' => 99, 'name' => 'Gone &amp; forgotten', 'qty' => 3, 'total' => 10, 'tax' => 0 ),
+		array( 'product_id' => 11, 'name' => 'Refunded away', 'qty' => 0, 'total' => 0 ),
+	),
+);
+$sb_items = sendbeam_ecommerce_order_items( wc_get_order( 601 ) );
+ok( 3 === count( $sb_items ), 'order lines: one per product line, a zero-quantity line left out' );
+ok( array( 'product_id' => '11', 'variant_id' => '', 'name' => 'Linen shirt', 'categories' => array( 'Shirts', 'Sale' ), 'quantity' => 2, 'price' => 9.0, 'sku' => 'SHIRT-1', 'url' => 'https://www.example-site.test/product/p-11/' ) === $sb_items[0], 'order lines: a simple product — its id, no variant, the name, its categories (main one first, Uncategorized left out), the quantity, the unit price after discounts' );
+ok( '12' === $sb_items[1]['product_id'] && '13' === $sb_items[1]['variant_id'] && 'HOOD-L' === $sb_items[1]['sku'] && array( 'Hoodies' ) === $sb_items[1]['categories'] && 32.5 === $sb_items[1]['price'] && 1 === $sb_items[1]['quantity'], 'order lines: a variation names its parent as the product and itself as the variant, with the variation\'s own SKU' );
+ok( '99' === $sb_items[2]['product_id'] && 'Gone & forgotten' === $sb_items[2]['name'] && ! isset( $sb_items[2]['sku'] ) && ! isset( $sb_items[2]['url'] ) && array() === $sb_items[2]['categories'], 'order lines: a product deleted since still says what was bought, from the line' );
+$GLOBALS['stub']['options']['woocommerce_tax_display_cart'] = 'incl';
+ok( 10.8 === sendbeam_ecommerce_order_items( wc_get_order( 601 ) )[0]['price'], 'order lines: with tax when the shop shows prices with tax' );
+unset( $GLOBALS['stub']['options']['woocommerce_tax_display_cart'] );
+$stub['wc_orders'][602] = array( 'email' => 'many@example.test', 'items' => array_fill( 0, 250, array( 'product_id' => 11, 'qty' => 1, 'total' => 1 ) ) );
+ok( 200 === count( sendbeam_ecommerce_order_items( wc_get_order( 602 ) ) ), 'order lines: at most the 200 lines SendBeam takes' );
+
+$stub['cron'] = array();
+sendbeam_ecommerce_on_order_placed( 601 );
+ok( 3 === count( $stub['cron'][0]['args'][0]['items'] ), 'order placed: the queued event carries the lines' );
+$stub['remote']       = array();
+$stub['remote_reply'] = array( 'response' => array( 'code' => 200 ), 'body' => '{"ok":true}' );
+sendbeam_ecommerce_run_event( $stub['cron'][0]['args'][0] );
+$sb_posted = json_decode( $stub['remote'][0]['args']['body'], true );
+ok( 'woocommerce' === $sb_posted['source'] && '11' === $sb_posted['items'][0]['product_id'] && 2 === $sb_posted['items'][0]['quantity'] && '13' === $sb_posted['items'][1]['variant_id'], 'order placed: and the body SendBeam receives has them, with source woocommerce' );
+
+// The catalogue payload.
+$sb_simple = sendbeam_catalogue_payload( $stub['wc_products'][11] );
+ok( array( 'external_id' => '11', 'name' => 'Linen shirt', 'sku' => 'SHIRT-1', 'price' => 19.99, 'currency' => 'GBP', 'url' => 'https://www.example-site.test/product/p-11/', 'image_url' => 'https://www.example-site.test/wp-content/uploads/img-5.jpg', 'categories' => array( 'Shirts', 'Sale' ), 'variants' => array() ) === $sb_simple, 'catalogue: a simple product is the API\'s shape exactly' );
+$sb_variable = sendbeam_catalogue_payload( $stub['wc_products'][12] );
+ok( array( array( 'id' => '13', 'name' => 'Hoodie - Large', 'price' => 32.5, 'sku' => 'HOOD-L' ), array( 'id' => '14', 'name' => 'Hoodie - Small', 'price' => 30.0 ) ) === $sb_variable['variants'], 'catalogue: a variable product carries its published variations as variants' );
+ok( ! isset( $sb_variable['sku'] ) && ! isset( $sb_variable['image_url'] ), 'catalogue: empty optional fields are left out, not sent blank' );
+ok( sendbeam_catalogue_listed( $stub['wc_products'][11] ) && ! sendbeam_catalogue_listed( $stub['wc_products'][17] ) && ! sendbeam_catalogue_listed( $stub['wc_products'][13] ) && ! sendbeam_catalogue_listed( false ), 'catalogue: only published products are listed; drafts, variations and missing products are not' );
+ok( '' === sendbeam_catalogue_url( 'javascript:alert(1)' ) && '' === sendbeam_catalogue_url( 'ftp://x.test/a' ), 'catalogue: an address SendBeam would refuse is never sent' );
+ok( null === sendbeam_catalogue_price( '' ) && 0.0 === sendbeam_catalogue_price( '-3' ), 'catalogue: no price is null; a negative one is zero' );
+
+// The hooks.
+foreach ( array( 'woocommerce_new_product', 'woocommerce_update_product', 'woocommerce_new_product_variation', 'woocommerce_update_product_variation', 'trashed_post', 'untrashed_post', 'deleted_post', SENDBEAM_CATALOGUE_FLUSH, SENDBEAM_CATALOGUE_BACKFILL ) as $sb_hook ) {
+	ok( false !== has_action( $sb_hook ), 'catalogue: listens on ' . $sb_hook );
+}
+$stub['as']     = array();
+$stub['cron']   = array();
+$stub['remote'] = array();
+delete_option( SENDBEAM_CATALOGUE_PENDING );
+sendbeam_catalogue_on_product_saved( 11 );
+sendbeam_catalogue_on_product_saved( 11 );
+ok( array( 'send' => array( 11 ), 'remove' => array() ) === sendbeam_catalogue_pending(), 'catalogue: a saved product is noted once, however many hooks fire' );
+ok( 1 === count( $stub['as'] ) && SENDBEAM_CATALOGUE_FLUSH === $stub['as'][0]['hook'] && 'sendbeam' === $stub['as'][0]['group'] && $stub['as'][0]['time'] > time(), 'catalogue: one background job on Action Scheduler, a moment later — the admin save never waits' );
+ok( empty( $stub['remote'] ), 'catalogue: and nothing is sent during the save itself' );
+$stub['as_running'][ SENDBEAM_CATALOGUE_FLUSH ] = true;
+$stub['as'] = array();
+sendbeam_catalogue_on_product_saved( 12 );
+ok( 1 === count( $stub['as'] ), 'catalogue: a change made while the job is running gets a run of its own' );
+unset( $stub['as_running'] );
+$stub['post_parents'][14] = 12;
+sendbeam_catalogue_on_variation_saved( 14 );
+ok( array( 11, 12 ) === sendbeam_catalogue_pending()['send'], 'catalogue: a variation saved notes its parent' );
+$stub['post_types_by_id'] = array( 11 => 'product', 50 => 'post' );
+sendbeam_catalogue_on_post_changed( 50 );
+ok( array( 11, 12 ) === sendbeam_catalogue_pending()['send'], 'catalogue: a post that is not a product is ignored' );
+sendbeam_catalogue_on_post_deleted( 11, (object) array( 'post_type' => 'product', 'post_parent' => 0 ) );
+ok( array( 'send' => array( 12 ), 'remove' => array( 11 ) ) === sendbeam_catalogue_pending(), 'catalogue: a product deleted for good is a removal' );
+sendbeam_catalogue_on_post_changed( 11 );
+ok( array( 'send' => array( 12, 11 ), 'remove' => array() ) === sendbeam_catalogue_pending(), 'catalogue: trashed or restored, it is looked at again when the job runs' );
+sendbeam_catalogue_on_post_deleted( 70, (object) array( 'post_type' => 'post', 'post_parent' => 0 ) );
+ok( array() === sendbeam_catalogue_pending()['remove'], 'catalogue: deleting an ordinary post removes nothing' );
+
+// The switch.
+update_option( SENDBEAM_ECOMMERCE_OPTION, array( 'catalogue' => 0 ) );
+delete_option( SENDBEAM_CATALOGUE_PENDING );
+$stub['as'] = array();
+sendbeam_catalogue_on_product_saved( 11 );
+ok( false === get_option( SENDBEAM_CATALOGUE_PENDING ) && empty( $stub['as'] ), 'catalogue: switched off, nothing is noted' );
+ok( false === sendbeam_catalogue_start_backfill(), 'catalogue: switched off, there is no backfill' );
+update_option( SENDBEAM_CATALOGUE_PENDING, array( 'send' => array( 11 ), 'remove' => array() ) );
+$stub['remote'] = array();
+sendbeam_catalogue_run_flush();
+ok( empty( $stub['remote'] ), 'catalogue: switched off, a job already queued sends nothing' );
+update_option( SENDBEAM_ECOMMERCE_OPTION, array( 'catalogue' => 1 ) );
+
+// The job: send what is published, remove what is not, look each removal up by the shop's id first.
+$sb_uuid  = '0f0f0f0f-0000-4000-8000-000000000017';
+$sb_reply = function ( $status, $body, $headers = array() ) {
+	return array( 'response' => array( 'code' => $status ), 'body' => wp_json_encode( $body ), 'headers' => $headers );
+};
+$stub['remote_reply'] = function ( $url, $args ) use ( $sb_reply, $sb_uuid ) {
+	$method = $args['method'] ?? 'POST';
+	if ( 'GET' === $method && false !== strpos( $url, 'external_id=17' ) ) {
+		return $sb_reply( 200, array( 'products' => array( array( 'id' => $sb_uuid, 'external_id' => '17' ) ), 'next_cursor' => null ) );
+	}
+	if ( 'GET' === $method ) {
+		return $sb_reply( 200, array( 'products' => array(), 'next_cursor' => null ) );
+	}
+	return $sb_reply( 200, array( 'ok' => true ) );
+};
+delete_option( SENDBEAM_CATALOGUE_STATE );
+update_option( SENDBEAM_CATALOGUE_PENDING, array( 'send' => array( 11, 17 ), 'remove' => array( 30 ) ) );
+$stub['remote'] = array();
+$stub['as']     = array();
+sendbeam_catalogue_run_flush();
+$sb_calls = array_map( function ( $r ) { return $r['method'] . ' ' . preg_replace( '#^https://[^/]+#', '', $r['url'] ); }, $stub['remote'] );
+ok( 'POST /api/v1/ecommerce/products' === $sb_calls[0], 'catalogue job: products go to the products endpoint' );
+$sb_body = json_decode( $stub['remote'][0]['args']['body'], true );
+ok( 'woocommerce' === $sb_body['source'] && 1 === count( $sb_body['products'] ) && '11' === $sb_body['products'][0]['external_id'], 'catalogue job: as source woocommerce, the published product only' );
+ok( in_array( 'DELETE /api/v1/ecommerce/products/' . $sb_uuid, $sb_calls, true ), 'catalogue job: the draft is removed, by the id SendBeam gave it' );
+ok( in_array( 'GET /api/v1/ecommerce/products?limit=1&external_id=30', $sb_calls, true ) && 4 === count( $sb_calls ), 'catalogue job: a deleted product SendBeam never had is looked up and left at that' );
+ok( array( 'send' => array(), 'remove' => array() ) === sendbeam_catalogue_pending() && empty( $stub['as'] ), 'catalogue job: the queue is empty after, and no further run is booked' );
+ok( sendbeam_catalogue_state()['last_sent'] > 0 && '' === sendbeam_catalogue_state()['error'], 'catalogue job: the screen can say when it last sent' );
+ok( 'sb_live_ecommercetest0123456789' === $stub['remote'][0]['args']['headers']['x-api-key'], 'catalogue job: with the saved key' );
+
+// A batch is at most 100; more waits for the next run.
+update_option( SENDBEAM_CATALOGUE_PENDING, array( 'send' => range( 1000, 1149 ), 'remove' => array() ) );
+foreach ( range( 1000, 1149 ) as $sb_id ) {
+	$stub['wc_products'][ $sb_id ] = new WC_Product( 'Bulk ' . $sb_id, array( 'id' => $sb_id, 'price' => '1' ) );
+}
+$stub['remote'] = array();
+$stub['as']     = array();
+sendbeam_catalogue_run_flush();
+ok( 1 === count( $stub['remote'] ) && 100 === count( json_decode( $stub['remote'][0]['args']['body'], true )['products'] ), 'catalogue job: one request carries at most 100 products' );
+ok( 50 === count( sendbeam_catalogue_pending()['send'] ) && 1 === count( $stub['as'] ), 'catalogue job: the rest wait for the next run, which is booked' );
+delete_option( SENDBEAM_CATALOGUE_PENDING );
+
+// 4xx: a 400 naming one product drops that one and sends the rest; any other 4xx is not retried.
+$stub['remote']       = array();
+$stub['remote_reply'] = function ( $url, $args ) use ( $sb_reply ) {
+	$body = json_decode( $args['body'], true );
+	return 2 === count( $body['products'] ) ? $sb_reply( 400, array( 'error' => 'products[0].url must be an http(s) address' ) ) : $sb_reply( 200, array( 'ok' => true ) );
+};
+update_option( SENDBEAM_CATALOGUE_PENDING, array( 'send' => array( 11, 12 ), 'remove' => array() ) );
+sendbeam_catalogue_run_flush();
+ok( 2 === count( $stub['remote'] ) && '12' === json_decode( $stub['remote'][1]['args']['body'], true )['products'][0]['external_id'], 'catalogue 400: the product SendBeam named is dropped, the rest go at once' );
+ok( array() === sendbeam_catalogue_pending()['send'], 'catalogue 400: and nothing is left queued' );
+
+$stub['remote']       = array();
+$stub['as']           = array();
+$stub['remote_reply'] = $sb_reply( 422, array( 'error' => 'Unprocessable' ) );
+update_option( SENDBEAM_CATALOGUE_PENDING, array( 'send' => array( 11 ), 'remove' => array() ) );
+sendbeam_catalogue_run_flush();
+ok( 1 === count( $stub['remote'] ) && empty( $stub['as'] ) && array() === sendbeam_catalogue_pending()['send'], 'catalogue 4xx: refused once is not tried again, and not tried forever' );
+ok( 'refused' === sendbeam_catalogue_state()['error_kind'] && false !== strpos( sendbeam_catalogue_state()['error'], 'Unprocessable' ), 'catalogue 4xx: the screen says what SendBeam said' );
+
+$stub['remote']       = array();
+$stub['remote_reply'] = $sb_reply( 403, array( 'error' => 'Forbidden: ecommerce:write permission required' ) );
+update_option( SENDBEAM_CATALOGUE_PENDING, array( 'send' => array( 11 ), 'remove' => array( 30 ) ) );
+sendbeam_catalogue_run_flush();
+ok( 1 === count( $stub['remote'] ) && empty( $stub['as'] ) && false === get_option( SENDBEAM_CATALOGUE_PENDING ), 'catalogue 403: the key cannot do it, so nothing is retried or kept' );
+ok( sendbeam_catalogue_scope_missing(), 'catalogue 403: and the screen asks for the permission' );
+
+// 429: wait as long as SendBeam says, keep the changes.
+$stub['remote']       = array();
+$stub['remote_reply'] = $sb_reply( 429, array( 'error' => 'Hourly API write limit reached' ), array( 'retry-after' => '600' ) );
+update_option( SENDBEAM_CATALOGUE_PENDING, array( 'send' => array( 11 ), 'remove' => array() ) );
+sendbeam_catalogue_run_flush();
+ok( array( 11 ) === sendbeam_catalogue_pending()['send'], 'catalogue 429: the changes are kept' );
+ok( 1 === count( $stub['as'] ) && $stub['as'][0]['time'] >= time() + 590 && $stub['as'][0]['time'] <= time() + 610, 'catalogue 429: and tried again after the Retry-After SendBeam gave' );
+ok( 'rate' === sendbeam_catalogue_state()['error_kind'] && ! sendbeam_catalogue_scope_missing(), 'catalogue 429: the screen says it is the hourly limit' );
+
+// 5xx and no answer: a growing delay, then give up until the next change.
+$stub['remote_reply'] = $sb_reply( 503, array() );
+$sb_waits             = array();
+for ( $sb_i = 0; $sb_i < SENDBEAM_CATALOGUE_TRIES; $sb_i++ ) {
+	$stub['as'] = array();
+	sendbeam_catalogue_run_flush();
+	$sb_waits[] = $stub['as'][0]['time'] - time();
+}
+ok( $sb_waits[0] >= 55 && $sb_waits[0] <= 65 && $sb_waits[1] >= 115 && $sb_waits[2] >= 235, 'catalogue 5xx: retried after 1, 2, 4 minutes and so on' );
+$stub['as'] = array();
+sendbeam_catalogue_run_flush();
+ok( empty( $stub['as'] ) && array( 11 ) === sendbeam_catalogue_pending()['send'] && 'unreachable' === sendbeam_catalogue_state()['error_kind'], 'catalogue 5xx: after five tries it stops, keeping the change for the next run' );
+ok( 3600 === sendbeam_catalogue_backoff( 20 ), 'catalogue: the delay never exceeds an hour' );
+delete_option( SENDBEAM_CATALOGUE_PENDING );
+
+// Backfill: the whole shop, a hundred at a time, oldest first.
+$stub['wc_shop'] = range( 2000, 2204 );
+foreach ( $stub['wc_shop'] as $sb_id ) {
+	$stub['wc_products'][ $sb_id ] = new WC_Product( 'Shop ' . $sb_id, array( 'id' => $sb_id, 'price' => '2' ) );
+}
+$stub['remote']       = array();
+$stub['as']           = array();
+$stub['remote_reply'] = $sb_reply( 200, array( 'ok' => true ) );
+ok( true === sendbeam_catalogue_start_backfill(), 'backfill: starts' );
+$sb_state = sendbeam_catalogue_state();
+ok( 'running' === $sb_state['status'] && 205 === $sb_state['total'] && 0 === $sb_state['sent'] && '' === $sb_state['error'], 'backfill: knows how many products there are, for the progress bar' );
+ok( 1 === count( $stub['as'] ) && SENDBEAM_CATALOGUE_BACKFILL === $stub['as'][0]['hook'] && array( 1 ) === $stub['as'][0]['args'], 'backfill: page one is booked in the background' );
+ok( empty( $stub['remote'] ), 'backfill: and nothing is sent while the button is being pressed' );
+$sb_pages = array();
+for ( $sb_guard = 0; $sb_guard < 10 && ! empty( $stub['as'] ); $sb_guard++ ) {
+	$sb_job     = array_shift( $stub['as'] );
+	$sb_pages[] = $sb_job['args'][0];
+	sendbeam_catalogue_run_backfill( $sb_job['args'][0] );
+}
+ok( array( 1, 2, 3 ) === $sb_pages, 'backfill: pages one, two and three, each booking the next' );
+$sb_sizes = array_map( function ( $r ) { return count( json_decode( $r['args']['body'], true )['products'] ); }, $stub['remote'] );
+ok( array( 100, 100, 5 ) === $sb_sizes, 'backfill: 100, 100 and 5 products — never more than SendBeam takes' );
+ok( '2000' === json_decode( $stub['remote'][0]['args']['body'], true )['products'][0]['external_id'] && '2100' === json_decode( $stub['remote'][1]['args']['body'], true )['products'][0]['external_id'], 'backfill: in id order, no product twice' );
+$sb_state = sendbeam_catalogue_state();
+ok( 'done' === $sb_state['status'] && 205 === $sb_state['sent'] && $sb_state['finished_at'] > 0, 'backfill: done, 205 sent, and when' );
+$stub['remote'] = array();
+sendbeam_catalogue_run_backfill( 2 );
+ok( empty( $stub['remote'] ), 'backfill: a stale page from a finished run does nothing' );
+
+// Backfill that meets the hourly limit, then a refusal.
+sendbeam_catalogue_start_backfill();
+$stub['as']           = array();
+$stub['remote_reply'] = $sb_reply( 429, array( 'error' => 'limit' ), array( 'retry-after' => '120' ) );
+sendbeam_catalogue_run_backfill( 1 );
+ok( 'running' === sendbeam_catalogue_state()['status'] && 1 === count( $stub['as'] ) && array( 1 ) === $stub['as'][0]['args'] && $stub['as'][0]['time'] >= time() + 115, 'backfill 429: the same page again, after the wait' );
+$stub['as']           = array();
+$stub['remote_reply'] = $sb_reply( 400, array( 'error' => 'Send at most 100 products per request' ) );
+sendbeam_catalogue_run_backfill( 1 );
+ok( 'failed' === sendbeam_catalogue_state()['status'] && empty( $stub['as'] ), 'backfill 4xx: stops, and says so, rather than trying forever' );
+$stub['remote_reply'] = $sb_reply( 200, array( 'ok' => true ) );
+
+// The screen.
+$GLOBALS['stub']['caps']['manage_options'] = true;
+update_option( SENDBEAM_CATALOGUE_STATE, array( 'status' => 'running', 'total' => 205, 'sent' => 100 ) );
+ob_start();
+sendbeam_screen_ecommerce();
+$sb_screen = ob_get_clean();
+has( $sb_screen, 'name="sendbeam_ecommerce[catalogue]" value="1"  checked="checked"', 'screen: the catalogue switch, on' );
+has( $sb_screen, '<progress id="sb-catalogue-progress" max="205" value="100">', 'screen: progress while a sync runs' );
+has( $sb_screen, 'Syncing: 100 of 205 products sent.', 'screen: in words too' );
+has( $sb_screen, 'name="action" value="sendbeam_catalogue_sync"', 'screen: the sync button posts to its own handler' );
+has( $sb_screen, 'value="nonce:sendbeam_catalogue_sync"', 'screen: with a nonce' );
+has( $sb_screen, 'aria-live="polite"', 'screen: the status is announced' );
+update_option( SENDBEAM_CATALOGUE_STATE, array( 'status' => 'done', 'total' => 205, 'sent' => 205, 'finished_at' => time() ) );
+ob_start();
+sendbeam_catalogue_card();
+has( ob_get_clean(), 'Last full sync: 205 products, finished', 'screen: the last sync, when it is over' );
+update_option( SENDBEAM_ECOMMERCE_OPTION, array( 'catalogue' => 0 ) );
+ob_start();
+sendbeam_catalogue_card();
+$sb_card = ob_get_clean();
+lacks( $sb_card, 'Sync products now', 'screen: switched off, there is no sync button' );
+update_option( SENDBEAM_ECOMMERCE_OPTION, array( 'catalogue' => 1 ) );
+
+// Saving the screen: the switch is saved, and switching it back on starts a backfill.
+$_POST = array( '_wpnonce' => 'nonce:sendbeam_save_ecommerce', 'sendbeam_ecommerce' => array( 'order_placed' => '1' ) );
+$_REQUEST = $_POST;
+try {
+	sendbeam_handle_save_ecommerce();
+} catch ( SendBeamStubExit $e ) {
+	unset( $e );
+}
+ok( 0 === sendbeam_ecommerce_settings()['catalogue'], 'save: unticked, the catalogue switch is off' );
+$_POST['sendbeam_ecommerce']['catalogue'] = '1';
+$_REQUEST = $_POST;
+$stub['as'] = array();
+delete_option( SENDBEAM_CATALOGUE_STATE );
+try {
+	sendbeam_handle_save_ecommerce();
+} catch ( SendBeamStubExit $e ) {
+	unset( $e );
+}
+ok( 1 === sendbeam_ecommerce_settings()['catalogue'] && 'running' === sendbeam_catalogue_state()['status'], 'save: switched back on, a full sync starts' );
+
+// "Sync products now": capability, nonce, then a backfill.
+$GLOBALS['stub']['caps'] = array();
+$_REQUEST                = array( '_wpnonce' => 'nonce:sendbeam_catalogue_sync' );
+$GLOBALS['stub']['died'] = null;
+try {
+	sendbeam_handle_catalogue_sync();
+} catch ( SendBeamStubExit $e ) {
+	unset( $e );
+}
+ok( 403 === $GLOBALS['stub']['died']['status'], 'sync now: refused without manage_options' );
+$GLOBALS['stub']['caps']['manage_options'] = true;
+$_REQUEST                                  = array( '_wpnonce' => 'wrong' );
+$GLOBALS['stub']['died']                   = null;
+try {
+	sendbeam_handle_catalogue_sync();
+} catch ( SendBeamStubExit $e ) {
+	unset( $e );
+}
+ok( null !== $GLOBALS['stub']['died'], 'sync now: refused without the nonce' );
+$_REQUEST = array( '_wpnonce' => 'nonce:sendbeam_catalogue_sync' );
+delete_option( SENDBEAM_CATALOGUE_STATE );
+try {
+	sendbeam_handle_catalogue_sync();
+} catch ( SendBeamStubExit $e ) {
+	unset( $e );
+}
+ok( 'running' === sendbeam_catalogue_state()['status'] && false !== strpos( $GLOBALS['stub']['redirect']['url'], 'sendbeam_catalogue=started' ), 'sync now: starts a backfill and says so' );
+$_POST    = array();
+$_REQUEST = array();
+$GLOBALS['stub']['caps'] = array();
+
+// Connect starts the backfill; deactivation and uninstall clear up.
+has( file_get_contents( dirname( __DIR__ ) . '/includes/connect.php' ), "if ( in_array( 'ecommerce', \$granted, true ) && function_exists( 'sendbeam_catalogue_start_backfill' ) ) {", 'connect: a shop connecting with the e-commerce permission syncs its products' );
+$stub['as'] = array( array( 'time' => time(), 'hook' => SENDBEAM_CATALOGUE_FLUSH, 'args' => array(), 'group' => 'sendbeam' ), array( 'time' => time(), 'hook' => 'woocommerce_other', 'args' => array(), 'group' => '' ) );
+sendbeam_catalogue_clear_scheduled();
+ok( 1 === count( $stub['as'] ) && 'woocommerce_other' === $stub['as'][0]['hook'], 'deactivation: the catalogue jobs are cleared, nobody else\'s' );
+$sb_un_cat = file_get_contents( dirname( __DIR__ ) . '/uninstall.php' );
+foreach ( array( 'sendbeam_catalogue_state', 'sendbeam_catalogue_pending', 'sendbeam_catalogue_flush', 'sendbeam_catalogue_backfill' ) as $sb_left ) {
+	has( $sb_un_cat, "'" . $sb_left . "'", 'uninstall: removes ' . $sb_left );
+}
+delete_option( SENDBEAM_CATALOGUE_STATE );
+delete_option( SENDBEAM_CATALOGUE_PENDING );
+unset( $stub['wc_products'], $stub['wc_shop'], $stub['product_cats'] );
+$stub['as'] = array();
+update_option( SENDBEAM_ECOMMERCE_OPTION, array( 'order_placed' => 1, 'product_viewed' => 1, 'cart_abandoned' => 1, 'cart_abandoned_window' => 60 ) );
 
 // ── A site with no key anywhere ────────────────────────────────────────
 // Everything from here on runs with SENDBEAM_API_KEY defined in wp-config.php,
