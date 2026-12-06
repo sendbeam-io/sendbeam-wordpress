@@ -697,6 +697,12 @@ function sendbeam_connect_store_key( $api_key, $workspace, $data = array() ) {
 	sendbeam_flush_cache();
 	sendbeam_connect_cache_status( $status );
 	sendbeam_connect_schedule_recheck( $status );
+
+	// A shop that has just connected with the e-commerce permission sends its
+	// products across once, in the background (includes/catalogue.php).
+	if ( in_array( 'ecommerce', $granted, true ) && function_exists( 'sendbeam_catalogue_start_backfill' ) ) {
+		sendbeam_catalogue_start_backfill();
+	}
 	return true;
 }
 

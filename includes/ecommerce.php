@@ -43,6 +43,8 @@ const SENDBEAM_CART_WINDOW_MAX  = 10080; // 7 days.
 /** Order meta that says Order placed has already gone out for this order. */
 const SENDBEAM_ORDER_PLACED_META = '_sendbeam_order_placed_sent';
 const SENDBEAM_ORDER_CANCELLED_META = '_sendbeam_order_cancelled_sent';
+/** SendBeam takes at most this many lines on one order. */
+const SENDBEAM_ORDER_ITEMS_MAX = 200;
 
 add_action( 'admin_post_sendbeam_save_ecommerce', 'sendbeam_handle_save_ecommerce' );
 add_action( SENDBEAM_ECOMMERCE_HOOK, 'sendbeam_ecommerce_run_event' );
@@ -83,6 +85,9 @@ function sendbeam_ecommerce_defaults() {
 		'product_viewed'        => 0,
 		'cart_abandoned'        => 0,
 		'cart_abandoned_window' => 60,
+		// On by default: it carries no personal data, and every product and
+		// category trigger in SendBeam needs the catalogue to choose from.
+		'catalogue'             => 1,
 	);
 }
 
@@ -99,7 +104,7 @@ function sendbeam_ecommerce_settings() {
 	}
 	$out                          = array_merge( sendbeam_ecommerce_defaults(), $saved );
 	$out['cart_abandoned_window'] = max( SENDBEAM_CART_WINDOW_MIN, min( SENDBEAM_CART_WINDOW_MAX, (int) $out['cart_abandoned_window'] ) );
-	foreach ( array( 'order_placed', 'product_viewed', 'cart_abandoned' ) as $flag ) {
+	foreach ( array( 'order_placed', 'product_viewed', 'cart_abandoned', 'catalogue' ) as $flag ) {
 		$out[ $flag ] = empty( $out[ $flag ] ) ? 0 : 1;
 	}
 	return $out;
@@ -110,7 +115,7 @@ function sendbeam_ecommerce_settings() {
  * WooCommerce is active. (Every one of these events is WooCommerce-only —
  * there is no non-WooCommerce e-commerce integration in this plugin.)
  *
- * @param string $event 'order_placed' | 'product_viewed' | 'cart_abandoned'.
+ * @param string $event 'order_placed' | 'product_viewed' | 'cart_abandoned' | 'catalogue'.
  * @return bool
  */
 function sendbeam_ecommerce_active( $event ) {
@@ -137,10 +142,18 @@ function sendbeam_handle_save_ecommerce() {
 		'product_viewed'        => empty( $_POST['sendbeam_ecommerce']['product_viewed'] ) ? 0 : 1,
 		'cart_abandoned'        => empty( $_POST['sendbeam_ecommerce']['cart_abandoned'] ) ? 0 : 1,
 		'cart_abandoned_window' => max( SENDBEAM_CART_WINDOW_MIN, min( SENDBEAM_CART_WINDOW_MAX, $window ) ),
+		'catalogue'             => empty( $_POST['sendbeam_ecommerce']['catalogue'] ) ? 0 : 1,
 	);
 	// phpcs:enable
 
+	$was = sendbeam_ecommerce_settings();
 	update_option( SENDBEAM_ECOMMERCE_OPTION, $out );
+
+	// Switched on again: bring the catalogue up to date from scratch, since
+	// nothing was sent while it was off.
+	if ( empty( $was['catalogue'] ) && ! empty( $out['catalogue'] ) && function_exists( 'sendbeam_catalogue_start_backfill' ) ) {
+		sendbeam_catalogue_start_backfill();
+	}
 	wp_safe_redirect( add_query_arg( 'sendbeam_ecommerce_saved', '1', sendbeam_tab_url( 'ecommerce' ) ) );
 	exit;
 }
@@ -288,8 +301,68 @@ function sendbeam_ecommerce_on_order_placed( $order_id ) {
 			// figure.
 			'order_id'  => (string) $order->get_id(),
 			'placed_at' => $order->get_date_created() ? $order->get_date_created()->format( DATE_ATOM ) : gmdate( DATE_ATOM ),
+			// What was bought (#979): what SendBeam's product, category and
+			// every-Nth-order triggers, segments and product block work from.
+			'items'     => sendbeam_ecommerce_order_items( $order ),
 		)
 	);
+}
+
+/**
+ * The lines of an order, in the shape SendBeam's events endpoint takes.
+ *
+ * One entry per product line: the product id, the variation id when one was
+ * bought (empty otherwise), the name as it was sold, its categories (the
+ * main one first), the quantity and the unit price paid after discounts,
+ * with tax when the shop shows prices with tax. Shipping, fees and coupons
+ * are not products and are not lines here. A line whose product has since
+ * been deleted still says what was bought, from the line itself.
+ *
+ * @param WC_Order $order The order.
+ * @return array<int,array<string,mixed>>
+ */
+function sendbeam_ecommerce_order_items( $order ) {
+	if ( ! is_object( $order ) || ! method_exists( $order, 'get_items' ) ) {
+		return array();
+	}
+	$with_tax = 'incl' === get_option( 'woocommerce_tax_display_cart', 'excl' );
+	$out      = array();
+	foreach ( $order->get_items( 'line_item' ) as $item ) {
+		if ( ! is_object( $item ) || ! method_exists( $item, 'get_product_id' ) ) {
+			continue;
+		}
+		$product_id = (int) $item->get_product_id();
+		$quantity   = (int) $item->get_quantity();
+		if ( $product_id <= 0 || $quantity < 1 ) {
+			continue;
+		}
+		$variation_id = (int) $item->get_variation_id();
+		$price        = (float) $order->get_item_total( $item, $with_tax, true );
+		$line         = array(
+			'product_id' => (string) $product_id,
+			'variant_id' => $variation_id > 0 ? (string) $variation_id : '',
+			'name'       => sendbeam_catalogue_text( $item->get_name(), 300 ),
+			'categories' => sendbeam_catalogue_categories( $product_id ),
+			'quantity'   => $quantity,
+			'price'      => max( 0.0, round( $price, 2 ) ),
+		);
+		$product      = $item->get_product();
+		if ( $product ) {
+			$sku = sendbeam_catalogue_text( $product->get_sku(), 200 );
+			if ( '' !== $sku ) {
+				$line['sku'] = $sku;
+			}
+			$url = sendbeam_catalogue_url( get_permalink( $product_id ) );
+			if ( '' !== $url ) {
+				$line['url'] = $url;
+			}
+		}
+		$out[] = $line;
+		if ( count( $out ) >= SENDBEAM_ORDER_ITEMS_MAX ) {
+			break;
+		}
+	}
+	return $out;
 }
 
 /**

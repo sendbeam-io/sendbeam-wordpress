@@ -26,6 +26,7 @@ require SENDBEAM_DIR . 'includes/api.php';
 require SENDBEAM_DIR . 'includes/popups.php';
 require SENDBEAM_DIR . 'includes/sync.php';
 require SENDBEAM_DIR . 'includes/ecommerce.php';
+require SENDBEAM_DIR . 'includes/catalogue.php';
 require SENDBEAM_DIR . 'includes/bridges.php';
 require SENDBEAM_DIR . 'includes/admin-ui.php';
 require SENDBEAM_DIR . 'includes/list-tables.php';

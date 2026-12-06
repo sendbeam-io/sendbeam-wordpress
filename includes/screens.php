@@ -1849,11 +1849,21 @@ function sendbeam_screen_ecommerce() {
 		esc_html__( 'How long to wait after an item is added before deciding, if no order has followed, that the cart was abandoned.', 'sendbeam' )
 	);
 
+	printf(
+		'<p style="margin-top:14px"><label class="sb-toggle"><input type="checkbox" name="sendbeam_ecommerce[catalogue]" value="1" %1$s /> <span>%2$s</span></label></p>',
+		checked( ! empty( $settings['catalogue'] ), true, false ),
+		esc_html__( 'Keep the product catalogue in SendBeam — products are sent as they are created, changed or removed, in the background, and every order carries its lines. Powers product and category automations, segments and the product block.', 'sendbeam' )
+	);
+
 	echo '<p class="sb-note" style="margin-top:10px">' . esc_html__( 'None of this is a guarantee. "Abandoned" here means "no order followed within the window" — a shopper who orders later, on another device, still counts as abandoned by this measure. Treat the trigger as a nudge, not a fact.', 'sendbeam' ) . '</p>';
 
 	echo '<p style="margin-top:10px"><button type="submit" class="sb-btn sb-btn--primary">' . esc_html__( 'Save', 'sendbeam' ) . '</button></p>';
 	echo '</form>';
 	sendbeam_card_close();
+
+	if ( function_exists( 'sendbeam_catalogue_card' ) ) {
+		sendbeam_catalogue_card();
+	}
 
 	$log = get_option( SENDBEAM_ECOMMERCE_LOG, array() );
 	if ( is_array( $log ) && $log ) {
@@ -2190,6 +2200,7 @@ function sendbeam_help_permissions_card() {
 		'tags:read, tags:write'                      => __( 'A form plugin form that adds a tag', 'sendbeam' ),
 		'transactional:send'                         => __( 'Site email', 'sendbeam' ),
 		'ecommerce:write'                            => __( 'E-commerce events: Cart Abandoned, Product Viewed, Order Placed', 'sendbeam' ),
+		'ecommerce:read, ecommerce:write'            => __( 'Keeping the WooCommerce product catalogue in SendBeam', 'sendbeam' ),
 		'campaigns:read, campaigns:write'            => __( 'Email new posts (Audience screen)', 'sendbeam' ),
 	) as $perm => $why ) {
 		printf( '<tr><td><code>%s</code></td><td>%s</td></tr>', esc_html( $perm ), esc_html( $why ) );

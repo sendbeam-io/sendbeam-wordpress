@@ -25,6 +25,8 @@ $sendbeam_options = array(
 	'sendbeam_activated_at',
 	'sendbeam_ecommerce',
 	'sendbeam_ecommerce_log',
+	'sendbeam_catalogue_state',   // #979: where the product sync got to.
+	'sendbeam_catalogue_pending', // And product changes not yet sent.
 	'sendbeam_connect_recheck_runs',
 	'sendbeam_form_placed',   // The owner's "I've placed it elsewhere", which is an option; the transient of the same name is swept below.
 	'sendbeam_placements',    // 1.8.6: forms inside posts.
@@ -78,12 +80,26 @@ delete_post_meta_by_key( '_sendbeam_cf7' );
 // 1.8.6: a post's "no SendBeam form in this post".
 delete_post_meta_by_key( '_sendbeam_no_form' );
 
+/**
+ * The product sync's jobs: on Action Scheduler when WooCommerce is there to
+ * provide it, on WP-Cron otherwise.
+ */
+function sendbeam_uninstall_unschedule_catalogue() {
+	foreach ( array( 'sendbeam_catalogue_flush', 'sendbeam_catalogue_backfill' ) as $sendbeam_hook ) {
+		if ( function_exists( 'as_unschedule_all_actions' ) ) {
+			as_unschedule_all_actions( $sendbeam_hook, array(), 'sendbeam' );
+		}
+		wp_unschedule_hook( $sendbeam_hook );
+	}
+}
+
 // An import still working through its batches.
 wp_unschedule_hook( 'sendbeam_import_tick' );
 wp_unschedule_hook( 'sendbeam_bridge_subscribe' );
 wp_unschedule_hook( 'sendbeam_ecommerce_send_event' );
 wp_unschedule_hook( 'sendbeam_check_cart_abandonment' );
 wp_unschedule_hook( 'sendbeam_connect_recheck' );
+sendbeam_uninstall_unschedule_catalogue();
 
 // Two families of transient are named after something this file cannot list
 // up front — a shopper's session (sendbeam_cart_<md5>) and an administrator's
@@ -135,6 +151,7 @@ if ( is_multisite() ) {
 		wp_unschedule_hook( 'sendbeam_ecommerce_send_event' );
 		wp_unschedule_hook( 'sendbeam_check_cart_abandonment' );
 		wp_unschedule_hook( 'sendbeam_connect_recheck' );
+		sendbeam_uninstall_unschedule_catalogue();
 		sendbeam_uninstall_sweep_transients( $sendbeam_transient_prefixes );
 		restore_current_blog();
 	}
