@@ -49,6 +49,7 @@ const SENDBEAM_CATALOGUE_TRIES = 5;
 add_action( SENDBEAM_CATALOGUE_FLUSH, 'sendbeam_catalogue_run_flush' );
 add_action( SENDBEAM_CATALOGUE_BACKFILL, 'sendbeam_catalogue_run_backfill', 10, 1 );
 add_action( 'admin_post_sendbeam_catalogue_sync', 'sendbeam_handle_catalogue_sync' );
+add_action( 'wp_ajax_sendbeam_catalogue_status', 'sendbeam_catalogue_status_json' );
 
 add_action( 'woocommerce_new_product', 'sendbeam_catalogue_on_product_saved', 20, 1 );
 add_action( 'woocommerce_update_product', 'sendbeam_catalogue_on_product_saved', 20, 1 );
@@ -911,6 +912,70 @@ function sendbeam_handle_catalogue_sync() {
 	exit;
 }
 
+/**
+ * Where a running sync has got to, for the card's progress bar to follow without a reload.
+ */
+function sendbeam_catalogue_status_json() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_send_json_error( null, 403 );
+	}
+	check_ajax_referer( 'sendbeam_catalogue_status' );
+	$state = sendbeam_catalogue_state();
+	$total = max( (int) $state['total'], (int) $state['sent'] );
+	wp_send_json_success(
+		array(
+			'status' => (string) $state['status'],
+			'sent'   => (int) $state['sent'],
+			'total'  => $total,
+			'label'  => sprintf(
+				/* translators: 1: products sent so far, 2: products in the shop */
+				__( 'Syncing: %1$s of %2$s products sent.', 'sendbeam' ),
+				number_format_i18n( (int) $state['sent'] ),
+				number_format_i18n( $total )
+			),
+		)
+	);
+}
+
+/**
+ * While a sync runs, the bar asks every few seconds how far it has got, and the card is drawn afresh when it ends.
+ * Bounded: it stops asking after half an hour; a reload carries on from there.
+ */
+function sendbeam_catalogue_poll_script() {
+	$js = sprintf(
+		'( function () {
+			var bar = document.getElementById( "sb-catalogue-progress" );
+			var label = document.querySelector( "label[for=sb-catalogue-progress]" );
+			if ( ! bar || ! window.fetch ) { return; }
+			var url = %1$s, nonce = %2$s, left = 600;
+			function tick() {
+				if ( left-- <= 0 ) { return; }
+				var body = new URLSearchParams();
+				body.append( "action", "sendbeam_catalogue_status" );
+				body.append( "_ajax_nonce", nonce );
+				fetch( url, { method: "POST", credentials: "same-origin", body: body } )
+					.then( function ( r ) { return r.json(); } )
+					.then( function ( j ) {
+						if ( ! j || ! j.success ) { return; }
+						if ( "running" !== j.data.status ) { window.location.reload(); return; }
+						bar.max = Math.max( 1, j.data.total );
+						bar.value = j.data.sent;
+						bar.textContent = String( j.data.sent );
+						if ( label ) { label.textContent = j.data.label; }
+						setTimeout( tick, 3000 );
+					} )
+					.catch( function () { setTimeout( tick, 10000 ); } );
+			}
+			setTimeout( tick, 3000 );
+		}() );',
+		wp_json_encode( admin_url( 'admin-ajax.php' ) ),
+		wp_json_encode( wp_create_nonce( 'sendbeam_catalogue_status' ) )
+	);
+	wp_register_script( 'sendbeam-catalogue', '', array(), SENDBEAM_VERSION, true );
+	wp_enqueue_script( 'sendbeam-catalogue' );
+	wp_add_inline_script( 'sendbeam-catalogue', $js );
+}
+
 /* ---------------------------------------------------------------- screen */
 
 /**
@@ -967,6 +1032,7 @@ function sendbeam_catalogue_card() {
 			(int) $state['sent'],
 			esc_html( (string) (int) $state['sent'] )
 		);
+		sendbeam_catalogue_poll_script();
 	} elseif ( 'done' === $state['status'] ) {
 		echo '<p style="margin-top:0">' . esc_html(
 			sprintf(
