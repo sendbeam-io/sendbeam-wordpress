@@ -9,6 +9,9 @@
 - A pop-up whose form is no longer in your workspace is not shown, and the Pop-ups screen says so; Setup no longer ticks it as live.
 - The contact form setting says when there is no contact form, rather than that there are no forms.
 - The Connect request lasts an hour, not 15 minutes, and a failed connection stays on screen instead of closing.
+- WooCommerce: each order now tells SendBeam which products were bought, so an automation can start when someone buys a particular product or something from a category.
+- WooCommerce: your product catalogue syncs to SendBeam, with a Sync products now button and a progress bar that follows the sync as it runs.
+- Tested with WordPress 7.2.
 
 ## 1.8.5
 
