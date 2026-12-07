@@ -627,18 +627,22 @@ ok( ! isset( $sb_pv['name'] ) || 'Mechanical Keyboard' !== $sb_pv['name'], 'prod
 unset( $stub['current_user'] );
 
 // Cart abandoned: add to cart starts tracking; the scheduled check fires
-// only when no order has followed and an email is known.
+// only when no order has followed and an email is known. The check waits on
+// WooCommerce's job queue (Action Scheduler), never on WP-cron, which drops
+// jobs when several shoppers are on the site at once.
 $stub['cron']                    = array();
+$stub['as']                      = array();
 $stub['transients']              = array();
 WC()->session->customer_id       = 'session-abc';
 WC()->customer->billing_email    = '';
 sendbeam_ecommerce_on_add_to_cart( 'key', 1, 1, 0, array(), array() );
 $sendbeam_tracking_key = sendbeam_cart_tracking_key( 'session-abc' );
 ok( is_array( get_transient( $sendbeam_tracking_key ) ) && '' === get_transient( $sendbeam_tracking_key )['email'], 'cart abandoned: adding to cart starts tracking, email unknown yet' );
-ok( 1 === count( $stub['cron'] ) && SENDBEAM_CART_CHECK_HOOK === $stub['cron'][0]['hook'] && array( $sendbeam_tracking_key ) === $stub['cron'][0]['args'], 'cart abandoned: a single check is scheduled, keyed by this cart' );
+ok( empty( $stub['cron'] ) && 1 === count( $stub['as'] ) && SENDBEAM_CART_CHECK_HOOK === $stub['as'][0]['hook'] && array( $sendbeam_tracking_key ) === $stub['as'][0]['args'] && SENDBEAM_ECOMMERCE_GROUP === $stub['as'][0]['group'], 'cart abandoned: a single check is queued on WooCommerce\'s job queue, keyed by this cart' );
+ok( abs( $stub['as'][0]['time'] - ( time() + 60 * MINUTE_IN_SECONDS ) ) < 5, 'cart abandoned: the check waits the shop\'s window' );
 
 sendbeam_ecommerce_on_add_to_cart( 'key2', 2, 1, 0, array(), array() );
-ok( 1 === count( $stub['cron'] ), 'cart abandoned: a second item in the same session does not schedule a second check' );
+ok( 1 === count( $stub['as'] ), 'cart abandoned: a second item in the same session does not schedule a second check' );
 
 // Reached checkout and the email is now known: refresh fills it in.
 WC()->customer->billing_email = 'shopper@example.test';
@@ -672,8 +676,10 @@ ok( empty( $stub['cron'] ), 'cart abandoned: a cart nobody\'s email was ever kno
 
 // Deactivation clears the scheduled hooks (uninstall.php sweeps the rest).
 $stub['cron'] = array( array( 'hook' => SENDBEAM_CART_CHECK_HOOK, 'args' => array( 'x' ) ), array( 'hook' => 'something_else', 'args' => array() ) );
+$stub['as']   = array( array( 'time' => 1, 'hook' => SENDBEAM_CART_CHECK_HOOK, 'args' => array( 'y' ), 'group' => SENDBEAM_ECOMMERCE_GROUP ), array( 'time' => 1, 'hook' => 'other_plugin_job', 'args' => array(), 'group' => '' ) );
 sendbeam_ecommerce_clear_scheduled();
 ok( 1 === count( $stub['cron'] ) && 'something_else' === $stub['cron'][0]['hook'], 'deactivation: only this plugin\'s own scheduled checks are cleared' );
+ok( 1 === count( $stub['as'] ) && 'other_plugin_job' === $stub['as'][0]['hook'], 'deactivation: and its queued jobs, leaving other plugins\' alone' );
 
 // ── Order lines and the product catalogue (sendbeam-io/sendbeam #979) ────
 update_option( SENDBEAM_ECOMMERCE_OPTION, array( 'order_placed' => 1, 'product_viewed' => 0, 'cart_abandoned' => 0, 'cart_abandoned_window' => 60, 'catalogue' => 1 ) );
@@ -1007,6 +1013,7 @@ delete_option( SENDBEAM_CATALOGUE_PENDING );
 unset( $stub['wc_products'], $stub['wc_shop'], $stub['product_cats'] );
 $stub['as'] = array();
 update_option( SENDBEAM_ECOMMERCE_OPTION, array( 'order_placed' => 1, 'product_viewed' => 1, 'cart_abandoned' => 1, 'cart_abandoned_window' => 60 ) );
+
 
 // ── A site with no key anywhere ────────────────────────────────────────
 // Everything from here on runs with SENDBEAM_API_KEY defined in wp-config.php,
@@ -6038,5 +6045,42 @@ unset( $GLOBALS['stub']['usermeta'][7] );
 if ( null === $sb_saved_screen ) { unset( $GLOBALS['stub']['screen'] ); } else { $GLOBALS['stub']['screen'] = $sb_saved_screen; }
 if ( null === $sb_saved_user ) { unset( $GLOBALS['stub']['user_id'] ); } else { $GLOBALS['stub']['user_id'] = $sb_saved_user; }
 ok( false !== strpos( file_get_contents( __DIR__ . '/../uninstall.php' ), "'sendbeam_rated'" ), 'foot: uninstall removes the rated note' );
+
+
+// Events go on WooCommerce's job queue when it is there (every shop), each as
+// its own row: WP-cron keeps all jobs in one option, and checkouts at the
+// same moment overwrite each other's (28 of 50 orders lost, 7 Dec 2026).
+if ( ! function_exists( 'as_enqueue_async_action' ) ) {
+	function as_enqueue_async_action( $hook, $args = array(), $group = '' ) { $GLOBALS['stub']['as'][] = array( 'time' => time(), 'hook' => $hook, 'args' => $args, 'group' => $group ); return count( $GLOBALS['stub']['as'] ); }
+}
+update_option( SENDBEAM_ECOMMERCE_OPTION, array( 'order_placed' => 1, 'product_viewed' => 1, 'cart_abandoned' => 1, 'cart_abandoned_window' => 60, 'catalogue' => 1 ) );
+$stub['as']   = array();
+$stub['cron'] = array();
+$stub['wc_order_meta'] = array();
+$stub['wc_orders'][801] = array( 'email' => 'queue@example.test', 'first_name' => 'Grace', 'last_name' => 'Hopper', 'total' => 25, 'currency' => 'GBP' );
+sendbeam_ecommerce_on_order_placed( 801 );
+ok( empty( $stub['cron'] ) && 1 === count( $stub['as'] ) && SENDBEAM_ECOMMERCE_HOOK === $stub['as'][0]['hook'] && SENDBEAM_ECOMMERCE_GROUP === $stub['as'][0]['group'], 'queue: an order goes on WooCommerce\'s job queue, not WP-cron' );
+$sb_qjob = $stub['as'][0]['args'][0];
+ok( 801 === $sb_qjob['order_ref'] && ! isset( $sb_qjob['items'] ) && strlen( wp_json_encode( $sb_qjob ) ) < 200, 'queue: by its id alone, so an order of any size fits in one job' );
+$stub['remote']       = array();
+$stub['remote_reply'] = array( 'response' => array( 'code' => 200 ), 'body' => '{"ok":true}' );
+sendbeam_ecommerce_run_event( $sb_qjob );
+$sb_qsent = json_decode( $stub['remote'][0]['args']['body'], true );
+ok( '801' === $sb_qsent['order_id'] && 'Grace Hopper' === $sb_qsent['name'] && 25.0 === (float) $sb_qsent['value'] && ! isset( $sb_qsent['order_ref'] ) && ! isset( $sb_qsent['_try'] ), 'queue: and is read in full when it is sent' );
+
+// SendBeam unavailable: tried again later, up to five times; a refusal is not.
+$stub['as']           = array();
+$stub['remote']       = array();
+$stub['remote_reply'] = array( 'response' => array( 'code' => 503 ), 'body' => '' );
+sendbeam_ecommerce_run_event( $sb_qjob );
+ok( 1 === count( $stub['as'] ) && 1 === $stub['as'][0]['args'][0]['_try'] && abs( $stub['as'][0]['time'] - ( time() + 60 ) ) < 5 && 801 === $stub['as'][0]['args'][0]['order_ref'], 'retry: a 503 is tried again in a minute' );
+$sb_last = $sb_qjob; $sb_last['_try'] = 4; $stub['as'] = array();
+sendbeam_ecommerce_run_event( $sb_last );
+ok( empty( $stub['as'] ), 'retry: given up after the fifth try' );
+$stub['remote_reply'] = array( 'response' => array( 'code' => 422 ), 'body' => '{"error":"bad"}' );
+sendbeam_ecommerce_run_event( $sb_qjob );
+ok( empty( $stub['as'] ), 'retry: a refusal is not tried again' );
+$stub['remote_reply'] = array( 'response' => array( 'code' => 200 ), 'body' => '{"ok":true}' );
+$stub['as'] = array();
 
 echo "smoke: $pass checks passed\n";
