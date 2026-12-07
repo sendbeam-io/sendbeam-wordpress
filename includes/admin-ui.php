@@ -814,7 +814,7 @@ function sendbeam_admin_css() {
 	/* Outside .sendbeam-app (it is the core #wpfooter), so plain values, not the tokens. */
 	.sb-foot{text-align:center;margin:0 0 14px;color:#50575e;font-size:13px;line-height:1.6}
 	.sb-foot__line{margin:0;font-weight:600;color:#1d2327}
-	.sb-foot__links{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 10px;margin-top:2px}
+	.sb-foot__links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-top:2px}
 	.sb-foot__links a{color:var(--wp-admin-theme-color,#2271b1)}
 	.sb-foot__sep{color:#a7aaad}
 	.sb-foot__stars{color:#dba617;text-decoration:none;letter-spacing:1px}
