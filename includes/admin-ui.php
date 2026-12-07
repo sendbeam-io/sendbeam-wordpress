@@ -600,6 +600,121 @@ function sendbeam_admin_css() {
 	.sb-doc__row:last-child{border-bottom:0}
 	.sb-doc__row code{flex:1 1 22em;min-width:0;overflow-wrap:anywhere}
 
+	/* ── Screen Options ───────────────────────────────────────────────── */
+	/* Core puts its Screen Options tab in a row of its own above the page,
+	   on the three screens with a table, and that row pushed the header down
+	   12px (50px on a phone) on those tabs only. It is moved into the header
+	   instead; until the script has moved it, it takes up no room at all. */
+	#screen-meta-links{position:absolute;visibility:hidden}
+	.sb-head__right #screen-meta-links.is-placed{position:static;visibility:visible;float:none;margin:0;display:flex}
+	.sb-head__right #screen-meta-links .screen-meta-toggle{float:none;position:static;margin:0;height:auto;border:0;background:none;box-shadow:none}
+	.sb-head__right #screen-meta-links .show-settings{display:inline-flex;align-items:center;min-height:36px;padding:0 12px 0 14px;
+		border:1px solid var(--line);border-radius:var(--r);background:#fff;color:var(--ink-60);font-size:13px;box-shadow:none}
+	.sb-head__right #screen-meta-links .show-settings:hover{color:var(--ink);border-color:var(--field)}
+	.sb-head__right #screen-meta-links .show-settings:after{position:static;margin-left:4px}
+
+	/* ── Quick actions ────────────────────────────────────────────────── */
+	.sb-qa [hidden]{display:none!important}
+	.sb-qa .sb-card__body{padding:24px 28px}
+	.sb-qa__title{display:flex;align-items:center;gap:10px;font-size:22px;line-height:1.3;margin:0 0 6px;font-weight:600}
+	.sb-qa__title:focus{outline:none}
+	.sb-qa__title-icon{display:inline-flex;color:var(--v)}
+	.sb-qa__lede{font-size:14px;color:var(--ink-60);margin:0 0 20px;max-width:62em}
+	.sb-qa__crumb{margin:0 0 12px;font-size:13px}
+	.sb-qa__crumb a{text-decoration:none}
+	.sb-qa__connect{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;
+		padding:14px 16px;margin:0 0 18px;border:1px solid var(--line);border-left:3px solid var(--v);border-radius:var(--r);background:var(--paper)}
+	.sb-qa__connect p{margin:0}
+	.sb-qa__tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin:0;padding:0;list-style:none}
+	.sb-qa__tiles li{margin:0;display:flex}
+	.sb-qa__tile{display:flex;gap:14px;align-items:flex-start;width:100%;padding:16px;border:1px solid var(--line);border-radius:var(--r);
+		background:#fff;color:var(--ink);text-decoration:none;transition:border-color .12s,box-shadow .12s}
+	a.sb-qa__tile:hover{border-color:var(--brand);box-shadow:0 1px 6px rgba(0,0,0,.06);color:var(--ink)}
+	a.sb-qa__tile:focus{outline:2px solid var(--brand);outline-offset:2px;box-shadow:none}
+	.sb-qa__tile.is-off{opacity:.55}
+	.sb-qa__tile-icon{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;
+		border-radius:10px;background:#fdece8;color:var(--v)}
+	.sb-qa__tile.is-done .sb-qa__tile-icon{background:#e6f3e8;color:var(--m)}
+	.sb-qa__tile-text{display:flex;flex-direction:column;gap:4px;min-width:0}
+	.sb-qa__tile-title{font-weight:600;font-size:15px}
+	.sb-qa__tile-blurb{font-size:13px;color:var(--ink-60);line-height:1.45}
+	.sb-qa__tile-meta{font-size:12px;color:var(--ink-60);margin-top:4px}
+	.sb-qa__done-chip{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;background:#e6f3e8;color:var(--m)}
+	.sb-qa__foot{font-size:13px;color:var(--ink-60);margin:18px 0 0}
+	.sb-qa__rail{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 22px;padding:0 0 14px;list-style:none;border-bottom:1px solid var(--hair)}
+	.sb-qa__rail li{display:flex;align-items:center;gap:7px;margin:0;font-size:13px;color:var(--ink-60)}
+	.sb-qa__rail-n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;
+		border:1px solid var(--field);font-size:12px;font-weight:600;background:#fff}
+	.sb-qa__rail li.is-past .sb-qa__rail-n{background:var(--m);border-color:var(--m);color:#fff}
+	.sb-qa__rail li.is-now{color:var(--ink);font-weight:600}
+	.sb-qa__rail li.is-now .sb-qa__rail-n{background:var(--ink);border-color:var(--ink);color:#fff}
+	.sb-qa__step{border:0;margin:0 0 8px;padding:0;min-width:0}
+	.sb-qa__step-label{font-size:13px;font-weight:600;color:var(--ink-60);padding:0;margin:0 0 12px}
+	.sb-qa__form:not(.is-stepped) .sb-qa__step{padding-bottom:18px;border-bottom:1px solid var(--hair);margin-bottom:18px}
+	.sb-qa__step-label:focus{outline:none}
+	.sb-qa__field{margin:0 0 18px;max-width:46em}
+	.sb-qa__field--sub{margin:-6px 0 18px 14px;padding:12px 0 2px 16px;border-left:2px solid var(--line)}
+	.sb-qa__group{border:0;margin:0;padding:0;min-width:0}
+	.sb-qa__q{display:block;font-size:16px;font-weight:600;padding:0;margin:0 0 10px;color:var(--ink)}
+	.sb-qa__field--sub .sb-qa__q{font-size:14px}
+	.sb-qa__opts{display:flex;flex-direction:column;gap:8px}
+	.sb-qa__opts--grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+	.sb-qa__opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);cursor:pointer;background:#fff}
+	.sb-qa__opt:hover{border-color:var(--field)}
+	.sb-qa__opt:has(input:checked){border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand);background:#f6f9fc}
+	.sb-qa__opt:has(input:focus-visible){outline:2px solid var(--brand);outline-offset:2px}
+	.sb-qa__opt.is-off{cursor:not-allowed;opacity:.65;background:var(--paper)}
+	.sb-qa__opt input{margin:3px 0 0;flex:0 0 auto}
+	.sb-qa__opt-text{display:flex;flex-direction:column;gap:3px;min-width:0}
+	.sb-qa__opt-label{font-weight:600;font-size:14px;overflow-wrap:anywhere}
+	.sb-qa__opt-hint{font-size:13px;color:var(--ink-60);line-height:1.45}
+	.sb-qa__rec,.sb-qa__badge{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;vertical-align:1px;margin-left:4px}
+	.sb-qa__rec{background:#e6f3e8;color:var(--m)}
+	.sb-qa__badge{background:#e8edfb;color:var(--c)}
+	.sb-qa__chips{display:flex;flex-wrap:wrap;gap:8px}
+	.sb-qa__chip{position:relative;cursor:pointer}
+	.sb-qa__chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+	.sb-qa__chip span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--field);border-radius:999px;font-size:13px;background:#fff}
+	.sb-qa__chip input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+	.sb-qa__chip input:focus-visible+span{outline:2px solid var(--brand);outline-offset:2px}
+	.sb-qa__checks{display:flex;flex-direction:column;gap:8px}
+	.sb-qa__check{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+	.sb-qa__check input{margin-top:2px}
+	.sb-qa__field input[type=text],.sb-qa__field input[type=email],.sb-qa__field select{width:100%;max-width:32em;min-height:36px}
+	.sb-qa__hint{font-size:13px;color:var(--ink-60);margin:6px 0 0}
+	.sb-qa__note{font-size:13px;color:var(--ink-60);margin:0;padding:10px 12px;background:var(--paper);border-radius:6px}
+	.sb-qa__warn{font-size:13px;margin:0 0 16px;padding:10px 12px;border-radius:6px;background:#fcf9e8;border:1px solid #f0e2a8;color:#5c4400}
+	div.sb-qa__warn p{margin:0 0 8px}div.sb-qa__warn p:last-child{margin-bottom:0}
+	.sb-qa__warn--block{background:#fcf0f1;border-color:#f0c8cb;color:#8a1f20}
+	.sb-qa__field .sb-qa__warn{margin:0}
+	.sb-qa__error{font-size:13px;font-weight:600;color:var(--danger);margin:8px 0 0}
+	.sb-qa__field.has-error input[type=text],.sb-qa__field.has-error input[type=email]{border-color:var(--danger)}
+	.sb-qa__ok{font-size:14px;margin:0 0 12px;padding:10px 12px;border-radius:6px;background:#e6f3e8;color:#0a4b13}
+	.sb-qa__bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--hair)}
+	.sb-qa__h{font-size:14px;font-weight:600;margin:22px 0 10px}
+	.sb-qa__summary{margin:0;border:1px solid var(--line);border-radius:var(--r)}
+	.sb-qa__summary>div{display:grid;grid-template-columns:minmax(9em,13em) 1fr;gap:4px 16px;padding:10px 14px;border-bottom:1px solid var(--hair)}
+	.sb-qa__summary>div:last-child{border-bottom:0}
+	.sb-qa__summary dt{font-size:13px;color:var(--ink-60);margin:0}
+	.sb-qa__summary dd{display:flex;justify-content:space-between;gap:12px;margin:0;font-size:14px}
+	.sb-qa__summary dd span{overflow-wrap:anywhere}
+	.sb-qa__summary dd a{flex:0 0 auto;font-size:13px}
+	.sb-qa__plan{margin:0;padding:0 0 0 22px}
+	.sb-qa__plan li{margin:0 0 6px;font-size:14px}
+	.sb-qa__plan--done{list-style:none;padding:0}
+	.sb-qa__plan--done li,.sb-qa__plan li.is-done{position:relative}
+	.sb-qa__plan--done li{padding-left:26px}
+	.sb-qa__plan--done li::before{content:"";position:absolute;left:2px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--m);
+		-webkit-mask:none;box-shadow:inset 0 0 0 4px var(--m)}
+	.sb-qa__plan--done li::after{content:"";position:absolute;left:7px;top:5px;width:4px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+	.sb-qa__done-head{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+	.sb-qa__done-head .sb-qa__title{margin:0}
+	.sb-qa__tick{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#e6f3e8;color:var(--m);flex:0 0 auto}
+	.sb-qa__next{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+	.sb-qa__next>p,.sb-qa__next>.sb-qa__test{flex:1 1 100%;margin:0}
+	.sb-qa__test form{margin:8px 0 0}
+	.sb-qa__code{display:inline-block;padding:6px 10px;background:var(--paper);border:1px solid var(--rule);border-radius:4px;font-size:12px;overflow-wrap:anywhere}
+
 	/* ── Phones ───────────────────────────────────────────────────────── */
 	@media (max-width:340px){
 		.sb-stats{grid-template-columns:1fr}
@@ -674,6 +789,25 @@ function sendbeam_admin_css() {
 		/* The header row is gone, so each field says which one it is. */
 		.sb-dns td.sb-dns__host::before,.sb-dns td.sb-dns__value::before{
 			content:attr(data-label);display:block;font-size:12px;font-weight:600;color:var(--ink-60);margin:0 0 3px}
+	}
+
+	@media (max-width:782px){
+		/* On a phone the extra button would wrap the header onto a new row on
+		   three tabs only. It sets rows per page, and phone lists page at 25. */
+		.sb-head__right #screen-meta-links.is-placed{display:none}
+		.sb-qa .sb-card__body{padding:16px}
+		.sb-qa__title{font-size:19px}
+		.sb-qa__tiles{grid-template-columns:1fr}
+		.sb-qa__rail{gap:6px 12px}
+		.sb-qa__rail li:not(.is-now) .sb-qa__rail-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+		.sb-qa__opts--grid{grid-template-columns:1fr}
+		.sb-qa__opt{min-height:44px}
+		.sb-qa__chip span{min-height:44px}
+		.sb-qa__field--sub{margin-left:4px;padding-left:12px}
+		.sb-qa__field input[type=text],.sb-qa__field input[type=email],.sb-qa__field select{min-height:44px;max-width:none}
+		.sb-qa__summary>div{grid-template-columns:1fr}
+		.sb-qa__bar .sb-btn{flex:1 1 40%}
+		.sb-qa__next .sb-btn{flex:1 1 100%}
 	}
 	';
 }

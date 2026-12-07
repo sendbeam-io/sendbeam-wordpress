@@ -768,6 +768,9 @@ function sendbeam_admin_assets( $hook ) {
 	if ( 'sendbeam-popups' === sendbeam_current_page() ) {
 		wp_enqueue_media();
 	}
+	if ( 'sendbeam-quick' === sendbeam_current_page() ) {
+		wp_enqueue_script( 'sendbeam-quick-actions', plugins_url( 'assets/quick-actions.js', SENDBEAM_FILE ), array(), SENDBEAM_VERSION, true );
+	}
 	if ( 'sendbeam-forms' === sendbeam_current_page() ) {
 		wp_enqueue_script( 'sendbeam-placements', plugins_url( 'assets/placements.js', SENDBEAM_FILE ), array(), SENDBEAM_VERSION, true );
 	}
@@ -956,6 +959,16 @@ function sendbeam_admin_assets( $hook ) {
 				if ( /^#[0-9a-f]{6}$/i.test( text.value.trim() ) ) { pick.value = text.value.trim().toLowerCase(); }
 			} );
 		} );
+	}() );
+	';
+	// Screen Options (the screens with a table: Forms, Audience, Site email)
+	// lives in the header, so the header sits at the same height on every
+	// tab. The stylesheet keeps it out of the flow until it is moved.
+	$js .= '
+	( function () {
+		var links = document.getElementById( "screen-meta-links" );
+		var right = document.querySelector( ".sendbeam-app .sb-head__right" );
+		if ( links && right ) { right.appendChild( links ); links.classList.add( "is-placed" ); }
 	}() );
 	';
 	wp_register_script( 'sendbeam-admin', '', array(), SENDBEAM_VERSION, true );

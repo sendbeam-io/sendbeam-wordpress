@@ -128,6 +128,130 @@ function sendbeam_create_back_url() {
 }
 
 /**
+ * The site's name as forms and lists are named after it: its title, else its host.
+ *
+ * @return string
+ */
+function sendbeam_create_site_name() {
+	$site = trim( wp_strip_all_tags( (string) get_bloginfo( 'name' ) ) );
+	return '' !== $site ? $site : sendbeam_connect_site_host();
+}
+
+/**
+ * Make a list in the connected workspace.
+ *
+ * @param string $name The list's name.
+ * @return array{ok:bool,id:string,error:string}
+ */
+function sendbeam_create_list( $name ) {
+	$list = sendbeam_api_post( '/api/v1/lists', array( 'name' => (string) $name ) );
+	$id   = isset( $list['data']['list']['id'] ) ? (string) $list['data']['list']['id'] : ( isset( $list['data']['id'] ) ? (string) $list['data']['id'] : '' );
+	if ( ! $list['ok'] || '' === $id ) {
+		return array(
+			'ok'    => false,
+			'id'    => '',
+			'error' => ! empty( $list['error'] ) ? (string) $list['error'] : sprintf( 'HTTP %d', (int) $list['status'] ),
+		);
+	}
+	sendbeam_flush_cache();
+	return array(
+		'ok'    => true,
+		'id'    => $id,
+		'error' => '',
+	);
+}
+
+/**
+ * Who a new contact form may send its messages to, best first.
+ *
+ * SendBeam only takes a workspace member's address or one on a verified
+ * sending domain. First the address the owner signed in to SendBeam with
+ * from these screens, then the person pressing the button, then the site's
+ * admin address.
+ *
+ * @return string[]
+ */
+function sendbeam_contact_notify_candidates() {
+	$user = wp_get_current_user();
+	return array_values(
+		array_unique(
+			array_filter(
+				array(
+					strtolower( (string) get_option( 'sendbeam_account_email', '' ) ),
+					isset( $user->user_email ) ? strtolower( (string) $user->user_email ) : '',
+					strtolower( (string) get_option( 'admin_email' ) ),
+				),
+				'is_email'
+			)
+		)
+	);
+}
+
+/**
+ * Make a sign-up or contact form in the connected workspace.
+ *
+ * @param string $kind    'signup' or 'contact'.
+ * @param string $name    The form's name.
+ * @param string $list_id For a sign-up form, the list it adds people to.
+ * @param string $notify  For a contact form, the address to send messages to; '' tries the usual ones in turn.
+ * @return array{ok:bool,id:string,notify:string,error:string}
+ */
+function sendbeam_create_remote_form( $kind, $name, $list_id = '', $notify = '' ) {
+	$body = array(
+		'kind' => 'contact' === $kind ? 'contact' : 'signup',
+		'name' => (string) $name,
+	);
+	$made = array(
+		'ok'     => false,
+		'status' => 0,
+		'error'  => '',
+	);
+	$used = '';
+
+	if ( 'contact' === $body['kind'] ) {
+		$candidates = '' !== $notify ? array( strtolower( (string) $notify ) ) : sendbeam_contact_notify_candidates();
+		foreach ( $candidates as $address ) {
+			$body['notify_email'] = $address;
+			$made                 = sendbeam_api_post( '/api/v1/forms', $body );
+			if ( $made['ok'] ) {
+				$used = $address;
+				break;
+			}
+		}
+	} else {
+		$body['list_id'] = (string) $list_id;
+		// The post's category becomes a tag (placement.php: the page topic).
+		$body['tag_rules'] = array(
+			array(
+				'field'    => 'page_topic',
+				'template' => '{value}',
+				'case'     => 'as_is',
+			),
+		);
+		$made              = sendbeam_api_post( '/api/v1/forms', $body );
+	}
+
+	$form_id = isset( $made['data']['form']['id'] ) ? strtolower( (string) $made['data']['form']['id'] ) : '';
+	if ( ! $made['ok'] || ! sendbeam_is_form_id( $form_id ) ) {
+		return array(
+			'ok'     => false,
+			'id'     => '',
+			'notify' => '',
+			'error'  => ! empty( $made['error'] ) ? (string) $made['error'] : sprintf( 'HTTP %d', (int) $made['status'] ),
+		);
+	}
+
+	sendbeam_flush_cache();
+	sendbeam_remote_forms( true );
+	return array(
+		'ok'     => true,
+		'id'     => $form_id,
+		'notify' => $used,
+		'error'  => '',
+	);
+}
+
+/**
  * Create a sign-up or contact form in the connected workspace.
  */
 function sendbeam_handle_create_form() {
@@ -153,81 +277,23 @@ function sendbeam_handle_create_form() {
 		$target = '';
 	}
 
-	$site = trim( wp_strip_all_tags( (string) get_bloginfo( 'name' ) ) );
-	$site = '' !== $site ? $site : sendbeam_connect_site_host();
-	$body = array( 'kind' => $kind );
-
+	$site = sendbeam_create_site_name();
 	if ( 'contact' === $kind ) {
 		/* translators: %s: the site name */
-		$body['name'] = sprintf( __( '%s contact form', 'sendbeam' ), $site );
+		$made = sendbeam_create_remote_form( 'contact', sprintf( __( '%s contact form', 'sendbeam' ), $site ) );
 	} else {
 		// A list of its own, named after the site, so the confirmation email
 		// reads "…your subscription to Harbour Lane newsletter".
-		$list    = sendbeam_api_post(
-			'/api/v1/lists',
-			array(
-				/* translators: %s: the site name */
-				'name' => sprintf( __( '%s newsletter', 'sendbeam' ), $site ),
-			)
-		);
-		$list_id = isset( $list['data']['list']['id'] ) ? (string) $list['data']['list']['id'] : ( isset( $list['data']['id'] ) ? (string) $list['data']['id'] : '' );
-		if ( ! $list['ok'] || '' === $list_id ) {
-			wp_safe_redirect( add_query_arg( 'sendbeam_created', 'failed', $back ) );
-			exit;
-		}
 		/* translators: %s: the site name */
-		$body['name']    = sprintf( __( '%s sign-up', 'sendbeam' ), $site );
-		$body['list_id'] = $list_id;
-		// The post's category becomes a tag (placement.php: the page topic).
-		$body['tag_rules'] = array(
-			array(
-				'field'    => 'page_topic',
-				'template' => '{value}',
-				'case'     => 'as_is',
-			),
-		);
+		$list = sendbeam_create_list( sprintf( __( '%s newsletter', 'sendbeam' ), $site ) );
+		/* translators: %s: the site name */
+		$made = $list['ok'] ? sendbeam_create_remote_form( 'signup', sprintf( __( '%s sign-up', 'sendbeam' ), $site ), $list['id'] ) : $list;
 	}
-
-	if ( 'contact' === $kind ) {
-		/*
-		 * A contact form must say who gets its messages, and SendBeam only
-		 * takes a workspace member's address or one on a verified sending
-		 * domain. First the address the owner signed in to SendBeam with from
-		 * these screens, then the person pressing the button, then the
-		 * site's admin address.
-		 */
-		$user       = wp_get_current_user();
-		$candidates = array_values(
-			array_unique(
-				array_filter(
-					array(
-						strtolower( (string) get_option( 'sendbeam_account_email', '' ) ),
-						isset( $user->user_email ) ? strtolower( (string) $user->user_email ) : '',
-						strtolower( (string) get_option( 'admin_email' ) ),
-					),
-					'is_email'
-				)
-			)
-		);
-		$made       = array( 'ok' => false );
-		foreach ( $candidates as $notify ) {
-			$body['notify_email'] = $notify;
-			$made                 = sendbeam_api_post( '/api/v1/forms', $body );
-			if ( $made['ok'] ) {
-				break;
-			}
-		}
-	} else {
-		$made = sendbeam_api_post( '/api/v1/forms', $body );
-	}
-	$form_id = isset( $made['data']['form']['id'] ) ? strtolower( (string) $made['data']['form']['id'] ) : '';
-	if ( ! $made['ok'] || ! sendbeam_is_form_id( $form_id ) ) {
+	if ( ! $made['ok'] ) {
 		wp_safe_redirect( add_query_arg( 'sendbeam_created', 'failed', $back ) );
 		exit;
 	}
-
-	sendbeam_flush_cache();
-	sendbeam_remote_forms( true );
+	$form_id = $made['id'];
 
 	// Put straight to use where the button was, but never over a choice already made.
 	if ( '' !== $target ) {

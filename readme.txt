@@ -193,6 +193,8 @@ Yes. The form is an iframe and the pop-up is a script tag, both cache-safe.
 == Changelog ==
 
 = 1.8.6 =
+* Quick actions, next to the Overview: pick what you want to do (collect sign-ups, show a pop-up, add a contact form, add sign-ups from Contact Form 7, WPForms or Fluent Forms, connect your shop, send your site's email, or bring in subscribers from another plugin), answer a few questions with the best answer already picked, check what will happen, and it is set up. A contact form can send itself a test message, and another plugin's form can be given an unticked newsletter box.
+* The header no longer moves down on Forms, Audience and Site email: Screen Options is in the header on those screens.
 * Forms inside posts: add a form to every post or to chosen categories, after a paragraph, in the middle or at the end, without editing a post. One form per post, the most specific rule wins, and any post can opt out.
 * Tag people with the category of the post they signed up from.
 * Email new posts: each post as it is published, or a daily or weekly round-up, to everyone or one list. Starts with your next post.

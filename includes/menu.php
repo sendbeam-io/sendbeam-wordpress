@@ -41,6 +41,11 @@ function sendbeam_pages() {
 			'title'  => __( 'Overview', 'sendbeam' ),
 			'render' => 'sendbeam_screen_overview',
 		),
+		'sendbeam-quick'     => array(
+			'menu'   => __( 'Quick actions', 'sendbeam' ),
+			'title'  => __( 'Quick actions', 'sendbeam' ),
+			'render' => 'sendbeam_screen_quick',
+		),
 		'sendbeam-forms'     => array(
 			'menu'   => __( 'Forms', 'sendbeam' ),
 			'title'  => __( 'Forms', 'sendbeam' ),

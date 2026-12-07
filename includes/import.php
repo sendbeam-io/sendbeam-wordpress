@@ -244,11 +244,25 @@ function sendbeam_handle_import() {
 	}
 	$list = isset( $_POST['list'] ) ? strtolower( sanitize_text_field( wp_unslash( $_POST['list'] ) ) ) : '';
 
+	sendbeam_import_start( $source, $list );
+	wp_safe_redirect( add_query_arg( 'sendbeam_import', 'started', $back ) );
+	exit;
+}
+
+/**
+ * Start an import: opt-outs first, then the first batch straight away, so
+ * small lists are done by the time the page loads.
+ *
+ * @param string $source  Source key from sendbeam_import_found().
+ * @param string $list_id List id, or '' for none.
+ */
+function sendbeam_import_start( $source, $list_id ) {
+	$list_id = strtolower( (string) $list_id );
 	update_option(
 		SENDBEAM_IMPORT_OPTION,
 		array(
 			'source'  => $source,
-			'list'    => sendbeam_is_form_id( $list ) ? $list : '',
+			'list'    => sendbeam_is_form_id( $list_id ) ? $list_id : '',
 			'part'    => 'no', // Opt-outs first: nobody who said no can be mailed in between.
 			'offset'  => 0,
 			'state'   => 'running',
@@ -264,9 +278,7 @@ function sendbeam_handle_import() {
 		),
 		false
 	);
-	sendbeam_import_tick(); // The first step now, so small lists are done by the time the page loads.
-	wp_safe_redirect( add_query_arg( 'sendbeam_import', 'started', $back ) );
-	exit;
+	sendbeam_import_tick();
 }
 
 /** One step of the import; schedules the next until done. */

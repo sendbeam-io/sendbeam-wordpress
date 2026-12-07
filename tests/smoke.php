@@ -1918,8 +1918,8 @@ foreach ( glob( dirname( __DIR__ ) . '/includes/*.php' ) as $sb_file ) {
 // Calls, not mentions: the docblocks talk about both of these.
 ok( 1 === preg_match_all( '/^\\t*register_setting\\(/m', $sb_src ), 'audit: one registered option, so one place this trap exists' );
 ok( 1 === substr_count( $sb_src, '$ok = update_option( ' . "'sendbeam_settings'" ), 'audit: and exactly one update_option() on it, inside the helper' );
-// Seven occurrences: six calls and the declaration (1.8.6 added the From address moving to a verified domain, and a created form being chosen).
-ok( 6 === substr_count( $sb_src, 'sendbeam_write_settings( $' ) - substr_count( $sb_src, 'function sendbeam_write_settings(' ), 'audit: every programmatic writer goes through that helper' );
+// Nine occurrences: eight calls and the declaration (1.8.6 added the From address moving to a verified domain, and a created form being chosen; Quick actions added choosing a contact form and switching on site email).
+ok( 8 === substr_count( $sb_src, 'sendbeam_write_settings( $' ) - substr_count( $sb_src, 'function sendbeam_write_settings(' ), 'audit: every programmatic writer goes through that helper' );
 $sb_form = sendbeam_sanitize_settings( array( '_tab' => 'connect', 'api_key' => '', 'api_key_remove' => '1' ) );
 ok( '' === $sb_form['api_key'], 'form: and "remove the saved key" still removes it' );
 
@@ -5371,7 +5371,7 @@ $sb_cr = file_get_contents( dirname( __DIR__ ) . '/includes/create.php' );
 lacks( $sb_cr, 'formaction=', 'create: no formaction inside the settings form (its action=update field wins in admin-post.php)' );
 has( $sb_cr, 'form="%1$s"', 'create: the nested button names a form of its own' );
 has( $sb_cr, "add_action( 'admin_footer', 'sendbeam_print_create_forms' );", 'create: that form is printed after the page, outside every other form' );
-has( $sb_cr, '$body[\'notify_email\'] = $notify;', 'create: a contact form says who gets its messages (SendBeam refuses one that does not)' );
+has( $sb_cr, '$body[\'notify_email\'] = $address;', 'create: a contact form says who gets its messages (SendBeam refuses one that does not)' );
 has( $sb_cr, "strtolower( (string) get_option( 'admin_email' ) )", 'create: the site admin address is tried when the person pressing is not a member' );
 has( $sb_cr, "strtolower( (string) get_option( 'sendbeam_account_email', '' ) )", 'create: the SendBeam account address is tried first' );
 has( $sb_src, 'update_option( \'sendbeam_account_email\', strtolower( $account_email ), false );', 'native: the account address is remembered on finish' );
@@ -5678,7 +5678,6 @@ $_POST    = array();
 $_REQUEST = array();
 sb_connect_reset();
 
-echo "smoke: $pass checks passed\n";
 
 
 // ---------------------------------------------------------------- WooCommerce claims (2026-09-24)
@@ -5781,3 +5780,231 @@ has( $ov, 'page=sendbeam-settings', 'overview: step 2 sends the owner to the plu
 has( $ov, 'tab=domain', 'overview: to its own Sending domain screen' );
 $ov = sb_overview( $sb_connected, $sb_nodomain );
 has( $ov, '/settings/domains', 'overview: a site with no domain is still sent to where one is added' );
+
+// ── Quick actions ───────────────────────────────────────────────────────
+$sb_qa_list = '6f1e2d3c-4b5a-4c6d-8e7f-0a1b2c3d4e5f';
+$sb_qa_form = '1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d';
+$sb_qa_new  = '9f8e7d6c-5b4a-4392-8a1b-0c9d8e7f6a5b';
+$sb_qa_cnt  = '2b3c4d5e-6f70-4182-93a4-b5c6d7e8f901';
+
+/** A connected Connect site, and a SendBeam that answers by address. */
+function sb_qa_site( $granted, $fail = array() ) {
+	global $sb_qa_list, $sb_qa_form, $sb_qa_new, $sb_qa_cnt;
+	sb_connect_reset();
+	sendbeam_connect_forget_status();
+	sendbeam_flush_cache();
+	delete_option( 'sendbeam_popups' );
+	delete_option( SENDBEAM_PLACEMENTS_OPTION );
+	delete_option( SENDBEAM_QUICK_DONE_OPTION );
+	$GLOBALS['stub']['pages'] = array();
+	sb_seed_settings( array( 'api_key' => 'sb_live_connectedconnectedxx', 'sendbeam_connected_via' => 'connect', 'sendbeam_connect_granted' => $granted ) );
+	$GLOBALS['stub']['bloginfo'] = array( 'name' => 'Harbour Test' );
+	$GLOBALS['stub']['remote_reply'] = function ( $url, $args ) use ( &$fail ) {
+		global $sb_qa_list, $sb_qa_form, $sb_qa_new, $sb_qa_cnt;
+		$method = isset( $args['method'] ) ? $args['method'] : end( $GLOBALS['stub']['remote'] )['method'];
+		$path   = (string) wp_parse_url( $url, PHP_URL_PATH );
+		$key    = $method . ' ' . $path;
+		if ( isset( $fail[ $key ] ) && $fail[ $key ] > 0 ) {
+			$fail[ $key ]--;
+			$GLOBALS['sb_qa_failed'][] = $key;
+			return array( 'response' => array( 'code' => 422 ), 'body' => '{"error":"Refused for the test."}' );
+		}
+		$body = array();
+		if ( 'GET /api/v1/forms' === $key ) {
+			$body = array( 'forms' => array( array( 'id' => $sb_qa_form, 'name' => 'Old sign-up', 'kind' => 'signup' ) ) );
+		} elseif ( 'GET /api/v1/lists' === $key ) {
+			$body = array( 'lists' => array( array( 'id' => $sb_qa_list, 'name' => 'Customers', 'contact_count' => 12 ) ) );
+		} elseif ( 'POST /api/v1/lists' === $key ) {
+			$body = array( 'list' => array( 'id' => $sb_qa_list ) );
+		} elseif ( 'POST /api/v1/forms' === $key ) {
+			$sent = json_decode( $args['body'], true );
+			$body = array( 'form' => array( 'id' => 'contact' === $sent['kind'] ? $sb_qa_cnt : $sb_qa_new ) );
+		} elseif ( 0 === strpos( $key, 'POST /api/forms/' ) ) {
+			$body = array( 'success' => true );
+		}
+		return array( 'response' => array( 'code' => 200 ), 'body' => wp_json_encode( $body ) );
+	};
+	$GLOBALS['sb_qa_failed'] = array();
+}
+/** Post to the Quick actions handler. */
+function sb_qa_post( $fields ) {
+	$GLOBALS['stub']['redirect'] = null;
+	$_POST    = array_merge( array( '_wpnonce' => 'nonce:sendbeam_quick', 'action' => 'sendbeam_quick' ), $fields );
+	$_REQUEST = $_POST;
+	return sb_run_admin_post( 'sendbeam_quick_handle_post' );
+}
+/** The token in a redirect. */
+function sb_qa_token( $url, $arg ) {
+	parse_str( (string) wp_parse_url( $url, PHP_URL_QUERY ), $q );
+	return isset( $q[ $arg ] ) ? $q[ $arg ] : '';
+}
+/** SendBeam calls of one kind. */
+function sb_qa_calls( $method, $path ) {
+	return array_values( array_filter( $GLOBALS['stub']['remote'], function ( $c ) use ( $method, $path ) {
+		return $method === $c['method'] && $path === (string) wp_parse_url( $c['url'], PHP_URL_PATH );
+	} ) );
+}
+
+// The page sits next to the Overview, and loads its own script there only.
+ok( array_slice( array_keys( sendbeam_pages() ), 0, 2 ) === array( 'sendbeam', 'sendbeam-quick' ), 'quick: the page comes straight after the Overview' );
+has( file_get_contents( __DIR__ . '/../includes/settings.php' ), "'sendbeam-quick' === sendbeam_current_page()", 'quick: its script is loaded on its own page only' );
+
+// The goals this site can use, and nothing it cannot.
+sb_qa_site( 'forms,forms:manage,contacts:write,transactional:send' );
+$sb_goals = sendbeam_quick_goals();
+$sb_want = array_merge( array( 'signups', 'popup', 'contact' ), sendbeam_quick_form_plugins() ? array( 'forms' ) : array(), class_exists( 'WooCommerce' ) ? array( 'shop' ) : array(), array( 'mail' ), sendbeam_import_found() ? array( 'import' ) : array() );
+ok( $sb_want === array_keys( $sb_goals ), 'quick: the goals this site can use, in order — got ' . implode( ',', array_keys( $sb_goals ) ) );
+ok( in_array( 'shop', $sb_want, true ) && in_array( 'forms', $sb_want, true ), 'quick: (this bench has WooCommerce and a form plugin, so both of those goals are offered)' );
+
+// Answers are cleaned against the questions that drew them.
+$sb_c = sendbeam_quick_clean( 'popup', array( 'form' => 'have', 'form_id' => 'nonsense', 'trigger' => 'exit', 'delay' => '30', 'where' => 'mars', 'style' => 'bold', 'heading' => '<b>Hi</b> there', 'blurb' => '', 'once' => 'week' ) );
+ok( $sb_qa_form === $sb_c['answers']['form_id'], 'quick: an answer that was never offered becomes the recommended one' );
+ok( 'everywhere' === $sb_c['answers']['where'], 'quick: for every kind of question' );
+ok( ! isset( $sb_c['answers']['delay'] ), 'quick: a follow-up whose question was answered otherwise is dropped' );
+ok( ! isset( $sb_c['answers']['list'] ), 'quick: and so is a whole chain of them (no list is asked for an existing form)' );
+ok( 'Hi there' === $sb_c['answers']['heading'], 'quick: text is stripped of markup' );
+ok( array() === $sb_c['errors'], 'quick: a complete set of answers has no errors' );
+$sb_c = sendbeam_quick_clean( 'popup', array( 'form' => 'have', 'trigger' => 'button', 'label' => '  ', 'heading' => '' ) );
+ok( isset( $sb_c['errors']['label'], $sb_c['errors']['heading'] ), 'quick: a needed answer left empty is an error, follow-up or not' );
+ok( 2 === sendbeam_quick_error_step( 'popup', $sb_c['errors'], array() ), 'quick: and the questions reopen on the first step with one' );
+
+// Popup, start to finish: a new list, a new form, the pop-up rule.
+sb_qa_site( 'forms,forms:manage' );
+$sb_url = sb_qa_post( array( 'stage' => 'check', 'goal' => 'popup', 'qa' => array( 'form' => 'new', 'list' => 'new', 'trigger' => 'scroll', 'scroll' => '75', 'where' => 'posts', 'style' => 'slide', 'heading' => 'Join us', 'blurb' => 'Weekly.', 'once' => 'day' ) ) );
+$sb_tok = sb_qa_token( $sb_url, 'review' );
+ok( 1 === preg_match( '/^[a-z0-9]{12}$/', $sb_tok ), 'quick: Continue keeps the answers under a token and goes to the Check page' );
+ok( array() === get_option( 'sendbeam_popups', array() ) && ! sb_qa_calls( 'POST', '/api/v1/forms' ), 'quick: and nothing is created or changed yet' );
+ob_start();
+sendbeam_quick_render_check( $sb_goals['popup'], 'popup', $sb_tok, sendbeam_quick_load_state( $sb_tok ) );
+$sb_html = ob_get_clean();
+has( $sb_html, 'Create the list &quot;Harbour Test newsletter&quot; in SendBeam', 'quick: the Check page says exactly what will be made' );
+has( $sb_html, 'When they have scrolled part of the way down · 75%', 'quick: and every answer, follow-ups beside the question they answer' );
+has( $sb_html, 'edit=' . $sb_tok . '&amp;step=2', 'quick: with a Change link to the step each is asked on' );
+has( $sb_html, 'name="stage" value="apply"', 'quick: Set it up posts the token, not the answers again' );
+
+// The form step fails once: trying again does not make a second list.
+sb_qa_site( 'forms,forms:manage', array( 'POST /api/v1/forms' => 1 ) );
+$GLOBALS['stub']['transients'] = $GLOBALS['stub']['transients']; // Same person, same token.
+$sb_url = sb_qa_post( array( 'stage' => 'apply', 'token' => $sb_tok ) );
+ok( $sb_tok === sb_qa_token( $sb_url, 'review' ), 'quick: a refusal returns to the Check page' );
+has( (string) sendbeam_quick_load_state( $sb_tok )['error'], 'Refused for the test.', 'quick: with SendBeam\'s own reason' );
+ok( 1 === count( sb_qa_calls( 'POST', '/api/v1/lists' ) ), 'quick: the list was made' );
+$sb_url = sb_qa_post( array( 'stage' => 'apply', 'token' => $sb_tok ) );
+ok( $sb_tok === sb_qa_token( $sb_url, 'done' ), 'quick: Try again finishes' );
+ok( 1 === count( sb_qa_calls( 'POST', '/api/v1/lists' ) ), 'quick: without making the list a second time' );
+$sb_sent = json_decode( sb_qa_calls( 'POST', '/api/v1/forms' )[1]['args']['body'], true );
+ok( 'signup' === $sb_sent['kind'] && $sb_qa_list === $sb_sent['list_id'], 'quick: the new form fills the new list' );
+$sb_rule = get_option( 'sendbeam_popups' )[0];
+ok( $sb_qa_new === $sb_rule['form'] && 1 === $sb_rule['enabled'] && 'scroll' === $sb_rule['trigger'] && 75 === $sb_rule['scroll'], 'quick: the pop-up opens the new form, on, at 75% down' );
+ok( 'posts' === $sb_rule['where'] && 'slide' === $sb_rule['style'] && 'day' === $sb_rule['once'] && 'Join us' === $sb_rule['heading'], 'quick: where, look and how often are as answered' );
+ok( sendbeam_quick_is_done( 'popup' ), 'quick: and the hub shows the goal as set up' );
+$sb_url = sb_qa_post( array( 'stage' => 'apply', 'token' => $sb_tok ) );
+ok( 1 === count( get_option( 'sendbeam_popups' ) ), 'quick: pressing Set it up again (back button, double click) adds nothing' );
+
+// An existing pop-up is kept: a quick action adds, it never replaces.
+$sb_url = sb_qa_post( array( 'stage' => 'check', 'goal' => 'popup', 'qa' => array( 'form' => 'have', 'form_id' => $sb_qa_form, 'trigger' => 'manual', 'where' => 'everywhere', 'style' => 'split', 'heading' => 'Two', 'blurb' => '', 'once' => 'day' ) ) );
+sb_qa_post( array( 'stage' => 'apply', 'token' => sb_qa_token( $sb_url, 'review' ) ) );
+ok( 2 === count( get_option( 'sendbeam_popups' ) ) && $sb_qa_form === get_option( 'sendbeam_popups' )[1]['form'], 'quick: a second pop-up goes after the first' );
+
+// Contact: the form, the site's contact form, a page, and a test message.
+sb_qa_site( 'forms,forms:manage' );
+$GLOBALS['stub']['current_user'] = array( 'email' => 'owner@example-site.test', 'name' => 'Owner' );
+$sb_url = sb_qa_post( array( 'stage' => 'check', 'goal' => 'contact', 'qa' => array( 'kind' => 'new', 'notify' => 'other', 'notify_other' => 'not-an-address', 'place' => 'page', 'page_title' => 'Say hello' ) ) );
+ok( '' !== sb_qa_token( $sb_url, 'edit' ), 'quick: a bad address sends the person back to the questions' );
+ok( '2' === sb_qa_token( $sb_url, 'step' ), 'quick: on the step that asks for it' );
+$sb_url = sb_qa_post( array( 'stage' => 'check', 'goal' => 'contact', 'qa' => array( 'kind' => 'new', 'notify' => 'other', 'notify_other' => 'Team@Example-Site.test', 'place' => 'page', 'page_title' => 'Say hello' ) ) );
+$sb_tok = sb_qa_token( $sb_url, 'review' );
+sb_qa_post( array( 'stage' => 'apply', 'token' => $sb_tok ) );
+$sb_sent = json_decode( sb_qa_calls( 'POST', '/api/v1/forms' )[0]['args']['body'], true );
+ok( 'contact' === $sb_sent['kind'] && 'team@example-site.test' === $sb_sent['notify_email'], 'quick: the contact form sends to the address given' );
+ok( $sb_qa_cnt === sendbeam_settings()['contact_form'], 'quick: and becomes the site\'s contact form' );
+$sb_page = end( $GLOBALS['stub']['pages'] );
+ok( 'Say hello' === $sb_page->post_title && 'publish' === $sb_page->post_status, 'quick: on a new published page' );
+has( $sb_page->post_content, '[sendbeam_contact id="' . $sb_qa_cnt . '"]', 'quick: which holds the form' );
+$sb_url = sb_qa_post( array( 'stage' => 'test', 'token' => $sb_tok ) );
+$sb_test = sb_qa_calls( 'POST', '/api/forms/' . $sb_qa_cnt );
+ok( 1 === count( $sb_test ), 'quick: Send a test message goes through the form itself' );
+$sb_body = json_decode( $sb_test[0]['args']['body'], true );
+ok( 'owner@example-site.test' === $sb_body['email'] && '' !== $sb_body['message'], 'quick: from the person pressing it, with a message' );
+ok( untrailingslashit( home_url() ) === $sb_test[0]['args']['headers']['Origin'], 'quick: presenting the site as its origin, as a visitor\'s browser would' );
+ok( 'sent' === sendbeam_quick_load_state( $sb_tok )['test'], 'quick: and the Done page says it was sent' );
+
+// A page that already has the form is not given a second one.
+$GLOBALS['stub']['pages'][50] = new WP_Post( array( 'ID' => 50, 'post_type' => 'page', 'post_title' => 'Contact', 'post_name' => 'contact', 'post_content' => 'Hello.' ) );
+ok( 50 === sendbeam_quick_put_on_page( '[sendbeam_contact id="x"]', 50, '' ), 'quick: the form can go on a page there already' );
+sendbeam_quick_put_on_page( '[sendbeam_contact id="x"]', 50, '' );
+ok( 1 === substr_count( $GLOBALS['stub']['pages'][50]->post_content, '[sendbeam_contact id="x"]' ), 'quick: once' );
+has( $GLOBALS['stub']['pages'][50]->post_content, "Hello.\n\n<!-- wp:shortcode -->", 'quick: after what the page already says, as a block' );
+ok( 'existing' === sendbeam_quick_clean( 'contact', array() )['answers']['place'], 'quick: and a site with a Contact page is offered that page first' );
+
+// Site email.
+sb_qa_site( 'forms,transactional:send' );
+$sb_url = sb_qa_post( array( 'stage' => 'check', 'goal' => 'mail', 'qa' => array( 'from' => 'other', 'from_other' => 'shop@example-site.test', 'from_name' => 'Harbour', 'test' => 'no' ) ) );
+sb_qa_post( array( 'stage' => 'apply', 'token' => sb_qa_token( $sb_url, 'review' ) ) );
+$sb_s = sendbeam_settings();
+ok( 1 === (int) $sb_s['mail_enabled'] && 'Harbour' === $sb_s['mail_from_name'] && 'shop@example-site.test' === $sb_s['mail_from_email'], 'quick: site email is switched on, from the name and address given' );
+ok( 'sb_live_connectedconnectedxx' === $sb_s['api_key'], 'quick: through the settings helper, so the key is left alone' );
+
+// Permissions: a goal that needs one the site lacks stops at the Check page.
+sb_qa_site( 'forms' );
+$sb_url = sb_qa_post( array( 'stage' => 'check', 'goal' => 'mail', 'qa' => array( 'from' => 'other', 'from_other' => 'shop@example-site.test', 'from_name' => 'Harbour', 'test' => 'no' ) ) );
+$sb_tok = sb_qa_token( $sb_url, 'review' );
+$sb_url = sb_qa_post( array( 'stage' => 'apply', 'token' => $sb_tok ) );
+ok( $sb_tok === sb_qa_token( $sb_url, 'review' ) && 0 === (int) sendbeam_settings()['mail_enabled'], 'quick: without the permission nothing is switched on' );
+ob_start();
+sendbeam_quick_render_check( $sb_goals['mail'], 'mail', $sb_tok, sendbeam_quick_load_state( $sb_tok ) );
+has( ob_get_clean(), 'Give permission', 'quick: and the page offers the way to get it' );
+
+// Safety.
+sb_qa_site( 'forms,forms:manage' );
+$sb_url = sb_qa_post( array( 'stage' => 'apply', 'token' => 'abcdefabcdef' ) );
+has( $sb_url, 'expired=1', 'quick: an unknown or expired token changes nothing and says so' );
+$GLOBALS['stub']['user_id'] = 8;
+$sb_url = sb_qa_post( array( 'stage' => 'apply', 'token' => $sb_tok ) );
+has( $sb_url, 'expired=1', 'quick: and one person cannot run another\'s answers' );
+$GLOBALS['stub']['user_id'] = 7;
+$_POST    = array( '_wpnonce' => 'wrong', 'stage' => 'check', 'goal' => 'popup' );
+$_REQUEST = $_POST;
+sb_run_admin_post( 'sendbeam_quick_handle_post' );
+ok( 0 === strpos( $GLOBALS['stub']['exit'], 'wp_die: bad nonce' ), 'quick: a forged request is refused' );
+$GLOBALS['stub']['caps']['manage_options'] = false;
+sb_qa_post( array( 'stage' => 'check', 'goal' => 'popup' ) );
+ok( 403 === $GLOBALS['stub']['died']['status'], 'quick: and so is anybody who cannot manage the site' );
+$GLOBALS['stub']['caps']['manage_options'] = true;
+
+// The screens.
+sb_qa_site( 'forms,forms:manage' );
+ob_start();
+sendbeam_quick_render_hub( sendbeam_quick_goals(), false );
+$sb_html = ob_get_clean();
+has( $sb_html, 'What do you want to do?', 'quick: the hub asks what you want to do' );
+ok( count( sendbeam_quick_goals() ) === substr_count( $sb_html, '<a class="sb-qa__tile' ), 'quick: one tile per goal' );
+lacks( $sb_html, 'Connect to SendBeam', 'quick: a connected site is not asked to connect' );
+ob_start();
+sendbeam_quick_render_questions( $sb_goals['popup'], 'popup', array(), array(), array(), 1 );
+$sb_html = ob_get_clean();
+has( $sb_html, 'name="qa[trigger]" value="timer" checked', 'quick: the recommended answer starts picked' );
+has( $sb_html, '<span class="sb-qa__rec">Recommended</span>', 'quick: and says so' );
+has( $sb_html, 'data-when="trigger" data-when-values="timer"', 'quick: follow-ups say which answer they belong to' );
+has( $sb_html, 'name="_wpnonce" value="nonce:sendbeam_quick"', 'quick: the questions carry a nonce' );
+ok( 5 === substr_count( $sb_html, 'class="sb-qa__step"' ), 'quick: five steps for a pop-up, as the hub promises' );
+sb_connect_reset();
+sb_seed_settings( array() );
+sendbeam_flush_cache();
+// The key in wp-config.php (defined above) is one SendBeam no longer accepts.
+$GLOBALS['stub']['remote_reply'] = array( 'response' => array( 'code' => 401 ), 'body' => '{"error":"Invalid API key"}' );
+ok( ! sendbeam_is_connected(), 'quick: (this site is not connected)' );
+ob_start();
+sendbeam_quick_render_hub( sendbeam_quick_goals(), false );
+$sb_html = ob_get_clean();
+has( $sb_html, 'Connect to SendBeam', 'quick: an unconnected site is asked to connect first' );
+lacks( $sb_html, '<a class="sb-qa__tile', 'quick: and no goal can be started until it does' );
+
+// The header sits at the same height on every tab: Screen Options (the three
+// screens with a table) is moved into it, and takes no room until it is.
+$sb_css = sendbeam_admin_css();
+has( $sb_css, '#screen-meta-links{position:absolute;visibility:hidden}', 'header: Screen Options never pushes the header down' );
+has( $sb_css, '.sb-head__right #screen-meta-links.is-placed{position:static;visibility:visible;', 'header: it shows once it is in the header' );
+has( file_get_contents( __DIR__ . '/../includes/settings.php' ), 'right.appendChild( links ); links.classList.add( "is-placed" );', 'header: and the script puts it there' );
+
+echo "smoke: $pass checks passed\n";
