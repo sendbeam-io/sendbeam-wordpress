@@ -273,9 +273,9 @@ function sendbeam_wizard_rail( $steps, $current ) {
 
 	echo '<ol class="sb-rail">';
 	foreach ( $steps as $i => $step ) {
-		$number    = $i + 1;
-		$is_done   = ! empty( $done[ $step['key'] ] );
-		$state     = 'sb-rail__step';
+		$number  = $i + 1;
+		$is_done = ! empty( $done[ $step['key'] ] );
+		$state   = 'sb-rail__step';
 		if ( $is_done ) {
 			$state .= ' is-done';
 		}

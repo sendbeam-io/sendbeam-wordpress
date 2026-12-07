@@ -41,7 +41,7 @@ const SENDBEAM_CART_CHECK_HOOK  = 'sendbeam_check_cart_abandonment';
 const SENDBEAM_CART_WINDOW_MIN  = 5;
 const SENDBEAM_CART_WINDOW_MAX  = 10080; // 7 days.
 /** Order meta that says Order placed has already gone out for this order. */
-const SENDBEAM_ORDER_PLACED_META = '_sendbeam_order_placed_sent';
+const SENDBEAM_ORDER_PLACED_META    = '_sendbeam_order_placed_sent';
 const SENDBEAM_ORDER_CANCELLED_META = '_sendbeam_order_cancelled_sent';
 /** SendBeam takes at most this many lines on one order. */
 const SENDBEAM_ORDER_ITEMS_MAX = 200;

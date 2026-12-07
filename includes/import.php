@@ -187,7 +187,7 @@ function sendbeam_import_send( $csv, $fields ) {
 	foreach ( $fields as $name => $value ) {
 		$body .= "--{$boundary}\r\nContent-Disposition: form-data; name=\"{$name}\"\r\n\r\n{$value}\r\n";
 	}
-	$body .= "--{$boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"wordpress.csv\"\r\nContent-Type: text/csv\r\n\r\n{$csv}\r\n--{$boundary}--\r\n";
+	$body .= "--{$boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"WordPress.csv\"\r\nContent-Type: text/csv\r\n\r\n{$csv}\r\n--{$boundary}--\r\n";
 
 	$response = wp_remote_post(
 		sendbeam_app_url() . '/api/v1/contacts/import',
@@ -255,10 +255,10 @@ function sendbeam_handle_import() {
 			'started' => time(),
 			'by'      => get_current_user_id(),
 			'counts'  => array(
-				'imported'  => 0,
-				'updated'   => 0,
-				'optout'    => 0,
-				'skipped'   => 0,
+				'imported' => 0,
+				'updated'  => 0,
+				'optout'   => 0,
+				'skipped'  => 0,
 			),
 			'error'   => '',
 		),
@@ -282,12 +282,12 @@ function sendbeam_import_tick() {
 	if ( $rows ) {
 		$yes    = 'yes' === $job['part'];
 		$fields = array(
-			'permission'      => $yes ? 'opt_in' : 'opt_outs',
+			'permission'           => $yes ? 'opt_in' : 'opt_outs',
 			// The owner ticked "these people signed up to hear from this site" to start the import.
 			'permission_confirmed' => 'true',
-			'source'          => 'wordpress-' . $job['source'],
-			'run_automations' => 'false',
-			'skip_duplicates' => 'true',
+			'source'               => 'wordpress-' . $job['source'],
+			'run_automations'      => 'false',
+			'skip_duplicates'      => 'true',
 		);
 		if ( $yes && '' !== $job['list'] ) {
 			$fields['list_id'] = $job['list'];
