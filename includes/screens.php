@@ -1056,10 +1056,13 @@ function sendbeam_screen_forms() {
 	);
 	foreach ( $colours as $key => $label ) {
 		printf(
-			'<label><span class="sb-label">%1$s</span><input type="text" name="sendbeam_settings[%2$s]" value="%3$s" placeholder="#000000" spellcheck="false" class="regular-text code" /></label>',
+			'<label><span class="sb-label">%1$s</span><span class="sb-colour"><input type="text" name="sendbeam_settings[%2$s]" value="%3$s" placeholder="#000000" spellcheck="false" class="regular-text code" /><input type="color" value="%4$s" data-sb-colour="%2$s" aria-label="%5$s" tabindex="-1" /></span></label>',
 			esc_html( $label ),
 			esc_attr( $key ),
-			esc_attr( $s[ $key ] )
+			esc_attr( $s[ $key ] ),
+			esc_attr( preg_match( '/^#[0-9a-f]{6}$/i', (string) $s[ $key ] ) ? strtolower( $s[ $key ] ) : '#ffffff' ),
+			/* translators: %s: the colour setting, such as "Button colour" */
+			esc_attr( sprintf( __( 'Pick %s from a palette', 'sendbeam' ), $label ) )
 		);
 	}
 	printf(

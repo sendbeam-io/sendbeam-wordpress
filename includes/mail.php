@@ -483,11 +483,10 @@ function sendbeam_test_mail_headline( $sender ) {
  * A message that arrives is not the same as a message that arrives from you,
  * and this is the difference between the two said in one block.
  *
- * @param array      $sender From sendbeam_effective_sender().
- * @param array|null $status Normalised Connect status, for the domain.
+ * @param array $sender From sendbeam_effective_sender().
  * @return array{title:string,text:string,label:string,url:string}|null
  */
-function sendbeam_test_mail_next_step( $sender, $status = null ) {
+function sendbeam_test_mail_next_step( $sender ) {
 	if ( 'own_domain' === $sender['kind'] || 'none' === $sender['kind'] ) {
 		return null;
 	}
@@ -560,7 +559,7 @@ function sendbeam_test_mail_html( $facts, $sender = null, $status = null ) {
 	if ( ! is_array( $sender ) ) {
 		$sender = sendbeam_effective_sender( $status );
 	}
-	$next = sendbeam_test_mail_next_step( $sender, $status );
+	$next = sendbeam_test_mail_next_step( $sender );
 
 	$ink   = '#121212';
 	$paper = '#EDEBE6';
@@ -674,7 +673,7 @@ function sendbeam_test_mail_text( $facts, $sender = null, $status = null ) {
 	if ( ! is_array( $sender ) ) {
 		$sender = sendbeam_effective_sender( $status );
 	}
-	$next = sendbeam_test_mail_next_step( $sender, $status );
+	$next = sendbeam_test_mail_next_step( $sender );
 
 	$lines = array(
 		sendbeam_test_mail_headline( $sender ),
@@ -803,7 +802,7 @@ function sendbeam_handle_test_mail() {
 				'to'     => $to,
 				'at'     => time(),
 				'sender' => $sender['kind'],
-				'next'   => sendbeam_test_mail_next_step( $sender, $status ),
+				'next'   => sendbeam_test_mail_next_step( $sender ),
 			)
 		);
 	}
@@ -1004,17 +1003,17 @@ function sendbeam_effective_sender( $status = null ) {
  * Is one host that host, or under it?
  *
  * @param string $host   Candidate.
- * @param string $parent The domain it might belong to.
+ * @param string $domain The domain it might belong to.
  * @return bool
  */
-function sendbeam_host_is_within( $host, $parent ) {
-	if ( '' === $host || '' === $parent ) {
+function sendbeam_host_is_within( $host, $domain ) {
+	if ( '' === $host || '' === $domain ) {
 		return false;
 	}
-	if ( $host === $parent ) {
+	if ( $host === $domain ) {
 		return true;
 	}
-	$suffix = '.' . $parent;
+	$suffix = '.' . $domain;
 	return substr( $host, -strlen( $suffix ) ) === $suffix;
 }
 

@@ -945,6 +945,19 @@ function sendbeam_admin_assets( $hook ) {
 		} );
 	}() );
 	';
+	// A colour swatch and its hex box say the same thing whichever is changed.
+	$js .= '
+	( function () {
+		document.querySelectorAll( "input[data-sb-colour]" ).forEach( function ( pick ) {
+			var text = pick.parentNode.querySelector( "input[type=text]" );
+			if ( ! text ) { return; }
+			pick.addEventListener( "input", function () { text.value = pick.value; } );
+			text.addEventListener( "input", function () {
+				if ( /^#[0-9a-f]{6}$/i.test( text.value.trim() ) ) { pick.value = text.value.trim().toLowerCase(); }
+			} );
+		} );
+	}() );
+	';
 	wp_register_script( 'sendbeam-admin', '', array(), SENDBEAM_VERSION, true );
 	wp_enqueue_script( 'sendbeam-admin' );
 	wp_add_inline_script( 'sendbeam-admin', $js . sendbeam_connect_admin_js() );

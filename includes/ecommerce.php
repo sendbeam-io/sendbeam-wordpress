@@ -69,7 +69,7 @@ add_action( 'woocommerce_order_status_completed', 'sendbeam_ecommerce_on_order_p
 add_action( 'woocommerce_order_refunded', 'sendbeam_ecommerce_on_order_refunded', 10, 2 );
 add_action( 'woocommerce_order_status_cancelled', 'sendbeam_ecommerce_on_order_cancelled', 10, 1 );
 add_action( 'woocommerce_single_product_summary', 'sendbeam_ecommerce_on_product_viewed', 1 );
-add_action( 'woocommerce_add_to_cart', 'sendbeam_ecommerce_on_add_to_cart', 10, 6 );
+add_action( 'woocommerce_add_to_cart', 'sendbeam_ecommerce_on_add_to_cart', 10, 0 );
 add_action( 'woocommerce_before_checkout_form', 'sendbeam_ecommerce_refresh_cart_email' );
 
 register_deactivation_hook( SENDBEAM_FILE, 'sendbeam_ecommerce_clear_scheduled' );
@@ -499,18 +499,11 @@ function sendbeam_cart_tracking_key( $session_key ) {
  * Something was added to the cart: start (or continue) tracking this
  * session towards a possible abandoned-cart event.
  *
- * WooCommerce's own hook signature — see woocommerce_add_to_cart in
- * WC_Cart::add_to_cart(). Only the session identifies the shopper here; the
- * item itself does not matter to this heuristic.
- *
- * @param string $cart_item_key  The cart item's key.
- * @param int    $product_id     Product added.
- * @param int    $quantity       Quantity added.
- * @param int    $variation_id   Variation, if any.
- * @param array  $variation      Variation attributes.
- * @param array  $cart_item_data Extra cart item data.
+ * Hooked to woocommerce_add_to_cart with no arguments: only the session
+ * identifies the shopper here; the item itself does not matter to this
+ * heuristic.
  */
-function sendbeam_ecommerce_on_add_to_cart( $cart_item_key, $product_id, $quantity, $variation_id, $variation, $cart_item_data ) {
+function sendbeam_ecommerce_on_add_to_cart() {
 	if ( ! sendbeam_ecommerce_active( 'cart_abandoned' ) ) {
 		return;
 	}

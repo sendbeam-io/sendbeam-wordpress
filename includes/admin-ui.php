@@ -53,6 +53,46 @@ function sendbeam_tab_url( $tab ) {
 }
 
 /**
+ * The SendBeam app icon: the paper plane on the red rounded square.
+ *
+ * The same mark as the app, the site and the browser tab, drawn inline so it
+ * costs no request. Decorative: the word beside it carries the name.
+ *
+ * @param int $size Edge in pixels.
+ * @return string Safe SVG markup.
+ */
+function sendbeam_brand_icon( $size = 30 ) {
+	$size = (int) $size;
+	return '<svg class="sb-icon" aria-hidden="true" focusable="false" width="' . $size . '" height="' . $size . '" viewBox="0 0 64 64">'
+		. '<rect width="64" height="64" rx="14" fill="#E2442A"/>'
+		. '<g transform="translate(15.5 15.5) scale(1.375)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'
+		. '<path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4 20-7z"/></g></svg>';
+}
+
+/**
+ * The section links under the header: every page in the menu, the current
+ * one marked. The same pages as the WordPress submenu, in the same order,
+ * so the two can never disagree.
+ */
+function sendbeam_render_sections() {
+	$current = sendbeam_current_page();
+	echo '<nav class="sb-sections" aria-label="' . esc_attr__( 'SendBeam sections', 'sendbeam' ) . '">';
+	foreach ( sendbeam_pages() as $slug => $page ) {
+		if ( ! empty( $page['hidden'] ) ) {
+			continue;
+		}
+		printf(
+			'<a class="sb-section%1$s" href="%2$s"%3$s>%4$s</a>',
+			esc_attr( $slug === $current ? ' is-active' : '' ),
+			esc_url( sendbeam_page_url( $slug ) ),
+			$slug === $current ? ' aria-current="page"' : '',
+			esc_html( $page['menu'] )
+		);
+	}
+	echo '</nav>';
+}
+
+/**
  * The branded band at the top of every SendBeam screen.
  *
  * It replaces the visual `<h1>` (the screen-reader one is in the router), and
@@ -75,7 +115,7 @@ function sendbeam_render_header( $title = '' ) {
 	?>
 	<div class="sb-head">
 		<div class="sb-head__brand">
-			<span class="sb-mark" aria-hidden="true"></span>
+			<?php echo sendbeam_brand_icon( 30 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup built from integers. ?>
 			<span class="sb-wordmark">SendBeam</span>
 			<?php if ( '' !== $title ) : ?>
 				<span class="sb-head__where" aria-hidden="true">/</span>
@@ -86,6 +126,7 @@ function sendbeam_render_header( $title = '' ) {
 			<span class="sb-state sb-state--<?php echo esc_attr( $state[0] ); ?>"><?php echo esc_html( $state[1] ); ?></span>
 			<a class="sb-btn sb-btn--ghost" href="<?php echo esc_url( sendbeam_app_link() ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Open SendBeam', 'sendbeam' ); ?></a>
 		</div>
+		<?php sendbeam_render_sections(); ?>
 	</div>
 	<?php
 }
@@ -183,39 +224,51 @@ function sendbeam_card_close() {
 function sendbeam_admin_css() {
 	return '
 	/* ── Tokens ───────────────────────────────────────────────────────── */
-	.sendbeam-app{--paper:#EDEBE6;--ink:#121212;--v:#E2442A;--c:#1F3FBF;--m:#3B7D46;--a:#B26B12;--ink-60:#5c5c5c;
-		--rule:#d8d6d0;--hair:#e2e0db;
+	.sendbeam-app{--paper:#f6f7f7;--ink:#1d2327;--v:#E2442A;--c:#1F3FBF;--m:#007017;--a:#996800;--ink-60:#50575e;
+		--danger:#b32d2e;--rule:#dcdcde;--hair:#f0f0f1;--line:#dcdcde;--field:#8c8f94;--r:8px;
 		/* The admin theme colour, so a site that has chosen Midnight or Ocean
 		   gets its own primary rather than one this plugin picked. */
 		--brand:var(--wp-admin-theme-color,#2271b1);
 		--brand-dark:var(--wp-admin-theme-color-darker-10,#135e96);
-		background:var(--paper);margin:20px 20px 0;padding:0 0 28px;color:var(--ink);
-		font-family:Archivo,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;}
+		margin:20px 20px 0;padding:0 0 28px;color:var(--ink);max-width:1240px;
+		font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;}
 	.sendbeam-app *{box-sizing:border-box}
 	/* Mono is for values a person copies, and for nothing else. */
-	.sendbeam-app .sb-mono,.sendbeam-app code,.sendbeam-app pre,.sendbeam-app .sb-fig,.sendbeam-app .sb-copy-field
+	.sendbeam-app .sb-mono,.sendbeam-app code,.sendbeam-app pre,.sendbeam-app .sb-copy-field
 		{font-family:"Martian Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
 
 	/* ── The header band ──────────────────────────────────────────────── */
 	/* clear, because Screen Options and Help are floated right by core and an
 	   unclear block sits beside them at two-thirds width. */
 	.sb-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;clear:both;
-		padding:18px 22px;background:var(--ink);color:var(--paper)}
+		padding:16px 22px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:var(--r)}
+	.sb-head:has(.sb-sections){padding-bottom:0}
 	.sb-head__brand{display:flex;align-items:center;gap:10px;min-width:0}
-	.sb-mark{width:14px;height:14px;background:var(--v);display:inline-block;
-		box-shadow:20px 0 0 0 var(--c),40px 0 0 0 var(--m);margin-right:40px;flex:0 0 auto}
-	.sb-wordmark{font-weight:700;font-size:18px;letter-spacing:-.01em}
+	.sb-icon{display:block;flex:0 0 auto}
+	.sb-wordmark{font-weight:600;font-size:20px;letter-spacing:-.01em}
 	.sb-head__where{opacity:.45}
-	.sb-head__title{font-size:16px;opacity:.9;overflow-wrap:anywhere}
+	.sb-head__title{font-size:16px;color:var(--ink-60);overflow-wrap:anywhere}
 	.sb-head__right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 
-	.sb-state{display:inline-block;font-size:12px;font-weight:600;padding:4px 9px;color:#fff;background:var(--ink-60)}
-	.sb-state--moss{background:var(--m)} .sb-state--vermilion{background:var(--v)}
-	.sb-state--amber{background:var(--a)} .sb-state--ink{background:#3a3a3a}
+	.sb-state{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:4px 10px;
+		border-radius:999px;color:var(--ink-60);background:var(--hair);line-height:1.4}
+	.sb-state::before{content:"";width:7px;height:7px;border-radius:50%;background:#8c8f94;flex:0 0 auto}
+	.sb-state--moss{background:#edfaef;color:#00691a} .sb-state--moss::before{background:#00a32a}
+	.sb-state--vermilion{background:#fcf0f1;color:var(--danger)} .sb-state--vermilion::before{background:#d63638}
+	.sb-state--amber{background:#fcf9e8;color:#7a5200} .sb-state--amber::before{background:#dba617}
 	.sb-state-line{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap;margin:0 0 12px}
 
+	/* The sections, as tabs along the foot of the header. They scroll
+	   sideways inside the header on a phone rather than widening the page. */
+	.sb-sections{flex:1 1 100%;display:flex;gap:22px;overflow-x:auto;margin:6px 0 0;scrollbar-width:none}
+	.sb-section{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;white-space:nowrap;
+		font-size:14px;color:var(--ink-60);text-decoration:none;border-bottom:3px solid transparent}
+	.sb-section:hover{color:var(--ink)}
+	.sb-section.is-active{color:var(--ink);font-weight:600;border-bottom-color:var(--brand)}
+	.sb-section:focus{box-shadow:none;outline:2px solid var(--brand);outline-offset:-2px}
+
 	/* ── Tabs, on the one screen that still has them ──────────────────── */
-	.sb-tabs{display:flex;gap:0;flex-wrap:wrap;background:#fff;border:1px solid var(--ink);margin:0 0 18px}
+	.sb-tabs{display:flex;gap:0;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:0 0 18px}
 	.sb-tab{display:inline-flex;align-items:center;height:42px;padding:0 18px;text-decoration:none;
 		font-size:14px;font-weight:500;color:var(--ink-60);border-bottom:3px solid transparent}
 	.sb-tab:hover{color:var(--ink)}
@@ -234,14 +287,15 @@ function sendbeam_admin_css() {
 	/* Three figures across, each label above its number. */
 	.sb-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 4px}
 	.sb-stats .sb-label{margin-bottom:2px}
-	.sb-stats .sb-fig{font-size:32px}
+	.sb-stats .sb-fig{font-size:30px}
+	.sb-stats>div{background:var(--paper);border-radius:var(--r);padding:14px 16px}
 
-	.sb-card{background:#fff;border:1px solid var(--ink);margin:0 0 18px}
-	.sb-card__head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
-		padding:13px 16px;border-bottom:1px solid var(--ink)}
-	.sb-card__head h2,.sb-card__head h3{margin:0;font-size:15px;font-weight:700;letter-spacing:-.01em;margin-right:auto}
+	.sb-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin:0 0 20px}
+	.sb-card__head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+		padding:16px 22px;border-bottom:1px solid var(--hair)}
+	.sb-card__head h2,.sb-card__head h3{margin:0;font-size:16px;font-weight:600;letter-spacing:-.01em;margin-right:auto}
 	.sb-card__action{flex:0 0 auto}
-	.sb-card__body{padding:16px}
+	.sb-card__body{padding:18px 22px}
 	.sb-note{font-size:13px;color:var(--ink-60)}
 	/* A setting that is switched on and cannot act. Amber, not red: nothing
 	   is broken, something is simply not connected yet. */
@@ -249,14 +303,14 @@ function sendbeam_admin_css() {
 
 	/* ── Type ─────────────────────────────────────────────────────────── */
 	.sb-label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin:0 0 5px}
-	.sb-fig{font-size:30px;font-weight:600;line-height:1;letter-spacing:-.02em;display:block}
+	.sb-fig{font-size:30px;font-weight:600;line-height:1;letter-spacing:-.02em;display:block;font-variant-numeric:tabular-nums}
 	.sb-bullets{margin:0;padding-left:1.3em;list-style:disc}
 	.sb-bullets li{margin:0 0 6px}
 	.sb-numbered{margin:0 0 4px;padding-left:1.4em;list-style:decimal}
 	.sb-numbered>li{display:list-item;margin:0 0 14px}
 	.sb-numbered>li::marker{font-weight:700}
 
-	.sb-chip{display:inline-block;font-size:12px;padding:3px 8px;
+	.sb-chip{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;
 		border:1px solid var(--rule);background:#fff;font-weight:500}
 	.sb-chip--signup{border-color:var(--c);color:var(--c)}
 	.sb-chip--contact{border-color:var(--a);color:var(--a)}
@@ -267,20 +321,17 @@ function sendbeam_admin_css() {
 	   people who saw it, and as a third-party widget to the rest. */
 	.sendbeam-app .sb-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
 		min-height:36px;padding:0 16px;cursor:pointer;font-size:14px;font-weight:600;text-decoration:none;
-		border:1px solid var(--brand);border-radius:0;background:var(--brand);color:#fff;line-height:1.2}
+		border:1px solid var(--brand);border-radius:6px;background:var(--brand);color:#fff;line-height:1.2}
 	.sendbeam-app .sb-btn:hover,.sendbeam-app .sb-btn:focus{background:var(--brand-dark);border-color:var(--brand-dark);color:#fff}
 	.sendbeam-app .sb-btn:focus{outline:2px solid var(--ink);outline-offset:1px;box-shadow:none}
 	.sendbeam-app .sb-btn--primary{background:var(--brand);border-color:var(--brand);color:#fff}
-	/* Secondary: ink outline. It sits beside a primary without competing. */
-	.sendbeam-app .sb-btn--ghost{background:transparent;color:var(--ink);border-color:var(--ink);font-weight:500}
-	.sendbeam-app .sb-btn--ghost:hover,.sendbeam-app .sb-btn--ghost:focus{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-	/* On the ink band the outline has to be the band\'s own foreground. */
-	.sb-head .sb-btn--ghost{color:inherit;border-color:currentColor}
-	.sb-head .sb-btn--ghost:hover,.sb-head .sb-btn--ghost:focus{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+	/* Secondary: an outline in the admin colour. It sits beside a primary without competing. */
+	.sendbeam-app .sb-btn--ghost{background:#fff;color:var(--brand);border-color:var(--brand);font-weight:500}
+	.sendbeam-app .sb-btn--ghost:hover,.sendbeam-app .sb-btn--ghost:focus{background:#f6f7fe;border-color:var(--brand-dark);color:var(--brand-dark)}
 	/* Danger: outlined, never filled. A filled red button beside a filled
 	   blue one is a coin toss at a glance. */
-	.sendbeam-app .sb-btn--danger{background:transparent;color:var(--v);border-color:var(--v)}
-	.sendbeam-app .sb-btn--danger:hover,.sendbeam-app .sb-btn--danger:focus{background:var(--v);border-color:var(--v);color:#fff}
+	.sendbeam-app .sb-btn--danger{background:#fff;color:var(--danger);border-color:var(--danger)}
+	.sendbeam-app .sb-btn--danger:hover,.sendbeam-app .sb-btn--danger:focus{background:var(--danger);border-color:var(--danger);color:#fff}
 	.sendbeam-app .sb-btn--small{min-height:30px;padding:0 12px;font-size:13px}
 	.sendbeam-app .sb-link{background:none;border:0;padding:0;margin:0;cursor:pointer;
 		color:var(--brand);font-size:14px;text-decoration:underline;font-family:inherit}
@@ -293,7 +344,7 @@ function sendbeam_admin_css() {
 	.sendbeam-app input[type=text],.sendbeam-app input[type=email],.sendbeam-app input[type=url],
 	.sendbeam-app input[type=number],.sendbeam-app input[type=password],.sendbeam-app input[type=search],
 	.sendbeam-app select,.sendbeam-app textarea
-		{min-height:40px;border:1px solid var(--ink);border-radius:0;background:#fff;
+		{min-height:40px;border:1px solid var(--field);border-radius:6px;background:#fff;
 		font-size:14px;padding:0 10px;max-width:100%}
 	.sendbeam-app textarea{padding:8px 10px}
 	.sendbeam-app input:focus,.sendbeam-app select:focus,.sendbeam-app textarea:focus
@@ -314,10 +365,10 @@ function sendbeam_admin_css() {
 	   choice being made now — which is what a tick box says. */
 	.sendbeam-app .sb-toggle{display:flex;gap:10px;align-items:flex-start;line-height:1.45;font-size:14px}
 	.sendbeam-app .sb-toggle input[type=checkbox]{appearance:none;-webkit-appearance:none;
-		flex:0 0 auto;width:38px;height:22px;margin:1px 0 0;border:1px solid var(--ink);border-radius:11px;
+		flex:0 0 auto;width:38px;height:22px;margin:1px 0 0;border:1px solid var(--field);border-radius:11px;
 		background:#fff;position:relative;cursor:pointer;transition:background .12s ease}
 	.sendbeam-app .sb-toggle input[type=checkbox]::before{content:"";position:absolute;top:2px;left:2px;
-		width:16px;height:16px;border-radius:50%;background:var(--ink);margin:0;transition:transform .12s ease}
+		width:16px;height:16px;border-radius:50%;background:var(--ink-60);margin:0;transition:transform .12s ease}
 	.sendbeam-app .sb-toggle input[type=checkbox]:checked{background:var(--brand);border-color:var(--brand)}
 	.sendbeam-app .sb-toggle input[type=checkbox]:checked::before{background:#fff;transform:translateX(16px)}
 	.sendbeam-app .sb-toggle input[type=checkbox]:disabled{opacity:.5;cursor:not-allowed}
@@ -334,12 +385,12 @@ function sendbeam_admin_css() {
 	   the table anyway, which is the failure this class exists to prevent. */
 	.sb-scroll{overflow-x:auto;display:block;width:100%;min-width:0;box-sizing:border-box;margin:0 0 10px;max-width:100%;contain:layout inline-size}
 	.sb-scroll>.sb-dns{width:100%}
-	.sb-table{width:100%;border-collapse:collapse;border:1px solid var(--ink);background:#fff}
-	.sb-table th{text-align:left;font-size:13px;color:var(--ink);font-weight:600;
-		padding:9px 12px;border-bottom:1px solid var(--ink)}
+	.sb-table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:#fff}
+	.sb-table th{text-align:left;font-size:13px;color:var(--ink-60);font-weight:600;background:var(--paper);
+		padding:10px 12px;border-bottom:1px solid var(--line)}
 	.sb-table td{padding:11px 12px;border-bottom:1px solid var(--hair);vertical-align:middle}
 	.sb-table tr:last-child td{border-bottom:0}
-	.sb-table code{font-size:12px;background:var(--paper);padding:3px 5px;border:1px solid var(--rule)}
+	.sb-table code{font-size:12px;background:var(--paper);padding:3px 5px;border:1px solid var(--rule);border-radius:4px}
 
 	/* The DNS records. Values are fields rather than text, so they select on
 	   focus, scroll rather than wrapping, and copy on click. */
@@ -371,12 +422,12 @@ function sendbeam_admin_css() {
 	   exactly and no scrollbar appears. */
 	.sendbeam-app .sb-copy-field{display:block;width:100%;min-width:0;font-size:12px;line-height:1.5;
 		height:auto;min-height:0;padding:6px 8px;cursor:pointer;resize:none;overflow:auto;
-		white-space:pre-wrap;word-break:break-all;border:1px solid var(--ink);border-radius:0;background:#fff}
+		white-space:pre-wrap;word-break:break-all;border:1px solid var(--field);border-radius:6px;background:#fff}
 	.sendbeam-app .sb-copy-field.is-copied{border-color:var(--m);outline:2px solid var(--m);outline-offset:-2px}
 	.sb-dns__found{white-space:nowrap}
 	.sb-verified{margin:0 0 10px;font-weight:600;color:var(--m);display:flex;gap:8px;align-items:center}
 	.sb-tick{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;
-		background:var(--m);color:#fff;font-size:11px;flex:0 0 auto}
+		background:var(--m);color:#fff;font-size:11px;flex:0 0 auto;border-radius:50%}
 	.sb-granted{list-style:none;margin:0 0 12px;padding:0;font-size:13px;color:var(--ink-60)}
 	.sb-granted li{position:relative;padding-left:16px;margin:0 0 4px}
 	.sb-granted li::before{content:"\2713";position:absolute;left:0;color:var(--m)}
@@ -394,11 +445,14 @@ function sendbeam_admin_css() {
 	.sb-recent__who{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 	.sb-recent__what{flex:0 0 auto;white-space:nowrap}
 	.sb-recent__what--ok{color:var(--m)} .sb-recent__what--warn{color:var(--a)}
-	.sb-recent__what--bad{color:var(--v)}
+	.sb-recent__what--bad{color:var(--danger)}
 
 	/* Core list tables: their own look, inside our card, and core\'s phone
 	   collapse left alone — it is the thing that makes them work at 393px. */
-	.sendbeam-app .wp-list-table{border:1px solid var(--ink)}
+	.sendbeam-app .wp-list-table{border:1px solid var(--line)}
+	/* Core repeats the column names under the last row; on a short list, and
+	   above all an empty one, that reads as a second, broken table. */
+	.sendbeam-app .wp-list-table tfoot{display:none}
 	.sendbeam-app .wp-list-table th,.sendbeam-app .wp-list-table td{font-size:14px}
 	.sendbeam-app .search-box{margin:0 0 12px;display:flex;gap:8px;flex-wrap:wrap}
 	.sendbeam-app .tablenav{height:auto;margin:10px 0 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -409,7 +463,7 @@ function sendbeam_admin_css() {
 	.sb-steps>li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--hair)}
 	.sb-steps>li:last-child{border-bottom:0}
 	.sb-steps .sb-num{flex:0 0 auto;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;
-		font-size:12px;font-weight:700;background:var(--paper);border:1px solid var(--ink)}
+		font-size:12px;font-weight:700;background:#fff;border:2px solid var(--field);border-radius:50%}
 	.sb-steps>li.is-done .sb-num{background:var(--m);border-color:var(--m);color:#fff}
 	/* Switched on and doing the wrong thing is neither done nor unstarted. */
 	.sb-steps li.needs-attention .sb-num{background:var(--a);border-color:var(--a);color:#fff}
@@ -433,31 +487,31 @@ function sendbeam_admin_css() {
 	.sb-actions>.sb-confirm[open]{flex:1 1 100%}
 
 	/* ── The wizard ───────────────────────────────────────────────────── */
-	.sb-rail{display:flex;gap:0;list-style:none;margin:0;padding:0;background:#fff;
-		border:1px solid var(--ink);border-top:0;flex-wrap:wrap}
+	.sb-rail{display:flex;gap:0;list-style:none;margin:12px 0 0;padding:0;background:#fff;
+		border:1px solid var(--line);border-radius:var(--r);overflow:hidden;flex-wrap:wrap}
 	.sb-rail__step{display:flex;gap:9px;align-items:center;padding:12px 16px;flex:1 1 auto;min-width:0;
 		font-size:13px;color:var(--ink-60);border-right:1px solid var(--hair)}
 	.sb-rail__step:last-child{border-right:0}
 	.sb-rail__num{flex:0 0 auto;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;
-		font-size:12px;font-weight:700;border:1px solid currentColor}
+		font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:50%}
 	.sb-rail__label{overflow-wrap:anywhere}
 	.sb-rail__step.is-done{color:var(--m)}
 	.sb-rail__step.is-done .sb-rail__num{background:var(--m);border-color:var(--m);color:#fff}
 	.sb-rail__step.is-current{color:var(--ink);font-weight:600;background:var(--paper)}
 	.sb-rail__step.is-current .sb-rail__num{background:var(--brand);border-color:var(--brand);color:#fff}
-	.sb-wizard__count{color:rgba(237,235,230,.75)}
+	.sb-wizard__count{color:var(--ink-60)}
 	.sb-wizard__foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
 	.sb-wizard__note{margin:0}
 
 	/* ── Results and details ──────────────────────────────────────────── */
-	.sb-result{border:1px solid var(--ink);border-left-width:4px;background:#fff;padding:14px 16px;margin:0 0 16px}
+	.sb-result{border:1px solid var(--line);border-left-width:4px;border-radius:6px;background:#fff;padding:14px 16px;margin:0 0 16px}
 	.sb-result--ok{border-left-color:var(--m)}
-	.sb-result--bad{border-left-color:var(--v)}
+	.sb-result--bad{border-left-color:var(--danger)}
 	.sb-result--warn{border-left-color:var(--a);background:#FDF6E7}
 	.sb-result__title{margin:0 0 8px;font-size:16px;font-weight:700;display:flex;gap:8px;align-items:center}
 	.sb-result p{margin:0 0 10px}
 	.sb-result p:last-child{margin-bottom:0}
-	.sb-bundle{background:var(--paper);border:1px solid var(--rule);padding:12px;margin:10px 0;
+	.sb-bundle{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:12px;margin:10px 0;
 		font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-height:34em;overflow:auto}
 	.sb-paste>summary{cursor:pointer;font-size:13px;color:var(--ink-60);padding:4px 0}
 	.sb-paste>summary:hover{color:var(--ink)}
@@ -476,26 +530,28 @@ function sendbeam_admin_css() {
 	.sb-confirm__label--open{display:none}
 	.sb-confirm[open]>summary .sb-confirm__label--shut{display:none}
 	.sb-confirm[open]>summary .sb-confirm__label--open{display:inline}
-	.sb-confirm__box{border-left:4px solid var(--v);background:var(--paper);padding:12px 14px;margin-top:10px}
+	.sb-confirm__box{border-left:4px solid var(--danger);border-radius:0 6px 6px 0;background:var(--paper);padding:12px 14px;margin-top:10px}
 	.sb-confirm__box p{margin:0 0 10px}
 	.sb-confirm__box form{margin:0}
 
-	.sb-msg{padding:11px 14px;border-left:4px solid var(--ink-60);background:#fff;border-top:1px solid var(--ink);
-		border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:0 0 14px;
+	.sb-msg{padding:11px 14px;border-left:4px solid var(--ink-60);background:#fff;border-top:1px solid var(--line);
+		border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:6px;margin:0 0 14px;
 		display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
 	.sb-msg--ok{border-left-color:var(--m)} .sb-msg--warn{border-left-color:var(--a)}
 	.sendbeam-app .sb-inline-form{display:inline-block;margin:0}.sendbeam-app .sb-when-cats{border:0;margin:14px 0 0;padding:0}.sendbeam-app .sb-catlist{max-height:220px;overflow:auto;border:1px solid #dcdcde;border-radius:6px;padding:8px 10px;margin:6px 0 8px;background:#fff}.sendbeam-app .sb-cat{display:block;padding-top:3px;padding-bottom:3px}.sendbeam-app .sb-placement .sb-move{min-width:32px}
-	.sb-msg--bad{border-left-color:var(--v)}
+	.sb-msg--bad{border-left-color:var(--danger)}
 
 	.sb-scopes{list-style:none;margin:0 0 14px;padding:0}
 	.sb-scopes li{margin:0 0 8px}
 	.sb-scope{align-items:flex-start;line-height:1.45}
-	/* Square corners and an ink border, and then core\'s own checked state
-	   left exactly alone: core fills the box with the admin theme colour and
-	   draws a white tick on it, so forcing the background white made the tick
-	   invisible and every ticked permission read as unticked. */
-	.sb-scope input[type=checkbox]{margin:2px 0 0;flex:0 0 auto;border-color:var(--ink);border-radius:0;min-height:0}
-	.sb-scope input[type=checkbox]:focus{box-shadow:0 0 0 1px var(--ink)}
+	/* Core\'s own checked state left exactly alone: core fills the box with
+	   the admin theme colour and draws a white tick on it, so forcing the
+	   background white made the tick invisible and every ticked permission
+	   read as unticked. */
+	.sb-scope input[type=checkbox]{margin:2px 0 0;flex:0 0 auto;border-color:var(--field);border-radius:4px;min-height:0}
+	.sb-scope input[type=checkbox]:focus{box-shadow:0 0 0 2px var(--brand)}
+	.sb-scopes li{padding:0 0 8px;border-bottom:1px solid var(--hair)}
+	.sb-scopes li:last-child{border-bottom:0}
 	.sb-scope .sb-note{margin-left:4px}
 	.sb-inline{display:inline-flex;align-items:center;gap:8px;font-size:14px}
 	.sendbeam-app [hidden]{display:none!important}
@@ -508,6 +564,14 @@ function sendbeam_admin_css() {
 	   the switch was on or off, which is the exact thing this pattern exists
 	   to prevent. A hiding rule that can be out-specified is not one. */
 	.sendbeam-app .is-hidden{display:none!important}
+
+	/* A colour field: the hex text box people can type in, and a swatch
+	   that opens the system picker. The swatch comes second in the markup so
+	   the label still names the text box, and first on screen. */
+	.sb-colour{display:flex;gap:8px;align-items:center}
+	.sb-colour input[type=text]{flex:1 1 auto;min-width:0;width:100%}
+	.sendbeam-app .sb-colour input[type=color]{order:-1;flex:0 0 auto;width:40px;height:40px;padding:3px;
+		border:1px solid var(--field);border-radius:6px;background:#fff;cursor:pointer}
 
 	/* ── Pop-up rules ─────────────────────────────────────────────────── */
 	/* A rule is a card, like everything else on every other screen. It used
@@ -530,7 +594,7 @@ function sendbeam_admin_css() {
 	.sb-doc p{margin:0 0 10px;max-width:62ch}
 	.sb-doc ul{margin:0 0 10px 1.1em;list-style:disc}
 	.sb-doc li{margin:4px 0}
-	.sb-doc code{font-size:12px;background:var(--paper);padding:2px 5px;border:1px solid var(--rule)}
+	.sb-doc code{font-size:12px;background:var(--paper);padding:2px 5px;border:1px solid var(--rule);border-radius:4px}
 	.sb-doc__row{display:flex;gap:12px;align-items:center;justify-content:space-between;
 		padding:9px 0;border-bottom:1px solid var(--hair);flex-wrap:wrap}
 	.sb-doc__row:last-child{border-bottom:0}
@@ -561,10 +625,14 @@ function sendbeam_admin_css() {
 		.sb-tab{height:44px;min-height:44px}
 		.sendbeam-app .sb-link{min-height:44px;display:inline-flex;align-items:center}
 		.sendbeam-app{margin:10px}
-		.sb-head{padding:14px}
-		.sb-mark{margin-right:36px}
+		.sb-head{padding:14px 14px 14px}
+		.sb-head:has(.sb-sections){padding-bottom:0}
+		.sb-wordmark{font-size:18px}
+		.sb-head__right{flex:1 1 100%}
+		.sb-sections{margin:2px -14px 0;padding:0 14px;gap:18px}
 		.sb-wrap{padding-top:16px}
-		.sb-card__body{padding:14px}
+		.sb-card__body{padding:16px}
+		.sb-card__head{padding:14px 16px}
 		.sb-rail__step{flex:1 1 100%;border-right:0;border-bottom:1px solid var(--hair);padding:10px 14px}
 		.sb-rail__step:last-child{border-bottom:0}
 		.sb-wizard__foot .sb-btn{flex:1 1 100%}
@@ -593,7 +661,7 @@ function sendbeam_admin_css() {
 		.sb-dns,.sb-dns thead,.sb-dns tbody,.sb-dns tr,.sb-dns td{display:block;width:auto}
 		.sb-dns thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 		.sb-dns tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;
-			padding:12px;border-bottom:1px solid var(--ink)}
+			padding:12px;border-bottom:1px solid var(--line)}
 		.sb-dns tr:last-child{border-bottom:0}
 		/* The desktop column widths are more specific than the `display:block`
 		   above, so they have to be undone by name or the host field keeps

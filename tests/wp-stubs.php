@@ -25,6 +25,7 @@ function untrailingslashit( $s ) { return rtrim( $s, '/' ); }
 function esc_url_raw( $s ) { return $s; }
 function esc_url( $s ) { return htmlspecialchars( $s, ENT_QUOTES, 'UTF-8' ); }
 function esc_attr( $s ) { return htmlspecialchars( (string) $s, ENT_QUOTES, 'UTF-8' ); }
+function esc_sql( $s ) { return addslashes( (string) $s ); }
 function esc_html( $s ) { return htmlspecialchars( (string) $s, ENT_QUOTES, 'UTF-8' ); }
 function esc_html__( $s, $d = null ) { return esc_html( $s ); }
 function esc_html_e( $s, $d = null ) { echo esc_html( $s ); }

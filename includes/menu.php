@@ -89,7 +89,7 @@ function sendbeam_pages() {
 }
 
 /**
- * The menu mark: the three squares, in the grey wp-admin gives every other icon.
+ * The menu mark: the SendBeam paper plane, in the grey wp-admin gives every other icon.
  *
  * A data URI rather than a dashicon, because none of the 300-odd dashicons is
  * this product and a borrowed envelope is worse than a shape people already
@@ -100,10 +100,9 @@ function sendbeam_pages() {
  * @return string
  */
 function sendbeam_menu_icon() {
-	$svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">'
-		. '<rect x="0.5" y="7.5" width="5" height="5" fill="#a7aaad"/>'
-		. '<rect x="7.5" y="7.5" width="5" height="5" fill="#a7aaad"/>'
-		. '<rect x="14.5" y="7.5" width="5" height="5" fill="#a7aaad"/>'
+	$svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">'
+		. '<g fill="none" stroke="#a7aaad" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
+		. '<path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4 20-7z"/></g>'
 		. '</svg>';
 	return 'data:image/svg+xml;base64,' . base64_encode( $svg ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- add_menu_page() takes the icon as a base64 data URI; this is not obfuscation.
 }

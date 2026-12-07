@@ -88,7 +88,7 @@ function sendbeam_import_found() {
 			continue;
 		}
 		$wpdb->suppress_errors( true );
-		// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery -- fixed SQL from sendbeam_import_sources(), no input.
+		// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery,PluginCheck.Security.DirectDB.UnescapedDBParameter -- fixed SQL from sendbeam_import_sources(), no input of any kind.
 		$yes = (int) $wpdb->get_var( 'SELECT COUNT(*) FROM (' . $src['yes'] . ') t' );
 		$no  = (int) $wpdb->get_var( 'SELECT COUNT(*) FROM (' . $src['no'] . ') t' );
 		// phpcs:enable
@@ -118,7 +118,7 @@ function sendbeam_import_rows( $source, $part, $offset ) {
 	if ( ! isset( $sources[ $source ][ $part ] ) ) {
 		return array();
 	}
-	// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- fixed SQL from sendbeam_import_sources(); the paging is prepared.
+	// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter -- fixed SQL from sendbeam_import_sources(); the paging is prepared.
 	$rows = $wpdb->get_results( $wpdb->prepare( $sources[ $source ][ $part ] . ' LIMIT %d OFFSET %d', SENDBEAM_IMPORT_BATCH, max( 0, (int) $offset ) ), ARRAY_A );
 	// phpcs:enable
 	return is_array( $rows ) ? $rows : array();

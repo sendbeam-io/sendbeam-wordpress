@@ -1163,7 +1163,7 @@ function sb_testmail( $from_email, $verified = true ) {
 		'kind' => $sender['kind'],
 		'html' => sendbeam_test_mail_html( $facts, $sender, $status ),
 		'text' => sendbeam_test_mail_text( $facts, $sender, $status ),
-		'next' => sendbeam_test_mail_next_step( $sender, $status ),
+		'next' => sendbeam_test_mail_next_step( $sender ),
 	);
 }
 
@@ -3518,7 +3518,8 @@ ok( 'SendBeam' === $menu['sendbeam']['menu_title'], 'menu: the menu is called Se
 ok( 58.9 === $menu['sendbeam']['position'], 'menu: it sits below Settings at 58.9' );
 has( $menu['sendbeam']['icon'], 'data:image/svg+xml;base64,', 'menu: the icon is a base64 SVG data URI, not a dashicon' );
 has( base64_decode( substr( $menu['sendbeam']['icon'], strlen( 'data:image/svg+xml;base64,' ) ) ), '#a7aaad', 'menu: the mark is drawn in the grey wp-admin gives every other menu icon' );
-ok( substr_count( base64_decode( substr( $menu['sendbeam']['icon'], strlen( 'data:image/svg+xml;base64,' ) ) ), '<rect' ) === 3, 'menu: the icon is the three-square mark' );
+has( base64_decode( substr( $menu['sendbeam']['icon'], strlen( 'data:image/svg+xml;base64,' ) ) ), 'm22 2-7 20-4-9-9-4 20-7z', 'menu: the icon is the SendBeam paper plane' );
+ok( false === strpos( sendbeam_brand_icon( 30 ), '<script' ) && false !== strpos( sendbeam_brand_icon( 30 ), '#E2442A' ), 'header: the app icon is the red rounded square' );
 
 $sendbeam_expected = array(
 	'sendbeam'           => 'Overview',
@@ -3928,8 +3929,9 @@ delete_option( 'sendbeam_setup_done' );
 /* ─────────────────────────── The design system ─────────────────────────
  * Four foreign signals had to go: 10px uppercase mono labels, black primary
  * buttons, labels beside their fields, and a page with a right margin and no
- * left one. What stays is ink on paper, the three-square mark, the cards, the
- * header band and the state pill.
+ * left one. The 1.8.6 look (approved by the owner from a mock): a white header
+ * with the app icon, a state pill and the section links, soft rounded cards on
+ * the admin grey, and the admin theme colour for every action.
  */
 $sendbeam_css = sendbeam_admin_css();
 
@@ -3939,9 +3941,13 @@ has( $sendbeam_css, '.sb-label{display:block;font-size:13px;font-weight:600', 'd
 has( $sendbeam_css, '--brand:var(--wp-admin-theme-color,#2271b1)', 'design: the primary colour is the admin theme\'s, with core\'s blue as the fallback' );
 has( $sendbeam_css, '.sendbeam-app .sb-btn{', 'design: buttons are the plugin\'s own, scoped to the plugin' );
 has( $sendbeam_css, 'background:var(--brand);color:#fff', 'design: a primary button is the admin theme colour with white text' );
-has( $sendbeam_css, '.sendbeam-app .sb-btn--ghost{background:transparent;color:var(--ink);border-color:var(--ink)', 'design: secondary is an ink outline' );
-has( $sendbeam_css, '.sendbeam-app .sb-btn--danger{background:transparent;color:var(--v);border-color:var(--v)', 'design: danger is a vermilion outline, never a filled red button' );
-has( $sendbeam_css, '.sendbeam-app{--paper:#EDEBE6', 'design: the paper and ink are kept' );
+has( $sendbeam_css, '.sendbeam-app .sb-btn--ghost{background:#fff;color:var(--brand);border-color:var(--brand)', 'design: secondary is an outline in the admin colour' );
+has( $sendbeam_css, '.sendbeam-app .sb-btn--danger{background:#fff;color:var(--danger);border-color:var(--danger)', 'design: danger is a red outline, never a filled red button' );
+has( $sendbeam_css, '--ink:#1d2327', 'design: text is core\'s own dark grey' );
+lacks( $sendbeam_css, 'background:var(--ink);color:var(--paper)', 'design: no black header band' );
+has( $sendbeam_css, '.sb-card{background:#fff;border:1px solid var(--line);border-radius:var(--r)', 'design: cards are soft and rounded' );
+has( $sendbeam_css, '.sb-state{display:inline-flex', 'design: the state is a pill with a dot' );
+has( $sendbeam_css, '.sb-sections{flex:1 1 100%;display:flex;gap:22px;overflow-x:auto', 'design: the section links scroll inside the header rather than widening a phone' );
 has( $sendbeam_css, 'margin:20px 20px 0;', 'design: the page has the same margin on both sides' );
 has( $sendbeam_css, '.sendbeam-app .sb-toggle input[type=checkbox]{appearance:none', 'design: on/off settings are switches' );
 has( $sendbeam_css, 'min-height:40px', 'design: fields are 40px tall' );

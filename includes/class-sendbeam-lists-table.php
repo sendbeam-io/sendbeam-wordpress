@@ -76,8 +76,8 @@ class SendBeam_Lists_Table extends WP_List_Table {
 			$lists  = array_values(
 				array_filter(
 					$lists,
-					function ( $list ) use ( $needle ) {
-						return false !== strpos( strtolower( (string) $list['name'] ), $needle );
+					function ( $row ) use ( $needle ) {
+						return false !== strpos( strtolower( (string) $row['name'] ), $needle );
 					}
 				)
 			);

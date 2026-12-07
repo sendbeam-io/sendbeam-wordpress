@@ -83,11 +83,11 @@ function sendbeam_privacy_mail_rows( $email, $page ) {
 			'more' => false,
 		);
 	}
-	$table = sendbeam_mail_log_table_sql();
+	$table = esc_sql( sendbeam_mail_log_table() );
 	// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery -- the table name is the plugin's own, escaped; the values are prepared.
 	$rows = $wpdb->get_results(
 		$wpdb->prepare(
-			"SELECT id, sent_at, to_addr, subject, result FROM {$table} WHERE to_addr LIKE %s ORDER BY id ASC LIMIT %d OFFSET %d",
+			"SELECT id, sent_at, to_addr, subject, result FROM `{$table}` WHERE to_addr LIKE %s ORDER BY id ASC LIMIT %d OFFSET %d",
 			'%' . $wpdb->esc_like( $email ) . '%',
 			SENDBEAM_PRIVACY_PAGE + 1,
 			( max( 1, (int) $page ) - 1 ) * SENDBEAM_PRIVACY_PAGE
@@ -213,9 +213,9 @@ function sendbeam_privacy_erase( $email_address, $page = 1 ) { // phpcs:ignore G
 	$mail = sendbeam_privacy_mail_rows( $email, 1 );
 	if ( $mail['rows'] ) {
 		$ids   = array_map( 'intval', array_column( $mail['rows'], 'id' ) );
-		$table = sendbeam_mail_log_table_sql();
+		$table = esc_sql( sendbeam_mail_log_table() );
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQLPlaceholders -- the table name is the plugin's own, escaped; one %d per ID.
-		$removed += (int) $wpdb->query( $wpdb->prepare( "DELETE FROM {$table} WHERE id IN (" . implode( ',', array_fill( 0, count( $ids ), '%d' ) ) . ')', $ids ) );
+		$removed += (int) $wpdb->query( $wpdb->prepare( "DELETE FROM `{$table}` WHERE id IN (" . implode( ',', array_fill( 0, count( $ids ), '%d' ) ) . ')', $ids ) );
 		// phpcs:enable
 	}
 	// Rows matched by LIKE but not the whole address stay, and are skipped next pass.

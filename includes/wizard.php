@@ -216,7 +216,7 @@ function sendbeam_screen_wizard() {
 
 		<div class="sb-head">
 			<div class="sb-head__brand">
-				<span class="sb-mark" aria-hidden="true"></span>
+				<?php echo sendbeam_brand_icon( 30 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup built from integers. ?>
 				<span class="sb-wordmark">SendBeam</span>
 				<span class="sb-head__where" aria-hidden="true">/</span>
 				<span class="sb-head__title"><?php esc_html_e( 'Set up', 'sendbeam' ); ?></span>
