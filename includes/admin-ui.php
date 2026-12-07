@@ -809,5 +809,16 @@ function sendbeam_admin_css() {
 		.sb-qa__bar .sb-btn{flex:1 1 40%}
 		.sb-qa__next .sb-btn{flex:1 1 100%}
 	}
+
+	/* ── The page foot (includes/footer.php) ─────────────────────────── */
+	/* Outside .sendbeam-app (it is the core #wpfooter), so plain values, not the tokens. */
+	.sb-foot{text-align:center;margin:0 0 14px;color:#50575e;font-size:13px;line-height:1.6}
+	.sb-foot__line{margin:0;font-weight:600;color:#1d2327}
+	.sb-foot__links{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 10px;margin-top:2px}
+	.sb-foot__links a{color:var(--wp-admin-theme-color,#2271b1)}
+	.sb-foot__sep{color:#a7aaad}
+	.sb-foot__stars{color:#dba617;text-decoration:none;letter-spacing:1px}
+	.sb-foot__stars:hover,.sb-foot__stars:focus{color:#b8860b}
+	@media (max-width:782px){.sb-foot{margin-top:8px}.sb-foot__links a{display:inline-block;padding:10px 4px}}
 	';
 }

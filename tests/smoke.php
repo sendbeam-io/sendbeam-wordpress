@@ -6007,4 +6007,33 @@ has( $sb_css, '#screen-meta-links{position:absolute;visibility:hidden}', 'header
 has( $sb_css, '.sb-head__right #screen-meta-links.is-placed{position:static;visibility:visible;', 'header: it shows once it is in the header' );
 has( file_get_contents( __DIR__ . '/../includes/settings.php' ), 'right.appendChild( links ); links.classList.add( "is-placed" );', 'header: and the script puts it there' );
 
+// ── The page foot (includes/footer.php) ─────────────────────────────
+$sb_saved_screen = isset( $GLOBALS['stub']['screen'] ) ? $GLOBALS['stub']['screen'] : null;
+$sb_saved_user   = isset( $GLOBALS['stub']['user_id'] ) ? $GLOBALS['stub']['user_id'] : null;
+$GLOBALS['stub']['user_id'] = 7;
+unset( $GLOBALS['stub']['usermeta'][7] );
+$GLOBALS['stub']['screen'] = 'dashboard';
+ok( 'WP left' === sendbeam_footer_left( 'WP left' ), 'foot: other admin pages keep the WordPress text on the left' );
+ok( 'WP right' === sendbeam_footer_right( 'WP right' ), 'foot: and its version on the right' );
+ob_start();
+sendbeam_footer_centre();
+ok( '' === ob_get_clean(), 'foot: and get no SendBeam line' );
+$GLOBALS['stub']['screen'] = 'sendbeam_page_sendbeam-forms';
+$left = sendbeam_footer_left( 'WP left' );
+ok( false !== strpos( $left, 'Please rate it' ) && false !== strpos( $left, 'action=sendbeam_rate' ) && false !== strpos( $left, 'nonce:sendbeam_rate' ), 'foot: our pages ask for a rating through the noted link' );
+ok( false !== strpos( $left, 'target="_blank"' ) && false !== strpos( $left, 'opens in a new tab' ), 'foot: the rating link says it opens a new tab' );
+ok( false !== strpos( sendbeam_footer_right( 'WP right' ), 'SendBeam ' . SENDBEAM_VERSION ), 'foot: our pages show the plugin version' );
+ob_start();
+sendbeam_footer_centre();
+$centre = ob_get_clean();
+ok( false !== strpos( $centre, 'page=sendbeam-help' ) && false !== strpos( $centre, '/docs/wordpress' ) && false !== strpos( $centre, 'support/plugin/sendbeam' ), 'foot: Help, Docs and the support forum in the middle' );
+update_user_meta( 7, SENDBEAM_RATED_META, time() );
+$left = sendbeam_footer_left( 'WP left' );
+ok( false === strpos( $left, 'Please rate' ) && false !== strpos( $left, 'Thank you for using SendBeam' ), 'foot: once followed, the ask becomes a thank-you' );
+ok( 'https://wordpress.org/support/plugin/sendbeam/reviews/#new-post' === sendbeam_reviews_url(), 'foot: the link goes to the review form' );
+unset( $GLOBALS['stub']['usermeta'][7] );
+if ( null === $sb_saved_screen ) { unset( $GLOBALS['stub']['screen'] ); } else { $GLOBALS['stub']['screen'] = $sb_saved_screen; }
+if ( null === $sb_saved_user ) { unset( $GLOBALS['stub']['user_id'] ); } else { $GLOBALS['stub']['user_id'] = $sb_saved_user; }
+ok( false !== strpos( file_get_contents( __DIR__ . '/../uninstall.php' ), "'sendbeam_rated'" ), 'foot: uninstall removes the rated note' );
+
 echo "smoke: $pass checks passed\n";

@@ -50,4 +50,5 @@ require SENDBEAM_DIR . 'includes/form-stats.php';
 require SENDBEAM_DIR . 'includes/privacy.php';
 require SENDBEAM_DIR . 'includes/import.php';
 require SENDBEAM_DIR . 'includes/quick-actions.php';
+require SENDBEAM_DIR . 'includes/footer.php';
 require SENDBEAM_DIR . 'includes/connect-status.php';

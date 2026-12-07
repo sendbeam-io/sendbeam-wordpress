@@ -72,6 +72,7 @@ foreach ( $sendbeam_transients as $sendbeam_transient ) {
 // Per-user, so it has to be cleared per user: whether they dismissed the
 // set-up notice.
 delete_metadata( 'user', 0, 'sendbeam_setup_dismissed', '', true );
+delete_metadata( 'user', 0, 'sendbeam_rated', '', true );
 
 // Contact Form 7 keeps each form's SendBeam tab as post meta, and a
 // subscription queued a moment before deletion must not run afterwards.
