@@ -2,7 +2,7 @@
 Contributors: sendbeam, sendbeamsupport
 Tags: newsletter, email marketing, signup form, popup, contact form
 Requires at least: 6.1
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.8.6
 License: GPLv2 or later
@@ -206,6 +206,9 @@ Yes. The form is an iframe and the pop-up is a script tag, both cache-safe.
 * A pop-up whose form is no longer in your workspace is not shown, and the Pop-ups screen says so; Setup no longer ticks it as live.
 * The contact form setting says when there is no contact form, rather than that there are no forms.
 * The Connect request lasts an hour, not 15 minutes, and a failed connection stays on screen instead of closing.
+* WooCommerce: each order now tells SendBeam which products were bought, so an automation can start when someone buys a particular product or something from a category.
+* WooCommerce: your product catalogue syncs to SendBeam, with a Sync products now button and a progress bar that follows the sync as it runs.
+* Tested with WordPress 7.2.
 
 = 1.8.5 =
 * Refunds and cancellations: a refund recorded in WooCommerce is netted off the order in SendBeam's revenue figures and the customer's lifetime value, and a cancelled order drops out of them. Only for orders the plugin reported.

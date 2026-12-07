@@ -17,3 +17,5 @@ package.json
 phpcs.xml.dist
 tests
 vendor
+playwright-report
+test-results
