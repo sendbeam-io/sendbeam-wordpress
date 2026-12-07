@@ -620,7 +620,10 @@ sendbeam_ecommerce_on_product_viewed();
 ok( empty( $stub['cron'] ), 'product viewed: an unknown visitor triggers nothing — no anonymous tracking' );
 $stub['current_user'] = array( 'email' => 'known@example.test' );
 sendbeam_ecommerce_on_product_viewed();
-ok( 1 === count( $stub['cron'] ) && 'product_viewed' === $stub['cron'][0]['args'][0]['type'] && 'known@example.test' === $stub['cron'][0]['args'][0]['email'] && 'Mechanical Keyboard' === $stub['cron'][0]['args'][0]['name'], 'product viewed: a logged-in customer is sent with the product name' );
+ok( 1 === count( $stub['cron'] ) && 'product_viewed' === $stub['cron'][0]['args'][0]['type'] && 'known@example.test' === $stub['cron'][0]['args'][0]['email'], 'product viewed: a logged-in customer is sent' );
+$sb_pv = $stub['cron'][0]['args'][0];
+ok( isset( $sb_pv['items'][0]['name'] ) && 'Mechanical Keyboard' === $sb_pv['items'][0]['name'] && '' !== $sb_pv['items'][0]['product_id'], 'product viewed: the product travels as an item, with its id' );
+ok( ! isset( $sb_pv['name'] ) || 'Mechanical Keyboard' !== $sb_pv['name'], 'product viewed: the product name is never sent as the shopper\'s name (named shoppers after products up to 1.8.5)' );
 unset( $stub['current_user'] );
 
 // Cart abandoned: add to cart starts tracking; the scheduled check fires

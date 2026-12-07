@@ -291,19 +291,22 @@ function sendbeam_ecommerce_on_order_placed( $order_id ) {
 		'order_placed',
 		$email,
 		array(
-			'name'      => trim( $order->get_billing_first_name() . ' ' . $order->get_billing_last_name() ),
-			'value'     => (float) $order->get_total(),
-			'currency'  => $order->get_currency(),
+			'name'         => trim( $order->get_billing_first_name() . ' ' . $order->get_billing_last_name() ),
+			'value'        => (float) $order->get_total(),
+			'currency'     => $order->get_currency(),
 			// The order id is what lets SendBeam store the order, attribute it
 			// to the email that led to it, and treat a retried delivery as the
 			// same order rather than a second one. Without it the event fires
 			// automations and moves lifetime value but appears in no revenue
 			// figure.
-			'order_id'  => (string) $order->get_id(),
-			'placed_at' => $order->get_date_created() ? $order->get_date_created()->format( DATE_ATOM ) : gmdate( DATE_ATOM ),
+			'order_id'     => (string) $order->get_id(),
+			// What the shop shows its customer, which can differ from the id
+			// (sequential-number plugins); SendBeam shows it with the order.
+			'order_number' => method_exists( $order, 'get_order_number' ) ? (string) $order->get_order_number() : (string) $order->get_id(),
+			'placed_at'    => $order->get_date_created() ? $order->get_date_created()->format( DATE_ATOM ) : gmdate( DATE_ATOM ),
 			// What was bought (#979): what SendBeam's product, category and
 			// every-Nth-order triggers, segments and product block work from.
-			'items'     => sendbeam_ecommerce_order_items( $order ),
+			'items'        => sendbeam_ecommerce_order_items( $order ),
 		)
 	);
 }
@@ -475,11 +478,53 @@ function sendbeam_ecommerce_on_product_viewed() {
 	if ( ! $viewed ) {
 		return;
 	}
-	sendbeam_ecommerce_queue_event(
-		'product_viewed',
-		$email,
-		array( 'name' => $viewed->get_name() )
+	// The product goes in `items`, as on an order; `name` is the shopper's
+	// own. Up to 1.8.5 the product's name went in `name`, and SendBeam named
+	// the shopper after the first product they looked at.
+	$product_id = (int) $viewed->get_id();
+	$line       = array(
+		'product_id' => (string) $product_id,
+		'name'       => sendbeam_catalogue_text( $viewed->get_name(), 300 ),
+		'categories' => sendbeam_catalogue_categories( $product_id ),
+		'quantity'   => 1,
 	);
+	$price      = $viewed->get_price();
+	if ( '' !== $price && null !== $price ) {
+		$line['price'] = max( 0.0, round( (float) $price, 2 ) );
+	}
+	$sku = sendbeam_catalogue_text( $viewed->get_sku(), 200 );
+	if ( '' !== $sku ) {
+		$line['sku'] = $sku;
+	}
+	$url = sendbeam_catalogue_url( get_permalink( $product_id ) );
+	if ( '' !== $url ) {
+		$line['url'] = $url;
+	}
+	$payload = array( 'items' => array( $line ) );
+	$who     = sendbeam_ecommerce_known_name();
+	if ( '' !== $who ) {
+		$payload['name'] = $who;
+	}
+	sendbeam_ecommerce_queue_event( 'product_viewed', $email, $payload );
+}
+
+/**
+ * The shopper's own name, when this visit knows it: the logged-in person's
+ * first and last name, else the billing name WooCommerce's session holds.
+ *
+ * @return string Empty when nobody's name is known.
+ */
+function sendbeam_ecommerce_known_name() {
+	$name = '';
+	$uid  = is_user_logged_in() ? get_current_user_id() : 0;
+	if ( $uid > 0 ) {
+		$name = trim( get_user_meta( $uid, 'first_name', true ) . ' ' . get_user_meta( $uid, 'last_name', true ) );
+	}
+	$customer = function_exists( 'WC' ) && WC() ? WC()->customer : null;
+	if ( '' === $name && is_object( $customer ) && method_exists( $customer, 'get_billing_first_name' ) && method_exists( $customer, 'get_billing_last_name' ) ) {
+		$name = trim( $customer->get_billing_first_name() . ' ' . $customer->get_billing_last_name() );
+	}
+	return sendbeam_catalogue_text( $name, 200 );
 }
 
 /* ---------------------------------------------------------- Cart abandoned */
