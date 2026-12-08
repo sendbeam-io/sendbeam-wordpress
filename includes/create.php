@@ -283,7 +283,7 @@ function sendbeam_handle_create_form() {
 		$made = sendbeam_create_remote_form( 'contact', sprintf( __( '%s contact form', 'sendbeam' ), $site ) );
 	} else {
 		// A list of its own, named after the site, so the confirmation email
-		// reads "…your subscription to Harbour Lane newsletter".
+		// reads "…your subscription to Example Shop newsletter".
 		/* translators: %s: the site name */
 		$list = sendbeam_create_list( sprintf( __( '%s newsletter', 'sendbeam' ), $site ) );
 		/* translators: %s: the site name */
