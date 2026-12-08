@@ -340,7 +340,6 @@ function sendbeam_admin_css() {
 	.sb-howto li{counter-increment:sbstep;display:grid;grid-template-columns:36px 1fr;column-gap:14px;row-gap:2px;margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
 	.sb-howto li::before{content:counter(sbstep);grid-row:span 2;width:36px;height:36px;border-radius:50%;background:#fdeae6;color:#b3301c;font-weight:700;display:grid;place-items:center}
 	.sb-howto li b{font-size:15px}
-	@media (max-width:782px){.sb-hero{padding:22px}.sb-hero h2{font-size:28px}.sb-app__phone{display:none}.sb-app{padding-bottom:4px}}
 
 	/* ── Tabs, on the one screen that still has them ──────────────────── */
 	.sb-tabs{display:flex;gap:0;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:0 0 18px}
@@ -895,5 +894,6 @@ function sendbeam_admin_css() {
 	.sb-foot__stars{color:#dba617;text-decoration:none;letter-spacing:1px}
 	.sb-foot__stars:hover,.sb-foot__stars:focus{color:#b8860b}
 	@media (max-width:782px){.sb-foot{margin-top:8px}.sb-foot__links a{display:inline-block;padding:10px 4px}}
+	@media (max-width:782px){.sb-hero{padding:22px}.sb-hero h2{font-size:28px}.sb-app__phone{display:none}.sb-app{padding-bottom:4px}}
 	';
 }

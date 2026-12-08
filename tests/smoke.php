@@ -1036,7 +1036,10 @@ has( $sb_ov, 'Connect SendBeam', 'overview: an unconnected site gets the button'
 has( $sb_ov, 'I already have an API key', 'overview: pasting a key is still possible' );
 lacks( $sb_ov, 'Check now', 'overview: nothing offers to check a domain that does not exist' );
 lacks( $sb_ov, 'value="sendbeam_disconnect"', 'overview: nothing offers to disconnect what is not connected' );
-has( $sb_ov, 'Connect the site first', 'overview: the domain step says to connect first' );
+has( $sb_ov, 'Create your free account', 'overview: the welcome screen leads with sign-up' );
+has( $sb_ov, 'The SendBeam app', 'overview: the welcome screen shows the app card' );
+lacks( $sb_ov, 'sendbeam.io/pricing', 'overview: no pricing before sign-up' );
+lacks( $sb_ov, 'Upgrade', 'overview: no upgrade offer before sign-up' );
 // Step 1 names the thing it is asking for. It pointed at the paste field,
 // which is the one way of connecting this plugin no longer leads with, so
 // anything following the checklist walked straight past the button to the
@@ -3526,9 +3529,12 @@ $subs = $GLOBALS['stub']['submenu'];
 ok( isset( $menu['sendbeam'] ) && null === $menu['sendbeam']['parent'], 'menu: SendBeam is a top-level menu, not a Settings submenu' );
 ok( 'SendBeam' === $menu['sendbeam']['menu_title'], 'menu: the menu is called SendBeam' );
 ok( 58.9 === $menu['sendbeam']['position'], 'menu: it sits below Settings at 58.9' );
-has( $menu['sendbeam']['icon'], 'data:image/svg+xml;base64,', 'menu: the icon is a base64 SVG data URI, not a dashicon' );
-has( base64_decode( substr( $menu['sendbeam']['icon'], strlen( 'data:image/svg+xml;base64,' ) ) ), '#a7aaad', 'menu: the mark is drawn in the grey wp-admin gives every other menu icon' );
-has( base64_decode( substr( $menu['sendbeam']['icon'], strlen( 'data:image/svg+xml;base64,' ) ) ), 'm22 2-7 20-4-9-9-4 20-7z', 'menu: the icon is the SendBeam paper plane' );
+has( $menu['sendbeam']['icon'], 'none', 'menu: no data-URI icon (wp-admin repaints those), the mark comes from CSS' );
+ob_start();
+sendbeam_menu_icon_css();
+$sb_icon_css = ob_get_clean();
+has( $sb_icon_css, 'assets/images/menu-icon.svg', 'menu: the coloured mark is served as a file' );
+has( file_get_contents( dirname( __DIR__ ) . '/assets/images/menu-icon.svg' ), 'm22 2-7 20-4-9-9-4 20-7z', 'menu: the icon is the SendBeam paper plane' );
 ok( false === strpos( sendbeam_brand_icon( 30 ), '<script' ) && false !== strpos( sendbeam_brand_icon( 30 ), '#E2442A' ), 'header: the app icon is the red rounded square' );
 
 $sendbeam_expected = array(
@@ -4288,9 +4294,8 @@ has( $ov, 'class="sb-card__action"', 'overview: whose one secondary action sits 
 
 // The workspace figures read across, not down a column with a blank card
 // under them.
-has( $ov, '<div class="sb-stats">', 'overview: the three figures are a row' );
-ok( 3 === substr_count( $ov, '<span class="sb-fig">' ), 'overview: three of them' );
-has( $ov, 'Subscribers counts people, not list memberships. Cached for five minutes.', 'overview: with one muted line explaining what a subscriber is' );
+has( $ov, '<section class="sb-tiles"', 'overview: the figures are a row of tiles' );
+ok( 4 === substr_count( $ov, '<div class="sb-tile">' ), 'overview: four of them (subscribers, forms, lists, site email)' );
 
 // And the card earns its height with what this site has actually done.
 has( $ov, 'Recent site email', 'overview: the workspace card shows what this site has been sending' );
@@ -4302,7 +4307,7 @@ has( $ov, 'sb-recent__short', 'overview: and a short one for a phone' );
 has( $ov, 'sb-recent__who', 'overview: who it went to' );
 has( $ov, 'sb-recent__what', 'overview: and how it went' );
 has( $ov, 'View the log', 'overview: and a way through to the whole log' );
-ok( strpos( $ov, '<h2>Connection</h2>' ) < strpos( $ov, '<h2>Setup</h2>' ), 'overview: the connection comes before the checklist' );
+ok( strpos( $ov, '<h2>Setup</h2>' ) < strpos( $ov, '<h2>Connection</h2>' ), 'overview: the checklist leads, the connection card follows' );
 ok( 1 === substr_count( $ov, 'value="sendbeam_disconnect"' ), 'overview: and there is exactly one Disconnect on the screen' );
 
 // A finished checklist can be put away, and brought back.

@@ -871,9 +871,9 @@ function sendbeam_test_mail_advice( $result ) {
 		return __( 'Wait a few minutes and try again. If it keeps happening, check the workspace\'s plan and usage in SendBeam.', 'sendbeam' );
 	}
 	if ( $status >= 500 ) {
-		return __( 'Try again in a few minutes. If it persists, send the details below to hello@sendbeam.io.', 'sendbeam' );
+		return __( 'Try again in a few minutes. If it persists, send the details below to support@sendbeam.io.', 'sendbeam' );
 	}
-	return __( 'Copy the details below and send them to hello@sendbeam.io — they say exactly what this site asked for and what came back.', 'sendbeam' );
+	return __( 'Copy the details below and send them to support@sendbeam.io — they say exactly what this site asked for and what came back.', 'sendbeam' );
 }
 
 /**

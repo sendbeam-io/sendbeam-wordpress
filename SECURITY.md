@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Email **hello@sendbeam.io** with "security" in the subject. Please do not open a public issue for anything
+Email **support@sendbeam.io** with "security" in the subject. Please do not open a public issue for anything
 exploitable.
 
 Tell us what you found, how to reproduce it, and what an attacker could do with it. We will confirm receipt

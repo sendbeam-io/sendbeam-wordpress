@@ -2114,7 +2114,7 @@ function sendbeam_help_support_card() {
 	echo '<ul class="sb-bullets">';
 	printf(
 		'<li><a href="mailto:%1$s">%1$s</a> — %2$s</li>',
-		'hello@sendbeam.io',
+		'support@sendbeam.io',
 		esc_html__( 'anything about your account, your sending domain or a message that did not arrive', 'sendbeam' )
 	);
 	printf(
