@@ -41,8 +41,14 @@ const SENDBEAM_CART_CHECK_HOOK  = 'sendbeam_check_cart_abandonment';
 const SENDBEAM_CART_WINDOW_MIN  = 5;
 const SENDBEAM_CART_WINDOW_MAX  = 10080; // 7 days.
 /** Order meta that says Order placed has already gone out for this order. */
-const SENDBEAM_ORDER_PLACED_META = '_sendbeam_order_placed_sent';
+const SENDBEAM_ORDER_PLACED_META    = '_sendbeam_order_placed_sent';
 const SENDBEAM_ORDER_CANCELLED_META = '_sendbeam_order_cancelled_sent';
+/** Action Scheduler group for every job this file queues. */
+const SENDBEAM_ECOMMERCE_GROUP = 'sendbeam-ecommerce';
+/** How many times one event is tried before it is given up and logged as failed. */
+const SENDBEAM_ECOMMERCE_TRIES = 5;
+/** SendBeam takes at most this many lines on one order. */
+const SENDBEAM_ORDER_ITEMS_MAX = 200;
 
 add_action( 'admin_post_sendbeam_save_ecommerce', 'sendbeam_handle_save_ecommerce' );
 add_action( SENDBEAM_ECOMMERCE_HOOK, 'sendbeam_ecommerce_run_event' );
@@ -67,7 +73,7 @@ add_action( 'woocommerce_order_status_completed', 'sendbeam_ecommerce_on_order_p
 add_action( 'woocommerce_order_refunded', 'sendbeam_ecommerce_on_order_refunded', 10, 2 );
 add_action( 'woocommerce_order_status_cancelled', 'sendbeam_ecommerce_on_order_cancelled', 10, 1 );
 add_action( 'woocommerce_single_product_summary', 'sendbeam_ecommerce_on_product_viewed', 1 );
-add_action( 'woocommerce_add_to_cart', 'sendbeam_ecommerce_on_add_to_cart', 10, 6 );
+add_action( 'woocommerce_add_to_cart', 'sendbeam_ecommerce_on_add_to_cart', 10, 0 );
 add_action( 'woocommerce_before_checkout_form', 'sendbeam_ecommerce_refresh_cart_email' );
 
 register_deactivation_hook( SENDBEAM_FILE, 'sendbeam_ecommerce_clear_scheduled' );
@@ -83,6 +89,9 @@ function sendbeam_ecommerce_defaults() {
 		'product_viewed'        => 0,
 		'cart_abandoned'        => 0,
 		'cart_abandoned_window' => 60,
+		// On by default: it carries no personal data, and every product and
+		// category trigger in SendBeam needs the catalogue to choose from.
+		'catalogue'             => 1,
 	);
 }
 
@@ -99,7 +108,7 @@ function sendbeam_ecommerce_settings() {
 	}
 	$out                          = array_merge( sendbeam_ecommerce_defaults(), $saved );
 	$out['cart_abandoned_window'] = max( SENDBEAM_CART_WINDOW_MIN, min( SENDBEAM_CART_WINDOW_MAX, (int) $out['cart_abandoned_window'] ) );
-	foreach ( array( 'order_placed', 'product_viewed', 'cart_abandoned' ) as $flag ) {
+	foreach ( array( 'order_placed', 'product_viewed', 'cart_abandoned', 'catalogue' ) as $flag ) {
 		$out[ $flag ] = empty( $out[ $flag ] ) ? 0 : 1;
 	}
 	return $out;
@@ -110,7 +119,7 @@ function sendbeam_ecommerce_settings() {
  * WooCommerce is active. (Every one of these events is WooCommerce-only —
  * there is no non-WooCommerce e-commerce integration in this plugin.)
  *
- * @param string $event 'order_placed' | 'product_viewed' | 'cart_abandoned'.
+ * @param string $event 'order_placed' | 'product_viewed' | 'cart_abandoned' | 'catalogue'.
  * @return bool
  */
 function sendbeam_ecommerce_active( $event ) {
@@ -137,10 +146,18 @@ function sendbeam_handle_save_ecommerce() {
 		'product_viewed'        => empty( $_POST['sendbeam_ecommerce']['product_viewed'] ) ? 0 : 1,
 		'cart_abandoned'        => empty( $_POST['sendbeam_ecommerce']['cart_abandoned'] ) ? 0 : 1,
 		'cart_abandoned_window' => max( SENDBEAM_CART_WINDOW_MIN, min( SENDBEAM_CART_WINDOW_MAX, $window ) ),
+		'catalogue'             => empty( $_POST['sendbeam_ecommerce']['catalogue'] ) ? 0 : 1,
 	);
 	// phpcs:enable
 
+	$was = sendbeam_ecommerce_settings();
 	update_option( SENDBEAM_ECOMMERCE_OPTION, $out );
+
+	// Switched on again: bring the catalogue up to date from scratch, since
+	// nothing was sent while it was off.
+	if ( empty( $was['catalogue'] ) && ! empty( $out['catalogue'] ) && function_exists( 'sendbeam_catalogue_start_backfill' ) ) {
+		sendbeam_catalogue_start_backfill();
+	}
 	wp_safe_redirect( add_query_arg( 'sendbeam_ecommerce_saved', '1', sendbeam_tab_url( 'ecommerce' ) ) );
 	exit;
 }
@@ -190,7 +207,48 @@ function sendbeam_ecommerce_queue_event( $type, $email, $extra = array() ) {
 		),
 		$extra
 	);
-	wp_schedule_single_event( time(), SENDBEAM_ECOMMERCE_HOOK, array( $job ) );
+	sendbeam_ecommerce_schedule( SENDBEAM_ECOMMERCE_HOOK, array( $job ) );
+}
+
+/**
+ * Queue a job: on WooCommerce's own job queue (Action Scheduler) whenever it
+ * is there, which is always on a shop, since every event here needs
+ * WooCommerce. WP-cron is only the fallback.
+ *
+ * Why not WP-cron: it keeps every pending job in ONE option, and requests that
+ * run at the same time each save their own copy of it. On a shop taking
+ * several orders at once, jobs vanish without trace: 28 of 50 orders on a
+ * test shop with four shoppers checking out together (7 Dec 2026). Action
+ * Scheduler stores each job as its own row; WooCommerce's webhooks use it for
+ * the same reason.
+ *
+ * @param string $hook  Hook.
+ * @param array  $args  Arguments.
+ * @param int    $delay Seconds from now.
+ */
+function sendbeam_ecommerce_schedule( $hook, $args, $delay = 0 ) {
+	if ( 0 === $delay && function_exists( 'as_enqueue_async_action' ) ) {
+		as_enqueue_async_action( $hook, $args, SENDBEAM_ECOMMERCE_GROUP );
+		return;
+	}
+	if ( $delay > 0 && function_exists( 'as_schedule_single_action' ) ) {
+		as_schedule_single_action( time() + $delay, $hook, $args, SENDBEAM_ECOMMERCE_GROUP );
+		return;
+	}
+	wp_schedule_single_event( time() + $delay, $hook, $args );
+}
+
+/**
+ * Whether a failed send is worth trying again: SendBeam or the network was
+ * unavailable, or asked us to slow down. A refusal (4xx) would only be
+ * refused again.
+ *
+ * @param array $result What sendbeam_api_post() answered.
+ * @return bool
+ */
+function sendbeam_ecommerce_retryable( $result ) {
+	$status = (int) ( isset( $result['status'] ) ? $result['status'] : 0 );
+	return 0 === $status || 408 === $status || 429 === $status || $status >= 500;
 }
 
 /**
@@ -203,8 +261,19 @@ function sendbeam_ecommerce_run_event( $job ) {
 	if ( ! is_array( $job ) || empty( $job['type'] ) || empty( $job['email'] ) || ! is_email( $job['email'] ) ) {
 		return;
 	}
+	$tries = isset( $job['_try'] ) ? (int) $job['_try'] : 0;
+	// An order is queued by its id alone and read when it is sent: an order
+	// with many lines would not fit in one queued job, and this way the event
+	// says what the order is now.
+	if ( 'order_placed' === $job['type'] && ! empty( $job['order_ref'] ) ) {
+		$order = function_exists( 'wc_get_order' ) ? wc_get_order( (int) $job['order_ref'] ) : null;
+		if ( ! $order ) {
+			return;
+		}
+		$job = array_merge( $job, sendbeam_ecommerce_order_payload( $order ) );
+	}
 	$body = $job;
-	unset( $body['type'], $body['email'] );
+	unset( $body['type'], $body['email'], $body['_try'], $body['order_ref'] );
 	$result = sendbeam_api_post(
 		'/api/v1/ecommerce/events',
 		array_merge(
@@ -220,6 +289,17 @@ function sendbeam_ecommerce_run_event( $job ) {
 			)
 		)
 	);
+	if ( ! $result['ok'] && sendbeam_ecommerce_retryable( $result ) && $tries + 1 < SENDBEAM_ECOMMERCE_TRIES ) {
+		// Again in 1, 2, 4 and 8 minutes. The same order sent twice is stored
+		// once: SendBeam keys it on the order id.
+		$again = $job;
+		if ( ! empty( $job['order_ref'] ) ) {
+			$again = array_intersect_key( $job, array_flip( array( 'type', 'email', 'source', 'order_ref' ) ) );
+		}
+		$again['_try'] = $tries + 1;
+		sendbeam_ecommerce_schedule( SENDBEAM_ECOMMERCE_HOOK, array( $again ), MINUTE_IN_SECONDS * ( 1 << $tries ) );
+		return;
+	}
 	sendbeam_ecommerce_log( $job['type'], $job['email'], $result['ok'], $result['ok'] ? '' : ( $result['error'] ? $result['error'] : 'HTTP ' . $result['status'] ) );
 }
 
@@ -274,22 +354,97 @@ function sendbeam_ecommerce_on_order_placed( $order_id ) {
 	if ( ! is_email( $email ) ) {
 		return;
 	}
-	sendbeam_ecommerce_queue_event(
-		'order_placed',
-		$email,
-		array(
-			'name'      => trim( $order->get_billing_first_name() . ' ' . $order->get_billing_last_name() ),
-			'value'     => (float) $order->get_total(),
-			'currency'  => $order->get_currency(),
-			// The order id is what lets SendBeam store the order, attribute it
-			// to the email that led to it, and treat a retried delivery as the
-			// same order rather than a second one. Without it the event fires
-			// automations and moves lifetime value but appears in no revenue
-			// figure.
-			'order_id'  => (string) $order->get_id(),
-			'placed_at' => $order->get_date_created() ? $order->get_date_created()->format( DATE_ATOM ) : gmdate( DATE_ATOM ),
-		)
+	if ( function_exists( 'as_enqueue_async_action' ) ) {
+		// On WooCommerce's job queue the order goes by its id and is read when
+		// it is sent; see sendbeam_ecommerce_run_event().
+		sendbeam_ecommerce_queue_event( 'order_placed', $email, array( 'order_ref' => (int) $order->get_id() ) );
+		return;
+	}
+	sendbeam_ecommerce_queue_event( 'order_placed', $email, sendbeam_ecommerce_order_payload( $order ) );
+}
+
+/**
+ * What SendBeam is told about a placed order.
+ *
+ * @param WC_Order $order The order.
+ * @return array<string,mixed>
+ */
+function sendbeam_ecommerce_order_payload( $order ) {
+	return array(
+		'name'         => trim( $order->get_billing_first_name() . ' ' . $order->get_billing_last_name() ),
+		'value'        => (float) $order->get_total(),
+		'currency'     => $order->get_currency(),
+		// The order id is what lets SendBeam store the order, attribute it
+		// to the email that led to it, and treat a retried delivery as the
+		// same order rather than a second one. Without it the event fires
+		// automations and moves lifetime value but appears in no revenue
+		// figure.
+		'order_id'     => (string) $order->get_id(),
+		// What the shop shows its customer, which can differ from the id
+		// (sequential-number plugins); SendBeam shows it with the order.
+		'order_number' => method_exists( $order, 'get_order_number' ) ? (string) $order->get_order_number() : (string) $order->get_id(),
+		'placed_at'    => $order->get_date_created() ? $order->get_date_created()->format( DATE_ATOM ) : gmdate( DATE_ATOM ),
+		// What was bought (#979): what SendBeam's product, category and
+		// every-Nth-order triggers, segments and product block work from.
+		'items'        => sendbeam_ecommerce_order_items( $order ),
 	);
+}
+
+/**
+ * The lines of an order, in the shape SendBeam's events endpoint takes.
+ *
+ * One entry per product line: the product id, the variation id when one was
+ * bought (empty otherwise), the name as it was sold, its categories (the
+ * main one first), the quantity and the unit price paid after discounts,
+ * with tax when the shop shows prices with tax. Shipping, fees and coupons
+ * are not products and are not lines here. A line whose product has since
+ * been deleted still says what was bought, from the line itself.
+ *
+ * @param WC_Order $order The order.
+ * @return array<int,array<string,mixed>>
+ */
+function sendbeam_ecommerce_order_items( $order ) {
+	if ( ! is_object( $order ) || ! method_exists( $order, 'get_items' ) ) {
+		return array();
+	}
+	$with_tax = 'incl' === get_option( 'woocommerce_tax_display_cart', 'excl' );
+	$out      = array();
+	foreach ( $order->get_items( 'line_item' ) as $item ) {
+		if ( ! is_object( $item ) || ! method_exists( $item, 'get_product_id' ) ) {
+			continue;
+		}
+		$product_id = (int) $item->get_product_id();
+		$quantity   = (int) $item->get_quantity();
+		if ( $product_id <= 0 || $quantity < 1 ) {
+			continue;
+		}
+		$variation_id = (int) $item->get_variation_id();
+		$price        = (float) $order->get_item_total( $item, $with_tax, true );
+		$line         = array(
+			'product_id' => (string) $product_id,
+			'variant_id' => $variation_id > 0 ? (string) $variation_id : '',
+			'name'       => sendbeam_catalogue_text( $item->get_name(), 300 ),
+			'categories' => sendbeam_catalogue_categories( $product_id ),
+			'quantity'   => $quantity,
+			'price'      => max( 0.0, round( $price, 2 ) ),
+		);
+		$product      = $item->get_product();
+		if ( $product ) {
+			$sku = sendbeam_catalogue_text( $product->get_sku(), 200 );
+			if ( '' !== $sku ) {
+				$line['sku'] = $sku;
+			}
+			$url = sendbeam_catalogue_url( get_permalink( $product_id ) );
+			if ( '' !== $url ) {
+				$line['url'] = $url;
+			}
+		}
+		$out[] = $line;
+		if ( count( $out ) >= SENDBEAM_ORDER_ITEMS_MAX ) {
+			break;
+		}
+	}
+	return $out;
 }
 
 /**
@@ -402,11 +557,53 @@ function sendbeam_ecommerce_on_product_viewed() {
 	if ( ! $viewed ) {
 		return;
 	}
-	sendbeam_ecommerce_queue_event(
-		'product_viewed',
-		$email,
-		array( 'name' => $viewed->get_name() )
+	// The product goes in `items`, as on an order; `name` is the shopper's
+	// own. Up to 1.8.5 the product's name went in `name`, and SendBeam named
+	// the shopper after the first product they looked at.
+	$product_id = (int) $viewed->get_id();
+	$line       = array(
+		'product_id' => (string) $product_id,
+		'name'       => sendbeam_catalogue_text( $viewed->get_name(), 300 ),
+		'categories' => sendbeam_catalogue_categories( $product_id ),
+		'quantity'   => 1,
 	);
+	$price      = $viewed->get_price();
+	if ( '' !== $price && null !== $price ) {
+		$line['price'] = max( 0.0, round( (float) $price, 2 ) );
+	}
+	$sku = sendbeam_catalogue_text( $viewed->get_sku(), 200 );
+	if ( '' !== $sku ) {
+		$line['sku'] = $sku;
+	}
+	$url = sendbeam_catalogue_url( get_permalink( $product_id ) );
+	if ( '' !== $url ) {
+		$line['url'] = $url;
+	}
+	$payload = array( 'items' => array( $line ) );
+	$who     = sendbeam_ecommerce_known_name();
+	if ( '' !== $who ) {
+		$payload['name'] = $who;
+	}
+	sendbeam_ecommerce_queue_event( 'product_viewed', $email, $payload );
+}
+
+/**
+ * The shopper's own name, when this visit knows it: the logged-in person's
+ * first and last name, else the billing name WooCommerce's session holds.
+ *
+ * @return string Empty when nobody's name is known.
+ */
+function sendbeam_ecommerce_known_name() {
+	$name = '';
+	$uid  = is_user_logged_in() ? get_current_user_id() : 0;
+	if ( $uid > 0 ) {
+		$name = trim( get_user_meta( $uid, 'first_name', true ) . ' ' . get_user_meta( $uid, 'last_name', true ) );
+	}
+	$customer = function_exists( 'WC' ) && WC() ? WC()->customer : null;
+	if ( '' === $name && is_object( $customer ) && method_exists( $customer, 'get_billing_first_name' ) && method_exists( $customer, 'get_billing_last_name' ) ) {
+		$name = trim( $customer->get_billing_first_name() . ' ' . $customer->get_billing_last_name() );
+	}
+	return sendbeam_catalogue_text( $name, 200 );
 }
 
 /* ---------------------------------------------------------- Cart abandoned */
@@ -426,18 +623,11 @@ function sendbeam_cart_tracking_key( $session_key ) {
  * Something was added to the cart: start (or continue) tracking this
  * session towards a possible abandoned-cart event.
  *
- * WooCommerce's own hook signature — see woocommerce_add_to_cart in
- * WC_Cart::add_to_cart(). Only the session identifies the shopper here; the
- * item itself does not matter to this heuristic.
- *
- * @param string $cart_item_key  The cart item's key.
- * @param int    $product_id     Product added.
- * @param int    $quantity       Quantity added.
- * @param int    $variation_id   Variation, if any.
- * @param array  $variation      Variation attributes.
- * @param array  $cart_item_data Extra cart item data.
+ * Hooked to woocommerce_add_to_cart with no arguments: only the session
+ * identifies the shopper here; the item itself does not matter to this
+ * heuristic.
  */
-function sendbeam_ecommerce_on_add_to_cart( $cart_item_key, $product_id, $quantity, $variation_id, $variation, $cart_item_data ) {
+function sendbeam_ecommerce_on_add_to_cart() {
 	if ( ! sendbeam_ecommerce_active( 'cart_abandoned' ) ) {
 		return;
 	}
@@ -469,8 +659,11 @@ function sendbeam_ecommerce_on_add_to_cart( $cart_item_key, $product_id, $quanti
 		( $window + 30 ) * MINUTE_IN_SECONDS // outlives the scheduled check with margin.
 	);
 
-	if ( ! wp_next_scheduled( SENDBEAM_CART_CHECK_HOOK, array( $tracking_key ) ) ) {
-		wp_schedule_single_event( time() + $window * MINUTE_IN_SECONDS, SENDBEAM_CART_CHECK_HOOK, array( $tracking_key ) );
+	$queued = function_exists( 'as_next_scheduled_action' )
+		? as_next_scheduled_action( SENDBEAM_CART_CHECK_HOOK, array( $tracking_key ), SENDBEAM_ECOMMERCE_GROUP )
+		: wp_next_scheduled( SENDBEAM_CART_CHECK_HOOK, array( $tracking_key ) );
+	if ( ! $queued ) {
+		sendbeam_ecommerce_schedule( SENDBEAM_CART_CHECK_HOOK, array( $tracking_key ), $window * MINUTE_IN_SECONDS );
 	}
 }
 
@@ -549,4 +742,8 @@ function sendbeam_ecommerce_check_cart_abandonment( $tracking_key ) {
 function sendbeam_ecommerce_clear_scheduled() {
 	wp_unschedule_hook( SENDBEAM_CART_CHECK_HOOK );
 	wp_unschedule_hook( SENDBEAM_ECOMMERCE_HOOK );
+	if ( function_exists( 'as_unschedule_all_actions' ) ) {
+		as_unschedule_all_actions( SENDBEAM_CART_CHECK_HOOK, array(), SENDBEAM_ECOMMERCE_GROUP );
+		as_unschedule_all_actions( SENDBEAM_ECOMMERCE_HOOK, array(), SENDBEAM_ECOMMERCE_GROUP );
+	}
 }

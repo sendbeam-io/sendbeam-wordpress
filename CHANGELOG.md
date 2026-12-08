@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.8.6
+
+- SendBeam screens no longer wait on SendBeam: they show the last figures at once and refresh them after the page has loaded, and the Overview and list counts are fetched in parallel. An Overview that took up to nine seconds now opens in about one.
+- Quick actions, next to the Overview: pick what you want to do (collect sign-ups, show a pop-up, add a contact form, add sign-ups from Contact Form 7, WPForms or Fluent Forms, connect your shop, send your site's email, or bring in subscribers from another plugin), answer a few questions with the best answer already picked, check what will happen, and it is set up. A contact form can send itself a test message, and another plugin's form can be given an unticked newsletter box.
+- The header no longer moves down on Forms, Audience and Site email: Screen Options is in the header on those screens.
+- Create your SendBeam account, or sign in, without leaving WordPress. The Connect window is still there for passkeys and single sign-on.
+- A new permission you can tick when connecting: create forms, lists and pop-ups from WordPress. It can only create, never change or delete what you already have.
+- Create a sign-up form, a contact form or a sign-up page from the plugin's own screens.
+- Once your sending domain is verified, the site's email is sent from it automatically.
+- A pop-up whose form is no longer in your workspace is not shown, and the Pop-ups screen says so; Setup no longer ticks it as live.
+- The contact form setting says when there is no contact form, rather than that there are no forms.
+- The Connect request lasts an hour, not 15 minutes, and a failed connection stays on screen instead of closing.
+- WooCommerce: each order now tells SendBeam which products were bought, so an automation can start when someone buys a particular product or something from a category.
+- WooCommerce: your product catalogue syncs to SendBeam, with a Sync products now button and a progress bar that follows the sync as it runs.
+- Tested with WordPress 7.2.
+
 ## 1.8.5
 
 - Refunds and cancellations: a refund recorded in WooCommerce is netted off the order in SendBeam's revenue figures and the customer's lifetime value, and a cancelled order drops out of them. Only for orders the plugin reported.

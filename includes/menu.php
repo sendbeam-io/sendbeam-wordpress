@@ -41,6 +41,11 @@ function sendbeam_pages() {
 			'title'  => __( 'Overview', 'sendbeam' ),
 			'render' => 'sendbeam_screen_overview',
 		),
+		'sendbeam-quick'     => array(
+			'menu'   => __( 'Quick actions', 'sendbeam' ),
+			'title'  => __( 'Quick actions', 'sendbeam' ),
+			'render' => 'sendbeam_screen_quick',
+		),
 		'sendbeam-forms'     => array(
 			'menu'   => __( 'Forms', 'sendbeam' ),
 			'title'  => __( 'Forms', 'sendbeam' ),
@@ -89,7 +94,7 @@ function sendbeam_pages() {
 }
 
 /**
- * The menu mark: the three squares, in the grey wp-admin gives every other icon.
+ * The menu mark: the SendBeam paper plane on its red tile, in colour (owner, 8 Dec 2026).
  *
  * A data URI rather than a dashicon, because none of the 300-odd dashicons is
  * this product and a borrowed envelope is worse than a shape people already
@@ -100,10 +105,10 @@ function sendbeam_pages() {
  * @return string
  */
 function sendbeam_menu_icon() {
-	$svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">'
-		. '<rect x="0.5" y="7.5" width="5" height="5" fill="#a7aaad"/>'
-		. '<rect x="7.5" y="7.5" width="5" height="5" fill="#a7aaad"/>'
-		. '<rect x="14.5" y="7.5" width="5" height="5" fill="#a7aaad"/>'
+	$svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">'
+		. '<rect x="1" y="1" width="22" height="22" rx="5.5" fill="#E2442A"/>'
+		. '<g transform="translate(5.6 5.6) scale(.53)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'
+		. '<path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4 20-7z"/></g>'
 		. '</svg>';
 	return 'data:image/svg+xml;base64,' . base64_encode( $svg ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- add_menu_page() takes the icon as a base64 data URI; this is not obfuscation.
 }
@@ -120,7 +125,7 @@ function sendbeam_admin_menu() {
 		'manage_options',
 		SENDBEAM_MENU_SLUG,
 		'sendbeam_render_admin_page',
-		sendbeam_menu_icon(),
+		'none',
 		58.9
 	);
 
@@ -320,3 +325,18 @@ function sendbeam_redirect_old_urls() {
 	wp_safe_redirect( $target, 301 );
 	exit;
 }
+
+/**
+ * The coloured menu mark, painted by CSS: an icon handed to add_menu_page()
+ * is recoloured to the admin scheme's grey by core's svg-painter, which is
+ * what turned the red tile white, and it repaints an SVG data URI in a CSS
+ * background too. A file it leaves alone, so the mark is served as one.
+ */
+function sendbeam_menu_icon_css() {
+	printf(
+		'<style>#adminmenu .toplevel_page_%1$s .wp-menu-image{background:url("%2$s") no-repeat center;background-size:20px 20px}</style>',
+		esc_attr( SENDBEAM_MENU_SLUG ),
+		esc_url( plugins_url( 'assets/images/menu-icon.svg', SENDBEAM_FILE ) )
+	);
+}
+add_action( 'admin_head', 'sendbeam_menu_icon_css' );

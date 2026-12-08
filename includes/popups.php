@@ -216,6 +216,12 @@ function sendbeam_popup_matches( $rule ) {
 	if ( empty( $rule['enabled'] ) || ! sendbeam_is_form_id( $rule['form'] ) ) {
 		return false;
 	}
+	// A form no longer in the workspace would open an empty box, so it is
+	// never served (the Pop-ups screen flags it). Read from the cached form
+	// list only: no request to SendBeam on a visitor's page load.
+	if ( sendbeam_form_gone( $rule['form'] ) ) {
+		return false;
+	}
 	switch ( $rule['where'] ) {
 		case 'everywhere':
 			return true;
@@ -252,7 +258,10 @@ function sendbeam_popup_matches( $rule ) {
 function sendbeam_live_popups() {
 	$out = array();
 	foreach ( sendbeam_popups() as $rule ) {
-		if ( ! empty( $rule['enabled'] ) && '' !== trim( (string) $rule['form'] ) ) {
+		// A rule whose form is no longer in the workspace shows nothing: its
+		// loader would only open an empty box. It does not count as live, so
+		// Setup does not tick "A SendBeam pop-up is live" for it either.
+		if ( ! empty( $rule['enabled'] ) && '' !== trim( (string) $rule['form'] ) && ! sendbeam_form_gone( $rule['form'] ) ) {
 			$out[] = $rule;
 		}
 	}

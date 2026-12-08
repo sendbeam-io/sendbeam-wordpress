@@ -76,9 +76,9 @@ function sendbeam_set_screen_option( $status, $option, $value ) {
  *
  * @param string $option  Option name.
  * @param string $label   Label on the Screen Options tab.
- * @param int    $default Rows per page out of the box.
+ * @param int    $fallback Rows per page out of the box.
  */
-function sendbeam_add_per_page_option( $option, $label, $default = 20 ) {
+function sendbeam_add_per_page_option( $option, $label, $fallback = 20 ) {
 	if ( ! function_exists( 'add_screen_option' ) ) {
 		return;
 	}
@@ -86,7 +86,7 @@ function sendbeam_add_per_page_option( $option, $label, $default = 20 ) {
 		'per_page',
 		array(
 			'label'   => $label,
-			'default' => $default,
+			'default' => $fallback,
 			'option'  => $option,
 		)
 	);
@@ -95,15 +95,15 @@ function sendbeam_add_per_page_option( $option, $label, $default = 20 ) {
 /**
  * How many rows this screen shows.
  *
- * @param string $option  Option name.
- * @param int    $default Fallback.
+ * @param string $option   Option name.
+ * @param int    $fallback Fallback.
  * @return int
  */
-function sendbeam_per_page( $option, $default = 20 ) {
+function sendbeam_per_page( $option, $fallback = 20 ) {
 	$user = function_exists( 'get_current_user_id' ) ? (int) get_current_user_id() : 0;
 	$per  = $user ? get_user_meta( $user, $option, true ) : '';
 	$per  = '' === $per ? 0 : (int) $per;
-	return $per > 0 ? $per : $default;
+	return $per > 0 ? $per : $fallback;
 }
 
 /**

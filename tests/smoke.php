@@ -255,6 +255,27 @@ $_SERVER['REQUEST_URI'] = '/pricing/plans';
 sendbeam_print_popup_loader();
 has( $GLOBALS['stub']['printed'], '/f/' . $other . '/popup.js', 'address rule matches /pricing/plans' );
 
+// A pop-up whose form has left the workspace is never served: the cached form list says it is gone.
+$sb_conn_before = get_transient( 'sendbeam_connection' );
+$sb_settings_before = sendbeam_settings();
+sb_seed_settings( array_merge( $sb_settings_before, array( 'api_key' => 'sb_smoke_key' ) ) );
+set_transient( 'sendbeam_connection', array( 'state' => 'ok', 'message' => '', 'count' => 1 ) );
+set_transient( SENDBEAM_CACHE_FORMS, array( array( 'id' => $form, 'name' => 'Still here' ) ) );
+$GLOBALS['stub']['printed'] = '';
+sendbeam_print_popup_loader();
+ok( $GLOBALS['stub']['printed'] === '', 'no loader for a pop-up whose form is not in the workspace any more' );
+set_transient( SENDBEAM_CACHE_FORMS, array( array( 'id' => $other, 'name' => 'Back' ) ) );
+$GLOBALS['stub']['printed'] = '';
+sendbeam_print_popup_loader();
+has( $GLOBALS['stub']['printed'], '/f/' . $other . '/popup.js', 'and served again once the form is in the list' );
+delete_transient( SENDBEAM_CACHE_FORMS );
+sb_seed_settings( $sb_settings_before );
+if ( false === $sb_conn_before ) {
+	delete_transient( 'sendbeam_connection' );
+} else {
+	set_transient( 'sendbeam_connection', $sb_conn_before );
+}
+
 // Upgrading from the single pop-up: the old settings become rule one.
 delete_option( 'sendbeam_popups' );
 sb_seed_settings( array( 'popup_form' => $form, 'popup_where' => 'home', 'popup_trigger' => 'button', 'popup_delay' => 3, 'popup_once' => 'week', 'popup_label' => 'Join us' ) );
@@ -545,7 +566,7 @@ ok( 'feed_condition' === end( $fields_setting )['type'], 'Gravity Forms: feeds o
 
 // Settings: defaults, clamping, and the sanitised save.
 $sendbeam_defaults = sendbeam_ecommerce_settings();
-ok( array( 'order_placed' => 0, 'product_viewed' => 0, 'cart_abandoned' => 0, 'cart_abandoned_window' => 60 ) === $sendbeam_defaults, 'e-commerce: defaults are everything off, 60-minute window' );
+ok( array( 'order_placed' => 0, 'product_viewed' => 0, 'cart_abandoned' => 0, 'cart_abandoned_window' => 60, 'catalogue' => 1 ) === $sendbeam_defaults, 'e-commerce: defaults are every event off, 60-minute window, the catalogue on (#979)' );
 update_option( SENDBEAM_ECOMMERCE_OPTION, array( 'cart_abandoned_window' => 999999 ) );
 ok( 10080 === sendbeam_ecommerce_settings()['cart_abandoned_window'], 'e-commerce: an absurd window is clamped to the 7-day maximum' );
 update_option( SENDBEAM_ECOMMERCE_OPTION, array() );
@@ -561,6 +582,10 @@ sendbeam_ecommerce_on_order_placed( 1 );
 sendbeam_ecommerce_on_product_viewed();
 sendbeam_ecommerce_on_add_to_cart( 'key', 1, 1, 0, array(), array() );
 ok( empty( $stub['cron'] ), 'e-commerce: nothing is queued without WooCommerce active' );
+sendbeam_catalogue_on_product_saved( 5 );
+sendbeam_catalogue_on_post_deleted( 5, (object) array( 'post_type' => 'product', 'post_parent' => 0 ) );
+ok( false === get_option( SENDBEAM_CATALOGUE_PENDING ) && empty( $stub['cron'] ), 'catalogue: a product saved without WooCommerce active is never noted or sent' );
+ok( false === sendbeam_catalogue_start_backfill(), 'catalogue: and there is no backfill to start' );
 
 require __DIR__ . '/woocommerce-stubs.php';
 update_option( SENDBEAM_ECOMMERCE_OPTION, array( 'order_placed' => 1, 'product_viewed' => 1, 'cart_abandoned' => 1, 'cart_abandoned_window' => 60 ) );
@@ -595,22 +620,29 @@ sendbeam_ecommerce_on_product_viewed();
 ok( empty( $stub['cron'] ), 'product viewed: an unknown visitor triggers nothing — no anonymous tracking' );
 $stub['current_user'] = array( 'email' => 'known@example.test' );
 sendbeam_ecommerce_on_product_viewed();
-ok( 1 === count( $stub['cron'] ) && 'product_viewed' === $stub['cron'][0]['args'][0]['type'] && 'known@example.test' === $stub['cron'][0]['args'][0]['email'] && 'Mechanical Keyboard' === $stub['cron'][0]['args'][0]['name'], 'product viewed: a logged-in customer is sent with the product name' );
+ok( 1 === count( $stub['cron'] ) && 'product_viewed' === $stub['cron'][0]['args'][0]['type'] && 'known@example.test' === $stub['cron'][0]['args'][0]['email'], 'product viewed: a logged-in customer is sent' );
+$sb_pv = $stub['cron'][0]['args'][0];
+ok( isset( $sb_pv['items'][0]['name'] ) && 'Mechanical Keyboard' === $sb_pv['items'][0]['name'] && '' !== $sb_pv['items'][0]['product_id'], 'product viewed: the product travels as an item, with its id' );
+ok( ! isset( $sb_pv['name'] ) || 'Mechanical Keyboard' !== $sb_pv['name'], 'product viewed: the product name is never sent as the shopper\'s name (named shoppers after products up to 1.8.5)' );
 unset( $stub['current_user'] );
 
 // Cart abandoned: add to cart starts tracking; the scheduled check fires
-// only when no order has followed and an email is known.
+// only when no order has followed and an email is known. The check waits on
+// WooCommerce's job queue (Action Scheduler), never on WP-cron, which drops
+// jobs when several shoppers are on the site at once.
 $stub['cron']                    = array();
+$stub['as']                      = array();
 $stub['transients']              = array();
 WC()->session->customer_id       = 'session-abc';
 WC()->customer->billing_email    = '';
 sendbeam_ecommerce_on_add_to_cart( 'key', 1, 1, 0, array(), array() );
 $sendbeam_tracking_key = sendbeam_cart_tracking_key( 'session-abc' );
 ok( is_array( get_transient( $sendbeam_tracking_key ) ) && '' === get_transient( $sendbeam_tracking_key )['email'], 'cart abandoned: adding to cart starts tracking, email unknown yet' );
-ok( 1 === count( $stub['cron'] ) && SENDBEAM_CART_CHECK_HOOK === $stub['cron'][0]['hook'] && array( $sendbeam_tracking_key ) === $stub['cron'][0]['args'], 'cart abandoned: a single check is scheduled, keyed by this cart' );
+ok( empty( $stub['cron'] ) && 1 === count( $stub['as'] ) && SENDBEAM_CART_CHECK_HOOK === $stub['as'][0]['hook'] && array( $sendbeam_tracking_key ) === $stub['as'][0]['args'] && SENDBEAM_ECOMMERCE_GROUP === $stub['as'][0]['group'], 'cart abandoned: a single check is queued on WooCommerce\'s job queue, keyed by this cart' );
+ok( abs( $stub['as'][0]['time'] - ( time() + 60 * MINUTE_IN_SECONDS ) ) < 5, 'cart abandoned: the check waits the shop\'s window' );
 
 sendbeam_ecommerce_on_add_to_cart( 'key2', 2, 1, 0, array(), array() );
-ok( 1 === count( $stub['cron'] ), 'cart abandoned: a second item in the same session does not schedule a second check' );
+ok( 1 === count( $stub['as'] ), 'cart abandoned: a second item in the same session does not schedule a second check' );
 
 // Reached checkout and the email is now known: refresh fills it in.
 WC()->customer->billing_email = 'shopper@example.test';
@@ -644,8 +676,344 @@ ok( empty( $stub['cron'] ), 'cart abandoned: a cart nobody\'s email was ever kno
 
 // Deactivation clears the scheduled hooks (uninstall.php sweeps the rest).
 $stub['cron'] = array( array( 'hook' => SENDBEAM_CART_CHECK_HOOK, 'args' => array( 'x' ) ), array( 'hook' => 'something_else', 'args' => array() ) );
+$stub['as']   = array( array( 'time' => 1, 'hook' => SENDBEAM_CART_CHECK_HOOK, 'args' => array( 'y' ), 'group' => SENDBEAM_ECOMMERCE_GROUP ), array( 'time' => 1, 'hook' => 'other_plugin_job', 'args' => array(), 'group' => '' ) );
 sendbeam_ecommerce_clear_scheduled();
 ok( 1 === count( $stub['cron'] ) && 'something_else' === $stub['cron'][0]['hook'], 'deactivation: only this plugin\'s own scheduled checks are cleared' );
+ok( 1 === count( $stub['as'] ) && 'other_plugin_job' === $stub['as'][0]['hook'], 'deactivation: and its queued jobs, leaving other plugins\' alone' );
+
+// ── Order lines and the product catalogue (sendbeam-io/sendbeam #979) ────
+update_option( SENDBEAM_ECOMMERCE_OPTION, array( 'order_placed' => 1, 'product_viewed' => 0, 'cart_abandoned' => 0, 'cart_abandoned_window' => 60, 'catalogue' => 1 ) );
+$GLOBALS['stub']['options']['default_product_cat'] = 15;
+$stub['product_cats'] = array(
+	11 => array( 15 => 'Uncategorized', 40 => 'Sale', 41 => 'Shirts' ),
+	12 => array( 42 => 'Hoodies' ),
+);
+$stub['postmeta'][11]['_yoast_wpseo_primary_product_cat'] = 41;
+$stub['wc_products'] = array(
+	11 => new WC_Product( 'Linen shirt', array( 'id' => 11, 'sku' => 'SHIRT-1', 'price' => '19.99', 'image' => 5 ) ),
+	12 => new WC_Product( 'Hoodie', array( 'id' => 12, 'price' => '30', 'type' => 'variable', 'children' => array( 13, 14, 16 ) ) ),
+	13 => new WC_Product( 'Hoodie - Large', array( 'id' => 13, 'sku' => 'HOOD-L', 'price' => '32.5', 'type' => 'variation' ) ),
+	14 => new WC_Product( 'Hoodie - Small', array( 'id' => 14, 'price' => '30', 'type' => 'variation' ) ),
+	16 => new WC_Product( 'Hoodie - Hidden', array( 'id' => 16, 'price' => '30', 'type' => 'variation', 'status' => 'private' ) ),
+	17 => new WC_Product( 'Draft thing', array( 'id' => 17, 'price' => '5', 'status' => 'draft' ) ),
+);
+
+// Order lines: a simple product twice, a variation once, a deleted product, and a zero-quantity line.
+$stub['wc_orders'][601] = array(
+	'email'    => 'lines@example.test',
+	'total'    => 60.5,
+	'currency' => 'GBP',
+	'items'    => array(
+		array( 'product_id' => 11, 'name' => 'Linen shirt', 'qty' => 2, 'total' => 18.0, 'tax' => 3.6 ),
+		array( 'product_id' => 12, 'variation_id' => 13, 'name' => 'Hoodie - Large', 'qty' => 1, 'total' => 32.5, 'tax' => 6.5 ),
+		array( 'product_id' => 99, 'name' => 'Gone &amp; forgotten', 'qty' => 3, 'total' => 10, 'tax' => 0 ),
+		array( 'product_id' => 11, 'name' => 'Refunded away', 'qty' => 0, 'total' => 0 ),
+	),
+);
+$sb_items = sendbeam_ecommerce_order_items( wc_get_order( 601 ) );
+ok( 3 === count( $sb_items ), 'order lines: one per product line, a zero-quantity line left out' );
+ok( array( 'product_id' => '11', 'variant_id' => '', 'name' => 'Linen shirt', 'categories' => array( 'Shirts', 'Sale' ), 'quantity' => 2, 'price' => 9.0, 'sku' => 'SHIRT-1', 'url' => 'https://www.example-site.test/product/p-11/' ) === $sb_items[0], 'order lines: a simple product — its id, no variant, the name, its categories (main one first, Uncategorized left out), the quantity, the unit price after discounts' );
+ok( '12' === $sb_items[1]['product_id'] && '13' === $sb_items[1]['variant_id'] && 'HOOD-L' === $sb_items[1]['sku'] && array( 'Hoodies' ) === $sb_items[1]['categories'] && 32.5 === $sb_items[1]['price'] && 1 === $sb_items[1]['quantity'], 'order lines: a variation names its parent as the product and itself as the variant, with the variation\'s own SKU' );
+ok( '99' === $sb_items[2]['product_id'] && 'Gone & forgotten' === $sb_items[2]['name'] && ! isset( $sb_items[2]['sku'] ) && ! isset( $sb_items[2]['url'] ) && array() === $sb_items[2]['categories'], 'order lines: a product deleted since still says what was bought, from the line' );
+$GLOBALS['stub']['options']['woocommerce_tax_display_cart'] = 'incl';
+ok( 10.8 === sendbeam_ecommerce_order_items( wc_get_order( 601 ) )[0]['price'], 'order lines: with tax when the shop shows prices with tax' );
+unset( $GLOBALS['stub']['options']['woocommerce_tax_display_cart'] );
+$stub['wc_orders'][602] = array( 'email' => 'many@example.test', 'items' => array_fill( 0, 250, array( 'product_id' => 11, 'qty' => 1, 'total' => 1 ) ) );
+ok( 200 === count( sendbeam_ecommerce_order_items( wc_get_order( 602 ) ) ), 'order lines: at most the 200 lines SendBeam takes' );
+
+$stub['cron'] = array();
+sendbeam_ecommerce_on_order_placed( 601 );
+ok( 3 === count( $stub['cron'][0]['args'][0]['items'] ), 'order placed: the queued event carries the lines' );
+$stub['remote']       = array();
+$stub['remote_reply'] = array( 'response' => array( 'code' => 200 ), 'body' => '{"ok":true}' );
+sendbeam_ecommerce_run_event( $stub['cron'][0]['args'][0] );
+$sb_posted = json_decode( $stub['remote'][0]['args']['body'], true );
+ok( 'woocommerce' === $sb_posted['source'] && '11' === $sb_posted['items'][0]['product_id'] && 2 === $sb_posted['items'][0]['quantity'] && '13' === $sb_posted['items'][1]['variant_id'], 'order placed: and the body SendBeam receives has them, with source woocommerce' );
+
+// The catalogue payload.
+$sb_simple = sendbeam_catalogue_payload( $stub['wc_products'][11] );
+ok( array( 'external_id' => '11', 'name' => 'Linen shirt', 'sku' => 'SHIRT-1', 'price' => 19.99, 'currency' => 'GBP', 'url' => 'https://www.example-site.test/product/p-11/', 'image_url' => 'https://www.example-site.test/wp-content/uploads/img-5.jpg', 'categories' => array( 'Shirts', 'Sale' ), 'variants' => array() ) === $sb_simple, 'catalogue: a simple product is the API\'s shape exactly' );
+$sb_variable = sendbeam_catalogue_payload( $stub['wc_products'][12] );
+ok( array( array( 'id' => '13', 'name' => 'Hoodie - Large', 'price' => 32.5, 'sku' => 'HOOD-L' ), array( 'id' => '14', 'name' => 'Hoodie - Small', 'price' => 30.0 ) ) === $sb_variable['variants'], 'catalogue: a variable product carries its published variations as variants' );
+ok( ! isset( $sb_variable['sku'] ) && ! isset( $sb_variable['image_url'] ), 'catalogue: empty optional fields are left out, not sent blank' );
+ok( sendbeam_catalogue_listed( $stub['wc_products'][11] ) && ! sendbeam_catalogue_listed( $stub['wc_products'][17] ) && ! sendbeam_catalogue_listed( $stub['wc_products'][13] ) && ! sendbeam_catalogue_listed( false ), 'catalogue: only published products are listed; drafts, variations and missing products are not' );
+ok( '' === sendbeam_catalogue_url( 'javascript:alert(1)' ) && '' === sendbeam_catalogue_url( 'ftp://x.test/a' ), 'catalogue: an address SendBeam would refuse is never sent' );
+ok( null === sendbeam_catalogue_price( '' ) && 0.0 === sendbeam_catalogue_price( '-3' ), 'catalogue: no price is null; a negative one is zero' );
+
+// The hooks.
+foreach ( array( 'woocommerce_new_product', 'woocommerce_update_product', 'woocommerce_new_product_variation', 'woocommerce_update_product_variation', 'trashed_post', 'untrashed_post', 'deleted_post', SENDBEAM_CATALOGUE_FLUSH, SENDBEAM_CATALOGUE_BACKFILL ) as $sb_hook ) {
+	ok( false !== has_action( $sb_hook ), 'catalogue: listens on ' . $sb_hook );
+}
+$stub['as']     = array();
+$stub['cron']   = array();
+$stub['remote'] = array();
+delete_option( SENDBEAM_CATALOGUE_PENDING );
+sendbeam_catalogue_on_product_saved( 11 );
+sendbeam_catalogue_on_product_saved( 11 );
+ok( array( 'send' => array( 11 ), 'remove' => array() ) === sendbeam_catalogue_pending(), 'catalogue: a saved product is noted once, however many hooks fire' );
+ok( 1 === count( $stub['as'] ) && SENDBEAM_CATALOGUE_FLUSH === $stub['as'][0]['hook'] && 'sendbeam' === $stub['as'][0]['group'] && $stub['as'][0]['time'] > time(), 'catalogue: one background job on Action Scheduler, a moment later — the admin save never waits' );
+ok( empty( $stub['remote'] ), 'catalogue: and nothing is sent during the save itself' );
+$stub['as_running'][ SENDBEAM_CATALOGUE_FLUSH ] = true;
+$stub['as'] = array();
+sendbeam_catalogue_on_product_saved( 12 );
+ok( 1 === count( $stub['as'] ), 'catalogue: a change made while the job is running gets a run of its own' );
+unset( $stub['as_running'] );
+$stub['post_parents'][14] = 12;
+sendbeam_catalogue_on_variation_saved( 14 );
+ok( array( 11, 12 ) === sendbeam_catalogue_pending()['send'], 'catalogue: a variation saved notes its parent' );
+$stub['post_types_by_id'] = array( 11 => 'product', 50 => 'post' );
+sendbeam_catalogue_on_post_changed( 50 );
+ok( array( 11, 12 ) === sendbeam_catalogue_pending()['send'], 'catalogue: a post that is not a product is ignored' );
+sendbeam_catalogue_on_post_deleted( 11, (object) array( 'post_type' => 'product', 'post_parent' => 0 ) );
+ok( array( 'send' => array( 12 ), 'remove' => array( 11 ) ) === sendbeam_catalogue_pending(), 'catalogue: a product deleted for good is a removal' );
+sendbeam_catalogue_on_post_changed( 11 );
+ok( array( 'send' => array( 12, 11 ), 'remove' => array() ) === sendbeam_catalogue_pending(), 'catalogue: trashed or restored, it is looked at again when the job runs' );
+sendbeam_catalogue_on_post_deleted( 70, (object) array( 'post_type' => 'post', 'post_parent' => 0 ) );
+ok( array() === sendbeam_catalogue_pending()['remove'], 'catalogue: deleting an ordinary post removes nothing' );
+
+// The switch.
+update_option( SENDBEAM_ECOMMERCE_OPTION, array( 'catalogue' => 0 ) );
+delete_option( SENDBEAM_CATALOGUE_PENDING );
+$stub['as'] = array();
+sendbeam_catalogue_on_product_saved( 11 );
+ok( false === get_option( SENDBEAM_CATALOGUE_PENDING ) && empty( $stub['as'] ), 'catalogue: switched off, nothing is noted' );
+ok( false === sendbeam_catalogue_start_backfill(), 'catalogue: switched off, there is no backfill' );
+update_option( SENDBEAM_CATALOGUE_PENDING, array( 'send' => array( 11 ), 'remove' => array() ) );
+$stub['remote'] = array();
+sendbeam_catalogue_run_flush();
+ok( empty( $stub['remote'] ), 'catalogue: switched off, a job already queued sends nothing' );
+update_option( SENDBEAM_ECOMMERCE_OPTION, array( 'catalogue' => 1 ) );
+
+// The job: send what is published, remove what is not, look each removal up by the shop's id first.
+$sb_uuid  = '0f0f0f0f-0000-4000-8000-000000000017';
+$sb_reply = function ( $status, $body, $headers = array() ) {
+	return array( 'response' => array( 'code' => $status ), 'body' => wp_json_encode( $body ), 'headers' => $headers );
+};
+$stub['remote_reply'] = function ( $url, $args ) use ( $sb_reply, $sb_uuid ) {
+	$method = $args['method'] ?? 'POST';
+	if ( 'GET' === $method && false !== strpos( $url, 'external_id=17' ) ) {
+		return $sb_reply( 200, array( 'products' => array( array( 'id' => $sb_uuid, 'external_id' => '17' ) ), 'next_cursor' => null ) );
+	}
+	if ( 'GET' === $method ) {
+		return $sb_reply( 200, array( 'products' => array(), 'next_cursor' => null ) );
+	}
+	return $sb_reply( 200, array( 'ok' => true ) );
+};
+delete_option( SENDBEAM_CATALOGUE_STATE );
+update_option( SENDBEAM_CATALOGUE_PENDING, array( 'send' => array( 11, 17 ), 'remove' => array( 30 ) ) );
+$stub['remote'] = array();
+$stub['as']     = array();
+sendbeam_catalogue_run_flush();
+$sb_calls = array_map( function ( $r ) { return $r['method'] . ' ' . preg_replace( '#^https://[^/]+#', '', $r['url'] ); }, $stub['remote'] );
+ok( 'POST /api/v1/ecommerce/products' === $sb_calls[0], 'catalogue job: products go to the products endpoint' );
+$sb_body = json_decode( $stub['remote'][0]['args']['body'], true );
+ok( 'woocommerce' === $sb_body['source'] && 1 === count( $sb_body['products'] ) && '11' === $sb_body['products'][0]['external_id'], 'catalogue job: as source woocommerce, the published product only' );
+ok( in_array( 'DELETE /api/v1/ecommerce/products/' . $sb_uuid, $sb_calls, true ), 'catalogue job: the draft is removed, by the id SendBeam gave it' );
+ok( in_array( 'GET /api/v1/ecommerce/products?limit=1&external_id=30', $sb_calls, true ) && 4 === count( $sb_calls ), 'catalogue job: a deleted product SendBeam never had is looked up and left at that' );
+ok( array( 'send' => array(), 'remove' => array() ) === sendbeam_catalogue_pending() && empty( $stub['as'] ), 'catalogue job: the queue is empty after, and no further run is booked' );
+ok( sendbeam_catalogue_state()['last_sent'] > 0 && '' === sendbeam_catalogue_state()['error'], 'catalogue job: the screen can say when it last sent' );
+ok( 'sb_live_ecommercetest0123456789' === $stub['remote'][0]['args']['headers']['x-api-key'], 'catalogue job: with the saved key' );
+
+// A batch is at most 100; more waits for the next run.
+update_option( SENDBEAM_CATALOGUE_PENDING, array( 'send' => range( 1000, 1149 ), 'remove' => array() ) );
+foreach ( range( 1000, 1149 ) as $sb_id ) {
+	$stub['wc_products'][ $sb_id ] = new WC_Product( 'Bulk ' . $sb_id, array( 'id' => $sb_id, 'price' => '1' ) );
+}
+$stub['remote'] = array();
+$stub['as']     = array();
+sendbeam_catalogue_run_flush();
+ok( 1 === count( $stub['remote'] ) && 100 === count( json_decode( $stub['remote'][0]['args']['body'], true )['products'] ), 'catalogue job: one request carries at most 100 products' );
+ok( 50 === count( sendbeam_catalogue_pending()['send'] ) && 1 === count( $stub['as'] ), 'catalogue job: the rest wait for the next run, which is booked' );
+delete_option( SENDBEAM_CATALOGUE_PENDING );
+
+// 4xx: a 400 naming one product drops that one and sends the rest; any other 4xx is not retried.
+$stub['remote']       = array();
+$stub['remote_reply'] = function ( $url, $args ) use ( $sb_reply ) {
+	$body = json_decode( $args['body'], true );
+	return 2 === count( $body['products'] ) ? $sb_reply( 400, array( 'error' => 'products[0].url must be an http(s) address' ) ) : $sb_reply( 200, array( 'ok' => true ) );
+};
+update_option( SENDBEAM_CATALOGUE_PENDING, array( 'send' => array( 11, 12 ), 'remove' => array() ) );
+sendbeam_catalogue_run_flush();
+ok( 2 === count( $stub['remote'] ) && '12' === json_decode( $stub['remote'][1]['args']['body'], true )['products'][0]['external_id'], 'catalogue 400: the product SendBeam named is dropped, the rest go at once' );
+ok( array() === sendbeam_catalogue_pending()['send'], 'catalogue 400: and nothing is left queued' );
+
+$stub['remote']       = array();
+$stub['as']           = array();
+$stub['remote_reply'] = $sb_reply( 422, array( 'error' => 'Unprocessable' ) );
+update_option( SENDBEAM_CATALOGUE_PENDING, array( 'send' => array( 11 ), 'remove' => array() ) );
+sendbeam_catalogue_run_flush();
+ok( 1 === count( $stub['remote'] ) && empty( $stub['as'] ) && array() === sendbeam_catalogue_pending()['send'], 'catalogue 4xx: refused once is not tried again, and not tried forever' );
+ok( 'refused' === sendbeam_catalogue_state()['error_kind'] && false !== strpos( sendbeam_catalogue_state()['error'], 'Unprocessable' ), 'catalogue 4xx: the screen says what SendBeam said' );
+
+$stub['remote']       = array();
+$stub['remote_reply'] = $sb_reply( 403, array( 'error' => 'Forbidden: ecommerce:write permission required' ) );
+update_option( SENDBEAM_CATALOGUE_PENDING, array( 'send' => array( 11 ), 'remove' => array( 30 ) ) );
+sendbeam_catalogue_run_flush();
+ok( 1 === count( $stub['remote'] ) && empty( $stub['as'] ) && false === get_option( SENDBEAM_CATALOGUE_PENDING ), 'catalogue 403: the key cannot do it, so nothing is retried or kept' );
+ok( sendbeam_catalogue_scope_missing(), 'catalogue 403: and the screen asks for the permission' );
+
+// 429: wait as long as SendBeam says, keep the changes.
+$stub['remote']       = array();
+$stub['remote_reply'] = $sb_reply( 429, array( 'error' => 'Hourly API write limit reached' ), array( 'retry-after' => '600' ) );
+update_option( SENDBEAM_CATALOGUE_PENDING, array( 'send' => array( 11 ), 'remove' => array() ) );
+sendbeam_catalogue_run_flush();
+ok( array( 11 ) === sendbeam_catalogue_pending()['send'], 'catalogue 429: the changes are kept' );
+ok( 1 === count( $stub['as'] ) && $stub['as'][0]['time'] >= time() + 590 && $stub['as'][0]['time'] <= time() + 610, 'catalogue 429: and tried again after the Retry-After SendBeam gave' );
+ok( 'rate' === sendbeam_catalogue_state()['error_kind'] && ! sendbeam_catalogue_scope_missing(), 'catalogue 429: the screen says it is the hourly limit' );
+
+// 5xx and no answer: a growing delay, then give up until the next change.
+$stub['remote_reply'] = $sb_reply( 503, array() );
+$sb_waits             = array();
+for ( $sb_i = 0; $sb_i < SENDBEAM_CATALOGUE_TRIES; $sb_i++ ) {
+	$stub['as'] = array();
+	sendbeam_catalogue_run_flush();
+	$sb_waits[] = $stub['as'][0]['time'] - time();
+}
+ok( $sb_waits[0] >= 55 && $sb_waits[0] <= 65 && $sb_waits[1] >= 115 && $sb_waits[2] >= 235, 'catalogue 5xx: retried after 1, 2, 4 minutes and so on' );
+$stub['as'] = array();
+sendbeam_catalogue_run_flush();
+ok( empty( $stub['as'] ) && array( 11 ) === sendbeam_catalogue_pending()['send'] && 'unreachable' === sendbeam_catalogue_state()['error_kind'], 'catalogue 5xx: after five tries it stops, keeping the change for the next run' );
+ok( 3600 === sendbeam_catalogue_backoff( 20 ), 'catalogue: the delay never exceeds an hour' );
+delete_option( SENDBEAM_CATALOGUE_PENDING );
+
+// Backfill: the whole shop, a hundred at a time, oldest first.
+$stub['wc_shop'] = range( 2000, 2204 );
+foreach ( $stub['wc_shop'] as $sb_id ) {
+	$stub['wc_products'][ $sb_id ] = new WC_Product( 'Shop ' . $sb_id, array( 'id' => $sb_id, 'price' => '2' ) );
+}
+$stub['remote']       = array();
+$stub['as']           = array();
+$stub['remote_reply'] = $sb_reply( 200, array( 'ok' => true ) );
+ok( true === sendbeam_catalogue_start_backfill(), 'backfill: starts' );
+$sb_state = sendbeam_catalogue_state();
+ok( 'running' === $sb_state['status'] && 205 === $sb_state['total'] && 0 === $sb_state['sent'] && '' === $sb_state['error'], 'backfill: knows how many products there are, for the progress bar' );
+ok( 1 === count( $stub['as'] ) && SENDBEAM_CATALOGUE_BACKFILL === $stub['as'][0]['hook'] && array( 1 ) === $stub['as'][0]['args'], 'backfill: page one is booked in the background' );
+ok( empty( $stub['remote'] ), 'backfill: and nothing is sent while the button is being pressed' );
+$sb_pages = array();
+for ( $sb_guard = 0; $sb_guard < 10 && ! empty( $stub['as'] ); $sb_guard++ ) {
+	$sb_job     = array_shift( $stub['as'] );
+	$sb_pages[] = $sb_job['args'][0];
+	sendbeam_catalogue_run_backfill( $sb_job['args'][0] );
+}
+ok( array( 1, 2, 3 ) === $sb_pages, 'backfill: pages one, two and three, each booking the next' );
+$sb_sizes = array_map( function ( $r ) { return count( json_decode( $r['args']['body'], true )['products'] ); }, $stub['remote'] );
+ok( array( 100, 100, 5 ) === $sb_sizes, 'backfill: 100, 100 and 5 products — never more than SendBeam takes' );
+ok( '2000' === json_decode( $stub['remote'][0]['args']['body'], true )['products'][0]['external_id'] && '2100' === json_decode( $stub['remote'][1]['args']['body'], true )['products'][0]['external_id'], 'backfill: in id order, no product twice' );
+$sb_state = sendbeam_catalogue_state();
+ok( 'done' === $sb_state['status'] && 205 === $sb_state['sent'] && $sb_state['finished_at'] > 0, 'backfill: done, 205 sent, and when' );
+$stub['remote'] = array();
+sendbeam_catalogue_run_backfill( 2 );
+ok( empty( $stub['remote'] ), 'backfill: a stale page from a finished run does nothing' );
+
+// Backfill that meets the hourly limit, then a refusal.
+sendbeam_catalogue_start_backfill();
+$stub['as']           = array();
+$stub['remote_reply'] = $sb_reply( 429, array( 'error' => 'limit' ), array( 'retry-after' => '120' ) );
+sendbeam_catalogue_run_backfill( 1 );
+ok( 'running' === sendbeam_catalogue_state()['status'] && 1 === count( $stub['as'] ) && array( 1 ) === $stub['as'][0]['args'] && $stub['as'][0]['time'] >= time() + 115, 'backfill 429: the same page again, after the wait' );
+$stub['as']           = array();
+$stub['remote_reply'] = $sb_reply( 400, array( 'error' => 'Send at most 100 products per request' ) );
+sendbeam_catalogue_run_backfill( 1 );
+ok( 'failed' === sendbeam_catalogue_state()['status'] && empty( $stub['as'] ), 'backfill 4xx: stops, and says so, rather than trying forever' );
+$stub['remote_reply'] = $sb_reply( 200, array( 'ok' => true ) );
+
+// The screen.
+$GLOBALS['stub']['caps']['manage_options'] = true;
+update_option( SENDBEAM_CATALOGUE_STATE, array( 'status' => 'running', 'total' => 205, 'sent' => 100 ) );
+ob_start();
+sendbeam_screen_ecommerce();
+$sb_screen = ob_get_clean();
+has( $sb_screen, 'name="sendbeam_ecommerce[catalogue]" value="1"  checked="checked"', 'screen: the catalogue switch, on' );
+has( $sb_screen, '<progress id="sb-catalogue-progress" max="205" value="100">', 'screen: progress while a sync runs' );
+has( $sb_screen, 'Syncing: 100 of 205 products sent.', 'screen: in words too' );
+has( $sb_screen, 'name="action" value="sendbeam_catalogue_sync"', 'screen: the sync button posts to its own handler' );
+has( $sb_screen, 'value="nonce:sendbeam_catalogue_sync"', 'screen: with a nonce' );
+has( $sb_screen, 'aria-live="polite"', 'screen: the status is announced' );
+$sb_poll = implode( "\n", $GLOBALS['stub']['inline']['sendbeam-catalogue'] ?? array() );
+has( $sb_poll, '"action", "sendbeam_catalogue_status"', 'screen: while a sync runs, the bar asks how far it has got' );
+has( $sb_poll, 'nonce:sendbeam_catalogue_status', 'screen: with its own nonce' );
+has( $sb_poll, 'left = 600', 'screen: and stops asking after a bound' );
+$sb_src_cat = file_get_contents( dirname( __DIR__ ) . '/includes/catalogue.php' );
+has( $sb_src_cat, "add_action( 'wp_ajax_sendbeam_catalogue_status', 'sendbeam_catalogue_status_json' );", 'status: signed-in admins only (no nopriv hook)' );
+lacks( $sb_src_cat, 'wp_ajax_nopriv_sendbeam_catalogue_status', 'status: never for visitors' );
+has( $sb_src_cat, "check_ajax_referer( 'sendbeam_catalogue_status' );", 'status: nonce checked' );
+update_option( SENDBEAM_CATALOGUE_STATE, array( 'status' => 'done', 'total' => 205, 'sent' => 205, 'finished_at' => time() ) );
+ob_start();
+sendbeam_catalogue_card();
+has( ob_get_clean(), 'Last full sync: 205 products, finished', 'screen: the last sync, when it is over' );
+update_option( SENDBEAM_ECOMMERCE_OPTION, array( 'catalogue' => 0 ) );
+ob_start();
+sendbeam_catalogue_card();
+$sb_card = ob_get_clean();
+lacks( $sb_card, 'Sync products now', 'screen: switched off, there is no sync button' );
+update_option( SENDBEAM_ECOMMERCE_OPTION, array( 'catalogue' => 1 ) );
+
+// Saving the screen: the switch is saved, and switching it back on starts a backfill.
+$_POST = array( '_wpnonce' => 'nonce:sendbeam_save_ecommerce', 'sendbeam_ecommerce' => array( 'order_placed' => '1' ) );
+$_REQUEST = $_POST;
+try {
+	sendbeam_handle_save_ecommerce();
+} catch ( SendBeamStubExit $e ) {
+	unset( $e );
+}
+ok( 0 === sendbeam_ecommerce_settings()['catalogue'], 'save: unticked, the catalogue switch is off' );
+$_POST['sendbeam_ecommerce']['catalogue'] = '1';
+$_REQUEST = $_POST;
+$stub['as'] = array();
+delete_option( SENDBEAM_CATALOGUE_STATE );
+try {
+	sendbeam_handle_save_ecommerce();
+} catch ( SendBeamStubExit $e ) {
+	unset( $e );
+}
+ok( 1 === sendbeam_ecommerce_settings()['catalogue'] && 'running' === sendbeam_catalogue_state()['status'], 'save: switched back on, a full sync starts' );
+
+// "Sync products now": capability, nonce, then a backfill.
+$GLOBALS['stub']['caps'] = array();
+$_REQUEST                = array( '_wpnonce' => 'nonce:sendbeam_catalogue_sync' );
+$GLOBALS['stub']['died'] = null;
+try {
+	sendbeam_handle_catalogue_sync();
+} catch ( SendBeamStubExit $e ) {
+	unset( $e );
+}
+ok( 403 === $GLOBALS['stub']['died']['status'], 'sync now: refused without manage_options' );
+$GLOBALS['stub']['caps']['manage_options'] = true;
+$_REQUEST                                  = array( '_wpnonce' => 'wrong' );
+$GLOBALS['stub']['died']                   = null;
+try {
+	sendbeam_handle_catalogue_sync();
+} catch ( SendBeamStubExit $e ) {
+	unset( $e );
+}
+ok( null !== $GLOBALS['stub']['died'], 'sync now: refused without the nonce' );
+$_REQUEST = array( '_wpnonce' => 'nonce:sendbeam_catalogue_sync' );
+delete_option( SENDBEAM_CATALOGUE_STATE );
+try {
+	sendbeam_handle_catalogue_sync();
+} catch ( SendBeamStubExit $e ) {
+	unset( $e );
+}
+ok( 'running' === sendbeam_catalogue_state()['status'] && false !== strpos( $GLOBALS['stub']['redirect']['url'], 'sendbeam_catalogue=started' ), 'sync now: starts a backfill and says so' );
+$_POST    = array();
+$_REQUEST = array();
+$GLOBALS['stub']['caps'] = array();
+
+// Connect starts the backfill; deactivation and uninstall clear up.
+has( file_get_contents( dirname( __DIR__ ) . '/includes/connect.php' ), "if ( in_array( 'ecommerce', \$granted, true ) && function_exists( 'sendbeam_catalogue_start_backfill' ) ) {", 'connect: a shop connecting with the e-commerce permission syncs its products' );
+$stub['as'] = array( array( 'time' => time(), 'hook' => SENDBEAM_CATALOGUE_FLUSH, 'args' => array(), 'group' => 'sendbeam' ), array( 'time' => time(), 'hook' => 'woocommerce_other', 'args' => array(), 'group' => '' ) );
+sendbeam_catalogue_clear_scheduled();
+ok( 1 === count( $stub['as'] ) && 'woocommerce_other' === $stub['as'][0]['hook'], 'deactivation: the catalogue jobs are cleared, nobody else\'s' );
+$sb_un_cat = file_get_contents( dirname( __DIR__ ) . '/uninstall.php' );
+foreach ( array( 'sendbeam_catalogue_state', 'sendbeam_catalogue_pending', 'sendbeam_catalogue_flush', 'sendbeam_catalogue_backfill' ) as $sb_left ) {
+	has( $sb_un_cat, "'" . $sb_left . "'", 'uninstall: removes ' . $sb_left );
+}
+delete_option( SENDBEAM_CATALOGUE_STATE );
+delete_option( SENDBEAM_CATALOGUE_PENDING );
+unset( $stub['wc_products'], $stub['wc_shop'], $stub['product_cats'] );
+$stub['as'] = array();
+update_option( SENDBEAM_ECOMMERCE_OPTION, array( 'order_placed' => 1, 'product_viewed' => 1, 'cart_abandoned' => 1, 'cart_abandoned_window' => 60 ) );
+
 
 // ── A site with no key anywhere ────────────────────────────────────────
 // Everything from here on runs with SENDBEAM_API_KEY defined in wp-config.php,
@@ -668,7 +1036,10 @@ has( $sb_ov, 'Connect SendBeam', 'overview: an unconnected site gets the button'
 has( $sb_ov, 'I already have an API key', 'overview: pasting a key is still possible' );
 lacks( $sb_ov, 'Check now', 'overview: nothing offers to check a domain that does not exist' );
 lacks( $sb_ov, 'value="sendbeam_disconnect"', 'overview: nothing offers to disconnect what is not connected' );
-has( $sb_ov, 'Connect the site first', 'overview: the domain step says to connect first' );
+has( $sb_ov, 'Create your free account', 'overview: the welcome screen leads with sign-up' );
+has( $sb_ov, 'The SendBeam app', 'overview: the welcome screen shows the app card' );
+lacks( $sb_ov, 'sendbeam.io/pricing', 'overview: no pricing before sign-up' );
+lacks( $sb_ov, 'Upgrade', 'overview: no upgrade offer before sign-up' );
 // Step 1 names the thing it is asking for. It pointed at the paste field,
 // which is the one way of connecting this plugin no longer leads with, so
 // anything following the checklist walked straight past the button to the
@@ -805,7 +1176,7 @@ function sb_testmail( $from_email, $verified = true ) {
 		'kind' => $sender['kind'],
 		'html' => sendbeam_test_mail_html( $facts, $sender, $status ),
 		'text' => sendbeam_test_mail_text( $facts, $sender, $status ),
-		'next' => sendbeam_test_mail_next_step( $sender, $status ),
+		'next' => sendbeam_test_mail_next_step( $sender ),
 	);
 }
 
@@ -1215,7 +1586,7 @@ $sb_pasted_settings = array(
 $ov = sb_overview( $sb_pasted_settings, array( 'workspace' => array( 'id' => 'w1' ), 'domain_state' => 'no_site' ) );
 has( $ov, 'Switch to one-click Connect', 'pasted key: the domain step with no site host offers the upgrade' );
 has( $ov, 'action=sendbeam_connect_start', 'pasted key: which starts the Connect flow' );
-has( $ov, 'sendbeam_scopes=forms,contacts:write,transactional:send,ecommerce,domain', 'pasted key: with every permission preselected' );
+has( $ov, 'sendbeam_scopes=forms,forms:manage,contacts:write,transactional:send,ecommerce,posts:email,domain', 'pasted key: with every permission preselected' );
 lacks( $ov, 'Reconnect with more permissions', 'pasted key: worded as an upgrade, not as re-doing something' );
 /*
  * Twice, and both of them earned: the domain step cannot name a sending
@@ -1560,8 +1931,8 @@ foreach ( glob( dirname( __DIR__ ) . '/includes/*.php' ) as $sb_file ) {
 // Calls, not mentions: the docblocks talk about both of these.
 ok( 1 === preg_match_all( '/^\\t*register_setting\\(/m', $sb_src ), 'audit: one registered option, so one place this trap exists' );
 ok( 1 === substr_count( $sb_src, '$ok = update_option( ' . "'sendbeam_settings'" ), 'audit: and exactly one update_option() on it, inside the helper' );
-// Five occurrences: four calls and the declaration.
-ok( 4 === substr_count( $sb_src, 'sendbeam_write_settings( $' ) - substr_count( $sb_src, 'function sendbeam_write_settings(' ), 'audit: every programmatic writer goes through that helper' );
+// Nine occurrences: eight calls and the declaration (1.8.6 added the From address moving to a verified domain, and a created form being chosen; Quick actions added choosing a contact form and switching on site email).
+ok( 8 === substr_count( $sb_src, 'sendbeam_write_settings( $' ) - substr_count( $sb_src, 'function sendbeam_write_settings(' ), 'audit: every programmatic writer goes through that helper' );
 $sb_form = sendbeam_sanitize_settings( array( '_tab' => 'connect', 'api_key' => '', 'api_key_remove' => '1' ) );
 ok( '' === $sb_form['api_key'], 'form: and "remove the saved key" still removes it' );
 
@@ -1786,7 +2157,7 @@ function sb_connect_reset() {
 // Only the scopes we offer survive, and `forms` is not optional.
 ok( sendbeam_connect_clean_scopes( array( 'transactional:send', 'sudo' ) ) === array( 'forms', 'transactional:send' ), 'connect: unknown scopes are dropped and forms is always asked for' );
 ok( sendbeam_connect_clean_scopes( null ) === array( 'forms' ), 'connect: ticking nothing still asks for forms' );
-ok( array_keys( sendbeam_connect_scopes() ) === array( 'forms', 'contacts:write', 'transactional:send', 'ecommerce', 'domain' ), 'connect: the five scopes, in the order the consent page shows them' );
+ok( array_keys( sendbeam_connect_scopes() ) === array( 'forms', 'forms:manage', 'contacts:write', 'transactional:send', 'ecommerce', 'posts:email', 'domain' ), 'connect: the seven scopes, in the order the consent page shows them' );
 
 // The domain scope names the domain, not "your domain": a site owner has to
 // recognise it to decide whether to tick it.
@@ -1936,7 +2307,7 @@ $GLOBALS['stub']['remote_reply'] = array(
 $_GET          = array( 'state' => $sendbeam_good_state, 'grant' => $sendbeam_good_grant );
 $sendbeam_html = sb_connect_run( 'sendbeam_connect_return' );
 
-ok( 1 === count( $GLOBALS['stub']['remote'] ), 'connect: exactly one call is made to exchange the grant' );
+ok( 1 === count( array_filter( $GLOBALS['stub']['remote'], function ( $c ) { return false !== strpos( $c['url'], '/api/v1/connect/exchange' ); } ) ), 'connect: exactly one call is made to exchange the grant' );
 $sendbeam_req = $GLOBALS['stub']['remote'][0];
 ok( 'POST' === $sendbeam_req['method'], 'connect: the exchange is a POST' );
 ok( 'https://sendbeam.io/api/v1/connect/exchange' === $sendbeam_req['url'], 'connect: the exchange goes to the contract URL' );
@@ -2380,7 +2751,7 @@ sb_seed_settings( array( 'api_key' => 'sb_live_connectedconnectedxx', 'sendbeam_
 $sb_all = sendbeam_connect_start_url( true );
 has( $sb_all, 'action=sendbeam_connect_start', 'reconnect: the link starts the ordinary Connect flow' );
 has( $sb_all, 'nonce:sendbeam_connect_start', 'reconnect: the link carries the same nonce the panel does' );
-has( rawurldecode( $sb_all ), 'forms,contacts:write,transactional:send,ecommerce,domain', 'reconnect: with more permissions preselects every scope' );
+has( rawurldecode( $sb_all ), 'forms,forms:manage,contacts:write,transactional:send,ecommerce,posts:email,domain', 'reconnect: with more permissions preselects every scope' );
 $sb_same = sendbeam_connect_start_url();
 has( rawurldecode( $sb_same ), 'sendbeam_scopes=forms,contacts:write', 'reconnect: a plain Reconnect asks for what the key already has' );
 sb_seed_settings( array( 'api_key' => 'sb_live_pastedpastedpasted' ) );
@@ -2417,7 +2788,15 @@ $sb_kept               = get_transient( sendbeam_connect_status_key() );
 $sb_kept['fetched_at'] = time() - 300;
 set_transient( sendbeam_connect_status_key(), $sb_kept, 60 );
 $GLOBALS['stub']['remote_reply'] = new WP_Error( 'http_request_failed', 'cURL error 28' );
+$sb_calls = count( $GLOBALS['stub']['remote'] );
 $sb_stale = sendbeam_connect_status();
+ok( count( $GLOBALS['stub']['remote'] ) === $sb_calls, 'status: an out-of-date answer does not hold the page up waiting on SendBeam' );
+ok( 'harbourlane.co.uk' === $sb_stale['domain']['name'], 'status: it is shown straight away' );
+ok( isset( sendbeam_refresh_queue()['connect_status'] ), 'status: and SendBeam is asked again once the page has been sent' );
+// The after-page refresh itself, when SendBeam cannot be reached:
+sendbeam_refreshing( true );
+$sb_stale = sendbeam_connect_status();
+sendbeam_refreshing( false );
 ok( 'harbourlane.co.uk' === $sb_stale['domain']['name'], 'status: a failed request serves the last answer rather than blanking the panel' );
 ok( ! empty( $sb_stale['stale'] ), 'status: and says it is doing so' );
 ok( 'unavailable' === $sb_stale['domain_state'], 'status: the state says SendBeam could not be reached' );
@@ -3158,9 +3537,13 @@ $subs = $GLOBALS['stub']['submenu'];
 ok( isset( $menu['sendbeam'] ) && null === $menu['sendbeam']['parent'], 'menu: SendBeam is a top-level menu, not a Settings submenu' );
 ok( 'SendBeam' === $menu['sendbeam']['menu_title'], 'menu: the menu is called SendBeam' );
 ok( 58.9 === $menu['sendbeam']['position'], 'menu: it sits below Settings at 58.9' );
-has( $menu['sendbeam']['icon'], 'data:image/svg+xml;base64,', 'menu: the icon is a base64 SVG data URI, not a dashicon' );
-has( base64_decode( substr( $menu['sendbeam']['icon'], strlen( 'data:image/svg+xml;base64,' ) ) ), '#a7aaad', 'menu: the mark is drawn in the grey wp-admin gives every other menu icon' );
-ok( substr_count( base64_decode( substr( $menu['sendbeam']['icon'], strlen( 'data:image/svg+xml;base64,' ) ) ), '<rect' ) === 3, 'menu: the icon is the three-square mark' );
+has( $menu['sendbeam']['icon'], 'none', 'menu: no data-URI icon (wp-admin repaints those), the mark comes from CSS' );
+ob_start();
+sendbeam_menu_icon_css();
+$sb_icon_css = ob_get_clean();
+has( $sb_icon_css, 'assets/images/menu-icon.svg', 'menu: the coloured mark is served as a file' );
+has( file_get_contents( dirname( __DIR__ ) . '/assets/images/menu-icon.svg' ), 'm22 2-7 20-4-9-9-4 20-7z', 'menu: the icon is the SendBeam paper plane' );
+ok( false === strpos( sendbeam_brand_icon( 30 ), '<script' ) && false !== strpos( sendbeam_brand_icon( 30 ), '#E2442A' ), 'header: the app icon is the red rounded square' );
 
 $sendbeam_expected = array(
 	'sendbeam'           => 'Overview',
@@ -3570,8 +3953,9 @@ delete_option( 'sendbeam_setup_done' );
 /* ─────────────────────────── The design system ─────────────────────────
  * Four foreign signals had to go: 10px uppercase mono labels, black primary
  * buttons, labels beside their fields, and a page with a right margin and no
- * left one. What stays is ink on paper, the three-square mark, the cards, the
- * header band and the state pill.
+ * left one. The 1.8.6 look (approved by the owner from a mock): a white header
+ * with the app icon, a state pill and the section links, soft rounded cards on
+ * the admin grey, and the admin theme colour for every action.
  */
 $sendbeam_css = sendbeam_admin_css();
 
@@ -3581,9 +3965,13 @@ has( $sendbeam_css, '.sb-label{display:block;font-size:13px;font-weight:600', 'd
 has( $sendbeam_css, '--brand:var(--wp-admin-theme-color,#2271b1)', 'design: the primary colour is the admin theme\'s, with core\'s blue as the fallback' );
 has( $sendbeam_css, '.sendbeam-app .sb-btn{', 'design: buttons are the plugin\'s own, scoped to the plugin' );
 has( $sendbeam_css, 'background:var(--brand);color:#fff', 'design: a primary button is the admin theme colour with white text' );
-has( $sendbeam_css, '.sendbeam-app .sb-btn--ghost{background:transparent;color:var(--ink);border-color:var(--ink)', 'design: secondary is an ink outline' );
-has( $sendbeam_css, '.sendbeam-app .sb-btn--danger{background:transparent;color:var(--v);border-color:var(--v)', 'design: danger is a vermilion outline, never a filled red button' );
-has( $sendbeam_css, '.sendbeam-app{--paper:#EDEBE6', 'design: the paper and ink are kept' );
+has( $sendbeam_css, '.sendbeam-app .sb-btn--ghost{background:#fff;color:var(--brand);border-color:var(--brand)', 'design: secondary is an outline in the admin colour' );
+has( $sendbeam_css, '.sendbeam-app .sb-btn--danger{background:#fff;color:var(--danger);border-color:var(--danger)', 'design: danger is a red outline, never a filled red button' );
+has( $sendbeam_css, '--ink:#1d2327', 'design: text is core\'s own dark grey' );
+lacks( $sendbeam_css, 'background:var(--ink);color:var(--paper)', 'design: no black header band' );
+has( $sendbeam_css, '.sb-card{background:#fff;border:1px solid var(--line);border-radius:var(--r)', 'design: cards are soft and rounded' );
+has( $sendbeam_css, '.sb-state{display:inline-flex', 'design: the state is a pill with a dot' );
+has( $sendbeam_css, '.sb-sections{flex:1 1 100%;display:flex;gap:22px;overflow-x:auto', 'design: the section links scroll inside the header rather than widening a phone' );
 has( $sendbeam_css, 'margin:20px 20px 0;', 'design: the page has the same margin on both sides' );
 has( $sendbeam_css, '.sendbeam-app .sb-toggle input[type=checkbox]{appearance:none', 'design: on/off settings are switches' );
 has( $sendbeam_css, 'min-height:40px', 'design: fields are 40px tall' );
@@ -3914,9 +4302,8 @@ has( $ov, 'class="sb-card__action"', 'overview: whose one secondary action sits 
 
 // The workspace figures read across, not down a column with a blank card
 // under them.
-has( $ov, '<div class="sb-stats">', 'overview: the three figures are a row' );
-ok( 3 === substr_count( $ov, '<span class="sb-fig">' ), 'overview: three of them' );
-has( $ov, 'Subscribers counts people, not list memberships. Cached for five minutes.', 'overview: with one muted line explaining what a subscriber is' );
+has( $ov, '<section class="sb-tiles"', 'overview: the figures are a row of tiles' );
+ok( 4 === substr_count( $ov, '<div class="sb-tile">' ), 'overview: four of them (subscribers, forms, lists, site email)' );
 
 // And the card earns its height with what this site has actually done.
 has( $ov, 'Recent site email', 'overview: the workspace card shows what this site has been sending' );
@@ -3928,7 +4315,7 @@ has( $ov, 'sb-recent__short', 'overview: and a short one for a phone' );
 has( $ov, 'sb-recent__who', 'overview: who it went to' );
 has( $ov, 'sb-recent__what', 'overview: and how it went' );
 has( $ov, 'View the log', 'overview: and a way through to the whole log' );
-ok( strpos( $ov, '<h2>Connection</h2>' ) < strpos( $ov, '<h2>Setup</h2>' ), 'overview: the connection comes before the checklist' );
+ok( strpos( $ov, '<h2>Setup</h2>' ) < strpos( $ov, '<h2>Connection</h2>' ), 'overview: the checklist leads, the connection card follows' );
 ok( 1 === substr_count( $ov, 'value="sendbeam_disconnect"' ), 'overview: and there is exactly one Disconnect on the screen' );
 
 // A finished checklist can be put away, and brought back.
@@ -4972,7 +5359,348 @@ $sendbeam_log    = substr( $sendbeam_readme, (int) strpos( $sendbeam_readme, '==
 preg_match( '/^= (\\S+) =$/m', $sendbeam_log, $m3 );
 ok( ( $m3[1] ?? '' ) === $declared, "readme.txt changelog opens with $declared" );
 
-echo "smoke: $pass checks passed\n";
+
+/*
+ * Connect without leaving wp-admin (1.8.6): SendBeam proves the site by asking
+ * /wp-json/sendbeam/v1/connect-proof for an answer only this site holds.
+ * It reveals nothing to a guess, and each answer is given exactly once.
+ */
+$sb_state = str_repeat( 'S', 43 );
+$sb_hash  = hash( 'sha256', $sb_state );
+set_transient( sendbeam_native_proof_key( $sb_hash ), 'the-proof', 300 );
+$sb_r = sendbeam_native_proof( new WP_REST_Request( array( 'sendbeam_state_hash' => str_repeat( 'a', 64 ) ) ) );
+ok( 404 === $sb_r->get_status() && null === $sb_r->data['proof'], 'native: an unknown state hash gets nothing' );
+$sb_r = sendbeam_native_proof( new WP_REST_Request( array( 'sendbeam_state_hash' => 'not-hex' ) ) );
+ok( 404 === $sb_r->get_status(), 'native: a malformed hash gets nothing' );
+$sb_r = sendbeam_native_proof( new WP_REST_Request( array( 'sendbeam_state_hash' => strtoupper( $sb_hash ) ) ) );
+ok( 200 === $sb_r->get_status() && 'the-proof' === $sb_r->data['proof'], 'native: the right hash gets the answer' );
+ok( 'no-store' === $sb_r->headers['Cache-Control'], 'native: the answer is never cached' );
+$sb_r = sendbeam_native_proof( new WP_REST_Request( array( 'sendbeam_state_hash' => $sb_hash ) ) );
+ok( 404 === $sb_r->get_status(), 'native: and only once' );
+$sb_src = file_get_contents( dirname( __DIR__ ) . '/includes/connect-native.php' );
+has( $sb_src, "if ( ! current_user_can( 'manage_options' ) ) {", 'native: begin and finish are for administrators only' );
+has( $sb_src, "check_ajax_referer( 'sendbeam_native', 'nonce' );", 'native: with a nonce' );
+has( $sb_src, 'if ( ! is_array( $stored ) || empty( $stored[\'native\'] ) || empty( $stored[\'state\'] ) ) {', 'native: finish only completes a connection started here' );
+has( $sb_src, 'sendbeam_connect_exchange( $grant, (string) $stored[\'state\'] )', 'native: the key is swapped server to server, against the state kept here' );
+has( $sb_src, '! empty( $pending[\'native\'] ) && isset( $pending[\'state\'] ) && hash_equals( (string) $pending[\'state\'], $state )', 'native: a refused session takes back only its own pending connection, never the pop-up\'s' );
+lacks( $sb_src, "delete_transient( sendbeam_connect_transient_key( get_current_user_id() ) );\n\t\twp_send_json_success", 'native: no blind delete when SendBeam says no' );
+$sb_c = file_get_contents( dirname( __DIR__ ) . '/includes/connect.php' );
+has( $sb_c, 'if ( is_array( $stored ) && ! empty( $stored[\'native\'] ) ) {', 'native: the pop-up return can never finish a connection started on the screens' );
+$sb_js = file_get_contents( dirname( __DIR__ ) . '/assets/connect-native.js' );
+lacks( $sb_js, 'innerHTML', 'native: the screens never parse server text as HTML' );
+has( $sb_js, "credentials: 'omit'", 'native: no cookies go to SendBeam' );
+has( $sb_js, 'e.source !== frame.contentWindow || e.origin !== s.api', 'native: the bot-check pass is taken only from SendBeam\'s own frame' );
+$sb_cr = file_get_contents( dirname( __DIR__ ) . '/includes/create.php' );
+lacks( $sb_cr, 'formaction=', 'create: no formaction inside the settings form (its action=update field wins in admin-post.php)' );
+has( $sb_cr, 'form="%1$s"', 'create: the nested button names a form of its own' );
+has( $sb_cr, "add_action( 'admin_footer', 'sendbeam_print_create_forms' );", 'create: that form is printed after the page, outside every other form' );
+has( $sb_cr, '$body[\'notify_email\'] = $address;', 'create: a contact form says who gets its messages (SendBeam refuses one that does not)' );
+has( $sb_cr, "strtolower( (string) get_option( 'admin_email' ) )", 'create: the site admin address is tried when the person pressing is not a member' );
+has( $sb_cr, "strtolower( (string) get_option( 'sendbeam_account_email', '' ) )", 'create: the SendBeam account address is tried first' );
+has( $sb_src, 'update_option( \'sendbeam_account_email\', strtolower( $account_email ), false );', 'native: the account address is remembered on finish' );
+$sb_un = file_get_contents( dirname( __DIR__ ) . '/uninstall.php' );
+foreach ( array( 'sendbeam_placements', 'sendbeam_topic_tags', 'sendbeam_posts_email', 'sendbeam_import', 'sendbeam_account_email', '_sendbeam_no_form', 'sendbeam_import_tick', 'sendbeam_posts_email_feed', 'sendbeam_posts_error_' ) as $sb_left ) {
+	has( $sb_un, "'" . $sb_left . "'", 'uninstall: removes ' . $sb_left );
+}
+$GLOBALS['sendbeam_create_forms'] = array( 'sb-create-contact-contact_form' => 'https://example.test/wp-admin/admin-post.php?action=sendbeam_create_form&kind=contact' );
+ob_start();
+sendbeam_print_create_forms();
+$sb_footer = ob_get_clean();
+has( $sb_footer, '<form id="sb-create-contact-contact_form" method="post"', 'create: the footer form carries the button\'s id' );
+has( $sb_footer, 'action=sendbeam_create_form', 'create: and posts to the create handler' );
+
+ok( 2 === substr_count( $sb_cr, "check_admin_referer( 'sendbeam_create_" ), 'create: both handlers check a nonce' );
+has( $sb_cr, "return sendbeam_is_connected() && sendbeam_connect_granted( 'forms:manage' );", 'create: only with the forms:manage permission' );
+
+
+/*
+ * 1.8.6: a form this site was set to that the new workspace does not have is
+ * replaced on Connect (the sign-up form by SendBeam's ready one, the contact
+ * form by nothing); one it does have is never touched; and when the list
+ * cannot be read, nothing changes.
+ */
+function sb_v2_exchange_with_forms( $owned, $settings ) {
+	global $sendbeam_good_state, $sendbeam_good_grant;
+	sb_connect_reset();
+	sendbeam_connect_forget_status();
+	sb_seed_settings( $settings );
+	sb_connect_pending( $sendbeam_good_state );
+	$GLOBALS['stub']['remote_reply'] = function ( $url ) use ( $owned ) {
+		if ( false !== strpos( $url, '/api/v1/forms' ) ) {
+			if ( null === $owned ) {
+				return array( 'response' => array( 'code' => 503 ), 'body' => '{}' );
+			}
+			return array( 'response' => array( 'code' => 200 ), 'body' => json_encode( array( 'forms' => array_map( function ( $id ) { return array( 'id' => $id ); }, $owned ) ) ) );
+		}
+		return array( 'response' => array( 'code' => 200 ), 'body' => sb_v2_body() );
+	};
+	$_GET = array( 'state' => $sendbeam_good_state, 'grant' => $sendbeam_good_grant );
+	return sb_connect_run( 'sendbeam_connect_return' );
+}
+$sb_old_form  = '11111111-2222-4333-8444-555555555555';
+$sb_mine_form = '66666666-7777-4888-8999-aaaaaaaaaaaa';
+sb_v2_exchange_with_forms( array( $form ), array( 'default_form' => $sb_old_form, 'contact_form' => $sb_old_form ) );
+$sb_m = sendbeam_settings();
+ok( $form === $sb_m['default_form'], 'connect: a sign-up form the new workspace does not have is replaced by the one SendBeam made' );
+ok( '' === $sb_m['contact_form'], 'connect: a contact form it does not have is cleared, not left broken' );
+ok( in_array( 'default_form', $sb_m['sendbeam_connect_filled'], true ), 'connect: and the replacement is Connect\'s, so Disconnect can release it' );
+sb_v2_exchange_with_forms( array( $form, $sb_mine_form ), array( 'default_form' => $sb_mine_form, 'contact_form' => $sb_mine_form ) );
+$sb_m = sendbeam_settings();
+ok( $sb_mine_form === $sb_m['default_form'] && $sb_mine_form === $sb_m['contact_form'], 'connect: a form the workspace has is never repointed' );
+sb_v2_exchange_with_forms( null, array( 'default_form' => $sb_old_form ) );
+ok( $sb_old_form === sendbeam_settings()['default_form'], 'connect: when the form list cannot be read, nothing changes' );
+unset( $GLOBALS['stub']['remote_reply'] );
+
+
+/*
+ * Forms inside posts (issue #7, 1.8.6): paragraph counting, the one rule a
+ * post gets, the posts it never touches, and the post's category as topic.
+ */
+$sb_ip = '<p>One</p><h2>Heading</h2><p>Two</p><figure class="wp-block-image"><img src="x.jpg" alt="" /><figcaption><p>Caption</p></figcaption></figure><blockquote><p>Quoted</p><p>Quoted too</p></blockquote><div class="wp-block-columns"><div class="wp-block-column"><p>In a column</p></div></div><p>Three</p><ul><li><p>Listed</p></li></ul><p>Four</p>';
+ok( 4 === count( sendbeam_paragraph_ends( $sb_ip ) ), 'in-post: only top-level paragraphs count (headings, images, quotes, columns and lists do not)' );
+$sb_out = sendbeam_insert_into_content( $sb_ip, '[FORM]', 'after', 2 );
+ok( false !== strpos( $sb_out, "<p>Two</p>\n[FORM]\n<figure" ), 'in-post: after paragraph 2 means after the second top-level paragraph' );
+lacks( substr( $sb_out, 0, (int) strpos( $sb_out, '[FORM]' ) ), 'Quoted', 'in-post: and never inside a quote or a column' );
+ok( "$sb_ip\n[FORM]" === sendbeam_insert_into_content( $sb_ip, '[FORM]', 'after', 9 ), 'in-post: a post with fewer paragraphs than N gets the form at the end' );
+ok( false !== strpos( sendbeam_insert_into_content( $sb_ip, '[FORM]', 'middle' ), "<p>Two</p>\n[FORM]" ), 'in-post: the middle of four paragraphs is after the second' );
+ok( "<p>Only</p>\n[FORM]" === sendbeam_insert_into_content( '<p>Only</p>', '[FORM]', 'middle' ), 'in-post: the middle of a one-paragraph post is its end' );
+ok( "<p>A</p><p>B</p>\n[FORM]" === sendbeam_insert_into_content( '<p>A</p><p>B</p>', '[FORM]', 'end' ), 'in-post: at the end' );
+ok( "\n[FORM]" === sendbeam_insert_into_content( '', '[FORM]', 'after', 1 ), 'in-post: an empty post still gets it, at the end' );
+$sb_tricky = '<p>A</p><script>var s = "</p><p>";</script><pre><p>code</p></pre><p>B</p>';
+ok( 2 === count( sendbeam_paragraph_ends( $sb_tricky ) ), 'in-post: script and pre contents are not paragraphs' );
+ok( 2 === count( sendbeam_paragraph_ends( '<P class="x">A</P><p>B</p>' ) ), 'in-post: tags in capitals count too' );
+
+// Which rule: Recipes (10) > Desserts (11, child of Recipes); News (20).
+$GLOBALS['stub']['cats']      = array(
+	1  => array( 'name' => 'Uncategorized', 'parent' => 0 ),
+	10 => array( 'name' => 'Recipes', 'parent' => 0 ),
+	11 => array( 'name' => 'Desserts', 'parent' => 10 ),
+	20 => array( 'name' => 'News', 'parent' => 0 ),
+);
+$GLOBALS['stub']['post_cats'] = array( 501 => array( 11 ), 502 => array( 20 ), 503 => array( 1 ), 504 => array( 10 ) );
+$sb_fa = '0a0a0a0a-0000-4000-8000-00000000000a';
+$sb_fb = '0b0b0b0b-0000-4000-8000-00000000000b';
+$sb_fc = '0c0c0c0c-0000-4000-8000-00000000000c';
+$sb_fd = '0d0d0d0d-0000-4000-8000-00000000000d';
+update_option(
+	SENDBEAM_PLACEMENTS_OPTION,
+	array(
+		array_merge( sendbeam_placement_defaults(), array( 'form' => $sb_fa, 'scope' => 'all' ) ),
+		array_merge( sendbeam_placement_defaults(), array( 'form' => $sb_fb, 'scope' => 'cats', 'cats' => array( 10 ), 'children' => 1 ) ),
+		array_merge( sendbeam_placement_defaults(), array( 'form' => $sb_fc, 'scope' => 'cats', 'cats' => array( 11 ) ) ),
+		array_merge( sendbeam_placement_defaults(), array( 'form' => $sb_fd, 'scope' => 'cats', 'cats' => array( 20 ), 'enabled' => 0 ) ),
+	)
+);
+ok( $sb_fc === sendbeam_placement_for_post( 501 )['form'], 'in-post: a rule for the post\'s own category beats one for its parent' );
+ok( $sb_fb === sendbeam_placement_for_post( 504 )['form'], 'in-post: a category rule beats "every post"' );
+ok( $sb_fa === sendbeam_placement_for_post( 502 )['form'], 'in-post: a switched-off rule is skipped, so "every post" applies' );
+ok( $sb_fa === sendbeam_placement_for_post( 503 )['form'], 'in-post: an uncategorised post gets the every-post rule' );
+$sb_noch = sendbeam_placements();
+$sb_noch[1]['children'] = 0;
+$sb_noch[2]['enabled']  = 0;
+update_option( SENDBEAM_PLACEMENTS_OPTION, $sb_noch );
+ok( $sb_fa === sendbeam_placement_for_post( 501 )['form'], 'in-post: without "include subcategories" a parent rule does not reach a child' );
+update_option( SENDBEAM_PLACEMENTS_OPTION, array( array_merge( sendbeam_placement_defaults(), array( 'form' => $sb_fb, 'scope' => 'cats', 'cats' => array( 10 ) ) ) ) );
+ok( null === sendbeam_placement_for_post( 502 ), 'in-post: no rule for the post, no form' );
+$sb_clean = sendbeam_clean_placement( array( 'form' => $sb_fb, 'scope' => 'cats', 'cats' => array( '10', '999', 'x' ), 'where' => 'sideways', 'n' => '500', 'enabled' => '1' ) );
+ok( array( 10 ) === $sb_clean['cats'] && 'after' === $sb_clean['where'] && 50 === $sb_clean['n'], 'in-post: a posted rule keeps only real categories and sane values' );
+ok( 0 === sendbeam_clean_placement( array( 'form' => $sb_fb, 'scope' => 'cats', 'enabled' => '1' ) )['enabled'], 'in-post: "these categories" with none ticked is switched off' );
+
+// The filter: the main post of a single-post page only, and never twice.
+$GLOBALS['stub']['query']['singular:post'] = true;
+$GLOBALS['stub']['in_loop']                = true;
+$GLOBALS['stub']['queried']                = 504;
+$GLOBALS['stub']['post']                   = (object) array( 'ID' => 504, 'post_content' => '<p>a</p>' );
+update_option( SENDBEAM_PLACEMENTS_OPTION, array( array_merge( sendbeam_placement_defaults(), array( 'form' => $sb_fb, 'where' => 'end' ) ) ) );
+has( sendbeam_placement_filter( '<p>a</p>' ), 'sendbeam-inpost', 'in-post: a single post gets its form' );
+$GLOBALS['stub']['is_feed'] = true;
+lacks( sendbeam_placement_filter( '<p>a</p>' ), 'sendbeam-inpost', 'in-post: never in a feed' );
+$GLOBALS['stub']['is_feed'] = false;
+$GLOBALS['stub']['doing']   = array( 'get_the_excerpt' );
+lacks( sendbeam_placement_filter( '<p>a</p>' ), 'sendbeam-inpost', 'in-post: never in an excerpt' );
+$GLOBALS['stub']['doing'] = array();
+$GLOBALS['stub']['post']  = (object) array( 'ID' => 504, 'post_content' => '<!-- wp:sendbeam/form {"formId":"x"} /-->' );
+lacks( sendbeam_placement_filter( '<p>a</p>' ), 'sendbeam-inpost', 'in-post: a post with its own SendBeam block is left alone' );
+$GLOBALS['stub']['post'] = (object) array( 'ID' => 504, 'post_content' => 'Hi [sendbeam_form id="x"]' );
+lacks( sendbeam_placement_filter( '<p>a</p>' ), 'sendbeam-inpost', 'in-post: and one with its own shortcode' );
+$GLOBALS['stub']['post'] = (object) array( 'ID' => 504, 'post_content' => '<p>a</p>' );
+update_post_meta( 504, SENDBEAM_NO_FORM_META, true );
+lacks( sendbeam_placement_filter( '<p>a</p>' ), 'sendbeam-inpost', 'in-post: a post marked "no form here" is left alone' );
+unset( $GLOBALS['stub']['postmeta'][504] );
+$GLOBALS['stub']['queried'] = 999;
+lacks( sendbeam_placement_filter( '<p>a</p>' ), 'sendbeam-inpost', 'in-post: a post shown in a sidebar loop on another post is left alone' );
+$GLOBALS['stub']['queried'] = 504;
+$GLOBALS['stub']['query']['singular:post'] = false;
+lacks( sendbeam_placement_filter( '<p>a</p>' ), 'sendbeam-inpost', 'in-post: never on a page or an archive' );
+
+// The topic: the post's main category, never Uncategorized, held to SendBeam's tag rules.
+$GLOBALS['stub']['query']['singular:post'] = true;
+$GLOBALS['stub']['options']['default_category'] = 1;
+ok( 'Recipes' === sendbeam_page_topic(), 'topic: a post\'s category is its topic' );
+$GLOBALS['stub']['queried'] = 503;
+ok( '' === sendbeam_page_topic(), 'topic: Uncategorized is not a topic' );
+$GLOBALS['stub']['queried'] = 501;
+$GLOBALS['stub']['postmeta'][501]['_yoast_wpseo_primary_category'] = 11;
+ok( 'Desserts' === sendbeam_page_topic(), 'topic: the SEO plugin\'s primary category wins' );
+has( sendbeam_form_url( $sb_fb ), 'topic=Desserts', 'topic: it rides on the form\'s address' );
+update_option( SENDBEAM_TOPIC_OPTION, 0 );
+lacks( sendbeam_form_url( $sb_fb ), 'topic=', 'topic: and not when the owner switched it off' );
+update_option( SENDBEAM_TOPIC_OPTION, 1 );
+ok( "Women's health" === sendbeam_clean_topic( "Women's health" ), 'topic: a straight apostrophe is kept' );
+ok( "Women's health" === sendbeam_clean_topic( 'Women&#8217;s health' ), 'topic: a curly one is sent as the plain one SendBeam takes' );
+ok( 'Food & drink' === sendbeam_clean_topic( 'Food &amp; drink' ), 'topic: entities are decoded' );
+ok( '' === sendbeam_clean_topic( '<b>Bold</b> "quoted"' ) && '' === sendbeam_clean_topic( str_repeat( 'x', 41 ) ), 'topic: anything SendBeam would refuse is not sent' );
+$GLOBALS['stub']['query']['singular:post'] = false;
+$GLOBALS['stub']['in_loop'] = false;
+unset( $GLOBALS['stub']['post'], $GLOBALS['stub']['queried'] );
+delete_option( SENDBEAM_PLACEMENTS_OPTION );
+
+
+/*
+ * Email new posts (1.8.6): one SendBeam feed of this site's posts. Starting
+ * it never mails the archive; a key without the permission is not even asked.
+ */
+$sb_pe_feed = 'fe0dfe0d-0000-4000-8000-0000000000fe';
+$sb_pe_list = '11111111-2222-4333-8444-555555555555';
+/** The calls that reached the feed API (the connection check is not one). */
+function sb_feed_calls() {
+	return array_values( array_filter( $GLOBALS['stub']['remote'], static function ( $c ) { return false !== strpos( $c['url'], '/api/v1/rss-feeds' ); } ) );
+}
+function sb_posts_site( $granted ) {
+	sb_connect_reset();
+	sendbeam_connect_forget_status();
+	sb_seed_settings( array( 'api_key' => 'sb_live_connectedconnectedxx', 'sendbeam_connected_via' => 'connect', 'sendbeam_connect_granted' => $granted ) );
+	$GLOBALS['stub']['remote']       = array();
+	$GLOBALS['stub']['redirect']     = array();
+	$GLOBALS['stub']['caps']['manage_options'] = true;
+}
+sb_posts_site( 'forms' );
+$_POST    = array( '_wpnonce' => 'nonce:sendbeam_posts_email', 'op' => 'save', 'sendbeam_posts' => array( 'frequency' => 'immediate' ) );
+$_REQUEST = $_POST;
+has( sb_run_admin_post( 'sendbeam_handle_posts_email' ), 'sendbeam_posts=noscope', 'new posts: refused without the permission' );
+ok( empty( $GLOBALS['stub']['remote'] ), 'new posts: and SendBeam is not even asked (not even the connection check)' );
+
+sb_posts_site( 'forms,posts:email' );
+delete_option( SENDBEAM_POSTS_EMAIL_OPTION );
+$GLOBALS['stub']['remote_reply'] = array( 'response' => array( 'code' => 201 ), 'body' => wp_json_encode( array( 'feed' => array( 'id' => $sb_pe_feed ) ) ) );
+$_POST    = array( '_wpnonce' => 'nonce:sendbeam_posts_email', 'op' => 'save', 'sendbeam_posts' => array( 'frequency' => 'weekly', 'hour' => '8', 'weekday' => '5', 'list' => $sb_pe_list ) );
+$_REQUEST = $_POST;
+has( sb_run_admin_post( 'sendbeam_handle_posts_email' ), 'sendbeam_posts=started', 'new posts: started' );
+$sb_pe_sent = json_decode( sb_feed_calls()[0]['args']['body'], true );
+ok( 'now' === $sb_pe_sent['start'], 'new posts: starts from now, so old posts are never mailed' );
+ok( home_url( '/feed/' ) === $sb_pe_sent['feed_url'], 'new posts: the feed is this site\'s own' );
+ok( 'list' === $sb_pe_sent['send_to_type'] && $sb_pe_list === $sb_pe_sent['send_to_id'], 'new posts: to the chosen list' );
+ok( 'weekly' === $sb_pe_sent['frequency'] && 8 === $sb_pe_sent['send_hour'] && 5 === $sb_pe_sent['send_weekday'], 'new posts: a UTC site sends at the hour and day chosen' );
+ok( $sb_pe_feed === sendbeam_posts_email_id(), 'new posts: the feed is remembered' );
+
+$GLOBALS['stub']['remote']       = array();
+$GLOBALS['stub']['remote_reply'] = array( 'response' => array( 'code' => 200 ), 'body' => '{"feed":{}}' );
+$_POST    = array( '_wpnonce' => 'nonce:sendbeam_posts_email', 'op' => 'pause' );
+$_REQUEST = $_POST;
+has( sb_run_admin_post( 'sendbeam_handle_posts_email' ), 'sendbeam_posts=paused', 'new posts: paused' );
+ok( 'PATCH' === sb_feed_calls()[0]['method'] && '{"status":"paused"}' === sb_feed_calls()[0]['args']['body'], 'new posts: pausing changes only the status' );
+
+$GLOBALS['stub']['remote'] = array();
+$_POST    = array( '_wpnonce' => 'nonce:sendbeam_posts_email', 'op' => 'save', 'sendbeam_posts' => array( 'frequency' => 'immediate' ) );
+$_REQUEST = $_POST;
+sb_run_admin_post( 'sendbeam_handle_posts_email' );
+lacks( sb_feed_calls()[0]['args']['body'], 'feed_url', 'new posts: saving never moves the feed to another address' );
+
+$GLOBALS['stub']['remote']       = array();
+$GLOBALS['stub']['remote_reply'] = array( 'response' => array( 'code' => 422 ), 'body' => '{"error":"The feed answered HTTP 403."}' );
+$GLOBALS['stub']['user_id']      = 1;
+$_POST    = array( '_wpnonce' => 'nonce:sendbeam_posts_email', 'op' => 'save', 'sendbeam_posts' => array( 'frequency' => 'daily' ) );
+$_REQUEST = $_POST;
+has( sb_run_admin_post( 'sendbeam_handle_posts_email' ), 'sendbeam_posts=failed', 'new posts: a refusal is reported' );
+ok( 'The feed answered HTTP 403.' === get_transient( 'sendbeam_posts_error_1' ), 'new posts: with SendBeam\'s own reason' );
+
+$GLOBALS['stub']['remote_reply'] = array( 'response' => array( 'code' => 204 ), 'body' => '' );
+$_POST    = array( '_wpnonce' => 'nonce:sendbeam_posts_email', 'op' => 'stop' );
+$_REQUEST = $_POST;
+has( sb_run_admin_post( 'sendbeam_handle_posts_email' ), 'sendbeam_posts=stopped', 'new posts: stopped' );
+ok( '' === sendbeam_posts_email_id(), 'new posts: and forgotten here' );
+
+$GLOBALS['stub']['caps']['manage_options'] = false;
+$_POST    = array( '_wpnonce' => 'nonce:sendbeam_posts_email', 'op' => 'stop' );
+$_REQUEST = $_POST;
+sb_run_admin_post( 'sendbeam_handle_posts_email' );
+ok( 403 === $GLOBALS['stub']['died']['status'], 'new posts: administrators only' );
+$GLOBALS['stub']['caps']['manage_options'] = true;
+
+$GLOBALS['stub']['timezone'] = 'Asia/Tokyo';
+ok( array( 23, 4 ) === sendbeam_posts_email_to_utc( 8, 5 ), 'new posts: 08:00 Friday in Tokyo is 23:00 Thursday UTC' );
+ok( array( 8, 5 ) === sendbeam_posts_email_from_utc( 23, 4 ), 'new posts: and shown back as 08:00 Friday' );
+$GLOBALS['stub']['timezone'] = 'UTC';
+$_POST    = array();
+$_REQUEST = array();
+sb_connect_reset();
+
+
+// Form numbers (1.8.6): the rate, and the Dashboard widget for administrators.
+ok( '4.2%' === sendbeam_form_rate( array( 'conversion_rate' => 0.0417 ) ), 'stats: the rate as a percentage' );
+ok( '—' === sendbeam_form_rate( array( 'conversion_rate' => null ) ) && '—' === sendbeam_form_rate( array() ), 'stats: a dash for a form nobody has seen' );
+set_transient( SENDBEAM_CACHE_FORMS, array( array( 'id' => 'a', 'name' => 'Quiet', 'views' => 10, 'submissions' => 1, 'conversion_rate' => 0.1 ), array( 'id' => 'b', 'name' => '<b>Busy</b>', 'views' => 200, 'submissions' => 30, 'conversion_rate' => 0.15 ) ) );
+ob_start();
+sendbeam_dashboard_widget();
+$sb_dw = ob_get_clean();
+has( $sb_dw, '<strong>31</strong> sign-ups', 'stats: the widget totals sign-ups' );
+ok( strpos( $sb_dw, 'Busy' ) < strpos( $sb_dw, 'Quiet' ), 'stats: busiest form first' );
+lacks( $sb_dw, '<b>Busy', 'stats: form names are escaped' );
+delete_transient( SENDBEAM_CACHE_FORMS );
+
+
+// WordPress privacy tools (1.8.6): this plugin's own records of a person, exported and erased.
+ok( sendbeam_privacy_to_has( 'Ann <ann@x.test>, bob@y.test', 'ann@x.test' ) && ! sendbeam_privacy_to_has( 'joann@x.test', 'ann@x.test' ), 'privacy: whole addresses only, never a part of another' );
+update_option( SENDBEAM_SYNC_LOG, array( array( 'at' => 1, 'email' => 'Ann@X.test', 'source' => 'comment', 'ok' => 1, 'note' => '' ), array( 'at' => 2, 'email' => 'bob@y.test', 'source' => 'register', 'ok' => 1, 'note' => '' ) ) );
+update_option( SENDBEAM_ECOMMERCE_LOG, array( array( 'at' => 3, 'type' => 'order_placed', 'email' => 'ann@x.test', 'ok' => 1, 'note' => '' ) ) );
+$sb_px = sendbeam_privacy_export( 'ann@x.test', 1 );
+$sb_px_groups = array_column( $sb_px['data'], 'group_id' );
+ok( in_array( 'sendbeam-' . SENDBEAM_SYNC_LOG, $sb_px_groups, true ) && in_array( 'sendbeam-' . SENDBEAM_ECOMMERCE_LOG, $sb_px_groups, true ), 'privacy: export finds the sign-up and the store event' );
+$sb_pe = sendbeam_privacy_erase( 'ann@x.test', 1 );
+ok( $sb_pe['items_removed'] >= 2, 'privacy: erase removes them' );
+ok( 1 === count( get_option( SENDBEAM_SYNC_LOG ) ) && 'bob@y.test' === get_option( SENDBEAM_SYNC_LOG )[0]['email'], 'privacy: and leaves everyone else' );
+ok( array() === get_option( SENDBEAM_ECOMMERCE_LOG ), 'privacy: from the store log too' );
+has( implode( ' ', $sb_pe['messages'] ), 'delete the contact in SendBeam', 'privacy: and says what it cannot do from here' );
+ok( isset( sendbeam_register_privacy_exporter( array() )['sendbeam'], sendbeam_register_privacy_eraser( array() )['sendbeam'] ), 'privacy: registered with WordPress' );
+delete_option( SENDBEAM_SYNC_LOG );
+delete_option( SENDBEAM_ECOMMERCE_LOG );
+
+
+// Bring subscribers from another plugin (1.8.6): confirmed people with their
+// consent record; people who said no, kept unsubscribed; nobody emailed.
+$sb_csv = sendbeam_import_csv(
+	array(
+		array( 'email' => 'ann@x.test', 'first_name' => 'Ann, "A"', 'last_name' => 'Lee', 'consent_at' => '2024-01-02 03:04:05', 'consent_ip' => '203.0.113.9', 'subscribed_at' => '2024-01-01 00:00:00' ),
+		array( 'email' => 'not an email', 'first_name' => '', 'last_name' => '', 'consent_at' => '', 'consent_ip' => '', 'subscribed_at' => '' ),
+		array( 'email' => 'bo@y.test', 'first_name' => "Bo\nX", 'last_name' => '', 'consent_at' => '', 'consent_ip' => 'junk', 'subscribed_at' => '' ),
+	),
+	'subscribed',
+	'MailPoet'
+);
+$sb_lines = explode( "\n", trim( $sb_csv ) );
+ok( 'email,first_name,last_name,status,subscribed_at,consent_at,consent_ip,consent_source' === $sb_lines[0], 'import: the columns SendBeam reads, consent included' );
+ok( 3 === count( $sb_lines ), 'import: a row that is not an address is left out' );
+has( $sb_lines[1], '"Ann, ""A"""', 'import: commas and quotes in a name stay in their cell' );
+has( $sb_lines[1], '"203.0.113.9","MailPoet"', 'import: when, where from and which plugin travel with each person' );
+has( $sb_lines[2], '"Bo X"', 'import: a line break cannot start a new row' );
+has( $sb_lines[2], '"","MailPoet"', 'import: an IP that is not one is not sent' );
+$sb_no = sendbeam_import_csv( array( array( 'email' => 'cy@z.test', 'consent_at' => '2024-01-01', 'consent_ip' => '203.0.113.1' ) ), 'unsubscribed', 'MailPoet' );
+has( $sb_no, '"unsubscribed","","","",""', 'import: an unsubscribed person carries no consent record' );
+
+// Refusals before anything is read or sent.
+sb_posts_site( 'forms' );
+$_POST    = array( '_wpnonce' => 'nonce:sendbeam_import', 'source' => 'mailpoet', 'consent' => '1' );
+$_REQUEST = $_POST;
+has( sb_run_admin_post( 'sendbeam_handle_import' ), 'sendbeam_import=noscope', 'import: refused without the permission to add people' );
+ok( empty( $GLOBALS['stub']['remote'] ), 'import: and nothing is sent' );
+$GLOBALS['stub']['caps']['manage_options'] = false;
+sb_run_admin_post( 'sendbeam_handle_import' );
+ok( 403 === $GLOBALS['stub']['died']['status'], 'import: administrators only' );
+$GLOBALS['stub']['caps']['manage_options'] = true;
+$_POST    = array();
+$_REQUEST = array();
+sb_connect_reset();
+
 
 
 // ---------------------------------------------------------------- WooCommerce claims (2026-09-24)
@@ -5075,3 +5803,337 @@ has( $ov, 'page=sendbeam-settings', 'overview: step 2 sends the owner to the plu
 has( $ov, 'tab=domain', 'overview: to its own Sending domain screen' );
 $ov = sb_overview( $sb_connected, $sb_nodomain );
 has( $ov, '/settings/domains', 'overview: a site with no domain is still sent to where one is added' );
+
+// ── Quick actions ───────────────────────────────────────────────────────
+$sb_qa_list = '6f1e2d3c-4b5a-4c6d-8e7f-0a1b2c3d4e5f';
+$sb_qa_form = '1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d';
+$sb_qa_new  = '9f8e7d6c-5b4a-4392-8a1b-0c9d8e7f6a5b';
+$sb_qa_cnt  = '2b3c4d5e-6f70-4182-93a4-b5c6d7e8f901';
+
+/** A connected Connect site, and a SendBeam that answers by address. */
+function sb_qa_site( $granted, $fail = array() ) {
+	global $sb_qa_list, $sb_qa_form, $sb_qa_new, $sb_qa_cnt;
+	sb_connect_reset();
+	sendbeam_connect_forget_status();
+	sendbeam_flush_cache();
+	delete_option( 'sendbeam_popups' );
+	delete_option( SENDBEAM_PLACEMENTS_OPTION );
+	delete_option( SENDBEAM_QUICK_DONE_OPTION );
+	$GLOBALS['stub']['pages'] = array();
+	sb_seed_settings( array( 'api_key' => 'sb_live_connectedconnectedxx', 'sendbeam_connected_via' => 'connect', 'sendbeam_connect_granted' => $granted ) );
+	$GLOBALS['stub']['bloginfo'] = array( 'name' => 'Harbour Test' );
+	$GLOBALS['stub']['remote_reply'] = function ( $url, $args ) use ( &$fail ) {
+		global $sb_qa_list, $sb_qa_form, $sb_qa_new, $sb_qa_cnt;
+		$method = isset( $args['method'] ) ? $args['method'] : end( $GLOBALS['stub']['remote'] )['method'];
+		$path   = (string) wp_parse_url( $url, PHP_URL_PATH );
+		$key    = $method . ' ' . $path;
+		if ( isset( $fail[ $key ] ) && $fail[ $key ] > 0 ) {
+			$fail[ $key ]--;
+			$GLOBALS['sb_qa_failed'][] = $key;
+			return array( 'response' => array( 'code' => 422 ), 'body' => '{"error":"Refused for the test."}' );
+		}
+		$body = array();
+		if ( 'GET /api/v1/forms' === $key ) {
+			$body = array( 'forms' => array( array( 'id' => $sb_qa_form, 'name' => 'Old sign-up', 'kind' => 'signup' ) ) );
+		} elseif ( 'GET /api/v1/lists' === $key ) {
+			$body = array( 'lists' => array( array( 'id' => $sb_qa_list, 'name' => 'Customers', 'contact_count' => 12 ) ) );
+		} elseif ( 'POST /api/v1/lists' === $key ) {
+			$body = array( 'list' => array( 'id' => $sb_qa_list ) );
+		} elseif ( 'POST /api/v1/forms' === $key ) {
+			$sent = json_decode( $args['body'], true );
+			$body = array( 'form' => array( 'id' => 'contact' === $sent['kind'] ? $sb_qa_cnt : $sb_qa_new ) );
+		} elseif ( 0 === strpos( $key, 'POST /api/forms/' ) ) {
+			$body = array( 'success' => true );
+		}
+		return array( 'response' => array( 'code' => 200 ), 'body' => wp_json_encode( $body ) );
+	};
+	$GLOBALS['sb_qa_failed'] = array();
+}
+/** Post to the Quick actions handler. */
+function sb_qa_post( $fields ) {
+	$GLOBALS['stub']['redirect'] = null;
+	$_POST    = array_merge( array( '_wpnonce' => 'nonce:sendbeam_quick', 'action' => 'sendbeam_quick' ), $fields );
+	$_REQUEST = $_POST;
+	return sb_run_admin_post( 'sendbeam_quick_handle_post' );
+}
+/** The token in a redirect. */
+function sb_qa_token( $url, $arg ) {
+	parse_str( (string) wp_parse_url( $url, PHP_URL_QUERY ), $q );
+	return isset( $q[ $arg ] ) ? $q[ $arg ] : '';
+}
+/** SendBeam calls of one kind. */
+function sb_qa_calls( $method, $path ) {
+	return array_values( array_filter( $GLOBALS['stub']['remote'], function ( $c ) use ( $method, $path ) {
+		return $method === $c['method'] && $path === (string) wp_parse_url( $c['url'], PHP_URL_PATH );
+	} ) );
+}
+
+// The page sits next to the Overview, and loads its own script there only.
+ok( array_slice( array_keys( sendbeam_pages() ), 0, 2 ) === array( 'sendbeam', 'sendbeam-quick' ), 'quick: the page comes straight after the Overview' );
+has( file_get_contents( __DIR__ . '/../includes/settings.php' ), "'sendbeam-quick' === sendbeam_current_page()", 'quick: its script is loaded on its own page only' );
+
+// The goals this site can use, and nothing it cannot.
+sb_qa_site( 'forms,forms:manage,contacts:write,transactional:send' );
+$sb_goals = sendbeam_quick_goals();
+$sb_want = array_merge( array( 'signups', 'popup', 'contact' ), sendbeam_quick_form_plugins() ? array( 'forms' ) : array(), class_exists( 'WooCommerce' ) ? array( 'shop' ) : array(), array( 'mail' ), sendbeam_import_found() ? array( 'import' ) : array() );
+ok( $sb_want === array_keys( $sb_goals ), 'quick: the goals this site can use, in order — got ' . implode( ',', array_keys( $sb_goals ) ) );
+ok( in_array( 'shop', $sb_want, true ) && in_array( 'forms', $sb_want, true ), 'quick: (this bench has WooCommerce and a form plugin, so both of those goals are offered)' );
+
+// Answers are cleaned against the questions that drew them.
+$sb_c = sendbeam_quick_clean( 'popup', array( 'form' => 'have', 'form_id' => 'nonsense', 'trigger' => 'exit', 'delay' => '30', 'where' => 'mars', 'style' => 'bold', 'heading' => '<b>Hi</b> there', 'blurb' => '', 'once' => 'week' ) );
+ok( $sb_qa_form === $sb_c['answers']['form_id'], 'quick: an answer that was never offered becomes the recommended one' );
+ok( 'everywhere' === $sb_c['answers']['where'], 'quick: for every kind of question' );
+ok( ! isset( $sb_c['answers']['delay'] ), 'quick: a follow-up whose question was answered otherwise is dropped' );
+ok( ! isset( $sb_c['answers']['list'] ), 'quick: and so is a whole chain of them (no list is asked for an existing form)' );
+ok( 'Hi there' === $sb_c['answers']['heading'], 'quick: text is stripped of markup' );
+ok( array() === $sb_c['errors'], 'quick: a complete set of answers has no errors' );
+$sb_c = sendbeam_quick_clean( 'popup', array( 'form' => 'have', 'trigger' => 'button', 'label' => '  ', 'heading' => '' ) );
+ok( isset( $sb_c['errors']['label'], $sb_c['errors']['heading'] ), 'quick: a needed answer left empty is an error, follow-up or not' );
+ok( 2 === sendbeam_quick_error_step( 'popup', $sb_c['errors'], array() ), 'quick: and the questions reopen on the first step with one' );
+
+// Popup, start to finish: a new list, a new form, the pop-up rule.
+sb_qa_site( 'forms,forms:manage' );
+$sb_url = sb_qa_post( array( 'stage' => 'check', 'goal' => 'popup', 'qa' => array( 'form' => 'new', 'list' => 'new', 'trigger' => 'scroll', 'scroll' => '75', 'where' => 'posts', 'style' => 'slide', 'heading' => 'Join us', 'blurb' => 'Weekly.', 'once' => 'day' ) ) );
+$sb_tok = sb_qa_token( $sb_url, 'review' );
+ok( 1 === preg_match( '/^[a-z0-9]{12}$/', $sb_tok ), 'quick: Continue keeps the answers under a token and goes to the Check page' );
+ok( array() === get_option( 'sendbeam_popups', array() ) && ! sb_qa_calls( 'POST', '/api/v1/forms' ), 'quick: and nothing is created or changed yet' );
+ob_start();
+sendbeam_quick_render_check( $sb_goals['popup'], 'popup', $sb_tok, sendbeam_quick_load_state( $sb_tok ) );
+$sb_html = ob_get_clean();
+has( $sb_html, 'Create the list &quot;Harbour Test newsletter&quot; in SendBeam', 'quick: the Check page says exactly what will be made' );
+has( $sb_html, 'When they have scrolled part of the way down · 75%', 'quick: and every answer, follow-ups beside the question they answer' );
+has( $sb_html, 'edit=' . $sb_tok . '&amp;step=2', 'quick: with a Change link to the step each is asked on' );
+has( $sb_html, 'name="stage" value="apply"', 'quick: Set it up posts the token, not the answers again' );
+
+// The form step fails once: trying again does not make a second list.
+sb_qa_site( 'forms,forms:manage', array( 'POST /api/v1/forms' => 1 ) );
+$GLOBALS['stub']['transients'] = $GLOBALS['stub']['transients']; // Same person, same token.
+$sb_url = sb_qa_post( array( 'stage' => 'apply', 'token' => $sb_tok ) );
+ok( $sb_tok === sb_qa_token( $sb_url, 'review' ), 'quick: a refusal returns to the Check page' );
+has( (string) sendbeam_quick_load_state( $sb_tok )['error'], 'Refused for the test.', 'quick: with SendBeam\'s own reason' );
+ok( 1 === count( sb_qa_calls( 'POST', '/api/v1/lists' ) ), 'quick: the list was made' );
+$sb_url = sb_qa_post( array( 'stage' => 'apply', 'token' => $sb_tok ) );
+ok( $sb_tok === sb_qa_token( $sb_url, 'done' ), 'quick: Try again finishes' );
+ok( 1 === count( sb_qa_calls( 'POST', '/api/v1/lists' ) ), 'quick: without making the list a second time' );
+$sb_sent = json_decode( sb_qa_calls( 'POST', '/api/v1/forms' )[1]['args']['body'], true );
+ok( 'signup' === $sb_sent['kind'] && $sb_qa_list === $sb_sent['list_id'], 'quick: the new form fills the new list' );
+$sb_rule = get_option( 'sendbeam_popups' )[0];
+ok( $sb_qa_new === $sb_rule['form'] && 1 === $sb_rule['enabled'] && 'scroll' === $sb_rule['trigger'] && 75 === $sb_rule['scroll'], 'quick: the pop-up opens the new form, on, at 75% down' );
+ok( 'posts' === $sb_rule['where'] && 'slide' === $sb_rule['style'] && 'day' === $sb_rule['once'] && 'Join us' === $sb_rule['heading'], 'quick: where, look and how often are as answered' );
+ok( sendbeam_quick_is_done( 'popup' ), 'quick: and the hub shows the goal as set up' );
+$sb_url = sb_qa_post( array( 'stage' => 'apply', 'token' => $sb_tok ) );
+ok( 1 === count( get_option( 'sendbeam_popups' ) ), 'quick: pressing Set it up again (back button, double click) adds nothing' );
+
+// An existing pop-up is kept: a quick action adds, it never replaces.
+$sb_url = sb_qa_post( array( 'stage' => 'check', 'goal' => 'popup', 'qa' => array( 'form' => 'have', 'form_id' => $sb_qa_form, 'trigger' => 'manual', 'where' => 'everywhere', 'style' => 'split', 'heading' => 'Two', 'blurb' => '', 'once' => 'day' ) ) );
+sb_qa_post( array( 'stage' => 'apply', 'token' => sb_qa_token( $sb_url, 'review' ) ) );
+ok( 2 === count( get_option( 'sendbeam_popups' ) ) && $sb_qa_form === get_option( 'sendbeam_popups' )[1]['form'], 'quick: a second pop-up goes after the first' );
+
+// Contact: the form, the site's contact form, a page, and a test message.
+sb_qa_site( 'forms,forms:manage' );
+$GLOBALS['stub']['current_user'] = array( 'email' => 'owner@example-site.test', 'name' => 'Owner' );
+$sb_url = sb_qa_post( array( 'stage' => 'check', 'goal' => 'contact', 'qa' => array( 'kind' => 'new', 'notify' => 'other', 'notify_other' => 'not-an-address', 'place' => 'page', 'page_title' => 'Say hello' ) ) );
+ok( '' !== sb_qa_token( $sb_url, 'edit' ), 'quick: a bad address sends the person back to the questions' );
+ok( '2' === sb_qa_token( $sb_url, 'step' ), 'quick: on the step that asks for it' );
+$sb_url = sb_qa_post( array( 'stage' => 'check', 'goal' => 'contact', 'qa' => array( 'kind' => 'new', 'notify' => 'other', 'notify_other' => 'Team@Example-Site.test', 'place' => 'page', 'page_title' => 'Say hello' ) ) );
+$sb_tok = sb_qa_token( $sb_url, 'review' );
+sb_qa_post( array( 'stage' => 'apply', 'token' => $sb_tok ) );
+$sb_sent = json_decode( sb_qa_calls( 'POST', '/api/v1/forms' )[0]['args']['body'], true );
+ok( 'contact' === $sb_sent['kind'] && 'team@example-site.test' === $sb_sent['notify_email'], 'quick: the contact form sends to the address given' );
+ok( $sb_qa_cnt === sendbeam_settings()['contact_form'], 'quick: and becomes the site\'s contact form' );
+$sb_page = end( $GLOBALS['stub']['pages'] );
+ok( 'Say hello' === $sb_page->post_title && 'publish' === $sb_page->post_status, 'quick: on a new published page' );
+has( $sb_page->post_content, '[sendbeam_contact id="' . $sb_qa_cnt . '"]', 'quick: which holds the form' );
+$sb_url = sb_qa_post( array( 'stage' => 'test', 'token' => $sb_tok ) );
+$sb_test = sb_qa_calls( 'POST', '/api/forms/' . $sb_qa_cnt );
+ok( 1 === count( $sb_test ), 'quick: Send a test message goes through the form itself' );
+$sb_body = json_decode( $sb_test[0]['args']['body'], true );
+ok( 'owner@example-site.test' === $sb_body['email'] && '' !== $sb_body['message'], 'quick: from the person pressing it, with a message' );
+ok( untrailingslashit( home_url() ) === $sb_test[0]['args']['headers']['Origin'], 'quick: presenting the site as its origin, as a visitor\'s browser would' );
+ok( 'sent' === sendbeam_quick_load_state( $sb_tok )['test'], 'quick: and the Done page says it was sent' );
+
+// A page that already has the form is not given a second one.
+$GLOBALS['stub']['pages'][50] = new WP_Post( array( 'ID' => 50, 'post_type' => 'page', 'post_title' => 'Contact', 'post_name' => 'contact', 'post_content' => 'Hello.' ) );
+ok( 50 === sendbeam_quick_put_on_page( '[sendbeam_contact id="x"]', 50, '' ), 'quick: the form can go on a page there already' );
+sendbeam_quick_put_on_page( '[sendbeam_contact id="x"]', 50, '' );
+ok( 1 === substr_count( $GLOBALS['stub']['pages'][50]->post_content, '[sendbeam_contact id="x"]' ), 'quick: once' );
+has( $GLOBALS['stub']['pages'][50]->post_content, "Hello.\n\n<!-- wp:shortcode -->", 'quick: after what the page already says, as a block' );
+ok( 'existing' === sendbeam_quick_clean( 'contact', array() )['answers']['place'], 'quick: and a site with a Contact page is offered that page first' );
+
+// Site email.
+sb_qa_site( 'forms,transactional:send' );
+$sb_url = sb_qa_post( array( 'stage' => 'check', 'goal' => 'mail', 'qa' => array( 'from' => 'other', 'from_other' => 'shop@example-site.test', 'from_name' => 'Harbour', 'test' => 'no' ) ) );
+sb_qa_post( array( 'stage' => 'apply', 'token' => sb_qa_token( $sb_url, 'review' ) ) );
+$sb_s = sendbeam_settings();
+ok( 1 === (int) $sb_s['mail_enabled'] && 'Harbour' === $sb_s['mail_from_name'] && 'shop@example-site.test' === $sb_s['mail_from_email'], 'quick: site email is switched on, from the name and address given' );
+ok( 'sb_live_connectedconnectedxx' === $sb_s['api_key'], 'quick: through the settings helper, so the key is left alone' );
+
+// Permissions: a goal that needs one the site lacks stops at the Check page.
+sb_qa_site( 'forms' );
+$sb_url = sb_qa_post( array( 'stage' => 'check', 'goal' => 'mail', 'qa' => array( 'from' => 'other', 'from_other' => 'shop@example-site.test', 'from_name' => 'Harbour', 'test' => 'no' ) ) );
+$sb_tok = sb_qa_token( $sb_url, 'review' );
+$sb_url = sb_qa_post( array( 'stage' => 'apply', 'token' => $sb_tok ) );
+ok( $sb_tok === sb_qa_token( $sb_url, 'review' ) && 0 === (int) sendbeam_settings()['mail_enabled'], 'quick: without the permission nothing is switched on' );
+ob_start();
+sendbeam_quick_render_check( $sb_goals['mail'], 'mail', $sb_tok, sendbeam_quick_load_state( $sb_tok ) );
+has( ob_get_clean(), 'Give permission', 'quick: and the page offers the way to get it' );
+
+// Safety.
+sb_qa_site( 'forms,forms:manage' );
+$sb_url = sb_qa_post( array( 'stage' => 'apply', 'token' => 'abcdefabcdef' ) );
+has( $sb_url, 'expired=1', 'quick: an unknown or expired token changes nothing and says so' );
+$GLOBALS['stub']['user_id'] = 8;
+$sb_url = sb_qa_post( array( 'stage' => 'apply', 'token' => $sb_tok ) );
+has( $sb_url, 'expired=1', 'quick: and one person cannot run another\'s answers' );
+$GLOBALS['stub']['user_id'] = 7;
+$_POST    = array( '_wpnonce' => 'wrong', 'stage' => 'check', 'goal' => 'popup' );
+$_REQUEST = $_POST;
+sb_run_admin_post( 'sendbeam_quick_handle_post' );
+ok( 0 === strpos( $GLOBALS['stub']['exit'], 'wp_die: bad nonce' ), 'quick: a forged request is refused' );
+$GLOBALS['stub']['caps']['manage_options'] = false;
+sb_qa_post( array( 'stage' => 'check', 'goal' => 'popup' ) );
+ok( 403 === $GLOBALS['stub']['died']['status'], 'quick: and so is anybody who cannot manage the site' );
+$GLOBALS['stub']['caps']['manage_options'] = true;
+
+// The screens.
+sb_qa_site( 'forms,forms:manage' );
+ob_start();
+sendbeam_quick_render_hub( sendbeam_quick_goals(), false );
+$sb_html = ob_get_clean();
+has( $sb_html, 'What do you want to do?', 'quick: the hub asks what you want to do' );
+ok( count( sendbeam_quick_goals() ) === substr_count( $sb_html, '<a class="sb-qa__tile' ), 'quick: one tile per goal' );
+lacks( $sb_html, 'Connect to SendBeam', 'quick: a connected site is not asked to connect' );
+ob_start();
+sendbeam_quick_render_questions( $sb_goals['popup'], 'popup', array(), array(), array(), 1 );
+$sb_html = ob_get_clean();
+has( $sb_html, 'name="qa[trigger]" value="timer" checked', 'quick: the recommended answer starts picked' );
+has( $sb_html, '<span class="sb-qa__rec">Recommended</span>', 'quick: and says so' );
+has( $sb_html, 'data-when="trigger" data-when-values="timer"', 'quick: follow-ups say which answer they belong to' );
+has( $sb_html, 'name="_wpnonce" value="nonce:sendbeam_quick"', 'quick: the questions carry a nonce' );
+ok( 5 === substr_count( $sb_html, 'class="sb-qa__step"' ), 'quick: five steps for a pop-up, as the hub promises' );
+sb_connect_reset();
+sb_seed_settings( array() );
+sendbeam_flush_cache();
+// The key in wp-config.php (defined above) is one SendBeam no longer accepts.
+$GLOBALS['stub']['remote_reply'] = array( 'response' => array( 'code' => 401 ), 'body' => '{"error":"Invalid API key"}' );
+ok( ! sendbeam_is_connected(), 'quick: (this site is not connected)' );
+ob_start();
+sendbeam_quick_render_hub( sendbeam_quick_goals(), false );
+$sb_html = ob_get_clean();
+has( $sb_html, 'Connect to SendBeam', 'quick: an unconnected site is asked to connect first' );
+lacks( $sb_html, '<a class="sb-qa__tile', 'quick: and no goal can be started until it does' );
+
+// The header sits at the same height on every tab: Screen Options (the three
+// screens with a table) is moved into it, and takes no room until it is.
+$sb_css = sendbeam_admin_css();
+has( $sb_css, '#screen-meta-links{position:absolute;visibility:hidden}', 'header: Screen Options never pushes the header down' );
+has( $sb_css, '.sb-head__right #screen-meta-links.is-placed{position:static;visibility:visible;', 'header: it shows once it is in the header' );
+has( file_get_contents( __DIR__ . '/../includes/settings.php' ), 'right.appendChild( links ); links.classList.add( "is-placed" );', 'header: and the script puts it there' );
+
+// ── The page foot (includes/footer.php) ─────────────────────────────
+$sb_saved_screen = isset( $GLOBALS['stub']['screen'] ) ? $GLOBALS['stub']['screen'] : null;
+$sb_saved_user   = isset( $GLOBALS['stub']['user_id'] ) ? $GLOBALS['stub']['user_id'] : null;
+$GLOBALS['stub']['user_id'] = 7;
+unset( $GLOBALS['stub']['usermeta'][7] );
+$GLOBALS['stub']['screen'] = 'dashboard';
+ok( 'WP left' === sendbeam_footer_left( 'WP left' ), 'foot: other admin pages keep the WordPress text on the left' );
+ok( 'WP right' === sendbeam_footer_right( 'WP right' ), 'foot: and its version on the right' );
+ob_start();
+sendbeam_footer_centre();
+ok( '' === ob_get_clean(), 'foot: and get no SendBeam line' );
+$GLOBALS['stub']['screen'] = 'sendbeam_page_sendbeam-forms';
+$left = sendbeam_footer_left( 'WP left' );
+ok( false !== strpos( $left, 'Please rate it' ) && false !== strpos( $left, 'action=sendbeam_rate' ) && false !== strpos( $left, 'nonce:sendbeam_rate' ), 'foot: our pages ask for a rating through the noted link' );
+ok( false !== strpos( $left, 'target="_blank"' ) && false !== strpos( $left, 'opens in a new tab' ), 'foot: the rating link says it opens a new tab' );
+ok( false !== strpos( sendbeam_footer_right( 'WP right' ), 'SendBeam ' . SENDBEAM_VERSION ), 'foot: our pages show the plugin version' );
+ob_start();
+sendbeam_footer_centre();
+$centre = ob_get_clean();
+ok( false !== strpos( $centre, 'page=sendbeam-help' ) && false !== strpos( $centre, '/docs/wordpress' ) && false !== strpos( $centre, 'support/plugin/sendbeam' ), 'foot: Help, Docs and the support forum in the middle' );
+update_user_meta( 7, SENDBEAM_RATED_META, time() );
+$left = sendbeam_footer_left( 'WP left' );
+ok( false === strpos( $left, 'Please rate' ) && false !== strpos( $left, 'Thank you for using SendBeam' ), 'foot: once followed, the ask becomes a thank-you' );
+ok( 'https://wordpress.org/support/plugin/sendbeam/reviews/#new-post' === sendbeam_reviews_url(), 'foot: the link goes to the review form' );
+unset( $GLOBALS['stub']['usermeta'][7] );
+if ( null === $sb_saved_screen ) { unset( $GLOBALS['stub']['screen'] ); } else { $GLOBALS['stub']['screen'] = $sb_saved_screen; }
+if ( null === $sb_saved_user ) { unset( $GLOBALS['stub']['user_id'] ); } else { $GLOBALS['stub']['user_id'] = $sb_saved_user; }
+ok( false !== strpos( file_get_contents( __DIR__ . '/../uninstall.php' ), "'sendbeam_rated'" ), 'foot: uninstall removes the rated note' );
+
+
+// Events go on WooCommerce's job queue when it is there (every shop), each as
+// its own row: WP-cron keeps all jobs in one option, and checkouts at the
+// same moment overwrite each other's (28 of 50 orders lost, 7 Dec 2026).
+if ( ! function_exists( 'as_enqueue_async_action' ) ) {
+	function as_enqueue_async_action( $hook, $args = array(), $group = '' ) { $GLOBALS['stub']['as'][] = array( 'time' => time(), 'hook' => $hook, 'args' => $args, 'group' => $group ); return count( $GLOBALS['stub']['as'] ); }
+}
+update_option( SENDBEAM_ECOMMERCE_OPTION, array( 'order_placed' => 1, 'product_viewed' => 1, 'cart_abandoned' => 1, 'cart_abandoned_window' => 60, 'catalogue' => 1 ) );
+$stub['as']   = array();
+$stub['cron'] = array();
+$stub['wc_order_meta'] = array();
+$stub['wc_orders'][801] = array( 'email' => 'queue@example.test', 'first_name' => 'Grace', 'last_name' => 'Hopper', 'total' => 25, 'currency' => 'GBP' );
+sendbeam_ecommerce_on_order_placed( 801 );
+ok( empty( $stub['cron'] ) && 1 === count( $stub['as'] ) && SENDBEAM_ECOMMERCE_HOOK === $stub['as'][0]['hook'] && SENDBEAM_ECOMMERCE_GROUP === $stub['as'][0]['group'], 'queue: an order goes on WooCommerce\'s job queue, not WP-cron' );
+$sb_qjob = $stub['as'][0]['args'][0];
+ok( 801 === $sb_qjob['order_ref'] && ! isset( $sb_qjob['items'] ) && strlen( wp_json_encode( $sb_qjob ) ) < 200, 'queue: by its id alone, so an order of any size fits in one job' );
+$stub['remote']       = array();
+$stub['remote_reply'] = array( 'response' => array( 'code' => 200 ), 'body' => '{"ok":true}' );
+sendbeam_ecommerce_run_event( $sb_qjob );
+$sb_qsent = json_decode( $stub['remote'][0]['args']['body'], true );
+ok( '801' === $sb_qsent['order_id'] && 'Grace Hopper' === $sb_qsent['name'] && 25.0 === (float) $sb_qsent['value'] && ! isset( $sb_qsent['order_ref'] ) && ! isset( $sb_qsent['_try'] ), 'queue: and is read in full when it is sent' );
+
+// SendBeam unavailable: tried again later, up to five times; a refusal is not.
+$stub['as']           = array();
+$stub['remote']       = array();
+$stub['remote_reply'] = array( 'response' => array( 'code' => 503 ), 'body' => '' );
+sendbeam_ecommerce_run_event( $sb_qjob );
+ok( 1 === count( $stub['as'] ) && 1 === $stub['as'][0]['args'][0]['_try'] && abs( $stub['as'][0]['time'] - ( time() + 60 ) ) < 5 && 801 === $stub['as'][0]['args'][0]['order_ref'], 'retry: a 503 is tried again in a minute' );
+$sb_last = $sb_qjob; $sb_last['_try'] = 4; $stub['as'] = array();
+sendbeam_ecommerce_run_event( $sb_last );
+ok( empty( $stub['as'] ), 'retry: given up after the fifth try' );
+$stub['remote_reply'] = array( 'response' => array( 'code' => 422 ), 'body' => '{"error":"bad"}' );
+sendbeam_ecommerce_run_event( $sb_qjob );
+ok( empty( $stub['as'] ), 'retry: a refusal is not tried again' );
+$stub['remote_reply'] = array( 'response' => array( 'code' => 200 ), 'body' => '{"ok":true}' );
+$stub['as'] = array();
+
+/*
+ * Speed: no SendBeam screen waits on SendBeam (stale-while-revalidate).
+ */
+$stub['transients'] = array();
+sendbeam_keep_last_good( array( 'a' ), 300, SENDBEAM_CACHE_FORMS );
+ok( array( 'a' ) === get_option( 'sendbeam_last_' . SENDBEAM_CACHE_FORMS ), 'speed: every good answer is kept beyond its five minutes' );
+ok( array( 'b' ) === sendbeam_serve_last_good( array( 'b' ), SENDBEAM_CACHE_FORMS ), 'speed: a cached copy in date is used as it is' );
+ok( array( 'a' ) === sendbeam_serve_last_good( false, SENDBEAM_CACHE_FORMS ), 'speed: an expired one is answered from the kept copy, at once' );
+ok( isset( sendbeam_refresh_queue()[ SENDBEAM_CACHE_FORMS ] ), 'speed: and refreshed once the page has been sent' );
+ok( false === sendbeam_serve_last_good( false, SENDBEAM_CACHE_PLAN ), 'speed: with nothing kept yet, the first read still fetches' );
+sendbeam_refreshing( true );
+ok( false === sendbeam_serve_last_good( false, SENDBEAM_CACHE_FORMS ), 'speed: the refresh itself is never handed the stale copy' );
+sendbeam_refreshing( false );
+sendbeam_forget_last_good( SENDBEAM_CACHE_FORMS );
+ok( false === sendbeam_serve_last_good( false, SENDBEAM_CACHE_FORMS ), 'speed: after a change the site made, the next read is fresh' );
+foreach ( array( SENDBEAM_CACHE_CONN, SENDBEAM_CACHE_FORMS, SENDBEAM_CACHE_LISTS, SENDBEAM_CACHE_SUBS, SENDBEAM_CACHE_PLAN, 'connect_status' ) as $sb_c ) {
+	ok( is_callable( sendbeam_refreshable_caches()[ $sb_c ] ), "speed: $sb_c knows how to refresh itself" );
+}
+$sb_src = file_get_contents( dirname( __DIR__ ) . '/includes/cache-refresh.php' );
+has( $sb_src, 'fastcgi_finish_request()', 'speed: the page is sent before the refresh starts' );
+has( $sb_src, 'wp_schedule_single_event( time(), SENDBEAM_REFRESH_EVENT', 'speed: where it cannot be, cron does the refresh in another request' );
+has( $sb_src, "'delete_transient_' . \$sendbeam_cache_name", 'speed: a deliberate flush drops the kept copy too' );
+
+// List member counts: one request per list, all at once.
+$stub['remote']       = array();
+$stub['remote_reply'] = array( 'response' => array( 'code' => 200 ), 'body' => '{"pagination":{"total":7}}' );
+$sb_many              = sendbeam_api_get_many( array( 'x' => '/api/v1/lists/x/contacts?limit=1', 'y' => '/api/v1/lists/y/contacts?limit=1' ) );
+ok( array( 'x', 'y' ) === array_keys( $sb_many ) && 7 === $sb_many['y']['data']['pagination']['total'], 'speed: several reads come back keyed as asked' );
+has( file_get_contents( dirname( __DIR__ ) . '/includes/api.php' ), "array( \$class, 'request_multiple' )", 'speed: and run in parallel through WordPress\'s HTTP library where it has one' );
+
+// The Overview asks what it needs all at once, and nothing twice.
+$stub['remote'] = array();
+sendbeam_prefetched( '/api/v1/plan', array( 'ok' => true, 'status' => 200, 'data' => array( 'meters' => array() ), 'error' => '' ) );
+$sb_pre = sendbeam_api_get( '/api/v1/plan' );
+ok( array() === $stub['remote'] && true === $sb_pre['ok'], 'speed: an answer fetched ahead is not asked for again' );
+sendbeam_flush_cache();
+ok( null === sendbeam_prefetched( '/api/v1/plan' ), 'speed: and is forgotten the moment the site changes something' );
+has( file_get_contents( dirname( __DIR__ ) . '/includes/screens.php' ), "function sendbeam_screen_overview() {\n\tsendbeam_overview_prefetch();", 'speed: the Overview fetches ahead before it reads anything' );
+$stub['remote_reply'] = array( 'response' => array( 'code' => 200 ), 'body' => '{"ok":true}' );
+
+echo "smoke: $pass checks passed\n";

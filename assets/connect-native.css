@@ -1,0 +1,31 @@
+/* SendBeam: the sign-up and sign-in screens inside wp-admin (connect-native.js). */
+.sb-native { max-width: 560px; margin: 16px 0 8px; padding: 24px 28px; background: #fff; border: 1px solid #dcdcde; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.sb-n-title { margin: 0 0 6px; font-size: 18px; line-height: 1.3; }
+.sb-n-title:focus { outline: none; }
+.sb-n-intro { margin: 0 0 18px; color: #50575e; font-size: 14px; }
+.sb-n-tabs { display: flex; gap: 4px; margin: 0 0 18px; padding: 4px; background: #f0f0f1; border-radius: 6px; }
+.sb-n-tab { flex: 1; padding: 8px 10px; border: 0; border-radius: 4px; background: transparent; color: #1d2327; font-size: 13px; font-weight: 600; cursor: pointer; }
+.sb-n-tab[aria-selected="true"] { background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.sb-n-tab:focus-visible { outline: 2px solid #2271b1; outline-offset: 1px; }
+.sb-n-form { display: grid; gap: 14px; }
+.sb-n-form.is-busy { opacity: .7; }
+.sb-n-field { display: grid; gap: 5px; }
+.sb-n-field label, .sb-n-fieldset legend { font-weight: 600; font-size: 13px; color: #1d2327; }
+.sb-n-input { width: 100%; max-width: 100%; min-height: 36px; padding: 4px 10px; font-size: 14px; }
+.sb-n-hint { margin: 0; color: #646970; font-size: 12px; }
+.sb-n-fieldset { display: grid; gap: 12px; margin: 0; padding: 14px 16px 16px; border: 1px solid #dcdcde; border-radius: 6px; }
+.sb-n-fieldset legend { padding: 0 6px; }
+.sb-n-cols { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+.sb-n-check { width: 100%; height: 72px; border: 0; background: transparent; }
+.sb-n-error { margin: 0 0 14px; padding: 10px 12px; border-left: 4px solid #d63638; background: #fcf0f1; color: #1d2327; }
+.sb-n-row { margin: 0; }
+.sb-n-link { padding: 0; border: 0; background: none; color: #2271b1; text-decoration: underline; cursor: pointer; font-size: 13px; }
+.sb-n-link:hover { color: #135e96; }
+.sb-n-foot { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid #f0f0f1; }
+.sb-n-spinner { float: none; margin: 8px 0 0; }
+.sb-native .sb-btn--primary { justify-self: start; min-height: 38px; padding: 0 18px; }
+#sb-connect-form.sb-n-hidden button[type="submit"] { display: none; }
+@media (max-width: 600px) {
+	.sb-native { padding: 18px 16px; }
+	.sb-n-cols { grid-template-columns: 1fr; }
+}

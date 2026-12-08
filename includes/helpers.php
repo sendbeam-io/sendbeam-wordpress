@@ -135,7 +135,13 @@ function sendbeam_form_url( $form_id, $embed = true ) {
 	if ( ! $embed ) {
 		return $url;
 	}
-	return add_query_arg( array_merge( array( 'embed' => '1' ), sendbeam_appearance_args() ), $url );
+	$args = array_merge( array( 'embed' => '1' ), sendbeam_appearance_args() );
+	// The post's category, for a SendBeam tag rule on the page topic (placement.php).
+	$topic = function_exists( 'sendbeam_page_topic' ) ? sendbeam_page_topic() : '';
+	if ( '' !== $topic ) {
+		$args['topic'] = rawurlencode( $topic );
+	}
+	return add_query_arg( $args, $url );
 }
 
 /**

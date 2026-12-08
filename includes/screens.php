@@ -44,6 +44,7 @@ function sendbeam_form_close() {
  * Overview: how far through set-up the site is, and what the workspace holds.
  */
 function sendbeam_screen_overview() {
+	sendbeam_overview_prefetch();
 	$forms = sendbeam_remote_forms();
 	$lists = sendbeam_lists();
 
@@ -65,15 +66,21 @@ function sendbeam_screen_overview() {
 		sendbeam_connect_finish_deferred( $status );
 	}
 
-	sendbeam_overview_connection_card( $status, $connected );
+	if ( ! $connected ) {
+		sendbeam_welcome();
+		return;
+	}
+
+	sendbeam_usage_section();
+	sendbeam_overview_tiles( $forms, $lists, $subscribers );
 
 	echo '<div class="sb-grid">';
-
 	sendbeam_overview_setup_card( $status, $connected );
-
 	sendbeam_workspace_card( $forms, $lists, $subscribers );
-
 	echo '</div>';
+
+	sendbeam_overview_quick_cards();
+	sendbeam_overview_connection_card( $status, $connected );
 }
 
 /**
@@ -97,14 +104,9 @@ function sendbeam_workspace_card( $forms, $lists, $subscribers ) {
 		esc_html__( 'Open SendBeam', 'sendbeam' )
 	);
 
-	sendbeam_card_open( __( 'This workspace', 'sendbeam' ), '', $open );
-
-	echo '<div class="sb-stats">';
-	sendbeam_stat( __( 'Forms', 'sendbeam' ), is_array( $forms ) ? count( $forms ) : null );
-	sendbeam_stat( __( 'Lists', 'sendbeam' ), is_array( $lists ) ? count( $lists ) : null );
-	sendbeam_stat( __( 'Subscribers', 'sendbeam' ), $subscribers );
-	echo '</div>';
-	echo '<p class="sb-note">' . esc_html__( 'Subscribers counts people, not list memberships. Cached for five minutes.', 'sendbeam' ) . '</p>';
+	// The figures moved to the tiles above (sendbeam_overview_tiles); the arguments stay for callers.
+	unset( $forms, $lists, $subscribers );
+	sendbeam_card_open( __( 'Recent site email', 'sendbeam' ), '', $open );
 
 	sendbeam_workspace_recent();
 
@@ -119,8 +121,6 @@ function sendbeam_workspace_card( $forms, $lists, $subscribers ) {
  */
 function sendbeam_workspace_recent() {
 	$log = sendbeam_mail_log_recent( 5 );
-
-	echo '<p class="sb-label" style="margin-top:18px">' . esc_html__( 'Recent site email', 'sendbeam' ) . '</p>';
 
 	if ( ! $log ) {
 		echo '<p class="sb-note" style="margin:0">' . esc_html__( 'Nothing has gone out through SendBeam from this site yet.', 'sendbeam' ) . '</p>';
@@ -731,10 +731,17 @@ function sendbeam_overview_form_panel( $step, $connected ) {
 	 * is enough of a reason to offer it.
 	 */
 	if ( ! $chosen && ! ( is_array( $forms ) && $forms ) ) {
+		// Nothing to place yet: make one here.
+		echo '<div class="sb-actions">';
+		sendbeam_create_form_button( 'signup', 'default_form', 'sendbeam', false );
+		echo '</div>';
 		return;
 	}
 
 	echo '<div class="sb-actions">';
+	if ( '' !== (string) $settings['default_form'] && ! sendbeam_form_gone( $settings['default_form'] ) ) {
+		sendbeam_create_page_button();
+	}
 	if ( $chosen ) {
 		echo '<code>[sendbeam_form]</code>';
 		printf(
@@ -1049,10 +1056,13 @@ function sendbeam_screen_forms() {
 	);
 	foreach ( $colours as $key => $label ) {
 		printf(
-			'<label><span class="sb-label">%1$s</span><input type="text" name="sendbeam_settings[%2$s]" value="%3$s" placeholder="#000000" spellcheck="false" class="regular-text code" /></label>',
+			'<label><span class="sb-label">%1$s</span><span class="sb-colour"><input type="text" name="sendbeam_settings[%2$s]" value="%3$s" placeholder="#000000" spellcheck="false" class="regular-text code" /><input type="color" value="%4$s" data-sb-colour="%2$s" aria-label="%5$s" tabindex="-1" /></span></label>',
 			esc_html( $label ),
 			esc_attr( $key ),
-			esc_attr( $s[ $key ] )
+			esc_attr( $s[ $key ] ),
+			esc_attr( preg_match( '/^#[0-9a-f]{6}$/i', (string) $s[ $key ] ) ? strtolower( $s[ $key ] ) : '#ffffff' ),
+			/* translators: %s: the colour setting, such as "Button colour" */
+			esc_attr( sprintf( __( 'Pick %s from a palette', 'sendbeam' ), $label ) )
 		);
 	}
 	printf(
@@ -1086,6 +1096,8 @@ function sendbeam_screen_forms() {
 	sendbeam_form_close();
 	sendbeam_card_close();
 
+	sendbeam_inpost_card();
+
 	sendbeam_list_card(
 		__( 'Your forms', 'sendbeam' ),
 		__( 'Every form in this workspace, ready to drop into a page.', 'sendbeam' ),
@@ -1102,6 +1114,9 @@ function sendbeam_screen_forms() {
  */
 function sendbeam_screen_audience() {
 	$lists = sendbeam_lists();
+
+	sendbeam_posts_email_card();
+	sendbeam_import_card();
 
 	sendbeam_list_card(
 		__( 'Lists', 'sendbeam' ),
@@ -1396,9 +1411,12 @@ function sendbeam_popup_row( $i, $rule ) {
 							<option value="<?php echo esc_attr( $id ); ?>" <?php selected( $rule['form'], $id ); ?>><?php echo esc_html( $label ); ?></option>
 						<?php endforeach; ?>
 						<?php if ( '' !== $rule['form'] && ! isset( $choices[ $rule['form'] ] ) ) : ?>
-							<option value="<?php echo esc_attr( $rule['form'] ); ?>" selected><?php echo esc_html( sprintf( /* translators: %s: id */ __( 'Saved form %s', 'sendbeam' ), substr( $rule['form'], 0, 8 ) ) ); ?></option>
+							<option value="<?php echo esc_attr( $rule['form'] ); ?>" selected><?php echo esc_html( sendbeam_form_gone( $rule['form'] ) ? __( 'A form that is not in your workspace any more', 'sendbeam' ) : sprintf( /* translators: %s: id */ __( 'Saved form %s', 'sendbeam' ), substr( $rule['form'], 0, 8 ) ) ); ?></option>
 						<?php endif; ?>
 					</select>
+					<?php if ( '' !== $rule['form'] && sendbeam_form_gone( $rule['form'] ) ) : ?>
+						<span class="sb-msg sb-msg--warn" role="status"><?php esc_html_e( 'This pop-up is not showing: its form is not in the connected workspace. Choose another form.', 'sendbeam' ); ?></span>
+					<?php endif; ?>
 				<?php endif; ?>
 			</label>
 
@@ -1834,11 +1852,21 @@ function sendbeam_screen_ecommerce() {
 		esc_html__( 'How long to wait after an item is added before deciding, if no order has followed, that the cart was abandoned.', 'sendbeam' )
 	);
 
+	printf(
+		'<p style="margin-top:14px"><label class="sb-toggle"><input type="checkbox" name="sendbeam_ecommerce[catalogue]" value="1" %1$s /> <span>%2$s</span></label></p>',
+		checked( ! empty( $settings['catalogue'] ), true, false ),
+		esc_html__( 'Keep the product catalogue in SendBeam — products are sent as they are created, changed or removed, in the background, and every order carries its lines. Powers product and category automations, segments and the product block.', 'sendbeam' )
+	);
+
 	echo '<p class="sb-note" style="margin-top:10px">' . esc_html__( 'None of this is a guarantee. "Abandoned" here means "no order followed within the window" — a shopper who orders later, on another device, still counts as abandoned by this measure. Treat the trigger as a nudge, not a fact.', 'sendbeam' ) . '</p>';
 
 	echo '<p style="margin-top:10px"><button type="submit" class="sb-btn sb-btn--primary">' . esc_html__( 'Save', 'sendbeam' ) . '</button></p>';
 	echo '</form>';
 	sendbeam_card_close();
+
+	if ( function_exists( 'sendbeam_catalogue_card' ) ) {
+		sendbeam_catalogue_card();
+	}
 
 	$log = get_option( SENDBEAM_ECOMMERCE_LOG, array() );
 	if ( is_array( $log ) && $log ) {
@@ -2087,7 +2115,7 @@ function sendbeam_help_support_card() {
 	echo '<ul class="sb-bullets">';
 	printf(
 		'<li><a href="mailto:%1$s">%1$s</a> — %2$s</li>',
-		'hello@sendbeam.io',
+		'support@sendbeam.io',
 		esc_html__( 'anything about your account, your sending domain or a message that did not arrive', 'sendbeam' )
 	);
 	printf(
@@ -2175,6 +2203,8 @@ function sendbeam_help_permissions_card() {
 		'tags:read, tags:write'                      => __( 'A form plugin form that adds a tag', 'sendbeam' ),
 		'transactional:send'                         => __( 'Site email', 'sendbeam' ),
 		'ecommerce:write'                            => __( 'E-commerce events: Cart Abandoned, Product Viewed, Order Placed', 'sendbeam' ),
+		'ecommerce:read, ecommerce:write'            => __( 'Keeping the WooCommerce product catalogue in SendBeam', 'sendbeam' ),
+		'campaigns:read, campaigns:write'            => __( 'Email new posts (Audience screen)', 'sendbeam' ),
 	) as $perm => $why ) {
 		printf( '<tr><td><code>%s</code></td><td>%s</td></tr>', esc_html( $perm ), esc_html( $why ) );
 	}

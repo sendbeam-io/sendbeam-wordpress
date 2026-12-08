@@ -61,6 +61,13 @@ function sendbeam_notice_messages() {
 			'own'        => array( 'success', __( 'This site now sends as your own domain. Send yourself a test to be sure.', 'sendbeam' ) ),
 			'unverified' => array( 'warning', __( 'There is no verified sending domain to send from yet, so nothing was changed. Finish step 2 first.', 'sendbeam' ) ),
 		),
+		'sendbeam_created'         => array(
+			'signup'  => array( 'success', __( 'Sign-up form created, with a list of its own, and chosen here. Add it to a page, or create a sign-up page from the Overview.', 'sendbeam' ) ),
+			'contact' => array( 'success', __( 'Contact form created and chosen here.', 'sendbeam' ) ),
+			'noscope' => array( 'error', __( 'This site was not given permission to create forms. Reconnect and tick "Create forms, lists and pop-ups from WordPress".', 'sendbeam' ) ),
+			'noform'  => array( 'error', __( 'Choose or create a sign-up form first.', 'sendbeam' ) ),
+			'failed'  => array( 'error', __( 'SendBeam did not create the form. Nothing was changed. Try again in a moment.', 'sendbeam' ) ),
+		),
 		'sendbeam_sync_saved'      => array(
 			'1' => array( 'success', __( 'Saved. The opt-in box is live where you asked for it.', 'sendbeam' ) ),
 		),
