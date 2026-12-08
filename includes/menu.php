@@ -125,7 +125,7 @@ function sendbeam_admin_menu() {
 		'manage_options',
 		SENDBEAM_MENU_SLUG,
 		'sendbeam_render_admin_page',
-		sendbeam_menu_icon(),
+		'none',
 		58.9
 	);
 
@@ -325,3 +325,18 @@ function sendbeam_redirect_old_urls() {
 	wp_safe_redirect( $target, 301 );
 	exit;
 }
+
+/**
+ * The coloured menu mark, painted by CSS: an icon handed to add_menu_page()
+ * is recoloured to the admin scheme's grey by core's svg-painter, which is
+ * what turned the red tile white, and it repaints an SVG data URI in a CSS
+ * background too. A file it leaves alone, so the mark is served as one.
+ */
+function sendbeam_menu_icon_css() {
+	printf(
+		'<style>#adminmenu .toplevel_page_%1$s .wp-menu-image{background:url("%2$s") no-repeat center;background-size:20px 20px}</style>',
+		esc_attr( SENDBEAM_MENU_SLUG ),
+		esc_url( plugins_url( 'assets/images/menu-icon.svg', SENDBEAM_FILE ) )
+	);
+}
+add_action( 'admin_head', 'sendbeam_menu_icon_css' );

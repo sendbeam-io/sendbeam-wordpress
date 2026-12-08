@@ -54,14 +54,15 @@ function sendbeam_plan_usage( $force = false ) {
 function sendbeam_usage_meters( $usage ) {
 	$meters = array();
 	foreach ( (array) $usage['meters'] as $m ) {
-		if ( is_array( $m ) && isset( $m['limit'], $m['used'], $m['label'] ) && null !== $m['limit'] && (int) $m['limit'] > 0 ) {
+		if ( is_array( $m ) && isset( $m['key'], $m['limit'], $m['used'], $m['label'] ) && in_array( $m['key'], array( 'emails', 'contacts', 'domains', 'automations' ), true ) && (int) $m['limit'] > 0 ) {
 			$meters[] = $m;
 		}
 	}
 	usort(
 		$meters,
 		static function ( $a, $b ) {
-			return ( 'emails' === $b['key'] ) <=> ( 'emails' === $a['key'] );
+			$order = array( 'emails', 'contacts', 'domains', 'automations' );
+			return array_search( $a['key'], $order, true ) <=> array_search( $b['key'], $order, true );
 		}
 	);
 	return array_slice( $meters, 0, 4 );
@@ -90,7 +91,8 @@ function sendbeam_usage_pressing( $usage ) {
 	$top = null;
 	foreach ( sendbeam_usage_meters( $usage ) as $m ) {
 		$share = sendbeam_meter_share( $m );
-		if ( $share >= SENDBEAM_USAGE_WARN && ( null === $top || $share > sendbeam_meter_share( $top ) ) ) {
+		// Only what grows by itself: a one-person account is always at 1 of 1 seat or domain, which is no reason to warn.
+		if ( in_array( $m['key'], array( 'emails', 'contacts' ), true ) && $share >= SENDBEAM_USAGE_WARN && ( null === $top || $share > sendbeam_meter_share( $top ) ) ) {
 			$top = $m;
 		}
 	}
@@ -176,7 +178,10 @@ function sendbeam_usage_section() {
 	echo '<div class="sb-meters">';
 	foreach ( $meters as $m ) {
 		$share = sendbeam_meter_share( $m );
-		$level = $share >= 95 ? 'full' : ( $share >= SENDBEAM_USAGE_WARN ? 'warn' : 'ok' );
+		// Amber and red only for what runs out by itself; a domain or automation in use is ink, not an alarm.
+		$level = in_array( $m['key'], array( 'emails', 'contacts' ), true )
+			? ( $share >= 95 ? 'full' : ( $share >= SENDBEAM_USAGE_WARN ? 'warn' : 'ok' ) )
+			: 'set';
 		printf(
 			'<div class="sb-meter"><div class="sb-meter__top"><span>%1$s</span><span>%2$s</span></div>' .
 			'<div class="sb-meter__bar" role="meter" aria-valuemin="0" aria-valuemax="%3$d" aria-valuenow="%4$d" aria-label="%1$s">' .
@@ -351,7 +356,7 @@ function sendbeam_welcome() {
 		array( __( 'Connect this site', 'sendbeam' ), __( 'Approve it once; this page picks it up.', 'sendbeam' ) ),
 		array( __( 'Pick a quick action', 'sendbeam' ), __( 'A sign-up form, a welcome email or cart reminders.', 'sendbeam' ) ),
 	);
-	echo '<section class="sb-steps" aria-labelledby="sb-steps-h"><h2 id="sb-steps-h">' . esc_html__( 'Up and running in three steps', 'sendbeam' ) . '</h2><ol>';
+	echo '<section class="sb-howto" aria-labelledby="sb-steps-h"><h2 id="sb-steps-h">' . esc_html__( 'Up and running in three steps', 'sendbeam' ) . '</h2><ol>';
 	foreach ( $steps as $s ) {
 		echo '<li><b>' . esc_html( $s[0] ) . '</b><span class="sb-note">' . esc_html( $s[1] ) . '</span></li>';
 	}
