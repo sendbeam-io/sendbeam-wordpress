@@ -257,7 +257,7 @@ function sendbeam_native_finish() {
 }
 
 /**
- * What the screens prefill, from this site. Nothing is sent until the owner presses a button.
+ * What the screens prefill, from this site. Nothing is sent until the owner presses Connect.
  *
  * @return array
  */

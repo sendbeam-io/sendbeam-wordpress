@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.7
+
+- Connecting to SendBeam now starts only when you press Connect: before, opening the plugin's screens on a site not yet connected already told SendBeam the site's address and the administrator's email address. The readme's list of what is sent to SendBeam now also covers the product catalogue and the items in an order.
+
 ## 1.8.6
 
 - SendBeam screens no longer wait on SendBeam: they show the last figures at once and refresh them after the page has loaded, and the Overview and list counts are fetched in parallel. An Overview that took up to nine seconds now opens in about one.

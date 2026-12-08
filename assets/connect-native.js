@@ -529,6 +529,7 @@
 	function usePopup() {
 		root.hidden = true;
 		popupForm.classList.remove( 'sb-n-hidden' );
+		popup = true;
 		popupForm.requestSubmit ? popupForm.requestSubmit() : popupForm.submit();
 	}
 
@@ -537,6 +538,7 @@
 		wp( 'sendbeam_native_begin', { scopes: scopes() } ).then( function ( r ) {
 			if ( ! r || ! r.success || ! r.data || ! r.data.native ) {
 				// SendBeam could not check this site, or the path is off: the pop-up, as before.
+				popup = true;
 				root.hidden = true;
 				popupForm.classList.remove( 'sb-n-hidden' );
 				if ( r && r.data && r.data.message ) {
@@ -558,7 +560,26 @@
 			linkButton( 'Use the SendBeam window instead', usePopup ),
 		] )
 	);
-	root.hidden = false;
-	popupForm.classList.add( 'sb-n-hidden' );
-	start();
+
+	/*
+	 * Nothing goes to SendBeam until the owner presses Connect: that press
+	 * opens the session and draws the screens here. "Use the SendBeam window
+	 * instead" lets the same form through to the pop-up, as before.
+	 */
+	var popup = false;
+	// Caught on the way down, before the pop-up's own handler opens its window.
+	document.addEventListener(
+		'submit',
+		function ( e ) {
+			if ( popup || e.target !== popupForm ) {
+				return;
+			}
+			e.preventDefault();
+			e.stopPropagation();
+			popupForm.classList.add( 'sb-n-hidden' );
+			root.hidden = false;
+			start();
+		},
+		true
+	);
 }() );
