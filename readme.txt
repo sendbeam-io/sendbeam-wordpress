@@ -180,15 +180,17 @@ Yes. The form is an iframe and the pop-up is a script tag, both cache-safe.
 
 == Screenshots ==
 
-1. The SendBeam Form block on a page: the real form, as visitors see it.
-2. SendBeam → Overview: what this site is connected to, how far through set-up it is, and what the workspace holds.
-3. SendBeam → Set up, the four-step guide a new site sees once. Every step can be skipped and the whole thing can be left.
-4. SendBeam → Forms: the default forms and their colours; every form in the workspace is a searchable list further down.
-5. SendBeam → Settings → Sending domain: the DNS records, each value one click from the clipboard, with a column saying which are live yet.
-6. SendBeam → Site email: the relay, a test send that reports in the page, and the log of what went out.
-7. SendBeam → Pop-ups. Rules are matched top to bottom and the first one wins.
-8. A pop-up on the site, using the site's own colours.
-9. SendBeam → Help: a system-status block that copies for support, and where to get help.
+1. Sign up or connect without leaving WordPress, and get the SendBeam app for your phone.
+2. Overview: your plan usage, what the workspace holds, the set-up checklist and the site email you sent recently.
+3. Quick actions: pick a goal (sign-up form, pop-up, contact form, shop sign-ups, site email) and answer a few questions.
+4. Forms: the default forms and their colours, with every form in the workspace further down.
+5. The SendBeam Form block on a page: the real form, as visitors see it.
+6. Pop-ups: rules are matched top to bottom and the first one wins.
+7. A pop-up on the site, in the site's own colours.
+8. Site email: send WordPress and WooCommerce email through SendBeam, test it in the page, and see the log.
+9. E-commerce: orders, carts and product views sent to SendBeam, and the product catalogue kept in sync.
+10. Settings: the connection and exactly what this site may do in SendBeam.
+11. Help: documentation, the set-up guide and a system-status block to copy for support.
 
 == Changelog ==
 
