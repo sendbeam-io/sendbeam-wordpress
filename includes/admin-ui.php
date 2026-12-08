@@ -115,7 +115,7 @@ function sendbeam_render_header( $title = '' ) {
 	?>
 	<div class="sb-head">
 		<div class="sb-head__brand">
-			<?php echo sendbeam_brand_icon( 30 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup built from integers. ?>
+			<?php echo sendbeam_brand_icon( 44 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup built from integers. ?>
 			<span class="sb-wordmark">SendBeam</span>
 			<?php if ( '' !== $title ) : ?>
 				<span class="sb-head__where" aria-hidden="true">/</span>
@@ -124,6 +124,7 @@ function sendbeam_render_header( $title = '' ) {
 		</div>
 		<div class="sb-head__right">
 			<span class="sb-state sb-state--<?php echo esc_attr( $state[0] ); ?>"><?php echo esc_html( $state[1] ); ?></span>
+			<?php sendbeam_header_plan(); ?>
 			<a class="sb-btn sb-btn--ghost" href="<?php echo esc_url( sendbeam_app_link() ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Open SendBeam', 'sendbeam' ); ?></a>
 		</div>
 		<?php sendbeam_render_sections(); ?>
@@ -230,7 +231,7 @@ function sendbeam_admin_css() {
 		   gets its own primary rather than one this plugin picked. */
 		--brand:var(--wp-admin-theme-color,#2271b1);
 		--brand-dark:var(--wp-admin-theme-color-darker-10,#135e96);
-		margin:20px 20px 0;padding:0 0 28px;color:var(--ink);max-width:1240px;
+		margin:20px 20px 0;padding:0 0 28px;color:var(--ink);max-width:none;
 		font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;}
 	.sendbeam-app *{box-sizing:border-box}
 	/* Mono is for values a person copies, and for nothing else. */
@@ -245,7 +246,7 @@ function sendbeam_admin_css() {
 	.sb-head:has(.sb-sections){padding-bottom:0}
 	.sb-head__brand{display:flex;align-items:center;gap:10px;min-width:0}
 	.sb-icon{display:block;flex:0 0 auto}
-	.sb-wordmark{font-weight:600;font-size:20px;letter-spacing:-.01em}
+	.sb-wordmark{font-weight:700;font-size:24px;letter-spacing:-.02em}
 	.sb-head__where{opacity:.45}
 	.sb-head__title{font-size:16px;color:var(--ink-60);overflow-wrap:anywhere}
 	.sb-head__right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -266,6 +267,65 @@ function sendbeam_admin_css() {
 	.sb-section:hover{color:var(--ink)}
 	.sb-section.is-active{color:var(--ink);font-weight:600;border-bottom-color:var(--brand)}
 	.sb-section:focus{box-shadow:none;outline:2px solid var(--brand);outline-offset:-2px}
+
+	/* ── The new look (8 Dec 2026): plan, usage, tiles, cards, welcome ── */
+	.sb-head{padding:20px 28px;border-radius:12px}
+	.sb-plan{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--hair)}
+	.sb-btn.sb-btn--upgrade,.sb-btn.sb-btn--upgrade:visited{background:#b3301c;border-color:#b3301c;color:#fff}
+	.sb-btn.sb-btn--upgrade:hover,.sb-btn.sb-btn--upgrade:focus{background:#8f2514;border-color:#8f2514;color:#fff}
+	.sb-usage-warn{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:22px 0 0;padding:14px 20px;border-radius:12px;background:#fff4e0;border:1px solid #f0d199;color:#5c4410}
+	.sb-usage-warn svg{color:#8a5300;flex:none}
+	.sb-usage-warn p{flex:1 1 360px;margin:0;font-size:14px}
+	.sb-usage-warn b{color:var(--ink)}
+	.sb-wrap>.sb-card:first-child,.sb-usage-warn+.sb-card{margin-top:0}
+	.sb-usage-warn+.sb-card{margin-top:18px}
+	.sb-meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
+	.sb-meter__top{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+	.sb-meter__top span:first-child{font-weight:600}
+	.sb-meter__bar{display:block;height:10px;border-radius:999px;background:#eceef1;margin-top:8px;overflow:hidden}
+	.sb-meter__fill{display:block;height:100%;border-radius:999px;background:#1a7a3a}
+	.sb-meter__fill--warn{background:#c77700} .sb-meter__fill--full{background:#b3301c}
+	.sb-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:0 0 18px}
+	.sb-tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;display:flex;flex-direction:column;gap:4px}
+	.sb-tile__head{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--ink-60)}
+	.sb-tile__fig{font-size:32px;font-weight:700;line-height:1.15;letter-spacing:-.02em}
+	.sb-badge-icon{width:34px;height:34px;border-radius:10px;display:inline-grid;place-items:center;flex:none}
+	.sb-badge-icon--lg{width:44px;height:44px;border-radius:12px}
+	.sb-badge-icon--red{background:#fdeae6;color:#b3301c} .sb-badge-icon--blue{background:#e8f0fe;color:#1f4fbf}
+	.sb-badge-icon--green{background:#e6f4ea;color:#1a6a33} .sb-badge-icon--purple{background:#f3ecfd;color:#5b2fb0}
+	.sb-badge-icon--amber{background:#fff4e0;color:#8a5300}
+	.sb-quick-cards{margin:0 0 20px}
+	.sb-quick-cards h2,.sb-steps h2{font-size:16px;font-weight:600;margin:0 0 12px}
+	.sb-quick-cards>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+	.sb-qcard{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;color:var(--ink);text-decoration:none}
+	a.sb-qcard:hover{border-color:#8c8f94;color:var(--ink)}
+	a.sb-qcard:focus{box-shadow:none;outline:2px solid var(--brand);outline-offset:2px}
+	.sb-qcard b{font-size:15px}
+	.sb-hero{display:flex;flex-wrap:wrap;gap:28px;align-items:center;margin:22px 0 22px;padding:36px;border-radius:16px;background:#1d2327;color:#fff}
+	.sb-hero__main{flex:1 1 420px;min-width:0}
+	.sb-hero h2{margin:0 0 12px;color:#fff;font-size:38px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+	.sb-hero h2 span{color:#ff8a73}
+	.sb-hero__lead{font-size:16px;color:#d3d6db;max-width:56ch;margin:0 0 8px}
+	.sb-hero .sb-note,.sb-hero p{color:#d3d6db}
+	.sb-hero a:not(.sb-btn){color:#ffb4a5}
+	.sb-app{flex:1 1 460px;max-width:560px;display:flex;flex-wrap:wrap;gap:18px;background:#fff;color:var(--ink);border-radius:16px;padding:22px 22px 0;overflow:hidden}
+	.sb-app__text{flex:1 1 220px;display:flex;flex-direction:column;gap:12px;padding-bottom:22px}
+	.sb-app__kicker{align-self:flex-start;padding:3px 10px;border-radius:999px;background:#fdeae6;color:#b3301c;font-size:12px;font-weight:700}
+	.sb-app__title{font-size:22px;line-height:1.2;letter-spacing:-.01em}
+	.sb-app ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+	.sb-app li{display:flex;gap:8px;margin:0} .sb-app li svg{color:#1a7a3a;flex:none;margin-top:1px}
+	.sb-app__badges{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+	.sb-app__badges img{height:44px;width:auto;display:block}
+	.sb-app__qr{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:12px;font-size:13px;color:var(--ink-60)}
+	.sb-app__qr b{color:var(--ink)} .sb-app__qr img{flex:none;display:block}
+	.sb-app__phone{flex:0 0 200px;align-self:flex-end;margin:0 auto;height:330px;overflow:hidden}
+	.sb-app__phone img{display:block;width:200px;height:auto;border:7px solid #1d2327;border-bottom:0;border-radius:30px 30px 0 0;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+	.sb-steps{margin:0 0 20px}
+	.sb-steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;counter-reset:sbstep}
+	.sb-steps li{counter-increment:sbstep;display:grid;grid-template-columns:36px 1fr;column-gap:14px;row-gap:2px;margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+	.sb-steps li::before{content:counter(sbstep);grid-row:span 2;width:36px;height:36px;border-radius:50%;background:#fdeae6;color:#b3301c;font-weight:700;display:grid;place-items:center}
+	.sb-steps li b{font-size:15px}
+	@media (max-width:782px){.sb-hero{padding:22px}.sb-hero h2{font-size:28px}.sb-app__phone{display:none}.sb-app{padding-bottom:4px}}
 
 	/* ── Tabs, on the one screen that still has them ──────────────────── */
 	.sb-tabs{display:flex;gap:0;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:0 0 18px}

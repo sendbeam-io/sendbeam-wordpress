@@ -32,6 +32,7 @@ require SENDBEAM_DIR . 'includes/admin-ui.php';
 require SENDBEAM_DIR . 'includes/list-tables.php';
 require SENDBEAM_DIR . 'includes/menu.php';
 require SENDBEAM_DIR . 'includes/screens.php';
+require SENDBEAM_DIR . 'includes/look.php';
 require SENDBEAM_DIR . 'includes/settings.php';
 require SENDBEAM_DIR . 'includes/render.php';
 require SENDBEAM_DIR . 'includes/mail-log.php';

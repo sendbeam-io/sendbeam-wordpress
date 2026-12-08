@@ -65,15 +65,21 @@ function sendbeam_screen_overview() {
 		sendbeam_connect_finish_deferred( $status );
 	}
 
-	sendbeam_overview_connection_card( $status, $connected );
+	if ( ! $connected ) {
+		sendbeam_welcome();
+		return;
+	}
+
+	sendbeam_usage_section();
+	sendbeam_overview_tiles( $forms, $lists, $subscribers );
 
 	echo '<div class="sb-grid">';
-
 	sendbeam_overview_setup_card( $status, $connected );
-
 	sendbeam_workspace_card( $forms, $lists, $subscribers );
-
 	echo '</div>';
+
+	sendbeam_overview_quick_cards();
+	sendbeam_overview_connection_card( $status, $connected );
 }
 
 /**
@@ -97,14 +103,9 @@ function sendbeam_workspace_card( $forms, $lists, $subscribers ) {
 		esc_html__( 'Open SendBeam', 'sendbeam' )
 	);
 
-	sendbeam_card_open( __( 'This workspace', 'sendbeam' ), '', $open );
-
-	echo '<div class="sb-stats">';
-	sendbeam_stat( __( 'Forms', 'sendbeam' ), is_array( $forms ) ? count( $forms ) : null );
-	sendbeam_stat( __( 'Lists', 'sendbeam' ), is_array( $lists ) ? count( $lists ) : null );
-	sendbeam_stat( __( 'Subscribers', 'sendbeam' ), $subscribers );
-	echo '</div>';
-	echo '<p class="sb-note">' . esc_html__( 'Subscribers counts people, not list memberships. Cached for five minutes.', 'sendbeam' ) . '</p>';
+	// The figures moved to the tiles above (sendbeam_overview_tiles); the arguments stay for callers.
+	unset( $forms, $lists, $subscribers );
+	sendbeam_card_open( __( 'Recent site email', 'sendbeam' ), '', $open );
 
 	sendbeam_workspace_recent();
 
@@ -119,8 +120,6 @@ function sendbeam_workspace_card( $forms, $lists, $subscribers ) {
  */
 function sendbeam_workspace_recent() {
 	$log = sendbeam_mail_log_recent( 5 );
-
-	echo '<p class="sb-label" style="margin-top:18px">' . esc_html__( 'Recent site email', 'sendbeam' ) . '</p>';
 
 	if ( ! $log ) {
 		echo '<p class="sb-note" style="margin:0">' . esc_html__( 'Nothing has gone out through SendBeam from this site yet.', 'sendbeam' ) . '</p>';
