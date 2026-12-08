@@ -346,21 +346,25 @@ function sendbeam_welcome() {
 	echo '<section class="sb-hero" aria-labelledby="sb-hero-h"><div class="sb-hero__main">';
 	echo '<h2 id="sb-hero-h">' . esc_html__( 'Email for your WordPress site.', 'sendbeam' ) . ' <span>' . esc_html__( 'Free to start, free to keep.', 'sendbeam' ) . '</span></h2>';
 	echo '<p class="sb-hero__lead">' . esc_html__( 'Sign-up forms, pop-ups, newsletters, shop emails and your site\'s own mail, all from one account.', 'sendbeam' ) . '</p>';
-	sendbeam_connect_panel();
+	printf( '<a class="sb-btn sb-btn--hero" href="#sendbeam-connect">%s</a>', esc_html__( 'Create your free account', 'sendbeam' ) );
 	echo '</div>';
 	sendbeam_app_card();
 	echo '</section>';
 
+	echo '<section class="sb-card sb-join" aria-label="' . esc_attr__( 'Connect this site', 'sendbeam' ) . '"><div class="sb-card__body sb-join__grid"><div class="sb-join__form">';
+	sendbeam_connect_panel();
+	echo '</div>';
 	$steps = array(
 		array( __( 'Create your free account', 'sendbeam' ), __( 'A name, an email and a password, in a window over this one.', 'sendbeam' ) ),
 		array( __( 'Connect this site', 'sendbeam' ), __( 'Approve it once; this page picks it up.', 'sendbeam' ) ),
 		array( __( 'Pick a quick action', 'sendbeam' ), __( 'A sign-up form, a welcome email or cart reminders.', 'sendbeam' ) ),
 	);
-	echo '<section class="sb-howto" aria-labelledby="sb-steps-h"><h2 id="sb-steps-h">' . esc_html__( 'Up and running in three steps', 'sendbeam' ) . '</h2><ol>';
+	echo '<div class="sb-howto"><h2 id="sb-steps-h">' . esc_html__( 'Up and running in three steps', 'sendbeam' ) . '</h2><ol>';
 	foreach ( $steps as $s ) {
 		echo '<li><b>' . esc_html( $s[0] ) . '</b><span class="sb-note">' . esc_html( $s[1] ) . '</span></li>';
 	}
-	echo '</ol></section>';
+	echo '</ol></div>';
+	echo '</div></section>';
 
 	$feats = array(
 		array( 'form', 'red', __( 'Grow your list', 'sendbeam' ), __( 'Forms and pop-ups that add people straight to SendBeam.', 'sendbeam' ) ),

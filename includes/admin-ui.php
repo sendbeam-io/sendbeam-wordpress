@@ -301,10 +301,10 @@ function sendbeam_admin_css() {
 	a.sb-qcard:hover{border-color:#8c8f94;color:var(--ink)}
 	a.sb-qcard:focus{box-shadow:none;outline:2px solid var(--brand);outline-offset:2px}
 	.sb-qcard b{font-size:15px}
-	.sb-hero{display:flex;flex-wrap:wrap;gap:28px;align-items:center;margin:22px 0 22px;padding:36px;border-radius:16px;background:#1d2327;color:#fff}
+	.sb-hero{display:flex;flex-wrap:wrap;gap:28px;align-items:center;margin:0 0 22px;padding:36px;border-radius:16px;background:#1d2327;color:#fff}
 	.sb-hero__main{flex:1 1 420px;min-width:0}
-	.sb-hero h2{margin:0 0 12px;color:#fff;font-size:38px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
-	.sb-hero h2 span{color:#ff8a73}
+	.sendbeam-app .sb-hero h2{margin:0 0 12px;color:#fff;font-size:38px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+	.sendbeam-app .sb-hero h2 span{color:#ff8a73}
 	.sb-hero__lead{font-size:16px;color:#d3d6db;max-width:56ch;margin:0 0 8px}
 	.sb-hero .sb-note,.sb-hero p{color:#d3d6db}
 	.sb-hero a:not(.sb-btn){color:#ffb4a5}
@@ -321,6 +321,21 @@ function sendbeam_admin_css() {
 	.sb-app__phone{flex:0 0 200px;align-self:flex-end;margin:0 auto;height:330px;overflow:hidden}
 	.sb-app__phone img{display:block;width:200px;height:auto;border:7px solid #1d2327;border-bottom:0;border-radius:30px 30px 0 0;box-shadow:0 12px 30px rgba(0,0,0,.25)}
 	.sb-howto{margin:0 0 20px}
+	.sendbeam-app .sb-btn.sb-btn--hero{margin-top:12px;min-height:48px;padding:0 22px;font-size:15px;font-weight:700;background:#e2442a;border-color:#e2442a;color:#fff}
+	.sendbeam-app .sb-btn.sb-btn--hero:hover,.sendbeam-app .sb-btn.sb-btn--hero:focus{background:#c23519;border-color:#c23519;color:#fff}
+	.sb-hero{align-items:stretch}
+	.sb-hero__main{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+	.sendbeam-app .sb-hero h2 span{display:block}
+	.sb-join{scroll-margin-top:48px}
+	.sb-join__grid{display:flex;flex-wrap:wrap;gap:28px 40px;align-items:flex-start}
+	.sb-join__form{flex:1 1 420px;max-width:600px;min-width:0}
+	.sb-join .sb-howto{flex:1 1 320px;margin:0}
+	.sb-join .sb-howto ol{grid-template-columns:1fr;gap:12px}
+	.sb-join .sb-howto li{border:0;background:var(--paper);padding:14px 16px}
+	.sb-join #sendbeam-connect>p:first-child{margin-top:0}
+	.sb-scopes-fold{margin:0 0 14px;font-size:13px}
+	.sb-scopes-fold summary{cursor:pointer;color:var(--ink-60);min-height:32px;display:inline-flex;align-items:center}
+	.sb-scopes-fold[open] summary{margin-bottom:6px}
 	.sb-howto ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;counter-reset:sbstep}
 	.sb-howto li{counter-increment:sbstep;display:grid;grid-template-columns:36px 1fr;column-gap:14px;row-gap:2px;margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
 	.sb-howto li::before{content:counter(sbstep);grid-row:span 2;width:36px;height:36px;border-radius:50%;background:#fdeae6;color:#b3301c;font-weight:700;display:grid;place-items:center}

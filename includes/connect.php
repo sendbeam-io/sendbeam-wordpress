@@ -1080,7 +1080,8 @@ function sendbeam_connect_panel() {
 	 * page it lands on must offer a way back instead of trying to close.
 	 */
 	echo '<input type="hidden" id="sb-connect-popup" name="sendbeam_popup" value="0" />';
-	echo '<p style="margin:0 0 6px"><strong>' . esc_html__( 'This site will ask SendBeam for permission to:', 'sendbeam' ) . '</strong></p>';
+	// Folded away (owner, 8 Dec 2026): seven ticked lines above the sign-up pushed it off the screen. Still all sent, still editable.
+	echo '<details class="sb-scopes-fold"><summary>' . esc_html__( 'What this site will ask SendBeam for', 'sendbeam' ) . '</summary>';
 	echo '<ul class="sb-scopes">';
 	foreach ( sendbeam_connect_scopes() as $scope => $meta ) {
 		echo '<li><label class="sb-inline sb-scope">';
@@ -1095,7 +1096,7 @@ function sendbeam_connect_panel() {
 		}
 		echo '</label></li>';
 	}
-	echo '</ul>';
+	echo '</ul></details>';
 	printf(
 		'<p><button type="submit" class="sb-btn sb-btn--primary">%s</button></p>',
 		esc_html__( 'Connect SendBeam', 'sendbeam' )
