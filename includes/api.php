@@ -42,6 +42,11 @@ function sendbeam_api_get( $path, $args = array() ) {
 		);
 	}
 
+	$early = sendbeam_prefetched( $path );
+	if ( null !== $early ) {
+		return $early;
+	}
+
 	$timeout = isset( $args['timeout'] ) ? max( 1, (int) $args['timeout'] ) : 10;
 
 	$response = wp_remote_get(
@@ -229,6 +234,7 @@ function sendbeam_form_choices( $kind = '' ) {
  * Forget everything cached about the account.
  */
 function sendbeam_flush_cache() {
+	sendbeam_prefetched( '', null, true );
 	delete_transient( SENDBEAM_CACHE_CONN );
 	// The Connect status belongs to one key: the workspace, the sending
 	// domain and the sender all change with it.
@@ -274,16 +280,24 @@ function sendbeam_lists( $force = false ) {
 	$rows = isset( $result['data']['lists'] ) && is_array( $result['data']['lists'] ) ? $result['data']['lists'] : array();
 	$out  = array();
 
+	// Members come from the list's own endpoint. /contacts has no list_id
+	// filter — it accepts page, limit, q, status and tag only — so passing
+	// one was silently ignored and every list reported the whole workspace's
+	// contact count instead of its own. One request per list, all at once.
+	$paths = array();
+	foreach ( $rows as $row ) {
+		if ( isset( $row['id'] ) ) {
+			$paths[ (string) $row['id'] ] = '/api/v1/lists/' . rawurlencode( (string) $row['id'] ) . '/contacts?limit=1';
+		}
+	}
+	$counts = sendbeam_api_get_many( $paths );
+
 	foreach ( $rows as $row ) {
 		if ( ! isset( $row['id'] ) ) {
 			continue;
 		}
-		// Members come from the list's own endpoint. /contacts has no list_id
-		// filter — it accepts page, limit, q, status and tag only — so passing
-		// one was silently ignored and every list reported the whole
-		// workspace's contact count instead of its own.
 		$count   = null;
-		$counted = sendbeam_api_get( '/api/v1/lists/' . rawurlencode( (string) $row['id'] ) . '/contacts?limit=1' );
+		$counted = $counts[ (string) $row['id'] ];
 		if ( $counted['ok'] && isset( $counted['data']['pagination']['total'] ) ) {
 			$count = (int) $counted['data']['pagination']['total'];
 		}
@@ -443,6 +457,135 @@ function sendbeam_subscriber_count( $force = false ) {
 	$total = (int) $result['data']['pagination']['total'];
 	set_transient( SENDBEAM_CACHE_SUBS, $total, SENDBEAM_CACHE_TTL );
 	return $total;
+}
+
+/**
+ * Answers fetched ahead, in parallel, for the rest of this request.
+ *
+ * @param string     $path   The GET path; '' with $forget to empty the store.
+ * @param array|null $result Pass to store an answer.
+ * @param bool       $forget Drop everything stored: the site just changed something.
+ * @return array|null The stored answer, or null.
+ */
+function sendbeam_prefetched( $path, $result = null, $forget = false ) {
+	static $store = array();
+	if ( $forget ) {
+		$store = array();
+	}
+	if ( null !== $result ) {
+		$store[ $path ] = $result;
+	}
+	return isset( $store[ $path ] ) ? $store[ $path ] : null;
+}
+
+/**
+ * A screen that would otherwise ask SendBeam several things one after
+ * another (right after connecting, or after the site changed something) asks
+ * them all at once instead. Only what is not cached is asked.
+ *
+ * @param array<int,string> $paths GET paths the screen is about to read.
+ */
+function sendbeam_prefetch( $paths ) {
+	$paths = array_values( array_unique( array_filter( $paths ) ) );
+	$paths = array_values(
+		array_filter(
+			$paths,
+			static function ( $path ) {
+				return null === sendbeam_prefetched( $path );
+			}
+		)
+	);
+	if ( count( $paths ) < 2 ) {
+		return;
+	}
+	foreach ( sendbeam_api_get_many( array_combine( $paths, $paths ), 10 ) as $path => $result ) {
+		sendbeam_prefetched( $path, $result );
+	}
+}
+
+/**
+ * What the Overview reads, fetched together when none of it is cached.
+ */
+function sendbeam_overview_prefetch() {
+	if ( '' === sendbeam_api_key() ) {
+		return;
+	}
+	$want = array(
+		'/api/v1/forms'                              => false === get_transient( SENDBEAM_CACHE_CONN ) || false === get_transient( SENDBEAM_CACHE_FORMS ),
+		'/api/v1/lists'                              => false === get_transient( SENDBEAM_CACHE_LISTS ),
+		'/api/v1/contacts?limit=1&status=subscribed' => false === get_transient( SENDBEAM_CACHE_SUBS ),
+		'/api/v1/plan'                               => false === get_transient( SENDBEAM_CACHE_PLAN ),
+		'/api/v1/connect/status'                     => false === get_transient( sendbeam_connect_status_key() ),
+	);
+	sendbeam_prefetch( array_keys( array_filter( $want ) ) );
+}
+
+/**
+ * Several GETs at once, for pages that need one answer per list.
+ *
+ * Runs them in parallel through WordPress's own HTTP library where it can, so
+ * twenty lists cost about as long as one. Falls back to one at a time.
+ *
+ * @param array<string,string> $paths Keyed however the caller likes.
+ * @param int                  $timeout Seconds to wait.
+ * @return array<string,array{ok:bool,status:int,data:array<mixed>,error:string,retry_after:int}>
+ */
+function sendbeam_api_get_many( $paths, $timeout = 20 ) {
+	$key   = sendbeam_api_key();
+	$class = class_exists( '\\WpOrg\\Requests\\Requests' ) ? '\\WpOrg\\Requests\\Requests' : ( class_exists( '\\Requests' ) ? '\\Requests' : '' );
+	if ( '' === $key || '' === $class || count( $paths ) < 2 || ! apply_filters( 'sendbeam_parallel_requests', true ) ) {
+		$out = array();
+		foreach ( $paths as $id => $path ) {
+			$out[ $id ] = sendbeam_api_request( 'GET', $path, null, $timeout );
+		}
+		return $out;
+	}
+
+	$requests = array();
+	foreach ( $paths as $id => $path ) {
+		$requests[ $id ] = array(
+			'url'     => sendbeam_app_url() . $path,
+			'headers' => array(
+				'x-api-key'  => $key,
+				'Accept'     => 'application/json',
+				'User-Agent' => 'WordPress/' . get_bloginfo( 'version' ) . '; ' . home_url( '/' ),
+			),
+			'type'    => 'GET',
+		);
+	}
+	$responses = call_user_func(
+		array( $class, 'request_multiple' ),
+		$requests,
+		array(
+			'timeout' => max( 1, (int) $timeout ),
+			'verify'  => ABSPATH . WPINC . '/certificates/ca-bundle.crt',
+		)
+	);
+
+	$out = array();
+	foreach ( $paths as $id => $path ) {
+		$res = isset( $responses[ $id ] ) ? $responses[ $id ] : null;
+		if ( ! is_object( $res ) || ! isset( $res->status_code ) ) {
+			$out[ $id ] = array(
+				'ok'          => false,
+				'status'      => 0,
+				'data'        => array(),
+				'error'       => is_object( $res ) && method_exists( $res, 'getMessage' ) ? $res->getMessage() : '',
+				'retry_after' => 0,
+			);
+			continue;
+		}
+		$parsed     = json_decode( (string) $res->body, true );
+		$data       = is_array( $parsed ) ? $parsed : array();
+		$out[ $id ] = array(
+			'ok'          => $res->status_code >= 200 && $res->status_code < 300,
+			'status'      => (int) $res->status_code,
+			'data'        => $data,
+			'error'       => isset( $data['error'] ) ? (string) $data['error'] : '',
+			'retry_after' => 0,
+		);
+	}
+	return $out;
 }
 
 /**

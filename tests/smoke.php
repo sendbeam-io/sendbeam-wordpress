@@ -2788,7 +2788,15 @@ $sb_kept               = get_transient( sendbeam_connect_status_key() );
 $sb_kept['fetched_at'] = time() - 300;
 set_transient( sendbeam_connect_status_key(), $sb_kept, 60 );
 $GLOBALS['stub']['remote_reply'] = new WP_Error( 'http_request_failed', 'cURL error 28' );
+$sb_calls = count( $GLOBALS['stub']['remote'] );
 $sb_stale = sendbeam_connect_status();
+ok( count( $GLOBALS['stub']['remote'] ) === $sb_calls, 'status: an out-of-date answer does not hold the page up waiting on SendBeam' );
+ok( 'harbourlane.co.uk' === $sb_stale['domain']['name'], 'status: it is shown straight away' );
+ok( isset( sendbeam_refresh_queue()['connect_status'] ), 'status: and SendBeam is asked again once the page has been sent' );
+// The after-page refresh itself, when SendBeam cannot be reached:
+sendbeam_refreshing( true );
+$sb_stale = sendbeam_connect_status();
+sendbeam_refreshing( false );
 ok( 'harbourlane.co.uk' === $sb_stale['domain']['name'], 'status: a failed request serves the last answer rather than blanking the panel' );
 ok( ! empty( $sb_stale['stale'] ), 'status: and says it is doing so' );
 ok( 'unavailable' === $sb_stale['domain_state'], 'status: the state says SendBeam could not be reached' );
@@ -6087,5 +6095,45 @@ sendbeam_ecommerce_run_event( $sb_qjob );
 ok( empty( $stub['as'] ), 'retry: a refusal is not tried again' );
 $stub['remote_reply'] = array( 'response' => array( 'code' => 200 ), 'body' => '{"ok":true}' );
 $stub['as'] = array();
+
+/*
+ * Speed: no SendBeam screen waits on SendBeam (stale-while-revalidate).
+ */
+$stub['transients'] = array();
+sendbeam_keep_last_good( array( 'a' ), 300, SENDBEAM_CACHE_FORMS );
+ok( array( 'a' ) === get_option( 'sendbeam_last_' . SENDBEAM_CACHE_FORMS ), 'speed: every good answer is kept beyond its five minutes' );
+ok( array( 'b' ) === sendbeam_serve_last_good( array( 'b' ), SENDBEAM_CACHE_FORMS ), 'speed: a cached copy in date is used as it is' );
+ok( array( 'a' ) === sendbeam_serve_last_good( false, SENDBEAM_CACHE_FORMS ), 'speed: an expired one is answered from the kept copy, at once' );
+ok( isset( sendbeam_refresh_queue()[ SENDBEAM_CACHE_FORMS ] ), 'speed: and refreshed once the page has been sent' );
+ok( false === sendbeam_serve_last_good( false, SENDBEAM_CACHE_PLAN ), 'speed: with nothing kept yet, the first read still fetches' );
+sendbeam_refreshing( true );
+ok( false === sendbeam_serve_last_good( false, SENDBEAM_CACHE_FORMS ), 'speed: the refresh itself is never handed the stale copy' );
+sendbeam_refreshing( false );
+sendbeam_forget_last_good( SENDBEAM_CACHE_FORMS );
+ok( false === sendbeam_serve_last_good( false, SENDBEAM_CACHE_FORMS ), 'speed: after a change the site made, the next read is fresh' );
+foreach ( array( SENDBEAM_CACHE_CONN, SENDBEAM_CACHE_FORMS, SENDBEAM_CACHE_LISTS, SENDBEAM_CACHE_SUBS, SENDBEAM_CACHE_PLAN, 'connect_status' ) as $sb_c ) {
+	ok( is_callable( sendbeam_refreshable_caches()[ $sb_c ] ), "speed: $sb_c knows how to refresh itself" );
+}
+$sb_src = file_get_contents( dirname( __DIR__ ) . '/includes/cache-refresh.php' );
+has( $sb_src, 'fastcgi_finish_request()', 'speed: the page is sent before the refresh starts' );
+has( $sb_src, 'wp_schedule_single_event( time(), SENDBEAM_REFRESH_EVENT', 'speed: where it cannot be, cron does the refresh in another request' );
+has( $sb_src, "'delete_transient_' . \$sendbeam_cache_name", 'speed: a deliberate flush drops the kept copy too' );
+
+// List member counts: one request per list, all at once.
+$stub['remote']       = array();
+$stub['remote_reply'] = array( 'response' => array( 'code' => 200 ), 'body' => '{"pagination":{"total":7}}' );
+$sb_many              = sendbeam_api_get_many( array( 'x' => '/api/v1/lists/x/contacts?limit=1', 'y' => '/api/v1/lists/y/contacts?limit=1' ) );
+ok( array( 'x', 'y' ) === array_keys( $sb_many ) && 7 === $sb_many['y']['data']['pagination']['total'], 'speed: several reads come back keyed as asked' );
+has( file_get_contents( dirname( __DIR__ ) . '/includes/api.php' ), "array( \$class, 'request_multiple' )", 'speed: and run in parallel through WordPress\'s HTTP library where it has one' );
+
+// The Overview asks what it needs all at once, and nothing twice.
+$stub['remote'] = array();
+sendbeam_prefetched( '/api/v1/plan', array( 'ok' => true, 'status' => 200, 'data' => array( 'meters' => array() ), 'error' => '' ) );
+$sb_pre = sendbeam_api_get( '/api/v1/plan' );
+ok( array() === $stub['remote'] && true === $sb_pre['ok'], 'speed: an answer fetched ahead is not asked for again' );
+sendbeam_flush_cache();
+ok( null === sendbeam_prefetched( '/api/v1/plan' ), 'speed: and is forgotten the moment the site changes something' );
+has( file_get_contents( dirname( __DIR__ ) . '/includes/screens.php' ), "function sendbeam_screen_overview() {\n\tsendbeam_overview_prefetch();", 'speed: the Overview fetches ahead before it reads anything' );
+$stub['remote_reply'] = array( 'response' => array( 'code' => 200 ), 'body' => '{"ok":true}' );
 
 echo "smoke: $pass checks passed\n";

@@ -53,3 +53,4 @@ require SENDBEAM_DIR . 'includes/import.php';
 require SENDBEAM_DIR . 'includes/quick-actions.php';
 require SENDBEAM_DIR . 'includes/footer.php';
 require SENDBEAM_DIR . 'includes/connect-status.php';
+require SENDBEAM_DIR . 'includes/cache-refresh.php';

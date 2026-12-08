@@ -419,8 +419,15 @@ function sendbeam_connect_status( $check = false ) {
 	$cached = get_transient( sendbeam_connect_status_key() );
 	$cached = is_array( $cached ) && isset( $cached['domain'] ) ? $cached : null;
 
-	if ( ! $check && null !== $cached && ( time() - (int) ( isset( $cached['fetched_at'] ) ? $cached['fetched_at'] : 0 ) ) < SENDBEAM_STATUS_TTL ) {
-		return $cached;
+	if ( ! $check && null !== $cached ) {
+		if ( ( time() - (int) ( isset( $cached['fetched_at'] ) ? $cached['fetched_at'] : 0 ) ) < SENDBEAM_STATUS_TTL ) {
+			return $cached;
+		}
+		// Out of date: show what we have and ask SendBeam after the page.
+		if ( ! sendbeam_refreshing() ) {
+			sendbeam_queue_refresh( 'connect_status' );
+			return $cached;
+		}
 	}
 
 	$result = $check

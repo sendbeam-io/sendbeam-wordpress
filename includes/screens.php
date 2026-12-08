@@ -44,6 +44,7 @@ function sendbeam_form_close() {
  * Overview: how far through set-up the site is, and what the workspace holds.
  */
 function sendbeam_screen_overview() {
+	sendbeam_overview_prefetch();
 	$forms = sendbeam_remote_forms();
 	$lists = sendbeam_lists();
 
