@@ -1,0 +1,5656 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: SendBeam\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sendbeam\n"
+"Last-Translator: SendBeam <support@sendbeam.io>\n"
+"Language-Team: Japanese\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-15T00:04:58+00:00\n"
+"PO-Revision-Date: 2026-12-15T02:10:42+00:00\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: SendBeam translation files\n"
+"X-Domain: sendbeam\n"
+
+#. Plugin Name of the plugin
+#. Author of the plugin
+#: sendbeam.php
+#: includes/bridges/cf7.php:47
+#: includes/bridges/cf7.php:63
+#: includes/bridges/class-sendbeam-elementor-action.php:33
+#: includes/bridges/class-sendbeam-elementor-action.php:45
+#: includes/bridges/class-sendbeam-gf-addon.php:121
+#: includes/bridges/wpforms.php:26
+#: includes/bridges/wpforms.php:42
+#: includes/menu.php:123
+#: includes/menu.php:124
+#: includes/placement.php:377
+#: includes/privacy.php:30
+#: includes/privacy.php:44
+#: includes/site-health.php:435
+msgid "SendBeam"
+msgstr "SendBeam"
+
+#. Plugin URI of the plugin
+#: sendbeam.php
+msgid "https://sendbeam.io/docs/wordpress"
+msgstr "https://sendbeam.io/docs/wordpress"
+
+#. Description of the plugin
+#: sendbeam.php
+msgid "Newsletter signup forms, pop-ups, opt-ins at registration and checkout, and your site's own email, from your SendBeam account."
+msgstr "ニュースレター登録フォーム、ポップアップ、ユーザー登録時やチェックアウト時のオプトイン、およびサイト独自のメールを、SendBeam アカウントから利用できます。"
+
+#. Author URI of the plugin
+#: sendbeam.php
+msgid "https://sendbeam.io"
+msgstr "https://sendbeam.io"
+
+#: blocks/form/render.php:17
+msgid "SendBeam: choose a form ID in the block settings, or set a default form under Settings → SendBeam."
+msgstr "SendBeam: ブロック設定でフォーム ID を選択するか、「設定」→「SendBeam」でデフォルトのフォームを設定してください。"
+
+#: includes/admin-ui.php:79
+msgid "SendBeam sections"
+msgstr "SendBeam のセクション"
+
+#: includes/admin-ui.php:108
+#: includes/connect.php:463
+#: assets/connect-native.js:511
+msgid "Connected"
+msgstr "接続済み"
+
+#: includes/admin-ui.php:109
+msgid "Limited key"
+msgstr "制限付きキー"
+
+#: includes/admin-ui.php:110
+msgid "Key rejected"
+msgstr "キーが拒否されました"
+
+#: includes/admin-ui.php:111
+msgid "Unreachable"
+msgstr "接続できません"
+
+#: includes/admin-ui.php:112
+#: includes/connect.php:432
+#: includes/connect.php:442
+#: includes/connect.php:452
+#: includes/connect.php:473
+#: assets/connect-native.js:515
+msgid "Not connected"
+msgstr "未接続"
+
+#: includes/admin-ui.php:128
+#: includes/screens.php:104
+msgid "Open SendBeam"
+msgstr "SendBeam を開く"
+
+#: includes/api.php:41
+#: includes/api.php:390
+#: includes/api.php:611
+#: includes/import.php:182
+#: includes/posts-email.php:43
+msgid "No API key saved."
+msgstr "API キーが保存されていません。"
+
+#: includes/api.php:124
+msgid "SendBeam rejected this key. Check you copied all of it, and that it belongs to the workspace you meant."
+msgstr "SendBeam がこのキーを拒否しました。キー全体をコピーしたこと、および意図したワークスペースのキーであることを確認してください。"
+
+#: includes/api.php:130
+msgid "The key works, but it cannot read your forms, so they cannot be listed here. Either add the Forms (read) permission to it in SendBeam, or enter form IDs by hand below — both work."
+msgstr "キーは有効ですが、フォームを読み取る権限がないため、ここにフォームを一覧表示できません。SendBeam でキーに「フォーム(読み取り)」権限を追加するか、以下にフォーム ID を手入力してください。どちらの方法でも動作します。"
+
+#: includes/api.php:136
+msgid "SendBeam is rate-limiting this site. Wait a minute and refresh."
+msgstr "SendBeam がこのサイトへのリクエストを制限しています。1 分ほど待ってから再読み込みしてください。"
+
+#: includes/api.php:142
+msgid "Could not reach sendbeam.io from this server."
+msgstr "このサーバーから sendbeam.io に接続できませんでした。"
+
+#: includes/api.php:227
+#: includes/api.php:360
+#: includes/class-sendbeam-forms-table.php:159
+#: includes/form-stats.php:72
+msgid "(untitled form)"
+msgstr "(無題のフォーム)"
+
+#: includes/api.php:306
+msgid "(untitled list)"
+msgstr "(無題のリスト)"
+
+#: includes/bridges.php:321
+#: includes/catalogue.php:907
+#: includes/class-sendbeam-mail-log-table.php:146
+#: includes/connect-native.php:100
+#: includes/connect-status.php:514
+#: includes/connect-status.php:570
+#: includes/connect-status.php:817
+#: includes/connect.php:336
+#: includes/connect.php:398
+#: includes/connect.php:845
+#: includes/create.php:259
+#: includes/create.php:317
+#: includes/ecommerce.php:138
+#: includes/footer.php:110
+#: includes/import.php:226
+#: includes/mail-log.php:508
+#: includes/mail.php:738
+#: includes/onboarding.php:600
+#: includes/onboarding.php:618
+#: includes/onboarding.php:690
+#: includes/placement.php:129
+#: includes/popups.php:184
+#: includes/posts-email.php:215
+#: includes/quick-actions.php:2604
+#: includes/settings.php:747
+#: includes/sync.php:472
+#: includes/wizard.php:157
+#: includes/wizard.php:450
+msgid "You do not have permission to do that."
+msgstr "この操作を行う権限がありません。"
+
+#: includes/bridges/cf7.php:64
+msgid "Add the people who submit this form to SendBeam. Use the field names from the Form tab, without the square brackets."
+msgstr "このフォームを送信した人を SendBeam に追加します。「フォーム」タブのフィールド名を、角括弧なしで使用してください。"
+
+#: includes/bridges/cf7.php:70
+msgid "Send submissions from this form to SendBeam"
+msgstr "このフォームの送信内容を SendBeam に送信する"
+
+#: includes/bridges/cf7.php:74
+#: includes/bridges/wpforms.php:50
+#: includes/quick-actions.php:1540
+msgid "Email field"
+msgstr "メールフィールド"
+
+#: includes/bridges/cf7.php:75
+msgid "Name or first name field"
+msgstr "名前または名のフィールド"
+
+#: includes/bridges/cf7.php:76
+msgid "Last name field (optional)"
+msgstr "姓のフィールド(任意)"
+
+#: includes/bridges/cf7.php:78
+#: includes/bridges/class-sendbeam-elementor-action.php:77
+#: includes/bridges/class-sendbeam-gf-addon.php:154
+#: includes/bridges/wpforms.php:72
+#: includes/quick-actions.php:1234
+msgid "Consent"
+msgstr "同意"
+
+#: includes/bridges/cf7.php:82
+msgid "Only when this acceptance or checkbox field is ticked:"
+msgstr "この同意またはチェックボックスのフィールドがオンの場合のみ:"
+
+#: includes/bridges/cf7.php:88
+msgid "Everyone who submits this form is asking to subscribe — it is a signup form"
+msgstr "このフォームを送信した全員が購読を希望しているものとする — 登録フォームです"
+
+#: includes/bridges/cf7.php:92
+#: includes/bridges/class-sendbeam-elementor-action.php:98
+#: includes/bridges/class-sendbeam-gf-addon.php:174
+#: includes/bridges/wpforms.php:97
+#: includes/import.php:419
+#: includes/screens.php:1235
+#: includes/screens.php:1295
+msgid "Add them to"
+msgstr "追加先"
+
+#: includes/bridges/cf7.php:103
+msgid "Your lists appear here once Settings → SendBeam has a key with the Lists (read) permission."
+msgstr "「設定」→「SendBeam」に「リスト(読み取り)」権限を持つキーが設定されると、ここにリストが表示されます。"
+
+#: includes/bridges/cf7.php:107
+#: includes/bridges/class-sendbeam-elementor-action.php:107
+#: includes/bridges/class-sendbeam-gf-addon.php:180
+#: includes/bridges/wpforms.php:107
+#: includes/screens.php:1218
+msgid "Tag (optional)"
+msgstr "タグ(任意)"
+
+#: includes/bridges/class-sendbeam-elementor-action.php:53
+msgid "Email field ID"
+msgstr "メールフィールド ID"
+
+#: includes/bridges/class-sendbeam-elementor-action.php:56
+msgid "The ID from the field's Advanced tab."
+msgstr "フィールドの「詳細」タブにある ID です。"
+
+#: includes/bridges/class-sendbeam-elementor-action.php:62
+msgid "Name or first name field ID"
+msgstr "名前または名のフィールド ID"
+
+#: includes/bridges/class-sendbeam-elementor-action.php:70
+msgid "Last name field ID (optional)"
+msgstr "姓のフィールド ID(任意)"
+
+#: includes/bridges/class-sendbeam-elementor-action.php:81
+msgid "Only when a consent field is ticked"
+msgstr "同意フィールドがオンの場合のみ"
+
+#: includes/bridges/class-sendbeam-elementor-action.php:82
+msgid "Everyone who submits — this is a signup form"
+msgstr "送信した全員 — 登録フォームです"
+
+#: includes/bridges/class-sendbeam-elementor-action.php:89
+msgid "Consent field ID"
+msgstr "同意フィールド ID"
+
+#: includes/bridges/class-sendbeam-elementor-action.php:91
+msgid "An Acceptance or checkbox field."
+msgstr "同意またはチェックボックスのフィールドです。"
+
+#: includes/bridges/class-sendbeam-elementor-action.php:101
+#: includes/bridges/class-sendbeam-gf-addon.php:108
+#: includes/bridges/wpforms.php:99
+#: includes/screens.php:1236
+msgid "— No list —"
+msgstr "— リストなし —"
+
+#: includes/bridges/class-sendbeam-gf-addon.php:125
+#: includes/bridges/class-sendbeam-gf-addon.php:200
+#: includes/quick-actions.php:1152
+msgid "Name"
+msgstr "名前"
+
+#: includes/bridges/class-sendbeam-gf-addon.php:133
+msgid "Map fields"
+msgstr "フィールドを割り当て"
+
+#: includes/bridges/class-sendbeam-gf-addon.php:138
+#: includes/site-health.php:69
+msgid "Email"
+msgstr "メール"
+
+#: includes/bridges/class-sendbeam-gf-addon.php:144
+msgid "First name"
+msgstr "名"
+
+#: includes/bridges/class-sendbeam-gf-addon.php:149
+msgid "Last name"
+msgstr "姓"
+
+#: includes/bridges/class-sendbeam-gf-addon.php:162
+#: includes/render.php:70
+msgid "Signup form"
+msgstr "登録フォーム"
+
+#: includes/bridges/class-sendbeam-gf-addon.php:164
+msgid "Leave this off and map a Consent field, unless the whole point of the form is to subscribe."
+msgstr "フォームの目的が購読そのものでない限り、これはオフのままにして、同意フィールドを割り当ててください。"
+
+#: includes/bridges/class-sendbeam-gf-addon.php:168
+#: includes/screens.php:1232
+msgid "Everyone who submits this form is asking to subscribe, so no consent field is needed"
+msgstr "このフォームを送信した全員が購読を希望しているため、同意フィールドは不要です"
+
+#: includes/bridges/class-sendbeam-gf-addon.php:186
+msgid "Conditional logic"
+msgstr "条件ロジック"
+
+#: includes/bridges/wpforms.php:44
+msgid "Send entries from this form to SendBeam"
+msgstr "このフォームの送信内容を SendBeam に送信する"
+
+#: includes/bridges/wpforms.php:53
+#: includes/bridges/wpforms.php:89
+msgid "— Select a field —"
+msgstr "— フィールドを選択 —"
+
+#: includes/bridges/wpforms.php:61
+#: includes/quick-actions.php:1550
+msgid "Name field"
+msgstr "名前フィールド"
+
+#: includes/bridges/wpforms.php:64
+msgid "— None —"
+msgstr "— なし —"
+
+#: includes/bridges/wpforms.php:75
+msgid "Only when the consent field below is ticked"
+msgstr "下の同意フィールドにチェックが入っている場合のみ"
+
+#: includes/bridges/wpforms.php:76
+msgid "Everyone who submits it — this is a signup form"
+msgstr "送信した全員 — これは登録フォームです"
+
+#: includes/bridges/wpforms.php:86
+msgid "Consent field"
+msgstr "同意フィールド"
+
+#. translators: %d: the product's ID
+#: includes/catalogue.php:311
+#, php-format
+msgid "Product %d"
+msgstr "商品 %d"
+
+#: includes/catalogue.php:554
+msgid "SendBeam refused the key. It needs the e-commerce permission: reconnect and tick \"Send WooCommerce order, cart and product events\"."
+msgstr "SendBeam がキーを拒否しました。eコマースの権限が必要です。再接続して「WooCommerce の注文、カート、商品イベントを送信」にチェックを入れてください。"
+
+#: includes/catalogue.php:556
+msgid "SendBeam's hourly limit on API writes was reached. The sync carries on by itself when it refills."
+msgstr "SendBeam の API 書き込みの1時間あたりの上限に達しました。上限が回復すると、同期は自動的に再開されます。"
+
+#. translators: %s: the error, e.g. "cURL error 28: timed out"
+#: includes/catalogue.php:559
+#, php-format
+msgid "SendBeam could not be reached (%s). Trying again shortly."
+msgstr "SendBeam に接続できませんでした (%s)。まもなく再試行します。"
+
+#. translators: %s: the error SendBeam gave
+#: includes/catalogue.php:562
+#, php-format
+msgid "SendBeam refused the products: %s"
+msgstr "SendBeam が商品を拒否しました: %s"
+
+#: includes/catalogue.php:782
+msgid "Stopped: WooCommerce, the key or the catalogue switch went away part-way through."
+msgstr "停止しました: 途中で WooCommerce、キー、またはカタログのスイッチが利用できなくなりました。"
+
+#. translators: 1: products sent so far, 2: products in the shop
+#: includes/catalogue.php:932
+#: includes/catalogue.php:1026
+#, php-format
+msgid "Syncing: %1$s of %2$s products sent."
+msgstr "同期中: %2$s 件中 %1$s 件の商品を送信しました。"
+
+#: includes/catalogue.php:989
+msgid "Product catalogue"
+msgstr "商品カタログ"
+
+#: includes/catalogue.php:989
+msgid "Your products in SendBeam, for product and category automations, segments and the product block."
+msgstr "商品およびカテゴリーの自動化、セグメント、商品ブロックで使用するため、商品を SendBeam に保存します。"
+
+#: includes/catalogue.php:994
+msgid "Sync started. Products are sent in the background, a hundred at a time."
+msgstr "同期を開始しました。商品はバックグラウンドで100件ずつ送信されます。"
+
+#: includes/catalogue.php:996
+msgid "Nothing to sync: switch on \"Keep the product catalogue in SendBeam\" and save first."
+msgstr "同期するものがありません。「商品カタログを SendBeam に保持する」をオンにして、先に保存してください。"
+
+#: includes/catalogue.php:1002
+msgid "This site's connection does not include the e-commerce permission, so SendBeam will refuse the products."
+msgstr "このサイトの接続にはeコマースの権限が含まれていないため、SendBeam は商品を拒否します。"
+
+#: includes/catalogue.php:1004
+msgid "Reconnect with it"
+msgstr "権限を付与して再接続"
+
+#: includes/catalogue.php:1009
+msgid "Off. Switch it on above to send your products to SendBeam."
+msgstr "オフです。上でオンにすると、商品が SendBeam に送信されます。"
+
+#. translators: 1: number of products, 2: date and time
+#: includes/catalogue.php:1040
+#, php-format
+msgid "Last full sync: %1$s product, finished %2$s."
+msgid_plural "Last full sync: %1$s products, finished %2$s."
+msgstr[0] "前回の完全同期: 商品 %1$s 件、%2$s に完了。"
+
+#. translators: 1: products sent, 2: products in the shop
+#: includes/catalogue.php:1049
+#, php-format
+msgid "The last full sync stopped after %1$s of %2$s products."
+msgstr "前回の完全同期は %2$s 件中 %1$s 件の商品で停止しました。"
+
+#: includes/catalogue.php:1055
+msgid "Not synced yet. New and changed products are sent as they are saved; send the rest with the button below."
+msgstr "まだ同期されていません。新規および変更された商品は保存時に送信されます。残りは下のボタンで送信してください。"
+
+#. translators: %s: number of products
+#: includes/catalogue.php:1062
+#, php-format
+msgid "%s product was refused by SendBeam and left out."
+msgid_plural "%s products were refused by SendBeam and left out."
+msgstr[0] "%s 件の商品が SendBeam に拒否され、除外されました。"
+
+#. translators: %s: date and time
+#: includes/catalogue.php:1072
+#, php-format
+msgid "Last sent to SendBeam: %s"
+msgstr "SendBeam への最終送信: %s"
+
+#: includes/catalogue.php:1081
+msgid "Start the sync again"
+msgstr "同期を再開"
+
+#: includes/catalogue.php:1081
+msgid "Sync products now"
+msgstr "今すぐ商品を同期"
+
+#: includes/class-sendbeam-forms-table.php:46
+#: includes/form-stats.php:68
+#: includes/placement-screen.php:79
+#: includes/quick-actions.php:913
+#: includes/quick-actions.php:1480
+#: includes/screens.php:1405
+#: blocks/form/index.js:155
+msgid "Form"
+msgstr "フォーム"
+
+#: includes/class-sendbeam-forms-table.php:47
+msgid "Kind"
+msgstr "種類"
+
+#: includes/class-sendbeam-forms-table.php:48
+#: includes/form-stats.php:68
+msgid "Views"
+msgstr "表示数"
+
+#: includes/class-sendbeam-forms-table.php:49
+#: includes/form-stats.php:68
+msgid "Sign-ups"
+msgstr "登録数"
+
+#: includes/class-sendbeam-forms-table.php:50
+#: includes/form-stats.php:68
+msgid "Rate"
+msgstr "率"
+
+#: includes/class-sendbeam-forms-table.php:51
+msgid "Shortcode"
+msgstr "ショートコード"
+
+#: includes/class-sendbeam-forms-table.php:52
+msgid "Placed on"
+msgstr "設置場所"
+
+#: includes/class-sendbeam-forms-table.php:125
+msgid "This site is not connected to SendBeam yet, so there are no forms to show. Connect it on the Overview."
+msgstr "このサイトはまだ SendBeam に接続されていないため、表示できるフォームがありません。概要で接続してください。"
+
+#: includes/class-sendbeam-forms-table.php:128
+msgid "Your forms cannot be read with the current key. Give it the Forms (read) permission in SendBeam, or reconnect this site."
+msgstr "現在のキーではフォームを読み取れません。SendBeam でキーにフォーム (読み取り) の権限を付与するか、このサイトを再接続してください。"
+
+#: includes/class-sendbeam-forms-table.php:132
+msgid "No form here matches that."
+msgstr "一致するフォームはありません。"
+
+#. translators: %s: link to create a form in SendBeam
+#: includes/class-sendbeam-forms-table.php:138
+#, php-format
+msgid "No forms in this workspace yet. %s, and it will appear here."
+msgstr "このワークスペースにはまだフォームがありません。%s すると、ここに表示されます。"
+
+#: includes/class-sendbeam-forms-table.php:139
+msgid "Create your first form"
+msgstr "最初のフォームを作成"
+
+#: includes/class-sendbeam-forms-table.php:165
+#: blocks/form/index.js:143
+msgid "Preview"
+msgstr "プレビュー"
+
+#: includes/class-sendbeam-forms-table.php:170
+msgid "Edit in SendBeam"
+msgstr "SendBeam で編集"
+
+#: includes/class-sendbeam-forms-table.php:235
+#: includes/screens.php:657
+#: includes/screens.php:751
+#: includes/screens.php:1725
+#: includes/screens.php:2103
+msgid "Copied"
+msgstr "コピーしました"
+
+#: includes/class-sendbeam-forms-table.php:236
+#: includes/screens.php:752
+#: includes/screens.php:2050
+msgid "Copy"
+msgstr "コピー"
+
+#: includes/class-sendbeam-forms-table.php:258
+msgid "Somewhere you told us about"
+msgstr "お知らせいただいた場所"
+
+#: includes/class-sendbeam-forms-table.php:259
+msgid "A pop-up"
+msgstr "ポップアップ"
+
+#: includes/class-sendbeam-forms-table.php:260
+msgid "A page or post"
+msgstr "固定ページまたは投稿"
+
+#: includes/class-sendbeam-forms-table.php:261
+msgid "A theme template"
+msgstr "テーマテンプレート"
+
+#: includes/class-sendbeam-forms-table.php:262
+msgid "A widget"
+msgstr "ウィジェット"
+
+#: includes/class-sendbeam-forms-table.php:263
+msgid "A page builder layout"
+msgstr "ページビルダーのレイアウト"
+
+#: includes/class-sendbeam-forms-table.php:268
+#: includes/settings.php:56
+msgid "Default signup form"
+msgstr "デフォルトの登録フォーム"
+
+#: includes/class-sendbeam-forms-table.php:271
+msgid "Default contact form"
+msgstr "デフォルトのコンタクトフォーム"
+
+#: includes/class-sendbeam-forms-table.php:277
+msgid "Not a default — place it by shortcode"
+msgstr "デフォルトではありません — ショートコードで配置してください"
+
+#: includes/class-sendbeam-lists-table.php:35
+#: includes/quick-actions.php:459
+#: includes/quick-actions.php:1230
+#: includes/quick-actions.php:1623
+msgid "List"
+msgstr "リスト"
+
+#: includes/class-sendbeam-lists-table.php:36
+#: includes/look.php:287
+msgid "Subscribers"
+msgstr "購読者"
+
+#: includes/class-sendbeam-lists-table.php:37
+msgid "Confirmation"
+msgstr "確認"
+
+#: includes/class-sendbeam-lists-table.php:108
+msgid "This site is not connected to SendBeam yet, so there are no lists to show. Connect it on the Overview."
+msgstr "このサイトはまだ SendBeam に接続されていないため、表示できるリストがありません。概要ページで接続してください。"
+
+#: includes/class-sendbeam-lists-table.php:111
+msgid "Your lists cannot be read with the current key. Give it the Lists (read) permission in SendBeam, or reconnect this site."
+msgstr "現在のキーではリストを読み取れません。SendBeam でこのキーにリスト (読み取り) の権限を付与するか、このサイトを再接続してください。"
+
+#: includes/class-sendbeam-lists-table.php:115
+msgid "No list here matches that."
+msgstr "一致するリストはありません。"
+
+#: includes/class-sendbeam-lists-table.php:118
+msgid "This workspace has no lists yet. Connecting a site creates one called Subscribers; you can add more in SendBeam."
+msgstr "このワークスペースにはまだリストがありません。サイトを接続すると「Subscribers」というリストが作成されます。リストは SendBeam で追加できます。"
+
+#: includes/class-sendbeam-lists-table.php:132
+msgid "Open in SendBeam"
+msgstr "SendBeam で開く"
+
+#: includes/class-sendbeam-lists-table.php:156
+#: includes/screens.php:1302
+msgid "Double opt-in"
+msgstr "ダブルオプトイン"
+
+#: includes/class-sendbeam-lists-table.php:158
+msgid "Single opt-in"
+msgstr "シングルオプトイン"
+
+#: includes/class-sendbeam-mail-log-table.php:39
+msgid "Date"
+msgstr "日付"
+
+#: includes/class-sendbeam-mail-log-table.php:40
+#: includes/posts-email.php:359
+msgid "To"
+msgstr "宛先"
+
+#: includes/class-sendbeam-mail-log-table.php:41
+#: includes/privacy.php:155
+msgid "Subject"
+msgstr "件名"
+
+#: includes/class-sendbeam-mail-log-table.php:42
+#: includes/privacy.php:159
+#: includes/screens.php:1324
+#: includes/screens.php:1878
+msgid "Result"
+msgstr "結果"
+
+#: includes/class-sendbeam-mail-log-table.php:43
+msgid "Sent by"
+msgstr "送信元"
+
+#: includes/class-sendbeam-mail-log-table.php:44
+msgid "Note"
+msgstr "メモ"
+
+#: includes/class-sendbeam-mail-log-table.php:75
+msgid "All"
+msgstr "すべて"
+
+#: includes/class-sendbeam-mail-log-table.php:76
+#: includes/mail.php:396
+#: includes/privacy.php:151
+#: includes/screens.php:131
+#: includes/screens.php:1663
+#: includes/screens.php:1885
+msgid "Sent"
+msgstr "送信済み"
+
+#: includes/class-sendbeam-mail-log-table.php:77
+#: includes/class-sendbeam-mail-log-table.php:260
+#: includes/screens.php:132
+msgid "Server mailer"
+msgstr "サーバーのメーラー"
+
+#: includes/class-sendbeam-mail-log-table.php:78
+#: includes/class-sendbeam-mail-log-table.php:261
+#: includes/screens.php:133
+#: includes/screens.php:1331
+#: includes/screens.php:1885
+msgid "Failed"
+msgstr "失敗"
+
+#: includes/class-sendbeam-mail-log-table.php:130
+msgid "Delete"
+msgstr "削除"
+
+#: includes/class-sendbeam-mail-log-table.php:193
+msgid "No message here matches that."
+msgstr "一致するメッセージはありません。"
+
+#: includes/class-sendbeam-mail-log-table.php:197
+msgid "Nothing in the log ended that way."
+msgstr "そのような結果で終わったものはログにありません。"
+
+#: includes/class-sendbeam-mail-log-table.php:200
+msgid "Nothing has been sent through SendBeam from this site yet. Send yourself a test above and it will show up here."
+msgstr "このサイトからはまだ SendBeam 経由で何も送信されていません。上でテストメールを送信すると、ここに表示されます。"
+
+#: includes/class-sendbeam-mail-log-table.php:236
+msgid "WordPress"
+msgstr "WordPress"
+
+#: includes/class-sendbeam-mail-log-table.php:259
+msgid "Sent via SendBeam"
+msgstr "SendBeam 経由で送信"
+
+#: includes/connect-native.php:104
+msgid "This site uses the key in wp-config.php."
+msgstr "このサイトは wp-config.php のキーを使用しています。"
+
+#: includes/connect-native.php:226
+msgid "This connection was left too long, or was started somewhere else. Nothing was changed. Press Connect again."
+msgstr "この接続は放置された時間が長すぎるか、別の場所で開始されました。何も変更されていません。もう一度「接続」を押してください。"
+
+#: includes/connect-native.php:229
+#: includes/connect.php:453
+msgid "SendBeam did not send anything this site could use. Nothing was changed."
+msgstr "SendBeam からこのサイトで使用できるものが送信されませんでした。何も変更されていません。"
+
+#: includes/connect-status.php:439
+msgid "SendBeam is rate-limiting this site. Wait a few minutes and try again."
+msgstr "SendBeam がこのサイトへのリクエストを制限しています。数分待ってからもう一度お試しください。"
+
+#: includes/connect-status.php:441
+msgid "SendBeam would not answer with this site's key. Reconnect the site."
+msgstr "SendBeam がこのサイトのキーに応答しませんでした。サイトを再接続してください。"
+
+#: includes/connect-status.php:443
+msgid "Could not read this site's set-up from SendBeam just now."
+msgstr "SendBeam からこのサイトの設定を読み取れませんでした。"
+
+#: includes/connect-status.php:473
+msgid "SendBeam answered with nothing this site could read."
+msgstr "SendBeam からの応答は、このサイトで読み取れる内容ではありませんでした。"
+
+#: includes/connect.php:47
+msgid "Show your forms on the site"
+msgstr "サイトにフォームを表示する"
+
+#: includes/connect.php:51
+msgid "Create forms, lists and pop-ups from WordPress"
+msgstr "WordPress からフォーム、リスト、ポップアップを作成する"
+
+#: includes/connect.php:55
+msgid "Add people who tick an opt-in box at registration, in comments or at checkout"
+msgstr "ユーザー登録時、コメント時、または購入手続き時にオプトインのボックスにチェックを入れた人を追加する"
+
+#: includes/connect.php:59
+msgid "Send the site's own email (password resets, order emails, notifications) through SendBeam"
+msgstr "サイト自身のメール (パスワードリセット、注文メール、通知) を SendBeam 経由で送信する"
+
+#: includes/connect.php:63
+msgid "Send WooCommerce order, cart and product events to SendBeam"
+msgstr "WooCommerce の注文、カート、商品のイベントを SendBeam に送信する"
+
+#: includes/connect.php:67
+msgid "Email this site's new posts to your subscribers"
+msgstr "このサイトの新しい投稿を購読者にメールで送信する"
+
+#. translators: %s: a domain name, e.g. harbourlane.co.uk
+#: includes/connect.php:72
+#: includes/screens.php:1016
+#, php-format
+msgid "Set up this site's sending domain (%s) in SendBeam"
+msgstr "このサイトの送信ドメイン (%s) を SendBeam で設定する"
+
+#: includes/connect.php:365
+msgid "This site has no https address, so it cannot be connected to SendBeam. Add a certificate, or paste an API key instead."
+msgstr "このサイトには https アドレスがないため、SendBeam に接続できません。証明書を追加するか、代わりに API キーを貼り付けてください。"
+
+#: includes/connect.php:433
+msgid "This window did not come back from the request this site started. Nothing was changed. Close it and press Connect SendBeam again."
+msgstr "このウィンドウは、このサイトが開始したリクエストから戻ってきませんでした。何も変更されていません。ウィンドウを閉じて、もう一度「SendBeam を接続」を押してください。"
+
+#: includes/connect.php:443
+msgid "You did not approve the connection, so this site was given nothing. You can press Connect SendBeam again whenever you like."
+msgstr "接続が承認されなかったため、このサイトには何も付与されませんでした。いつでももう一度「SendBeam を接続」を押せます。"
+
+#. translators: %s: the SendBeam workspace name
+#: includes/connect.php:466
+#, php-format
+msgid "This site is connected to %s. You can close this window."
+msgstr "このサイトは %s に接続されました。このウィンドウは閉じて構いません。"
+
+#: includes/connect.php:467
+msgid "This site is connected. You can close this window."
+msgstr "このサイトは接続されました。このウィンドウは閉じて構いません。"
+
+#: includes/connect.php:512
+msgid "This server could not reach sendbeam.io to finish the connection. Nothing was changed. Try again, or paste an API key instead."
+msgstr "このサーバーは接続を完了するために sendbeam.io に到達できませんでした。何も変更されていません。もう一度お試しいただくか、代わりに API キーを貼り付けてください。"
+
+#: includes/connect.php:524
+msgid "That connection had already been used, or it was left too long. Nothing was changed. Press Connect SendBeam again to start a fresh one."
+msgstr "その接続はすでに使用済みか、放置された時間が長すぎます。何も変更されていません。もう一度「SendBeam を接続」を押して、新しく開始してください。"
+
+#: includes/connect.php:531
+msgid "SendBeam is rate-limiting this site. Wait a few minutes and press Connect SendBeam again."
+msgstr "SendBeam がこのサイトへのリクエストを制限しています。数分待ってから、もう一度「SendBeam を接続」を押してください。"
+
+#: includes/connect.php:538
+msgid "SendBeam refused to finish the connection. Nothing was changed. Press Connect SendBeam again, or paste an API key instead."
+msgstr "SendBeam が接続の完了を拒否しました。何も変更されていません。もう一度「SendBeam に接続」を押すか、代わりに API キーを貼り付けてください。"
+
+#: includes/connect.php:551
+msgid "SendBeam sent something that does not look like an API key, so nothing was saved. Press Connect SendBeam again, or paste a key instead."
+msgstr "SendBeam から API キーとは思えないものが送られてきたため、何も保存されていません。もう一度「SendBeam に接続」を押すか、代わりにキーを貼り付けてください。"
+
+#: includes/connect.php:1001
+msgid "Back to SendBeam settings"
+msgstr "SendBeam 設定に戻る"
+
+#: includes/connect.php:1001
+msgid "Back to the site"
+msgstr "サイトに戻る"
+
+#: includes/connect.php:1060
+msgid "This site sends with the key defined as SENDBEAM_API_KEY in wp-config.php. That key wins over anything saved here, so connecting would store a second key nothing would ever use. Change it in wp-config.php, or remove that line to connect from this screen instead."
+msgstr "このサイトは wp-config.php で SENDBEAM_API_KEY として定義されたキーで送信します。そのキーはここに保存されたものより優先されるため、接続しても使われないキーがもう一つ保存されるだけです。wp-config.php で変更するか、その行を削除してこの画面から接続してください。"
+
+#: includes/connect.php:1065
+msgid "This site is not served over https, so SendBeam cannot connect to it. Paste an API key below instead."
+msgstr "このサイトは https で提供されていないため、SendBeam は接続できません。代わりに下に API キーを貼り付けてください。"
+
+#: includes/connect.php:1069
+msgid "Create your SendBeam account, or sign in, right here, and this site is connected — no key to copy."
+msgstr "SendBeam アカウントの作成またはログインをここで行うだけで、このサイトが接続されます。キーをコピーする必要はありません。"
+
+#: includes/connect.php:1084
+msgid "What this site will ask SendBeam for"
+msgstr "このサイトが SendBeam に求める権限"
+
+#: includes/connect.php:1095
+msgid "(always)"
+msgstr "(常時)"
+
+#: includes/connect.php:1097
+msgid "Also reads your form, list, subscriber and sending domain numbers for the Overview. It cannot change anything."
+msgstr "概要に表示するフォーム、リスト、購読者、送信ドメインの数値も読み取ります。何も変更することはできません。"
+
+#: includes/connect.php:1104
+msgid "Connect SendBeam"
+msgstr "SendBeam に接続"
+
+#: includes/create.php:61
+msgid "Reconnect and tick \"Create forms, lists and pop-ups\" to make forms from here."
+msgstr "ここからフォームを作成するには、再接続して「フォーム、リスト、ポップアップを作成」にチェックを入れてください。"
+
+#: includes/create.php:67
+msgid "Create a contact form"
+msgstr "お問い合わせフォームを作成"
+
+#: includes/create.php:67
+msgid "Create a sign-up form"
+msgstr "登録フォームを作成"
+
+#: includes/create.php:263
+msgid "Use the button."
+msgstr "ボタンを使用してください。"
+
+#. translators: %s: the site name
+#: includes/create.php:283
+#, php-format
+msgid "%s contact form"
+msgstr "%s のお問い合わせフォーム"
+
+#. translators: %s: the site name
+#: includes/create.php:288
+#: includes/quick-actions.php:273
+#: includes/quick-actions.php:2082
+#, php-format
+msgid "%s newsletter"
+msgstr "%s のニュースレター"
+
+#. translators: %s: the site name
+#: includes/create.php:290
+#, php-format
+msgid "%s sign-up"
+msgstr "%s の登録"
+
+#: includes/create.php:332
+#: includes/quick-actions.php:562
+#: includes/quick-actions.php:790
+#: includes/quick-actions.php:3213
+msgid "Join our newsletter"
+msgstr "ニュースレターに登録"
+
+#: includes/create.php:333
+msgid "Get our latest news by email. You can unsubscribe at any time."
+msgstr "最新情報をメールでお届けします。購読はいつでも中止できます。"
+
+#: includes/create.php:356
+msgid "Create a sign-up page"
+msgstr "登録ページを作成"
+
+#: includes/footer.php:52
+msgid "Thank you for using SendBeam."
+msgstr "SendBeam をご利用いただきありがとうございます。"
+
+#. translators: 1: opening link tag, 2: the stars, 3: closing link tag.
+#: includes/footer.php:57
+#, php-format
+msgid "Enjoying SendBeam? Please rate it %1$s%2$s%3$s on WordPress.org."
+msgstr "SendBeam を気に入っていただけましたか? WordPress.org で %1$s%2$s%3$s を付けてください。"
+
+#: includes/footer.php:59
+msgid "five stars (opens in a new tab)"
+msgstr "星5つ (新しいタブで開く)"
+
+#. translators: %s: the plugin version.
+#: includes/footer.php:76
+#, php-format
+msgid "SendBeam %s"
+msgstr "SendBeam %s"
+
+#: includes/footer.php:88
+#: includes/menu.php:83
+#: includes/menu.php:84
+msgid "Help"
+msgstr "ヘルプ"
+
+#: includes/footer.php:89
+msgid "Docs"
+msgstr "ドキュメント"
+
+#: includes/footer.php:90
+msgid "Support forum"
+msgstr "サポートフォーラム"
+
+#: includes/footer.php:91
+msgid "sendbeam.io"
+msgstr "sendbeam.io"
+
+#: includes/footer.php:94
+msgid "Made by the SendBeam team"
+msgstr "SendBeam チーム製"
+
+#: includes/footer.php:95
+msgid "SendBeam help"
+msgstr "SendBeam のヘルプ"
+
+#: includes/form-stats.php:35
+msgid "SendBeam forms"
+msgstr "SendBeam フォーム"
+
+#: includes/form-stats.php:42
+msgid "Your forms cannot be read just now."
+msgstr "現在フォームを読み込めません。"
+
+#: includes/form-stats.php:42
+msgid "Check the connection"
+msgstr "接続を確認"
+
+#: includes/form-stats.php:46
+msgid "No forms yet."
+msgstr "フォームはまだありません。"
+
+#: includes/form-stats.php:46
+msgid "Add one"
+msgstr "追加する"
+
+#: includes/form-stats.php:64
+msgid "sign-up"
+msgid_plural "sign-ups"
+msgstr[0] "件の登録"
+
+#: includes/form-stats.php:66
+msgid "view"
+msgid_plural "views"
+msgstr[0] "回の表示"
+
+#: includes/form-stats.php:79
+msgid "All forms"
+msgstr "すべてのフォーム"
+
+#: includes/import.php:351
+msgid "Bring your subscribers"
+msgstr "購読者を移行"
+
+#: includes/import.php:351
+msgid "From another newsletter plugin on this site."
+msgstr "このサイトの他のニュースレタープラグインから。"
+
+#: includes/import.php:356
+msgid "This connection cannot add people. Reconnect and tick \"Add people who tick an opt-in box\"."
+msgstr "この接続では人を追加できません。再接続して「オプトインボックスにチェックした人を追加」にチェックを入れてください。"
+
+#: includes/import.php:357
+msgid "Choose where to bring them from."
+msgstr "移行元を選択してください。"
+
+#: includes/import.php:358
+msgid "Tick the box to confirm these people signed up to hear from you."
+msgstr "これらの人があなたからの連絡を受け取ることに登録したことを確認するため、チェックを入れてください。"
+
+#: includes/import.php:367
+msgid "Importing. This page shows the progress when you reload it."
+msgstr "インポート中です。ページを再読み込みすると進捗が表示されます。"
+
+#. translators: %s: the reason SendBeam gave
+#: includes/import.php:370
+#, php-format
+msgid "The import stopped: %s"
+msgstr "インポートが停止しました: %s"
+
+#: includes/import.php:372
+msgid "Import finished."
+msgstr "インポートが完了しました。"
+
+#. translators: 1: new subscribers, 2: already in SendBeam, 3: unsubscribed people, 4: skipped
+#: includes/import.php:380
+#, php-format
+msgid "%1$d new subscribers, %2$d already in SendBeam, %3$d people who unsubscribed (kept unsubscribed), %4$d skipped."
+msgstr "新規購読者 %1$d 件、SendBeam に登録済み %2$d 件、購読を中止した人 %3$d 件 (購読中止のまま維持)、スキップ %4$d 件。"
+
+#: includes/import.php:397
+#: includes/quick-actions.php:1133
+#: includes/quick-actions.php:1168
+#: includes/quick-actions.php:1218
+#: includes/screens.php:1324
+msgid "From"
+msgstr "移行元"
+
+#. translators: 1: plugin name, 2: confirmed subscribers, 3: people who unsubscribed
+#: includes/import.php:407
+#, php-format
+msgid "%1$s: %2$d confirmed subscribers, %3$d who unsubscribed"
+msgstr "%1$s: 確認済み購読者 %2$d 人、購読を中止した人 %3$d 人"
+
+#: includes/import.php:419
+msgid "No list (all subscribers)"
+msgstr "リストなし（すべての購読者）"
+
+#: includes/import.php:427
+msgid "These people signed up to hear from this site. I can show when and how each one did."
+msgstr "これらの人々はこのサイトからの情報を受け取るために登録しました。それぞれがいつ、どのように登録したかを表示できます。"
+
+#: includes/import.php:429
+msgid "Only people who confirmed are brought in as subscribers, with when and where they signed up. People who unsubscribed come in unsubscribed, so they are never emailed. Anyone still unconfirmed is left out. Nobody is emailed by the import."
+msgstr "確認済みの人だけが、登録した日時と場所とともに購読者としてインポートされます。購読を中止した人は購読中止の状態でインポートされるため、メールが送信されることはありません。未確認の人は対象外です。インポートによってメールが送信されることはありません。"
+
+#: includes/import.php:430
+msgid "Import"
+msgstr "インポート"
+
+#: includes/look.php:81
+msgid "Emails this month"
+msgstr "今月のメール"
+
+#: includes/look.php:83
+msgid "Contacts"
+msgstr "コンタクト"
+
+#: includes/look.php:85
+msgid "Sending domains"
+msgstr "送信ドメイン"
+
+#: includes/look.php:87
+msgid "Live automations"
+msgstr "稼働中の自動化"
+
+#. translators: %s: the plan's name, e.g. Free
+#: includes/look.php:143
+#, php-format
+msgid "%s plan"
+msgstr "%s プラン"
+
+#: includes/look.php:148
+msgid "Upgrade"
+msgstr "アップグレード"
+
+#. translators: Day and month, e.g. 13 December. See https://www.php.net/manual/datetime.format.php
+#: includes/look.php:167
+msgid "j F"
+msgstr "n月j日"
+
+#: includes/look.php:172
+msgid "Plan usage warning"
+msgstr "プラン使用量の警告"
+
+#. translators: 1: percentage used, 2: the monthly email limit, a number
+#: includes/look.php:177
+#, php-format
+msgid "You have used %1$d%% of your %2$s emails this month."
+msgstr "今月のメール %2$s 通のうち %1$d%% を使用しました。"
+
+#. translators: 1: percentage used, 2: the contact limit, a number
+#: includes/look.php:180
+#, php-format
+msgid "You have used %1$d%% of your %2$s contacts."
+msgstr "コンタクト %2$s 件のうち %1$d%% を使用しました。"
+
+#. translators: %s: the date the monthly count starts again
+#: includes/look.php:185
+#, php-format
+msgid "At the limit, sending waits until %s. Upgrade for more, with nothing to set up again."
+msgstr "上限に達すると、%s まで送信が待機されます。アップグレードすれば、再設定は不要でさらに多く利用できます。"
+
+#: includes/look.php:187
+msgid "Upgrade for more, with nothing to set up again."
+msgstr "アップグレードすれば、再設定は不要でさらに多く利用できます。"
+
+#: includes/look.php:190
+msgid "See plans"
+msgstr "プランを見る"
+
+#. translators: %s: the plan's name
+#: includes/look.php:196
+#, php-format
+msgid "Your %s plan"
+msgstr "あなたの %s プラン"
+
+#. translators: %s: the plan's name
+#: includes/look.php:196
+msgid "Your plan"
+msgstr "あなたのプラン"
+
+#. translators: %s: the date the monthly counts start again
+#: includes/look.php:198
+#, php-format
+msgid "Monthly counts start again on %s"
+msgstr "月間カウントは %s に再開されます"
+
+#. translators: 1: amount used, 2: the limit
+#: includes/look.php:215
+#, php-format
+msgid "<b>%1$s</b> of %2$s"
+msgstr "<b>%1$s</b> / %2$s"
+
+#: includes/look.php:265
+msgid "Reconnect to show it"
+msgstr "再接続して表示"
+
+#: includes/look.php:268
+msgid "This site's key cannot read it"
+msgstr "このサイトのキーでは読み取れません"
+
+#: includes/look.php:287
+msgid "People, not list memberships"
+msgstr "リストの登録数ではなく、人数"
+
+#: includes/look.php:288
+#: includes/menu.php:50
+#: includes/menu.php:51
+#: includes/settings.php:429
+msgid "Forms"
+msgstr "フォーム"
+
+#: includes/look.php:288
+msgid "In this workspace"
+msgstr "このワークスペース内"
+
+#: includes/look.php:289
+#: includes/screens.php:1124
+msgid "Lists"
+msgstr "リスト"
+
+#: includes/look.php:289
+msgid "People can join"
+msgstr "参加可能"
+
+#: includes/look.php:290
+msgid "Site email sent"
+msgstr "送信したサイトのメール"
+
+#: includes/look.php:290
+msgid "Last 30 days, from this site"
+msgstr "過去30日間、このサイトから"
+
+#: includes/look.php:292
+msgid "This workspace"
+msgstr "このワークスペース"
+
+#: includes/look.php:303
+#: includes/screens.php:1033
+msgid "Not shared"
+msgstr "共有されていません"
+
+#: includes/look.php:316
+#: includes/look.php:413
+msgid "Grow your list"
+msgstr "リストを増やす"
+
+#: includes/look.php:316
+msgid "A sign-up form on any page, ready in a minute."
+msgstr "どのページにも設置できる登録フォームを、1分で用意できます。"
+
+#: includes/look.php:317
+msgid "Welcome new subscribers"
+msgstr "新しい購読者を歓迎する"
+
+#: includes/look.php:317
+msgid "A welcome email that sends itself."
+msgstr "自動で送信されるウェルカムメール。"
+
+#: includes/look.php:318
+msgid "Win back abandoned carts"
+msgstr "放棄されたカートを取り戻す"
+
+#: includes/look.php:318
+msgid "Remind shoppers who left items behind."
+msgstr "商品を残したまま離脱した買い物客にリマインドします。"
+
+#: includes/look.php:319
+#: includes/quick-actions.php:63
+msgid "Show a pop-up"
+msgstr "ポップアップを表示"
+
+#: includes/look.php:319
+msgid "Offer something for signing up."
+msgstr "登録してくれた方に特典を提供しましょう。"
+
+#: includes/look.php:321
+#: includes/menu.php:45
+#: includes/menu.php:46
+msgid "Quick actions"
+msgstr "クイックアクション"
+
+#: includes/look.php:350
+msgid "Reply to customers from your inbox"
+msgstr "受信トレイから顧客に返信する"
+
+#: includes/look.php:351
+msgid "Approve campaigns before they go out"
+msgstr "送信前にキャンペーンを承認する"
+
+#: includes/look.php:352
+msgid "See new subscribers the moment they join"
+msgstr "新しい購読者が登録した瞬間に確認する"
+
+#: includes/look.php:355
+msgid "The SendBeam app"
+msgstr "SendBeam アプリ"
+
+#: includes/look.php:356
+msgid "Your email business, in your pocket"
+msgstr "あなたのメールビジネスを、ポケットの中に"
+
+#: includes/look.php:365
+msgid "Download on the App Store"
+msgstr "App Store からダウンロード"
+
+#: includes/look.php:371
+msgid "Get it on Google Play"
+msgstr "Google Play で手に入れよう"
+
+#: includes/look.php:374
+msgid "QR code to get the SendBeam app"
+msgstr "SendBeam アプリを入手するための QR コード"
+
+#: includes/look.php:375
+msgid "On a computer?"
+msgstr "パソコンをお使いですか？"
+
+#: includes/look.php:375
+msgid "Point your phone's camera here to get the app."
+msgstr "スマートフォンのカメラをここに向けて、アプリを入手してください。"
+
+#: includes/look.php:379
+msgid "The SendBeam app: replies and campaigns waiting for review, and new subscribers"
+msgstr "SendBeam アプリ: 返信、確認待ちのキャンペーン、新しい購読者"
+
+#: includes/look.php:390
+msgid "Email for your WordPress site."
+msgstr "WordPress サイトのためのメール。"
+
+#: includes/look.php:390
+msgid "Free to start, free to keep."
+msgstr "無料で始められ、ずっと無料。"
+
+#: includes/look.php:391
+msgid "Sign-up forms, pop-ups, newsletters, shop emails and your site's own mail, all from one account."
+msgstr "登録フォーム、ポップアップ、ニュースレター、ショップのメール、サイト自身のメールまで、すべてひとつのアカウントで。"
+
+#: includes/look.php:392
+#: includes/look.php:401
+msgid "Create your free account"
+msgstr "無料アカウントを作成"
+
+#: includes/look.php:397
+#: includes/look.php:402
+#: assets/connect-native.js:470
+msgid "Connect this site"
+msgstr "このサイトを接続"
+
+#: includes/look.php:401
+msgid "A name, an email and a password, in a window over this one."
+msgstr "名前、メールアドレス、パスワードを、この画面の上に開くウィンドウで入力します。"
+
+#: includes/look.php:402
+msgid "Approve it once; this page picks it up."
+msgstr "一度承認すれば、このページが自動的に反映します。"
+
+#: includes/look.php:403
+msgid "Pick a quick action"
+msgstr "クイックアクションを選択"
+
+#: includes/look.php:403
+msgid "A sign-up form, a welcome email or cart reminders."
+msgstr "登録フォーム、ウェルカムメール、カートのリマインダー。"
+
+#: includes/look.php:405
+msgid "Up and running in three steps"
+msgstr "3 ステップですぐに開始"
+
+#: includes/look.php:413
+msgid "Forms and pop-ups that add people straight to SendBeam."
+msgstr "購読者を直接 SendBeam に追加するフォームとポップアップ。"
+
+#: includes/look.php:414
+msgid "Email that sends itself"
+msgstr "自動で送信されるメール"
+
+#: includes/look.php:414
+msgid "Welcome series, cart reminders, thank-yous after an order."
+msgstr "ウェルカムシリーズ、カートのリマインダー、注文後のお礼メール。"
+
+#: includes/look.php:415
+msgid "Know what sells"
+msgstr "売れるものを把握"
+
+#: includes/look.php:415
+msgid "Orders, products and revenue from email, side by side."
+msgstr "メール経由の注文、商品、売上を並べて確認できます。"
+
+#: includes/look.php:416
+msgid "Site mail that arrives"
+msgstr "確実に届くサイトメール"
+
+#: includes/look.php:416
+msgid "Password resets and order emails sent from your domain."
+msgstr "パスワードリセットや注文メールを、お使いのドメインから送信します。"
+
+#: includes/look.php:418
+msgid "What it does on this site"
+msgstr "このサイトでの動作"
+
+#: includes/look.php:430
+msgid "Have an API key?"
+msgstr "API キーをお持ちですか ?"
+
+#: includes/mail-log.php:447
+msgid "7 days"
+msgstr "7 日間"
+
+#: includes/mail-log.php:448
+msgid "30 days"
+msgstr "30 日間"
+
+#: includes/mail-log.php:449
+msgid "90 days"
+msgstr "90 日間"
+
+#: includes/mail-log.php:450
+msgid "For ever"
+msgstr "無期限"
+
+#: includes/mail.php:330
+msgid "has attachments"
+msgstr "添付ファイルあり"
+
+#: includes/mail.php:378
+msgid "Site"
+msgstr "サイト"
+
+#: includes/mail.php:382
+#: includes/mail.php:385
+#: includes/settings.php:107
+msgid "From address"
+msgstr "送信元アドレス"
+
+#: includes/mail.php:382
+msgid "Your workspace sender — this site has not set one of its own"
+msgstr "ワークスペースの送信者です。このサイトには個別の送信者が設定されていません"
+
+#: includes/mail.php:384
+#: includes/settings.php:94
+msgid "From name"
+msgstr "送信者名"
+
+#: includes/mail.php:384
+#: includes/mail.php:433
+#: includes/mail.php:508
+msgid "the workspace sender"
+msgstr "ワークスペースの送信者"
+
+#: includes/mail.php:391
+msgid "Signed by"
+msgstr "署名者"
+
+#: includes/mail.php:391
+#: includes/mail.php:395
+msgid "not reported"
+msgstr "報告なし"
+
+#: includes/mail.php:394
+#: includes/screens.php:1915
+#: includes/screens.php:1982
+#: includes/site-health.php:395
+#: includes/wizard.php:45
+msgid "Sending domain"
+msgstr "送信ドメイン"
+
+#: includes/mail.php:395
+#: includes/site-health.php:387
+#: assets/connect-native.js:470
+msgid "Workspace"
+msgstr "ワークスペース"
+
+#: includes/mail.php:397
+msgid "Plugin"
+msgstr "プラグイン"
+
+#. translators: %s: the From address
+#: includes/mail.php:414
+#, php-format
+msgid "%s — SendBeam's shared address, not your domain"
+msgstr "%s — お使いのドメインではなく、SendBeam の共有アドレスです"
+
+#. translators: 1: the From address this site asked for, 2: its domain, 3: the address SendBeam used instead
+#: includes/mail.php:420
+#, php-format
+msgid "%1$s was asked for, but %2$s is not a domain verified in this workspace, so SendBeam sent this as %3$s"
+msgstr "%1$s が指定されましたが、%2$s はこのワークスペースで認証されたドメインではないため、SendBeam は %3$s として送信しました"
+
+#. translators: 1: the From address, 2: its domain
+#: includes/mail.php:428
+#, php-format
+msgid "%1$s — %2$s is not a domain verified in this workspace"
+msgstr "%1$s — %2$s はこのワークスペースで認証されたドメインではありません"
+
+#: includes/mail.php:446
+msgid "None set up"
+msgstr "未設定"
+
+#. translators: %s: the sending domain
+#: includes/mail.php:450
+#, php-format
+msgid "%s — not verified yet"
+msgstr "%s — まだ認証されていません"
+
+#. translators: %s: the sending domain
+#: includes/mail.php:454
+#, php-format
+msgid "%s — verified and in use"
+msgstr "%s — 認証済みで使用中です"
+
+#. translators: %s: the sending domain
+#: includes/mail.php:457
+#, php-format
+msgid "%s — verified, but not in use yet"
+msgstr "%s — 認証済みですが、まだ使用されていません"
+
+#. translators: %s: the sending domain
+#: includes/mail.php:470
+#, php-format
+msgid "Your site can send email through SendBeam from %s"
+msgstr "このサイトは SendBeam を通じて %s からメールを送信できます"
+
+#: includes/mail.php:475
+msgid "Your site can send email through SendBeam (from the shared address for now)"
+msgstr "このサイトは SendBeam を通じてメールを送信できます（現在は共有アドレスから送信）"
+
+#: includes/mail.php:477
+msgid "Your site can send email through SendBeam"
+msgstr "このサイトは SendBeam を通じてメールを送信できます"
+
+#: includes/mail.php:503
+#: includes/mail.php:517
+#: includes/mail.php:529
+msgid "Next step"
+msgstr "次のステップ"
+
+#. translators: 1: the From address's domain, 2: the address SendBeam used instead
+#: includes/mail.php:506
+#, php-format
+msgid "%1$s is not a domain this workspace has verified, so SendBeam sent this under its own address, %2$s, rather than yours. Change the From address to one on your verified sending domain, or verify that domain."
+msgstr "%1$s はこのワークスペースで認証されたドメインではないため、SendBeam はお使いのアドレスではなく、自社のアドレス %2$s でこのメールを送信しました。送信元アドレスを認証済みの送信ドメインのものに変更するか、そのドメインを認証してください。"
+
+#: includes/mail.php:510
+#: includes/mail.php:523
+msgid "Open Site email"
+msgstr "サイトメールを開く"
+
+#. translators: %s: the verified sending domain
+#: includes/mail.php:520
+#, php-format
+msgid "Send from your own domain: open Site email in wp-admin and press Send from %s. Mail from your own domain is what mailbox providers trust."
+msgstr "ご自身のドメインから送信: wp-admin で「サイトメール」を開き、「%s から送信」を押してください。メールボックスプロバイダーが信頼するのは、お使いのドメインからのメールです。"
+
+#: includes/mail.php:530
+msgid "Add the DNS records under Settings → Sending domain so SendBeam can send as you. Until then mail goes out from the shared address on your behalf."
+msgstr "SendBeamがあなたのドメインとしてメールを送信できるように、設定 → 送信ドメイン でDNSレコードを追加してください。それまでは、共有アドレスからあなたの代理としてメールが送信されます。"
+
+#: includes/mail.php:531
+#: includes/site-health.php:169
+msgid "Open the sending domain"
+msgstr "送信ドメインを開く"
+
+#: includes/mail.php:606
+msgid "SendBeam test email"
+msgstr "SendBeamテストメール"
+
+#: includes/mail.php:636
+#: includes/mail.php:681
+msgid "This message was sent by your WordPress site, through SendBeam, using the settings below."
+msgstr "このメッセージは、あなたのWordPressサイトから以下の設定でSendBeam経由で送信されました。"
+
+#: includes/mail.php:648
+#: includes/mail.php:696
+msgid "What happens now"
+msgstr "今後の動作"
+
+#: includes/mail.php:650
+#: includes/mail.php:697
+msgid "Every email this site already sends goes out this way from now on: order confirmations, password resets, and comment and form notifications."
+msgstr "このサイトがすでに送信しているすべてのメール(注文確認、パスワードリセット、コメントやフォームの通知など)は、今後この方法で送信されます。"
+
+#: includes/mail.php:653
+#: includes/mail.php:698
+msgid "Each one is recorded in the email log in wp-admin, with whether it was sent, fell back to the server's own mailer, or failed."
+msgstr "各メールは wp-admin のメールログに記録され、送信されたか、サーバー自身のメーラーにフォールバックしたか、失敗したかが確認できます。"
+
+#: includes/mail.php:656
+msgid "Open the email log"
+msgstr "メールログを開く"
+
+#: includes/mail.php:700
+msgid "Open the email log:"
+msgstr "メールログを開く:"
+
+#: includes/mail.php:756
+msgid "This site is not connected to SendBeam"
+msgstr "このサイトはSendBeamに接続されていません"
+
+#: includes/mail.php:757
+msgid "Site email is switched on, but there is no API key to send with, so this site is still handing its email to the web server's own mailer. Nothing was sent."
+msgstr "サイトメールは有効ですが、送信に使うAPIキーがないため、このサイトはまだメールをウェブサーバー自身のメーラーに渡しています。メールは送信されませんでした。"
+
+#: includes/mail.php:758
+msgid "Connect the site on the Overview, or paste a key under Settings → Advanced. The key needs the \"Send site email\" permission."
+msgstr "概要でサイトを接続するか、設定 → 詳細設定 でキーを貼り付けてください。キーには「サイトメールを送信」の権限が必要です。"
+
+#: includes/mail.php:770
+msgid "Site email is not switched on yet"
+msgstr "サイトメールはまだ有効になっていません"
+
+#: includes/mail.php:771
+msgid "Nothing was sent, because this site is still handing its email to the web server's own mailer."
+msgstr "このサイトはまだメールをウェブサーバー自身のメーラーに渡しているため、メールは送信されませんでした。"
+
+#: includes/mail.php:772
+msgid "Tick \"Send this site's email through SendBeam\" above, save, and try again. It needs a working API key with the \"Send site email\" permission."
+msgstr "上の「このサイトのメールをSendBeam経由で送信する」にチェックを入れて保存し、もう一度お試しください。「サイトメールを送信」の権限を持つ有効なAPIキーが必要です。"
+
+#. translators: %s: site name
+#: includes/mail.php:783
+#: includes/quick-actions.php:2329
+#, php-format
+msgid "Test email from %s via SendBeam"
+msgstr "%s から SendBeam 経由で送信したテストメール"
+
+#: includes/mail.php:789
+#: includes/quick-actions.php:1178
+#: includes/quick-actions.php:2334
+msgid "Test email"
+msgstr "テストメール"
+
+#: includes/mail.php:813
+msgid "SendBeam would not send that message"
+msgstr "SendBeamはこのメッセージを送信しませんでした"
+
+#: includes/mail.php:836
+msgid "This server could not reach sendbeam.io at all, so SendBeam never saw the message."
+msgstr "このサーバーはsendbeam.ioにまったく接続できなかったため、SendBeamはメッセージを受け取っていません。"
+
+#: includes/mail.php:839
+msgid "SendBeam did not accept this site's API key."
+msgstr "SendBeamはこのサイトのAPIキーを受け付けませんでした。"
+
+#: includes/mail.php:842
+msgid "The key works, but it was not given permission to send this site's email, or the From address is not on a verified domain."
+msgstr "キーは有効ですが、このサイトのメールを送信する権限がないか、送信元アドレスが認証済みドメインのものではありません。"
+
+#: includes/mail.php:845
+msgid "SendBeam is rate-limiting this site, or the workspace has reached its sending limit."
+msgstr "SendBeamがこのサイトにレート制限をかけているか、ワークスペースが送信上限に達しています。"
+
+#: includes/mail.php:848
+msgid "SendBeam accepted the request and then failed on it. That is an error at SendBeam's end, not at yours."
+msgstr "SendBeamはリクエストを受け付けましたが、処理に失敗しました。これはお客様側ではなく、SendBeam側のエラーです。"
+
+#: includes/mail.php:850
+msgid "SendBeam refused the message. The reason it gave is below."
+msgstr "SendBeamがメッセージを拒否しました。理由は以下のとおりです。"
+
+#: includes/mail.php:862
+msgid "Check that this server can make outbound HTTPS requests. A firewall, a proxy or a host that blocks outbound traffic will stop this and nothing else on the site will look wrong."
+msgstr "このサーバーが外部へのHTTPSリクエストを行えることを確認してください。ファイアウォール、プロキシ、外部通信をブロックするホストが原因の場合、サイトの他の部分には何の異常も表示されません。"
+
+#: includes/mail.php:865
+msgid "Reconnect this site under Settings → Connection, or paste a fresh key under Settings → Advanced."
+msgstr "設定 → 接続 でこのサイトを再接続するか、設定 → 詳細設定 で新しいキーを貼り付けてください。"
+
+#: includes/mail.php:868
+msgid "Check the sending domain is verified under Settings → Sending domain, and that the From address above is on it. If the key is missing the permission, reconnect and tick \"Send the site's own email\"."
+msgstr "設定 → 送信ドメイン で送信ドメインが認証済みであること、また上の送信元アドレスがそのドメインのものであることを確認してください。キーに権限がない場合は、再接続して「サイト自身のメールを送信」にチェックを入れてください。"
+
+#: includes/mail.php:871
+msgid "Wait a few minutes and try again. If it keeps happening, check the workspace's plan and usage in SendBeam."
+msgstr "数分待ってからもう一度お試しください。繰り返し発生する場合は、SendBeamでワークスペースのプランと使用状況を確認してください。"
+
+#: includes/mail.php:874
+msgid "Try again in a few minutes. If it persists, send the details below to support@sendbeam.io."
+msgstr "数分後にもう一度お試しください。解決しない場合は、以下の詳細を support@sendbeam.io までお送りください。"
+
+#: includes/mail.php:876
+msgid "Copy the details below and send them to support@sendbeam.io — they say exactly what this site asked for and what came back."
+msgstr "以下の詳細をコピーして support@sendbeam.io に送信してください。このサイトが何をリクエストし、何が返ってきたかが正確に分かります。"
+
+#: includes/menu.php:40
+#: includes/menu.php:41
+msgid "Overview"
+msgstr "概要"
+
+#: includes/menu.php:53
+msgid "Forms per page"
+msgstr "1ページあたりのフォーム数"
+
+#: includes/menu.php:56
+#: includes/menu.php:57
+#: includes/screens.php:1347
+#: includes/screens.php:2154
+msgid "Pop-ups"
+msgstr "ポップアップ"
+
+#: includes/menu.php:61
+#: includes/menu.php:62
+msgid "Audience"
+msgstr "オーディエンス"
+
+#: includes/menu.php:64
+msgid "Lists per page"
+msgstr "1ページあたりのリスト数"
+
+#: includes/menu.php:67
+#: includes/menu.php:68
+#: includes/screens.php:1537
+#: includes/screens.php:2156
+#: includes/screens.php:2206
+#: includes/settings.php:82
+#: includes/site-health.php:409
+#: includes/wizard.php:49
+msgid "Site email"
+msgstr "サイトメール"
+
+#: includes/menu.php:70
+msgid "Messages per page"
+msgstr "1ページあたりのメッセージ数"
+
+#: includes/menu.php:73
+msgid "E-commerce"
+msgstr "Eコマース"
+
+#: includes/menu.php:74
+#: includes/screens.php:2171
+msgid "E-commerce events"
+msgstr "Eコマースイベント"
+
+#: includes/menu.php:78
+#: includes/menu.php:79
+#: includes/settings.php:32
+msgid "Settings"
+msgstr "設定"
+
+#: includes/menu.php:88
+#: includes/menu.php:89
+#: includes/onboarding.php:587
+#: includes/wizard.php:309
+msgid "Set up SendBeam"
+msgstr "SendBeamをセットアップ"
+
+#. translators: %s: the section name, e.g. Site email
+#: includes/menu.php:270
+#, php-format
+msgid "SendBeam — %s"
+msgstr "SendBeam — %s"
+
+#: includes/notices.php:39
+msgid "Verified. SendBeam can now send email as your domain."
+msgstr "認証されました。SendBeamがあなたのドメインとしてメールを送信できるようになりました。"
+
+#: includes/notices.php:40
+msgid "Verified, and this site's email has been switched on — it was waiting on exactly this. Send yourself a test below."
+msgstr "認証されました。これを待っていたこのサイトのメールが有効になりました。下でテストメールを自分宛に送信してください。"
+
+#: includes/notices.php:41
+msgid "Not verified yet. DNS changes can take anything from a few minutes to a day to spread; the records are below, unchanged."
+msgstr "まだ認証されていません。DNSの変更が反映されるまでには、数分から1日ほどかかることがあります。レコードは以下のまま変更されていません。"
+
+#: includes/notices.php:42
+msgid "There is no sending domain on this workspace yet. Add one under Sending in SendBeam."
+msgstr "このワークスペースにはまだ送信ドメインがありません。SendBeamの送信設定で追加してください。"
+
+#: includes/notices.php:43
+msgid "Could not ask SendBeam to check just now. Nothing was changed."
+msgstr "現在SendBeamに確認を依頼できませんでした。変更は行われていません。"
+
+#: includes/notices.php:46
+msgid "Noted — the form step is ticked. Say so again if you take the form off the site."
+msgstr "了解しました。フォームのステップにチェックが入りました。サイトからフォームを削除した場合は、もう一度お知らせください。"
+
+#: includes/notices.php:47
+msgid "The form step will look for itself again."
+msgstr "フォームのステップが再び自動で確認されます。"
+
+#: includes/notices.php:50
+msgid "Site email is on. Password resets, receipts and notifications now go out through SendBeam."
+msgstr "サイトメールが有効になりました。パスワードリセット、領収書、通知はSendBeam経由で送信されます。"
+
+#: includes/notices.php:51
+msgid "This site's key was not given permission to send your site's email, so it was not switched on. Reconnect and tick that box."
+msgstr "このサイトのキーにはサイトのメールを送信する権限が付与されていないため、有効になりませんでした。再接続して、そのチェックボックスにチェックを入れてください。"
+
+#: includes/notices.php:52
+msgid "The sending domain is not verified, so site email was not switched on. Finish step 2 first."
+msgstr "送信ドメインが確認されていないため、サイトのメールは有効になりませんでした。先にステップ2を完了してください。"
+
+#: includes/notices.php:55
+msgid "Disconnected. The key was revoked in SendBeam."
+msgstr "接続を解除しました。キーは SendBeam で無効化されました。"
+
+#: includes/notices.php:56
+msgid "Disconnected. The saved key was removed from this site; nothing was revoked in SendBeam, because a key you pasted may be in use somewhere else."
+msgstr "接続を解除しました。保存されていたキーはこのサイトから削除されましたが、貼り付けたキーは他の場所で使用されている可能性があるため、SendBeam では何も無効化されていません。"
+
+#: includes/notices.php:57
+msgid "Disconnected, but this server could not reach SendBeam; revoke it under Settings → API keys."
+msgstr "接続を解除しましたが、このサーバーから SendBeam に接続できませんでした。設定 → API キーで無効化してください。"
+
+#: includes/notices.php:58
+msgid "Disconnected here, and nothing was revoked: this site sends with the key defined as SENDBEAM_API_KEY in wp-config.php, which is not the one this button issued. Remove it there, and revoke it under Settings → API keys."
+msgstr "ここでは接続を解除しましたが、何も無効化されていません。このサイトは wp-config.php で SENDBEAM_API_KEY として定義されたキーで送信しており、これはこのボタンで発行されたキーではありません。そこから削除し、設定 → API キーで無効化してください。"
+
+#: includes/notices.php:61
+msgid "This site now sends as your own domain. Send yourself a test to be sure."
+msgstr "このサイトはご自身のドメインから送信されるようになりました。テストメールを自分宛てに送信して確認してください。"
+
+#: includes/notices.php:62
+msgid "There is no verified sending domain to send from yet, so nothing was changed. Finish step 2 first."
+msgstr "送信元にできる確認済みの送信ドメインがまだないため、何も変更されませんでした。先にステップ2を完了してください。"
+
+#: includes/notices.php:65
+msgid "Sign-up form created, with a list of its own, and chosen here. Add it to a page, or create a sign-up page from the Overview."
+msgstr "専用のリストを持つ登録フォームを作成し、ここで選択しました。固定ページに追加するか、概要から登録ページを作成してください。"
+
+#: includes/notices.php:66
+msgid "Contact form created and chosen here."
+msgstr "お問い合わせフォームを作成し、ここで選択しました。"
+
+#: includes/notices.php:67
+msgid "This site was not given permission to create forms. Reconnect and tick \"Create forms, lists and pop-ups from WordPress\"."
+msgstr "このサイトにはフォームを作成する権限が付与されていません。再接続して「WordPress からフォーム、リスト、ポップアップを作成する」にチェックを入れてください。"
+
+#: includes/notices.php:68
+msgid "Choose or create a sign-up form first."
+msgstr "先に登録フォームを選択するか作成してください。"
+
+#: includes/notices.php:69
+msgid "SendBeam did not create the form. Nothing was changed. Try again in a moment."
+msgstr "SendBeam はフォームを作成しませんでした。何も変更されていません。しばらくしてからもう一度お試しください。"
+
+#: includes/notices.php:72
+msgid "Saved. The opt-in box is live where you asked for it."
+msgstr "保存しました。オプトインボックスは指定した場所で有効になっています。"
+
+#: includes/notices.php:75
+msgid "Saved. Those forms now send their submissions to SendBeam."
+msgstr "保存しました。これらのフォームの送信内容は SendBeam に送られるようになります。"
+
+#: includes/notices.php:78
+msgid "Saved. The events you ticked will reach SendBeam from now on."
+msgstr "保存しました。チェックを入れたイベントは今後 SendBeam に送信されます。"
+
+#. translators: %d: number of pop-ups
+#: includes/notices.php:113
+#, php-format
+msgid "%d pop-up saved."
+msgid_plural "%d pop-ups saved."
+msgstr[0] "%d 件のポップアップを保存しました。"
+
+#. translators: %d: number of log rows
+#: includes/notices.php:123
+#, php-format
+msgid "The log is empty. %d entry was deleted."
+msgid_plural "The log is empty. %d entries were deleted."
+msgstr[0] "ログは空です。%d 件のエントリーを削除しました。"
+
+#. translators: %d: number of log rows
+#: includes/notices.php:131
+#, php-format
+msgid "%d message removed from the log."
+msgid_plural "%d messages removed from the log."
+msgstr[0] "%d 件のメッセージをログから削除しました。"
+
+#: includes/notices.php:150
+msgid "Your registrar added the records. Checked just now."
+msgstr "レジストラがレコードを追加しました。たった今確認しました。"
+
+#. translators: %s: SendBeam's reason the registrar refused, e.g. "state mismatch"
+#: includes/notices.php:162
+#, php-format
+msgid "Your registrar could not add the records (%s). Add them by hand below."
+msgstr "レジストラがレコードを追加できませんでした（%s）。以下から手動で追加してください。"
+
+#: includes/notices.php:163
+msgid "no reason given"
+msgstr "理由は示されていません"
+
+#: includes/onboarding.php:272
+msgid "Your key works."
+msgstr "キーは正常に動作しています。"
+
+#: includes/onboarding.php:275
+msgid "This site's key is the one in wp-config.php, and SendBeam is not answering to it. Change it there."
+msgstr "このサイトのキーは wp-config.php にあるもので、SendBeam が応答していません。そこで変更してください。"
+
+#: includes/onboarding.php:277
+msgid "Press Connect SendBeam, approve what this site may do, and the key arrives on its own."
+msgstr "「SendBeam を接続」を押し、このサイトに許可する内容を承認すると、キーが自動的に届きます。"
+
+#. translators: %s: the sending domain, e.g. harbourlane.co.uk
+#: includes/onboarding.php:303
+#, php-format
+msgid "%s is verified."
+msgstr "%s は確認済みです。"
+
+#. translators: %s: the sending domain, e.g. harbourlane.co.uk
+#: includes/onboarding.php:306
+#, php-format
+msgid "Add these records to the DNS for %s, then press Check now. Until they are in place SendBeam cannot send as you."
+msgstr "%s の DNS にこれらのレコードを追加してから、「今すぐ確認」を押してください。レコードが設定されるまで、SendBeam はあなたのドメインから送信できません。"
+
+#: includes/onboarding.php:330
+msgid "No sending domain is set up for this site."
+msgstr "このサイトには送信ドメインが設定されていません。"
+
+#: includes/onboarding.php:335
+msgid "Add one under Settings → Domains in SendBeam."
+msgstr "SendBeam の設定 → ドメインで追加してください。"
+
+#: includes/onboarding.php:381
+msgid "Connect the site first and SendBeam will set the domain up and show you the records."
+msgstr "先にサイトを接続すると、SendBeam がドメインを設定し、レコードを表示します。"
+
+#: includes/onboarding.php:383
+msgid "You did not allow SendBeam to set up a sending domain, so this site has none."
+msgstr "SendBeam による送信ドメインの設定を許可しなかったため、このサイトには送信ドメインがありません。"
+
+#: includes/onboarding.php:387
+msgid "This site was connected without access to sending domains."
+msgstr "このサイトは送信ドメインへのアクセス権なしで接続されました。"
+
+#: includes/onboarding.php:388
+msgid "The key this site is using cannot read sending domains, so this step has nothing to show."
+msgstr "このサイトが使用しているキーは送信ドメインを読み取れないため、このステップには表示するものがありません。"
+
+#: includes/onboarding.php:393
+msgid "This site runs on a hosting company's own domain, so mail cannot be sent from it. Add a domain you own under Settings → Domains in SendBeam."
+msgstr "このサイトはホスティング会社自身のドメインで動作しているため、そこからメールを送信できません。SendBeam の設定 → ドメインで、ご自身が所有するドメインを追加してください。"
+
+#: includes/onboarding.php:405
+msgid "Add one under Settings → Domains in SendBeam, or reconnect and choose a different one."
+msgstr "SendBeam の設定 → ドメインで追加するか、再接続して別のドメインを選択してください。"
+
+#: includes/onboarding.php:407
+msgid "SendBeam could not be reached; showing the last known state."
+msgstr "SendBeam に接続できませんでした。最後に確認できた状態を表示しています。"
+
+#: includes/onboarding.php:431
+msgid "You said a SendBeam form is on the site."
+msgstr "サイトに SendBeam のフォームがあると回答しました。"
+
+#: includes/onboarding.php:432
+msgid "A SendBeam pop-up is live on the site."
+msgstr "SendBeam のポップアップがサイトで有効になっています。"
+
+#: includes/onboarding.php:433
+msgid "A SendBeam form is on a published page or post."
+msgstr "SendBeam のフォームが公開済みの固定ページまたは投稿にあります。"
+
+#: includes/onboarding.php:434
+msgid "A SendBeam form is in one of the theme's block templates."
+msgstr "SendBeam のフォームがテーマのブロックテンプレートにあります。"
+
+#: includes/onboarding.php:435
+msgid "A SendBeam form is in a widget."
+msgstr "SendBeam のフォームがウィジェットにあります。"
+
+#: includes/onboarding.php:436
+msgid "A SendBeam form is in a layout stored with a page — a page builder, most likely."
+msgstr "SendBeam のフォームが固定ページに保存されたレイアウト（おそらくページビルダー）にあります。"
+
+#: includes/onboarding.php:438
+msgid "A SendBeam form is on the site."
+msgstr "SendBeam のフォームがサイトにあります。"
+
+#: includes/onboarding.php:440
+msgid "Your form"
+msgstr "あなたのフォーム"
+
+#. translators: %s: the form name, e.g. Newsletter signup
+#: includes/onboarding.php:442
+#, php-format
+msgid "%s is ready — add the SendBeam Form block to a page. In the editor press the + button and search for \"SendBeam\", or type /sendbeam on a new line. The shortcode [sendbeam_form] does the same anywhere shortcodes work."
+msgstr "%s の準備ができました。固定ページに SendBeam フォームブロックを追加してください。エディターで + ボタンを押して「SendBeam」を検索するか、新しい行に /sendbeam と入力します。ショートコード [sendbeam_form] は、ショートコードが使える場所ならどこでも同じ働きをします。"
+
+#: includes/onboarding.php:444
+msgid "Choose a signup, contact or pop-up form below."
+msgstr "以下から登録フォーム、お問い合わせフォーム、ポップアップフォームを選択してください。"
+
+#. translators: %s: the From address, e.g. hello@harbourlane.co.uk
+#: includes/onboarding.php:454
+#, php-format
+msgid "On, sending as %s. Send yourself a test to be sure."
+msgstr "有効です。%s として送信します。テストメールを自分宛てに送信して確認してください。"
+
+#. translators: 1: the shared From address, 2: the verified sending domain
+#: includes/onboarding.php:464
+#, php-format
+msgid "On — but sending as %1$s, which is SendBeam's shared address, not %2$s. Your domain is verified, so it does not have to be."
+msgstr "有効ですが、%2$s ではなく SendBeam の共有アドレスである %1$s として送信しています。ドメインは確認済みなので、共有アドレスを使う必要はありません。"
+
+#. translators: %s: the shared From address
+#: includes/onboarding.php:473
+#, php-format
+msgid "On, sending as %s — SendBeam's shared address. Once your sending domain is verified you can send as your own."
+msgstr "有効です。SendBeam の共有アドレスである %s として送信します。送信ドメインが確認されると、ご自身のアドレスから送信できます。"
+
+#. translators: 1: the From address, 2: its domain
+#: includes/onboarding.php:479
+#, php-format
+msgid "On, sending as %1$s — but %2$s is not a domain this workspace has verified, so SendBeam refuses these messages. Change the From address under Site email."
+msgstr "有効ですが、%1$s として送信しているものの、%2$s はこのワークスペースで確認済みのドメインではないため、SendBeam はこれらのメッセージを拒否します。サイトのメールで送信元アドレスを変更してください。"
+
+#: includes/onboarding.php:486
+msgid "On. Send yourself a test to be sure."
+msgstr "オン。念のためテストメールを自分宛に送信してください。"
+
+#: includes/onboarding.php:488
+msgid "This site's key was not given permission to send your site's email. Reconnect and tick that box to use it."
+msgstr "このサイトのキーには、サイトのメールを送信する権限が付与されていません。再接続してそのチェックボックスをオンにしてください。"
+
+#: includes/onboarding.php:491
+msgid "Waiting on step 2: this site's email can only go out once the sending domain is verified."
+msgstr "ステップ 2 を待機中:このサイトのメールは、送信ドメインが認証されてからでないと送信できません。"
+
+#: includes/onboarding.php:501
+msgid "Ready. Switch it on and password resets, receipts and notifications go out through your own domain."
+msgstr "準備完了。オンにすると、パスワードリセット、領収書、通知がお使いのドメインから送信されます。"
+
+#: includes/onboarding.php:508
+#: includes/wizard.php:304
+msgid "Connect your SendBeam account"
+msgstr "SendBeam アカウントを接続"
+
+#: includes/onboarding.php:519
+msgid "Verify your sending domain"
+msgstr "送信ドメインを認証"
+
+#: includes/onboarding.php:534
+#: includes/wizard.php:307
+msgid "Put a form on the site"
+msgstr "サイトにフォームを設置"
+
+#: includes/onboarding.php:543
+#: includes/settings.php:88
+#: includes/wizard.php:306
+msgid "Send this site's email through SendBeam"
+msgstr "このサイトのメールを SendBeam 経由で送信"
+
+#: includes/onboarding.php:584
+msgid "SendBeam is installed."
+msgstr "SendBeam がインストールされました。"
+
+#: includes/onboarding.php:585
+msgid "Connect your account in one click and the plugin will list your forms for you, so you never have to copy a key or an ID by hand."
+msgstr "ワンクリックでアカウントを接続すると、プラグインがフォームを一覧表示します。キーや ID を手作業でコピーする必要はありません。"
+
+#: includes/onboarding.php:588
+msgid "Not now"
+msgstr "今はしない"
+
+#: includes/placement-screen.php:16
+msgid "Forms inside posts"
+msgstr "投稿内のフォーム"
+
+#: includes/placement-screen.php:16
+#: includes/quick-actions.php:724
+msgid "Added as each post is shown. No post is edited."
+msgstr "各投稿の表示時に追加されます。投稿自体は編集されません。"
+
+#: includes/placement-screen.php:17
+msgid "Choose a form for every post or for some categories, and where it goes. A post gets one form: when several rules match, the one for its own category wins, then the one higher in this list. Posts that already show a SendBeam form, and posts marked \"Do not add a sign-up form\", are left alone."
+msgstr "すべての投稿または一部のカテゴリーにフォームを選び、表示位置を指定します。1つの投稿に表示されるフォームは1つです。複数のルールに一致する場合は、その投稿自身のカテゴリーのルールが優先され、次にこのリストで上にあるルールが優先されます。すでに SendBeam のフォームが表示されている投稿や、「登録フォームを追加しない」に設定された投稿は対象外です。"
+
+#: includes/placement-screen.php:28
+msgid "+ Add a rule"
+msgstr "+ ルールを追加"
+
+#: includes/placement-screen.php:33
+msgid "Tag people with the category of the post they signed up from"
+msgstr "登録元の投稿のカテゴリーを購読者にタグ付けする"
+
+#: includes/placement-screen.php:34
+msgid "Works for any SendBeam form shown in a post: a block, a shortcode or a rule above. The form needs the \"Page topic\" tag rule in SendBeam; forms made by Connect or by the Create buttons here already have it."
+msgstr "投稿内に表示される SendBeam のフォームであれば、ブロック、ショートコード、上記のルールのいずれでも機能します。フォームには SendBeam の「ページトピック」タグルールが必要です。接続機能やここにある作成ボタンで作成したフォームには、すでに設定されています。"
+
+#: includes/placement-screen.php:36
+#: includes/posts-email.php:368
+#: includes/screens.php:1251
+#: includes/screens.php:1315
+#: includes/screens.php:1865
+msgid "Save"
+msgstr "保存"
+
+#. translators: %s: the rule's position in the list
+#: includes/placement-screen.php:67
+#, php-format
+msgid "Rule %s"
+msgstr "ルール %s"
+
+#: includes/placement-screen.php:70
+#: includes/screens.php:1165
+#: includes/screens.php:1398
+msgid "Active"
+msgstr "有効"
+
+#: includes/placement-screen.php:72
+msgid "Move this rule up"
+msgstr "このルールを上へ移動"
+
+#: includes/placement-screen.php:73
+msgid "Move this rule down"
+msgstr "このルールを下へ移動"
+
+#: includes/placement-screen.php:74
+#: includes/screens.php:1400
+msgid "Remove"
+msgstr "削除"
+
+#: includes/placement-screen.php:84
+#: includes/screens.php:1411
+#: blocks/form/index.js:46
+msgid "— choose a form —"
+msgstr "— フォームを選択 —"
+
+#: includes/placement-screen.php:89
+#: includes/screens.php:1416
+#: includes/settings.php:606
+msgid "A form that is not in your workspace any more"
+msgstr "ワークスペースに存在しなくなったフォーム"
+
+#: includes/placement-screen.php:93
+msgid "Not showing: this form is not in the connected workspace. Choose another."
+msgstr "表示されません:このフォームは接続中のワークスペースにありません。別のフォームを選択してください。"
+
+#: includes/placement-screen.php:98
+msgid "Posts"
+msgstr "投稿"
+
+#: includes/placement-screen.php:100
+#: includes/quick-actions.php:756
+msgid "Every post"
+msgstr "すべての投稿"
+
+#: includes/placement-screen.php:101
+msgid "Posts in these categories"
+msgstr "これらのカテゴリーの投稿"
+
+#: includes/placement-screen.php:105
+#: includes/quick-actions.php:578
+#: includes/quick-actions.php:584
+#: includes/quick-actions.php:714
+#: includes/quick-actions.php:720
+#: includes/quick-actions.php:962
+msgid "Where"
+msgstr "表示位置"
+
+#: includes/placement-screen.php:113
+msgid "After paragraph"
+msgstr "段落の後"
+
+#: includes/placement-screen.php:115
+msgid "A shorter post gets it at the end."
+msgstr "短い投稿では末尾に表示されます。"
+
+#: includes/placement-screen.php:119
+msgid "Categories"
+msgstr "カテゴリー"
+
+#: includes/placement-screen.php:123
+msgid "Include their subcategories"
+msgstr "サブカテゴリーを含める"
+
+#: includes/placement.php:66
+msgid "After a paragraph"
+msgstr "段落の後"
+
+#: includes/placement.php:67
+msgid "In the middle of the post"
+msgstr "投稿の途中"
+
+#: includes/placement.php:68
+msgid "At the end of the post"
+msgstr "投稿の末尾"
+
+#: includes/placement.php:272
+msgid "Newsletter sign-up"
+msgstr "ニュースレター登録"
+
+#: includes/placement.php:390
+msgid "Do not add a sign-up form to this post"
+msgstr "この投稿に登録フォームを追加しない"
+
+#: includes/popups.php:54
+#: includes/quick-actions.php:634
+msgid "Split with image"
+msgstr "画像付き分割"
+
+#: includes/popups.php:55
+#: includes/quick-actions.php:639
+msgid "Editorial"
+msgstr "エディトリアル"
+
+#: includes/popups.php:56
+#: includes/quick-actions.php:643
+msgid "Bold colour"
+msgstr "ボールドカラー"
+
+#: includes/popups.php:57
+#: includes/quick-actions.php:647
+msgid "Slide-in"
+msgstr "スライドイン"
+
+#: includes/popups.php:64
+msgid "After a delay"
+msgstr "一定時間後"
+
+#: includes/popups.php:65
+msgid "When they scroll far enough"
+msgstr "十分にスクロールしたとき"
+
+#: includes/popups.php:66
+msgid "When they move to leave (desktop)"
+msgstr "離脱しようとしたとき(デスクトップ)"
+
+#: includes/popups.php:67
+msgid "From a floating button"
+msgstr "フローティングボタンから"
+
+#: includes/popups.php:68
+msgid "Only from a button I place"
+msgstr "自分で設置したボタンからのみ"
+
+#: includes/popups.php:75
+#: includes/quick-actions.php:587
+msgid "Every page"
+msgstr "すべてのページ"
+
+#: includes/popups.php:76
+#: includes/quick-actions.php:592
+msgid "Home page only"
+msgstr "ホームページのみ"
+
+#: includes/popups.php:77
+msgid "Single posts"
+msgstr "個別投稿"
+
+#: includes/popups.php:78
+msgid "Pages"
+msgstr "固定ページ"
+
+#: includes/popups.php:79
+msgid "Pages whose address contains…"
+msgstr "アドレスに次を含むページ…"
+
+#: includes/popups.php:86
+msgid "Stay hidden for a day"
+msgstr "1日間は非表示にする"
+
+#: includes/popups.php:87
+msgid "Stay hidden for a week"
+msgstr "1週間は非表示にする"
+
+#: includes/popups.php:88
+msgid "Never show it again"
+msgstr "今後は表示しない"
+
+#: includes/popups.php:89
+#: includes/quick-actions.php:696
+msgid "Show it on every visit"
+msgstr "訪問のたびに表示する"
+
+#. translators: %s: the site name
+#: includes/posts-email.php:200
+#, php-format
+msgid "%s: new posts"
+msgstr "%s: 新着投稿"
+
+#: includes/posts-email.php:278
+msgid "Email new posts"
+msgstr "新着投稿をメールで送信"
+
+#: includes/posts-email.php:278
+msgid "Your subscribers hear about each new post without you writing an email."
+msgstr "メールを作成しなくても、新しい投稿を購読者にお知らせできます。"
+
+#: includes/posts-email.php:284
+msgid "Reconnect and tick \"Email this site's new posts\" to switch this on."
+msgstr "再接続し、「このサイトの新着投稿をメールで送信」にチェックを入れると有効になります。"
+
+#: includes/posts-email.php:293
+msgid "Done. The next post you publish will be emailed. Posts already on the site will not be."
+msgstr "完了しました。次に公開する投稿からメールで送信されます。すでにサイトにある投稿は送信されません。"
+
+#: includes/posts-email.php:294
+msgid "Saved."
+msgstr "保存しました。"
+
+#: includes/posts-email.php:295
+msgid "Paused. Nothing is emailed until you resume."
+msgstr "一時停止しました。再開するまでメールは送信されません。"
+
+#: includes/posts-email.php:296
+msgid "Resumed."
+msgstr "再開しました。"
+
+#: includes/posts-email.php:297
+msgid "Stopped. New posts are no longer emailed."
+msgstr "停止しました。新着投稿はメールで送信されなくなりました。"
+
+#: includes/posts-email.php:298
+msgid "This connection is not allowed to do that. Reconnect and tick \"Email this site's new posts\"."
+msgstr "この接続にはその操作を行う権限がありません。再接続し、「このサイトの新着投稿をメールで送信」にチェックを入れてください。"
+
+#: includes/posts-email.php:299
+msgid "That did not work."
+msgstr "うまくいきませんでした。"
+
+#: includes/posts-email.php:313
+msgid "SendBeam could not be reached just now. Reload the page to try again."
+msgstr "現在 SendBeam に接続できません。ページを再読み込みして、もう一度お試しください。"
+
+#: includes/posts-email.php:326
+msgid "Paused"
+msgstr "一時停止中"
+
+#: includes/posts-email.php:326
+#: includes/posts-email.php:347
+#: includes/site-health.php:410
+#: includes/site-health.php:418
+msgid "On"
+msgstr "オン"
+
+#. translators: %s: the reason SendBeam gave
+#: includes/posts-email.php:327
+#, php-format
+msgid "Last check failed: %s"
+msgstr "前回のチェックに失敗しました: %s"
+
+#: includes/posts-email.php:336
+#: includes/privacy.php:181
+#: includes/quick-actions.php:499
+#: includes/quick-actions.php:505
+#: includes/screens.php:1323
+#: includes/screens.php:1877
+msgid "When"
+msgstr "タイミング"
+
+#: includes/posts-email.php:338
+msgid "As each post is published"
+msgstr "投稿が公開されるたび"
+
+#: includes/posts-email.php:339
+msgid "A daily round-up"
+msgstr "毎日のまとめ"
+
+#: includes/posts-email.php:340
+msgid "A weekly round-up"
+msgstr "毎週のまとめ"
+
+#: includes/posts-email.php:346
+msgid "Sunday"
+msgstr "日曜日"
+
+#: includes/posts-email.php:346
+msgid "Monday"
+msgstr "月曜日"
+
+#: includes/posts-email.php:346
+msgid "Tuesday"
+msgstr "火曜日"
+
+#: includes/posts-email.php:346
+msgid "Wednesday"
+msgstr "水曜日"
+
+#: includes/posts-email.php:346
+msgid "Thursday"
+msgstr "木曜日"
+
+#: includes/posts-email.php:346
+msgid "Friday"
+msgstr "金曜日"
+
+#: includes/posts-email.php:346
+msgid "Saturday"
+msgstr "土曜日"
+
+#: includes/posts-email.php:353
+msgid "At"
+msgstr "時刻"
+
+#: includes/posts-email.php:357
+msgid "In this site's time zone."
+msgstr "このサイトのタイムゾーンで指定します。"
+
+#: includes/posts-email.php:360
+msgid "Everyone subscribed"
+msgstr "購読者全員"
+
+#: includes/posts-email.php:368
+msgid "Start emailing new posts"
+msgstr "新着投稿のメール送信を開始"
+
+#: includes/posts-email.php:370
+msgid "Resume"
+msgstr "再開"
+
+#: includes/posts-email.php:370
+msgid "Pause"
+msgstr "一時停止"
+
+#: includes/posts-email.php:371
+msgid "Stop"
+msgstr "停止"
+
+#: includes/posts-email.php:375
+msgid "Posts already on the site are not emailed: it starts with the next one you publish. The email shows each post's title and opening lines, with a link to read the rest on your site."
+msgstr "すでにサイトにある投稿はメールで送信されません。次に公開する投稿から開始されます。メールには各投稿のタイトルと冒頭部分が表示され、続きはサイト上で読めるようリンクが付きます。"
+
+#: includes/privacy.php:147
+msgid "Site email sent through SendBeam"
+msgstr "SendBeam 経由で送信されるサイトのメール"
+
+#: includes/privacy.php:169
+msgid "Sign-ups sent to SendBeam"
+msgstr "SendBeam に送信される登録情報"
+
+#: includes/privacy.php:170
+msgid "Store events sent to SendBeam"
+msgstr "SendBeam に送信されるストアのイベント"
+
+#: includes/privacy.php:185
+msgid "What"
+msgstr "内容"
+
+#: includes/privacy.php:245
+msgid "SendBeam: records on this site were removed. A subscriber held in your SendBeam workspace is not deleted from here; delete the contact in SendBeam."
+msgstr "SendBeam: このサイト上の記録を削除しました。SendBeam ワークスペースに保存されている購読者はここからは削除されません。SendBeam で連絡先を削除してください。"
+
+#: includes/privacy.php:255
+msgid "Edit this to say which of these you use."
+msgstr "ご利用のものがわかるように、この内容を編集してください。"
+
+#: includes/privacy.php:256
+msgid "Our newsletter and sign-up forms are provided by SendBeam. When you sign up, the details you enter are sent to SendBeam, which stores them and sends our emails on our behalf. Every email has a link to unsubscribe."
+msgstr "当サイトのニュースレターおよび登録フォームは SendBeam によって提供されています。登録すると、入力した情報が SendBeam に送信され、SendBeam がそれを保存し、当サイトに代わってメールを送信します。すべてのメールに購読中止のリンクが付いています。"
+
+#: includes/privacy.php:257
+msgid "If you tick the box to hear from us when you register, comment or place an order, your email address and name are sent to SendBeam to add you to our list."
+msgstr "ユーザー登録、コメント投稿、または注文の際に当サイトからの連絡を希望するボックスにチェックを入れた場合、メールアドレスと名前がリストへの追加のために SendBeam に送信されます。"
+
+#: includes/privacy.php:258
+msgid "Emails this site sends you, such as password resets and order emails, may be delivered through SendBeam. We keep a log of who each one was sent to and whether it was delivered."
+msgstr "パスワードのリセットや注文のメールなど、このサイトからお客様へ送信されるメールは SendBeam 経由で配信される場合があります。各メールの送信先と配信されたかどうかの記録を保管しています。"
+
+#: includes/quick-actions.php:55
+msgid "Collect newsletter sign-ups"
+msgstr "ニュースレターの購読登録を集める"
+
+#: includes/quick-actions.php:56
+msgid "Put a sign-up form in your posts, on a page of its own, or both."
+msgstr "投稿内、専用のページ、またはその両方に購読フォームを設置します。"
+
+#: includes/quick-actions.php:64
+msgid "Ask visitors to join, at the right moment and on the right pages."
+msgstr "適切なタイミングで、適切なページで、訪問者に購読を呼びかけます。"
+
+#: includes/quick-actions.php:71
+msgid "Add a contact form"
+msgstr "お問い合わせフォームを追加"
+
+#: includes/quick-actions.php:72
+msgid "Let people message you. Spam is blocked, and messages arrive by email."
+msgstr "訪問者からメッセージを受け取れます。スパムはブロックされ、メッセージはメールで届きます。"
+
+#: includes/quick-actions.php:83
+msgid "Add sign-ups from my other forms"
+msgstr "他のフォームからの購読登録を追加"
+
+#. translators: %s: the form plugins found, e.g. "Contact Form 7 and WPForms"
+#: includes/quick-actions.php:85
+#, php-format
+msgid "Found on this site: %s. People who tick a box join your list."
+msgstr "このサイトで見つかったもの: %s。チェックボックスにチェックを入れた人がリストに登録されます。"
+
+#: includes/quick-actions.php:95
+msgid "Turn shoppers into subscribers"
+msgstr "買い物客を購読者に変える"
+
+#: includes/quick-actions.php:96
+msgid "A box at checkout, carts people leave behind, and your orders in SendBeam."
+msgstr "チェックアウト時のチェックボックス、放棄されたカート、そして注文情報を SendBeam に連携します。"
+
+#: includes/quick-actions.php:105
+msgid "Send my site's emails through SendBeam"
+msgstr "サイトのメールを SendBeam 経由で送信する"
+
+#: includes/quick-actions.php:106
+msgid "Order emails, password resets and form notices, delivered properly."
+msgstr "注文メール、パスワードリセット、フォーム通知を確実に配信します。"
+
+#: includes/quick-actions.php:115
+msgid "Bring in people I already have"
+msgstr "すでにいる連絡先を取り込む"
+
+#: includes/quick-actions.php:116
+msgid "Move the subscribers from your old newsletter plugin, with their consent records."
+msgstr "以前のニュースレタープラグインの購読者を、同意記録とともに移行します。"
+
+#. translators: 1: list name, 2: number of people
+#: includes/quick-actions.php:257
+#, php-format
+msgid "%1$s (%2$s person)"
+msgid_plural "%1$s (%2$s people)"
+msgstr[0] "%1$s(%2$s人)"
+
+#: includes/quick-actions.php:356
+msgid "A new sign-up form, made for you"
+msgstr "新しい購読フォームを自動作成"
+
+#: includes/quick-actions.php:357
+msgid "Name and email, in your site's colours. You can change it in SendBeam later."
+msgstr "名前とメールアドレスの入力欄を、サイトの配色で作成します。後で SendBeam で変更できます。"
+
+#: includes/quick-actions.php:359
+#: includes/quick-actions.php:852
+msgid "This site was not given permission to create forms. Reconnect and tick \"Create forms, lists and pop-ups\" to use this."
+msgstr "このサイトにはフォームを作成する権限が付与されていません。再接続し、「フォーム、リスト、ポップアップを作成」にチェックを入れてください。"
+
+#: includes/quick-actions.php:362
+msgid "A form I already have"
+msgstr "既存のフォーム"
+
+#: includes/quick-actions.php:363
+msgid "Choose one of your SendBeam sign-up forms."
+msgstr "SendBeam の購読フォームから1つ選択してください。"
+
+#. translators: %s: the new list's name
+#: includes/quick-actions.php:374
+#: includes/quick-actions.php:442
+#, php-format
+msgid "A new list: \"%s\""
+msgstr "新しいリスト: 「%s」"
+
+#: includes/quick-actions.php:375
+#: includes/quick-actions.php:443
+msgid "Keeps these sign-ups together, so you can email them as a group."
+msgstr "これらの購読登録を1つにまとめ、グループとしてメールを送信できます。"
+
+#: includes/quick-actions.php:379
+#: includes/quick-actions.php:449
+msgid "A list I already have"
+msgstr "既存のリスト"
+
+#: includes/quick-actions.php:380
+#: includes/quick-actions.php:450
+msgid "Add them to people you already email."
+msgstr "すでにメールを送っている連絡先に追加します。"
+
+#: includes/quick-actions.php:396
+msgid "People join"
+msgstr "購読者が登録する"
+
+#: includes/quick-actions.php:403
+#: includes/quick-actions.php:1479
+msgid "Which form?"
+msgstr "どのフォームですか？"
+
+#: includes/quick-actions.php:412
+#: includes/quick-actions.php:1031
+#: includes/quick-actions.php:1231
+#: includes/quick-actions.php:1598
+msgid "Which list should they join?"
+msgstr "どのリストに登録しますか？"
+
+#: includes/quick-actions.php:420
+#: includes/quick-actions.php:466
+msgid "Which list?"
+msgstr "どのリストですか？"
+
+#: includes/quick-actions.php:495
+#: includes/quick-actions.php:808
+msgid "What they join"
+msgstr "登録内容"
+
+#: includes/quick-actions.php:496
+#: includes/quick-actions.php:809
+msgid "What should people join?"
+msgstr "何に登録してもらいますか？"
+
+#: includes/quick-actions.php:504
+msgid "When should it appear?"
+msgstr "いつ表示しますか？"
+
+#: includes/quick-actions.php:508
+msgid "A few seconds after they arrive"
+msgstr "訪問から数秒後"
+
+#: includes/quick-actions.php:509
+msgid "Gives people a moment to look around first."
+msgstr "まずサイトを見てもらう時間を確保できます。"
+
+#: includes/quick-actions.php:513
+msgid "When they have scrolled part of the way down"
+msgstr "ページをある程度スクロールしたとき"
+
+#: includes/quick-actions.php:514
+msgid "Shows to people who are reading, not leaving."
+msgstr "離脱する人ではなく、読んでいる人に表示されます。"
+
+#: includes/quick-actions.php:517
+msgid "When they are about to leave"
+msgstr "ページを離れようとしたとき"
+
+#: includes/quick-actions.php:518
+msgid "Computers only: on a phone there is no mouse to watch."
+msgstr "パソコンのみ: スマートフォンにはマウスの動きがないため対象外です。"
+
+#: includes/quick-actions.php:521
+msgid "From a small button in the corner"
+msgstr "隅にある小さなボタンから"
+
+#: includes/quick-actions.php:522
+msgid "Nothing jumps out. People open it when they want."
+msgstr "突然表示されることはありません。必要なときに開いてもらえます。"
+
+#: includes/quick-actions.php:525
+msgid "Only from a button I put on a page"
+msgstr "ページに設置したボタンからのみ"
+
+#: includes/quick-actions.php:526
+msgid "You decide exactly where it can be opened."
+msgstr "開ける場所を自由に決められます。"
+
+#: includes/quick-actions.php:534
+msgid "How many seconds?"
+msgstr "何秒後ですか？"
+
+#: includes/quick-actions.php:536
+msgid "5 seconds"
+msgstr "5秒"
+
+#: includes/quick-actions.php:537
+msgid "10 seconds"
+msgstr "10秒"
+
+#: includes/quick-actions.php:538
+msgid "20 seconds"
+msgstr "20秒"
+
+#: includes/quick-actions.php:539
+msgid "30 seconds"
+msgstr "30秒"
+
+#: includes/quick-actions.php:548
+msgid "How far down the page?"
+msgstr "ページのどこまでスクロールしたときですか？"
+
+#: includes/quick-actions.php:561
+msgid "What should the button say?"
+msgstr "ボタンには何と表示しますか？"
+
+#: includes/quick-actions.php:571
+msgid "After you press Set it up, we show you the button to put on any page, as a shortcode."
+msgstr "「セットアップ」を押すと、任意のページに設置できるボタンをショートコードで表示します。"
+
+#: includes/quick-actions.php:583
+msgid "Where should it show?"
+msgstr "どこに表示しますか？"
+
+#: includes/quick-actions.php:588
+msgid "The most people see it."
+msgstr "最も多くの人の目に留まります。"
+
+#: includes/quick-actions.php:593
+msgid "Quiet everywhere else."
+msgstr "それ以外の場所では表示しません。"
+
+#: includes/quick-actions.php:596
+msgid "Blog posts only"
+msgstr "ブログ投稿のみ"
+
+#: includes/quick-actions.php:597
+msgid "For people already reading what you write."
+msgstr "あなたの文章をすでに読んでいる人向けです。"
+
+#: includes/quick-actions.php:600
+msgid "Pages only"
+msgstr "固定ページのみ"
+
+#: includes/quick-actions.php:601
+msgid "Like About or Contact, not posts."
+msgstr "投稿ではなく、サイトについてやお問い合わせなどのページが対象です。"
+
+#: includes/quick-actions.php:604
+msgid "Only pages whose address contains…"
+msgstr "アドレスに次の文字列を含むページのみ"
+
+#: includes/quick-actions.php:605
+msgid "For one section of the site."
+msgstr "サイトの特定のセクション向けです。"
+
+#: includes/quick-actions.php:613
+msgid "The address contains"
+msgstr "アドレスに含まれる文字列"
+
+#: includes/quick-actions.php:614
+msgid "For example /blog shows it on every page under /blog."
+msgstr "例: /blog と入力すると、/blog 以下のすべてのページに表示されます。"
+
+#: includes/quick-actions.php:624
+#: includes/quick-actions.php:631
+msgid "Look"
+msgstr "デザイン"
+
+#: includes/quick-actions.php:630
+msgid "How should it look?"
+msgstr "どのような見た目にしますか?"
+
+#: includes/quick-actions.php:635
+msgid "A picture beside the form."
+msgstr "フォームの横に画像を表示します。"
+
+#: includes/quick-actions.php:640
+msgid "Calm, centred, serif."
+msgstr "落ち着いた中央揃えのセリフ体です。"
+
+#: includes/quick-actions.php:644
+msgid "Your brand colour, hard to miss."
+msgstr "ブランドカラーを使った、目を引くデザインです。"
+
+#: includes/quick-actions.php:648
+msgid "A small card in the corner. No dark background."
+msgstr "隅に表示される小さなカードです。暗い背景はありません。"
+
+#: includes/quick-actions.php:656
+#: includes/quick-actions.php:657
+msgid "Heading"
+msgstr "見出し"
+
+#. translators: %s: the site name
+#: includes/quick-actions.php:659
+#, php-format
+msgid "Join the %s newsletter"
+msgstr "%s のニュースレターに登録"
+
+#: includes/quick-actions.php:666
+msgid "A line under it"
+msgstr "見出しの下の一文"
+
+#: includes/quick-actions.php:667
+msgid "We wrote these from your site's name. Change them if you like."
+msgstr "サイト名をもとに作成しました。必要に応じて変更してください。"
+
+#: includes/quick-actions.php:668
+msgid "News and offers by email. Unsubscribe any time."
+msgstr "ニュースやお得な情報をメールでお届けします。購読はいつでも中止できます。"
+
+#: includes/quick-actions.php:674
+msgid "How often"
+msgstr "表示頻度"
+
+#: includes/quick-actions.php:679
+msgid "After someone closes it"
+msgstr "閉じたあと"
+
+#: includes/quick-actions.php:680
+msgid "After closing"
+msgstr "閉じたあと"
+
+#: includes/quick-actions.php:683
+msgid "Hide it for a day"
+msgstr "1日間表示しない"
+
+#: includes/quick-actions.php:684
+msgid "Friendly: they may be ready tomorrow."
+msgstr "親切な設定です。明日には登録する気になるかもしれません。"
+
+#: includes/quick-actions.php:688
+msgid "Hide it for a week"
+msgstr "1週間表示しない"
+
+#: includes/quick-actions.php:689
+msgid "For sites people visit every day."
+msgstr "毎日訪問者が来るサイト向けです。"
+
+#: includes/quick-actions.php:692
+msgid "Never show it to them again"
+msgstr "二度と表示しない"
+
+#: includes/quick-actions.php:693
+msgid "One chance only."
+msgstr "チャンスは一度だけです。"
+
+#: includes/quick-actions.php:697
+msgid "Can annoy people. Best for a short offer."
+msgstr "迷惑に感じる人もいるかもしれません。期間限定のオファーに最適です。"
+
+#: includes/quick-actions.php:719
+msgid "Where should people find the form?"
+msgstr "フォームをどこに表示しますか?"
+
+#: includes/quick-actions.php:723
+msgid "In my blog posts"
+msgstr "ブログ投稿内"
+
+#: includes/quick-actions.php:728
+msgid "On a page of its own"
+msgstr "専用ページ"
+
+#: includes/quick-actions.php:729
+msgid "A page you can link to from your menu, emails and social posts."
+msgstr "メニュー、メール、SNS の投稿からリンクできるページです。"
+
+#: includes/quick-actions.php:732
+msgid "Both"
+msgstr "両方"
+
+#: includes/quick-actions.php:733
+msgid "In your posts, and on a page of its own."
+msgstr "投稿内と専用ページの両方に表示します。"
+
+#: includes/quick-actions.php:741
+msgid "Where in each post?"
+msgstr "各投稿のどこに表示しますか?"
+
+#: includes/quick-actions.php:743
+msgid "After the 3rd paragraph"
+msgstr "3番目の段落のあと"
+
+#: includes/quick-actions.php:744
+msgid "In the middle"
+msgstr "投稿の途中"
+
+#: includes/quick-actions.php:745
+msgid "At the end"
+msgstr "末尾"
+
+#: includes/quick-actions.php:754
+msgid "Which posts?"
+msgstr "どの投稿に表示しますか?"
+
+#: includes/quick-actions.php:757
+msgid "Posts in some categories"
+msgstr "特定のカテゴリーの投稿"
+
+#: includes/quick-actions.php:766
+msgid "Which categories?"
+msgstr "どのカテゴリーですか?"
+
+#: includes/quick-actions.php:776
+msgid "Which page?"
+msgstr "どのページですか?"
+
+#: includes/quick-actions.php:778
+#: includes/quick-actions.php:780
+msgid "A new page"
+msgstr "新しいページ"
+
+#: includes/quick-actions.php:779
+msgid "A page I already have"
+msgstr "既存のページ"
+
+#: includes/quick-actions.php:788
+#: includes/quick-actions.php:969
+msgid "Page title"
+msgstr "ページのタイトル"
+
+#: includes/quick-actions.php:789
+#: includes/quick-actions.php:970
+msgid "It goes live straight away. Add it to your menu from Appearance."
+msgstr "すぐに公開されます。外観からメニューに追加してください。"
+
+#: includes/quick-actions.php:799
+msgid "Add it to"
+msgstr "追加先"
+
+#: includes/quick-actions.php:812
+#: includes/quick-actions.php:818
+msgid "Tags"
+msgstr "タグ"
+
+#: includes/quick-actions.php:817
+msgid "Tag people with what they were reading?"
+msgstr "読んでいた内容でタグを付けますか?"
+
+#: includes/quick-actions.php:821
+msgid "Yes, tag them with the post's category"
+msgstr "はい、投稿のカテゴリーをタグとして付ける"
+
+#: includes/quick-actions.php:822
+msgid "Someone who joins from a post about brewing is tagged \"Brewing\", so you can send them more of it."
+msgstr "ビールの醸造に関する投稿から参加した人には「醸造」のタグが付くので、その分野の内容をさらに送ることができます。"
+
+#: includes/quick-actions.php:826
+#: includes/quick-actions.php:1008
+#: includes/quick-actions.php:1050
+#: includes/quick-actions.php:1087
+#: includes/quick-actions.php:1187
+msgid "No"
+msgstr "いいえ"
+
+#: includes/quick-actions.php:827
+msgid "Everyone joins the same way."
+msgstr "全員が同じ方法で参加します。"
+
+#: includes/quick-actions.php:836
+msgid "Nothing to ask here: tags come from the post someone is reading, and this form is on a page of its own. Press Continue."
+msgstr "ここで質問することはありません。タグは読んでいる投稿から付けられ、このフォームは独立したページにあります。「続行」を押してください。"
+
+#: includes/quick-actions.php:846
+msgid "A new SendBeam contact form"
+msgstr "新しい SendBeam コンタクトフォーム"
+
+#: includes/quick-actions.php:847
+msgid "Spam is blocked for you, and messages arrive by email."
+msgstr "スパムはブロックされ、メッセージはメールで届きます。"
+
+#. translators: 1: form plugin, 2: form title
+#: includes/quick-actions.php:858
+#, php-format
+msgid "My %1$s form: %2$s"
+msgstr "%1$s フォーム: %2$s"
+
+#: includes/quick-actions.php:859
+msgid "Keep the form you have, and add the people who send it to your list."
+msgstr "今のフォームはそのまま使い、送信した人をリストに追加します。"
+
+#: includes/quick-actions.php:860
+#: includes/quick-actions.php:893
+msgid "Found on this site"
+msgstr "このサイトで見つかりました"
+
+#: includes/quick-actions.php:869
+msgid "The address you sign in to SendBeam with."
+msgstr "SendBeam へのログインに使うメールアドレスです。"
+
+#: includes/quick-actions.php:871
+msgid "Your address on this site."
+msgstr "このサイトでのあなたのメールアドレスです。"
+
+#: includes/quick-actions.php:873
+msgid "This site's admin address."
+msgstr "このサイトの管理者メールアドレスです。"
+
+#: includes/quick-actions.php:882
+#: includes/quick-actions.php:1123
+msgid "Another address"
+msgstr "別のメールアドレス"
+
+#: includes/quick-actions.php:883
+msgid "One of your team, or an address on your own domain, such as orders@."
+msgstr "チームのメンバー、または orders@ のような自分のドメインのメールアドレスです。"
+
+#. translators: %s: the page's title
+#: includes/quick-actions.php:890
+#, php-format
+msgid "On my \"%s\" page"
+msgstr "「%s」ページに設置"
+
+#: includes/quick-actions.php:891
+msgid "You already have this page. We add the form at the bottom."
+msgstr "このページはすでにあります。フォームはページの末尾に追加されます。"
+
+#: includes/quick-actions.php:897
+msgid "On a new page"
+msgstr "新しいページに設置"
+
+#: includes/quick-actions.php:898
+msgid "We make the page for you."
+msgstr "ページを自動で作成します。"
+
+#: includes/quick-actions.php:902
+msgid "I will put it in myself"
+msgstr "自分で設置する"
+
+#: includes/quick-actions.php:903
+msgid "We give you a shortcode to place anywhere."
+msgstr "好きな場所に置けるショートコードを提供します。"
+
+#: includes/quick-actions.php:907
+#: includes/quick-actions.php:1611
+msgid "Which form"
+msgstr "フォームの選択"
+
+#: includes/quick-actions.php:912
+msgid "Which form should people use?"
+msgstr "どのフォームを使いますか?"
+
+#: includes/quick-actions.php:920
+msgid "Continue takes you to the questions for your existing form."
+msgstr "「続行」を押すと、既存のフォームに関する質問に進みます。"
+
+#: includes/quick-actions.php:927
+msgid "Who gets messages"
+msgstr "メッセージの受信者"
+
+#: includes/quick-actions.php:932
+msgid "Who should get the messages?"
+msgstr "メッセージを受け取るのは誰ですか?"
+
+#: includes/quick-actions.php:933
+msgid "Messages go to"
+msgstr "メッセージの送信先"
+
+#: includes/quick-actions.php:940
+#: includes/quick-actions.php:1140
+msgid "Which address?"
+msgstr "どのメールアドレスですか?"
+
+#: includes/quick-actions.php:951
+msgid "Messages can only go to your team or an address on your own domain, so nobody can use your form to send email to strangers."
+msgstr "メッセージはチームまたは自分のドメインのメールアドレスにのみ送信できるため、フォームを悪用して見知らぬ人にメールを送ることはできません。"
+
+#: includes/quick-actions.php:956
+msgid "Where it goes"
+msgstr "設置場所"
+
+#: includes/quick-actions.php:961
+msgid "Where should it go?"
+msgstr "どこに設置しますか?"
+
+#: includes/quick-actions.php:971
+msgid "Get in touch"
+msgstr "お問い合わせ"
+
+#: includes/quick-actions.php:971
+msgid "Contact"
+msgstr "連絡先"
+
+#: includes/quick-actions.php:993
+msgid "Checkout"
+msgstr "チェックアウト"
+
+#: includes/quick-actions.php:999
+msgid "Ask shoppers to join at checkout?"
+msgstr "チェックアウト時に購入者に参加を呼びかけますか?"
+
+#: includes/quick-actions.php:1000
+msgid "At checkout"
+msgstr "チェックアウト時"
+
+#: includes/quick-actions.php:1003
+msgid "Yes, with a box they can tick"
+msgstr "はい、チェックボックスを表示する"
+
+#: includes/quick-actions.php:1004
+msgid "The box starts unticked, so only people who want your emails get them."
+msgstr "チェックボックスは最初はオフなので、メールを希望する人にだけ届きます。"
+
+#: includes/quick-actions.php:1009
+msgid "Checkout stays as it is."
+msgstr "チェックアウトは今のままです。"
+
+#: includes/quick-actions.php:1017
+#: includes/quick-actions.php:1580
+msgid "Words beside the box"
+msgstr "チェックボックスの横の文言"
+
+#: includes/quick-actions.php:1036
+msgid "Carts"
+msgstr "カート"
+
+#: includes/quick-actions.php:1041
+msgid "Tell SendBeam when someone leaves a cart behind?"
+msgstr "カートが放置されたとき SendBeam に通知しますか?"
+
+#: includes/quick-actions.php:1042
+msgid "Left carts"
+msgstr "放置されたカート"
+
+#: includes/quick-actions.php:1045
+#: includes/quick-actions.php:1082
+msgid "Yes"
+msgstr "はい"
+
+#: includes/quick-actions.php:1046
+msgid "Then a \"cart left behind\" automation in SendBeam can remind them. Only for shoppers whose email we know."
+msgstr "SendBeam の「カート放棄」自動化でリマインドを送れるようになります。メールアドレスがわかっている購入者のみが対象です。"
+
+#: includes/quick-actions.php:1051
+msgid "Nothing is sent about carts."
+msgstr "カートに関する通知は送信されません。"
+
+#: includes/quick-actions.php:1059
+msgid "Count a cart as left behind after"
+msgstr "カートが放置されたとみなすまでの時間"
+
+#: includes/quick-actions.php:1061
+msgid "30 minutes"
+msgstr "30分"
+
+#: includes/quick-actions.php:1062
+msgid "1 hour"
+msgstr "1時間"
+
+#: includes/quick-actions.php:1063
+msgid "3 hours"
+msgstr "3時間"
+
+#: includes/quick-actions.php:1064
+msgid "24 hours"
+msgstr "24時間"
+
+#: includes/quick-actions.php:1073
+msgid "Orders"
+msgstr "注文"
+
+#: includes/quick-actions.php:1078
+msgid "Send your orders and products to SendBeam?"
+msgstr "注文と商品を SendBeam に送信しますか?"
+
+#: includes/quick-actions.php:1079
+msgid "Orders and products"
+msgstr "注文と商品"
+
+#: includes/quick-actions.php:1083
+msgid "So you can thank first-time buyers, and email people about products they bought or looked at."
+msgstr "初めての購入者にお礼を伝えたり、購入した商品や閲覧した商品についてメールを送ったりできるようになります。"
+
+#: includes/quick-actions.php:1088
+msgid "SendBeam knows nothing about orders."
+msgstr "SendBeam は注文について何も把握していません。"
+
+#. translators: %s: the sending domain
+#: includes/quick-actions.php:1111
+#, php-format
+msgid "On %s, which SendBeam has verified. The best choice."
+msgstr "%s 上で、SendBeam が認証済みです。最適な選択肢です。"
+
+#: includes/quick-actions.php:1118
+msgid "Your workspace's own SendBeam address. Works straight away."
+msgstr "ワークスペース専用の SendBeam アドレスです。すぐに使用できます。"
+
+#: includes/quick-actions.php:1124
+msgid "It is used as written once its domain is verified in SendBeam."
+msgstr "SendBeam でそのドメインが認証されると、入力したとおりに使用されます。"
+
+#: includes/quick-actions.php:1132
+msgid "Who should the emails come from?"
+msgstr "メールの送信者を誰にしますか?"
+
+#: includes/quick-actions.php:1151
+msgid "Name people see"
+msgstr "表示される名前"
+
+#. translators: %s: the sending domain
+#: includes/quick-actions.php:1163
+#, php-format
+msgid "%s is not verified in SendBeam yet, so your emails go from your workspace address until it is. Verifying it takes two DNS records."
+msgstr "%s はまだ SendBeam で認証されていないため、認証されるまではワークスペースのアドレスからメールが送信されます。認証には2つの DNS レコードが必要です。"
+
+#: includes/quick-actions.php:1172
+msgid "Test"
+msgstr "テスト"
+
+#: includes/quick-actions.php:1177
+msgid "Send yourself a test email now?"
+msgstr "今すぐテストメールを自分宛てに送信しますか?"
+
+#. translators: %s: the person's email address
+#: includes/quick-actions.php:1182
+#, php-format
+msgid "Yes, to %s"
+msgstr "はい、%s 宛てに送信"
+
+#: includes/quick-actions.php:1183
+msgid "So you can see it arrives, and how it looks."
+msgstr "メールが届くかどうか、またどのように表示されるかを確認できます。"
+
+#: includes/quick-actions.php:1188
+msgid "You can send one later from Site email."
+msgstr "後でサイトメールから送信することもできます。"
+
+#. translators: 1: people who confirmed, 2: people who unsubscribed or bounced
+#: includes/quick-actions.php:1205
+#, php-format
+msgid "%1$s confirmed subscribers come in as subscribed; %2$s who said no come in as unsubscribed, so they are never emailed."
+msgstr "確認済みの購読者 %1$s 件は購読中として取り込まれます。拒否した %2$s 件は購読中止として取り込まれるため、メールが送信されることはありません。"
+
+#: includes/quick-actions.php:1212
+msgid "From where"
+msgstr "取り込み元"
+
+#: includes/quick-actions.php:1217
+msgid "Where are they now?"
+msgstr "現在どこにありますか?"
+
+#: includes/quick-actions.php:1225
+msgid "People who never confirmed are left behind: there is no consent to email them."
+msgstr "確認していない人は取り込まれません。メールを送る同意がないためです。"
+
+#: includes/quick-actions.php:1239
+msgid "Before we bring them in"
+msgstr "取り込む前に"
+
+#. translators: %s: the site name
+#: includes/quick-actions.php:1242
+#, php-format
+msgid "These people signed up to hear from %s, and I can show when and where."
+msgstr "これらの人は %s からの情報を受け取ることを希望して登録しており、登録した日時と場所を確認できます。"
+
+#: includes/quick-actions.php:1246
+msgid "Tick the box to confirm these people agreed to hear from you."
+msgstr "これらの人が情報の受け取りに同意したことを確認したら、チェックボックスをオンにしてください。"
+
+#: includes/quick-actions.php:1251
+msgid "An import emails nobody and starts no automation."
+msgstr "インポートではメールは送信されず、自動化も開始されません。"
+
+#. translators: %s: form plugin
+#: includes/quick-actions.php:1469
+#, php-format
+msgid "%s · already adds people to SendBeam. Going through this changes how."
+msgstr "%s · すでに SendBeam に購読者を追加しています。この手順を進めると方法が変わります。"
+
+#. translators: %s: Gravity Forms and/or Elementor Pro
+#: includes/quick-actions.php:1491
+#, php-format
+msgid "%s forms are connected inside those plugins: open the form there and add the SendBeam feed or action."
+msgstr "%s のフォームは、それぞれのプラグイン内で連携します。そちらでフォームを開き、SendBeam のフィードまたはアクションを追加してください。"
+
+#: includes/quick-actions.php:1499
+msgid "No forms were found in Contact Form 7, WPForms or Fluent Forms. Make one there first, then come back."
+msgstr "Contact Form 7、WPForms、Fluent Forms にフォームが見つかりませんでした。先にそちらでフォームを作成してから、戻ってきてください。"
+
+#: includes/quick-actions.php:1509
+msgid "There is no name field"
+msgstr "名前フィールドがありません"
+
+#. translators: %s: the field's label
+#: includes/quick-actions.php:1522
+#, php-format
+msgid "Use the \"%s\" box already on the form"
+msgstr "フォームにすでにある「%s」欄を使用する"
+
+#: includes/quick-actions.php:1523
+msgid "Only if it asks people whether they want your emails, not to accept your terms."
+msgstr "利用規約への同意ではなく、メールを受け取りたいかどうかを尋ねている場合のみ選択してください。"
+
+#: includes/quick-actions.php:1532
+msgid "This form has no email field, so there is nobody to add. Add an email field to it first, or pick another form."
+msgstr "このフォームにはメールフィールドがないため、追加できる相手がいません。先にメールフィールドを追加するか、別のフォームを選択してください。"
+
+#: includes/quick-actions.php:1539
+msgid "Which field is their email?"
+msgstr "メールアドレスはどのフィールドですか?"
+
+#: includes/quick-actions.php:1549
+msgid "Which field is their name?"
+msgstr "名前はどのフィールドですか?"
+
+#: includes/quick-actions.php:1558
+msgid "Only people who tick a box. Add the box for me"
+msgstr "チェックを入れた人のみ。チェックボックスを追加する"
+
+#: includes/quick-actions.php:1559
+msgid "We add an unticked box to the form. This keeps you within UK and EU privacy law."
+msgstr "フォームにチェックなしのチェックボックスを追加します。これにより、英国と EU のプライバシー法に準拠できます。"
+
+#: includes/quick-actions.php:1564
+msgid "Everyone who sends the form"
+msgstr "フォームを送信した全員"
+
+#: includes/quick-actions.php:1565
+msgid "Only if the form itself is a newsletter sign-up."
+msgstr "フォーム自体がニュースレターの登録用である場合のみ選択してください。"
+
+#: includes/quick-actions.php:1571
+msgid "Who should join your list?"
+msgstr "誰をリストに追加しますか?"
+
+#: includes/quick-actions.php:1572
+#: includes/quick-actions.php:1619
+msgid "Who joins"
+msgstr "参加する人"
+
+#. translators: %s: the site name
+#: includes/quick-actions.php:1582
+#, php-format
+msgid "Send me the %s newsletter"
+msgstr "%s のニュースレターを受け取る"
+
+#: includes/quick-actions.php:1583
+msgid "The box starts unticked."
+msgstr "チェックボックスは最初はチェックなしの状態です。"
+
+#: includes/quick-actions.php:1592
+msgid "Only choose this if the form already asks people for permission to email them. Adding people who did not agree breaks UK and EU privacy law."
+msgstr "フォームがすでにメール送信の許可を求めている場合のみ選択してください。同意していない人を追加すると、英国と EU のプライバシー法に違反します。"
+
+#: includes/quick-actions.php:1602
+msgid "Tag them with"
+msgstr "付けるタグ"
+
+#: includes/quick-actions.php:1603
+msgid "Tag"
+msgstr "タグ"
+
+#: includes/quick-actions.php:1604
+msgid "So you can see in SendBeam where they came from."
+msgstr "SendBeam で、その人がどこから来たかを確認できます。"
+
+#: includes/quick-actions.php:1615
+msgid "Fields"
+msgstr "フィールド"
+
+#: includes/quick-actions.php:1742
+#: includes/quick-actions.php:2931
+msgid "This needs an answer."
+msgstr "回答が必要です。"
+
+#: includes/quick-actions.php:1746
+msgid "That is not an email address."
+msgstr "これはメールアドレスではありません。"
+
+#. translators: %s: the reason SendBeam gave
+#: includes/quick-actions.php:1918
+#, php-format
+msgid "SendBeam would not create the list: %s"
+msgstr "SendBeamがリストを作成できませんでした: %s"
+
+#. translators: %s: the reason SendBeam gave
+#: includes/quick-actions.php:1948
+#: includes/quick-actions.php:2162
+#, php-format
+msgid "SendBeam would not create the form: %s"
+msgstr "SendBeamがフォームを作成できませんでした: %s"
+
+#: includes/quick-actions.php:1968
+msgid "That page is no longer there."
+msgstr "そのページは既に存在しません。"
+
+#. translators: %s: the new list's name
+#: includes/quick-actions.php:2015
+#, php-format
+msgid "Create the list \"%s\" in SendBeam"
+msgstr "SendBeamにリスト「%s」を作成"
+
+#. translators: %s: the new form's name
+#: includes/quick-actions.php:2027
+#, php-format
+msgid "Create the sign-up form \"%s\", in your site's colours"
+msgstr "サイトのカラーで登録フォーム「%s」を作成"
+
+#. translators: %s: the site name
+#: includes/quick-actions.php:2038
+#, php-format
+msgid "%s pop-up"
+msgstr "%s ポップアップ"
+
+#: includes/quick-actions.php:2046
+msgid "Add the pop-up, opened only from a button you place"
+msgstr "ポップアップを追加(設置したボタンからのみ開く)"
+
+#: includes/quick-actions.php:2047
+msgid "Add the pop-up and switch it on"
+msgstr "ポップアップを追加して有効化"
+
+#: includes/quick-actions.php:2089
+msgid "after the 3rd paragraph"
+msgstr "3番目の段落の後"
+
+#: includes/quick-actions.php:2090
+msgid "in the middle"
+msgstr "中央"
+
+#: includes/quick-actions.php:2091
+msgid "at the end"
+msgstr "末尾"
+
+#. translators: %s: where in the post
+#: includes/quick-actions.php:2097
+#, php-format
+msgid "Show the form in posts in the categories you picked, %s"
+msgstr "選択したカテゴリーの投稿にフォームを表示、%s"
+
+#. translators: %s: where in the post
+#: includes/quick-actions.php:2099
+#, php-format
+msgid "Show the form in every post, %s"
+msgstr "すべての投稿にフォームを表示、%s"
+
+#. translators: %s: page title
+#: includes/quick-actions.php:2128
+#: includes/quick-actions.php:2188
+#, php-format
+msgid "Publish a page called \"%s\" with the form on it"
+msgstr "フォームを配置した「%s」というページを公開"
+
+#. translators: %s: the page title
+#: includes/quick-actions.php:2130
+#, php-format
+msgid "Add the form to the end of \"%s\""
+msgstr "「%s」の末尾にフォームを追加"
+
+#. translators: %s: the site name
+#: includes/quick-actions.php:2149
+#, php-format
+msgid "%s contact"
+msgstr "%s の連絡先"
+
+#. translators: 1: form name, 2: email address
+#: includes/quick-actions.php:2154
+#, php-format
+msgid "Create the contact form \"%1$s\", sending messages to %2$s"
+msgstr "メッセージを %2$s に送信するお問い合わせフォーム「%1$s」を作成"
+
+#. translators: %s: the reason SendBeam gave
+#: includes/quick-actions.php:2160
+#, php-format
+msgid "SendBeam would not send messages to that address. It has to belong to someone in your SendBeam team, or be on a domain you have verified. (%s)"
+msgstr "SendBeamはそのアドレスにメッセージを送信できませんでした。SendBeamチームのメンバーのアドレス、または認証済みのドメインのアドレスである必要があります。(%s)"
+
+#: includes/quick-actions.php:2172
+msgid "Make it this site's contact form, for the Contact block and shortcode"
+msgstr "このサイトのお問い合わせフォームにする(お問い合わせブロックとショートコード用)"
+
+#. translators: %s: page title
+#: includes/quick-actions.php:2186
+#, php-format
+msgid "Add the form to the end of your \"%s\" page"
+msgstr "「%s」ページの末尾にフォームを追加"
+
+#. translators: 1: the box's words, 2: form title
+#: includes/quick-actions.php:2215
+#, php-format
+msgid "Add an unticked box, \"%1$s\", to \"%2$s\""
+msgstr "チェックなしのボックス「%1$s」を「%2$s」に追加"
+
+#: includes/quick-actions.php:2222
+msgid "The box could not be added to the form."
+msgstr "ボックスをフォームに追加できませんでした。"
+
+#. translators: %s: form title
+#: includes/quick-actions.php:2232
+#, php-format
+msgid "Add everyone who sends \"%s\" to the list"
+msgstr "「%s」を送信したすべての人をリストに追加"
+
+#. translators: %s: form title
+#: includes/quick-actions.php:2234
+#, php-format
+msgid "Add people who tick the box on \"%s\" to the list"
+msgstr "「%s」のボックスにチェックを入れた人をリストに追加"
+
+#. translators: %s: tag
+#: includes/quick-actions.php:2234
+#, php-format
+msgid ", tagged \"%s\""
+msgstr "、タグ「%s」を付与"
+
+#: includes/quick-actions.php:2251
+msgid "Add an unticked \"join our newsletter\" box to checkout"
+msgstr "チェックなしの「ニュースレターに参加する」ボックスをチェックアウトに追加"
+
+#: includes/quick-actions.php:2269
+msgid "carts left behind"
+msgstr "放棄されたカート"
+
+#: includes/quick-actions.php:2272
+msgid "orders, product views and your product catalogue"
+msgstr "注文、商品の閲覧、および商品カタログ"
+
+#. translators: %s: what is sent, e.g. "carts left behind and orders"
+#: includes/quick-actions.php:2277
+#, php-format
+msgid "Send %s to SendBeam"
+msgstr "%s をSendBeamに送信"
+
+#. translators: 1: sender name, 2: sender address
+#: includes/quick-actions.php:2305
+#, php-format
+msgid "Send every email this site sends through SendBeam, from %1$s <%2$s>"
+msgstr "このサイトが送信するすべてのメールを、%1$s <%2$s> からSendBeam経由で送信"
+
+#. translators: 1: sender name, 2: sender address
+#: includes/quick-actions.php:2305
+msgid "your workspace address"
+msgstr "ワークスペースのアドレス"
+
+#. translators: %s: email address
+#: includes/quick-actions.php:2320
+#, php-format
+msgid "Send a test email to %s"
+msgstr "%s にテストメールを送信"
+
+#. translators: 1: number of people, 2: plugin name
+#: includes/quick-actions.php:2355
+#, php-format
+msgid "Bring in %1$s people from %2$s, unsubscribed people first"
+msgstr "%2$s から %1$s 人をインポート(購読中止の人を優先)"
+
+#: includes/quick-actions.php:2394
+msgid "The box could not be added to the form. Add a tick-box to it in the form plugin, then choose \"Use the box already on the form\"."
+msgstr "ボックスをフォームに追加できませんでした。フォームプラグインでチェックボックスを追加してから、「フォーム上の既存のボックスを使用」を選択してください。"
+
+#: includes/quick-actions.php:2426
+#: includes/quick-actions.php:2467
+msgid "Newsletter"
+msgstr "ニュースレター"
+
+#: includes/quick-actions.php:2534
+msgid "The form could not be read."
+msgstr "フォームを読み込めませんでした。"
+
+#: includes/quick-actions.php:2544
+msgid "WPForms would not save the form."
+msgstr "WPFormsがフォームを保存できませんでした。"
+
+#: includes/quick-actions.php:2554
+msgid "That form plugin is not supported here."
+msgstr "そのフォームプラグインはここではサポートされていません。"
+
+#. translators: %s: site name
+#: includes/quick-actions.php:2581
+#, php-format
+msgid "This is a test message from Quick actions on %s. If it reached you, your contact form works."
+msgstr "これは %s のクイックアクションからのテストメッセージです。届いた場合、お問い合わせフォームは正常に動作しています。"
+
+#: includes/quick-actions.php:2671
+msgid "This site needs one more permission from SendBeam first. Press \"Give permission\", then come back and press Set it up again."
+msgstr "このサイトには、まずSendBeamからの追加の権限が必要です。「権限を付与」を押してから戻り、もう一度「セットアップ」を押してください。"
+
+#: includes/quick-actions.php:2810
+msgid "That set-up was left for over an hour, so its answers were cleared. Nothing was changed. Pick it again below."
+msgstr "そのセットアップは1時間以上放置されたため、回答が消去されました。変更は行われていません。下からもう一度選択してください。"
+
+#: includes/quick-actions.php:2814
+msgid "What do you want to do?"
+msgstr "何をしますか?"
+
+#: includes/quick-actions.php:2815
+msgid "Pick a goal and answer a few questions. We pick the best answer for you at every step, so you can just press Continue. Nothing changes until you have checked it and pressed Set it up."
+msgstr "目標を選んで、いくつかの質問に答えてください。各ステップで最適な回答を選んでおくので、「続行」を押すだけで進められます。内容を確認して「セットアップ」を押すまで、何も変更されません。"
+
+#: includes/quick-actions.php:2819
+msgid "Connect this site to SendBeam first."
+msgstr "まずこのサイトをSendBeamに接続してください。"
+
+#: includes/quick-actions.php:2819
+msgid "It takes one click, and every goal below needs it."
+msgstr "ワンクリックで完了します。以下のすべての目標に必要です。"
+
+#: includes/quick-actions.php:2820
+msgid "Connect to SendBeam"
+msgstr "SendBeamに接続"
+
+#. translators: 1: number of questions, 2: number of minutes
+#: includes/quick-actions.php:2829
+#, php-format
+msgid "%1$d questions · about %2$d minute"
+msgid_plural "%1$d questions · about %2$d minutes"
+msgstr[0] "%1$d 個の質問 · 約 %2$d 分"
+
+#: includes/quick-actions.php:2836
+#: includes/wizard.php:222
+msgid "Set up"
+msgstr "セットアップ"
+
+#: includes/quick-actions.php:2836
+msgid "Run it again to add another"
+msgstr "もう一度実行して別のものを追加"
+
+#: includes/quick-actions.php:2846
+msgid "Everything a quick action sets up appears on the normal screens, Forms, Pop-ups, Audience and the rest, and that is where you change it later."
+msgstr "クイックアクションで設定したものはすべて、フォーム、ポップアップ、オーディエンスなどの通常の画面に表示され、後で変更する場合もそこで行います。"
+
+#: includes/quick-actions.php:2858
+msgid "Check"
+msgstr "確認"
+
+#: includes/quick-actions.php:2859
+msgid "Steps"
+msgstr "ステップ"
+
+#: includes/quick-actions.php:2882
+#: includes/quick-actions.php:3188
+msgid "← Quick actions"
+msgstr "← クイックアクション"
+
+#: includes/quick-actions.php:2898
+msgid "This site needs one more permission from SendBeam."
+msgstr "このサイトには SendBeam からのもう1つの権限が必要です。"
+
+#: includes/quick-actions.php:2898
+msgid "When this site was connected, it was not allowed to do everything this needs. Give permission once and come back: your answers are kept for an hour."
+msgstr "このサイトを接続した際、必要なすべての操作が許可されていませんでした。一度権限を付与してから戻ってください。入力内容は1時間保持されます。"
+
+#: includes/quick-actions.php:2899
+msgid "Give permission"
+msgstr "権限を付与"
+
+#: includes/quick-actions.php:2928
+msgid "One answer needs another look. It is marked below."
+msgstr "1つの回答を再確認する必要があります。下に印が付いています。"
+
+#. translators: 1: step number, 2: number of steps, 3: step name
+#: includes/quick-actions.php:2947
+#, php-format
+msgid "Step %1$d of %2$d · %3$s"
+msgstr "ステップ %1$d / %2$d · %3$s"
+
+#: includes/quick-actions.php:2961
+#: includes/quick-actions.php:3155
+msgid "Back"
+msgstr "戻る"
+
+#: includes/quick-actions.php:2962
+#: includes/wizard.php:331
+#: assets/connect-native.js:278
+msgid "Continue"
+msgstr "続行"
+
+#: includes/quick-actions.php:3017
+msgid "Recommended"
+msgstr "おすすめ"
+
+#: includes/quick-actions.php:3068
+msgid "There is nothing to choose from yet."
+msgstr "選択できる項目はまだありません。"
+
+#: includes/quick-actions.php:3107
+msgid "That did not finish."
+msgstr "完了しませんでした。"
+
+#: includes/quick-actions.php:3109
+msgid "The steps with a tick are done and will not be repeated. Press Set it up to try the rest again."
+msgstr "チェックマークが付いたステップは完了済みで、繰り返されません。「セットアップ」を押すと残りをもう一度試します。"
+
+#: includes/quick-actions.php:3114
+msgid "Your answers"
+msgstr "あなたの回答"
+
+#: includes/quick-actions.php:3130
+msgid "Change"
+msgstr "変更"
+
+#: includes/quick-actions.php:3135
+msgid "What will happen"
+msgstr "実行される内容"
+
+#: includes/quick-actions.php:3139
+msgid "Done"
+msgstr "完了"
+
+#: includes/quick-actions.php:3142
+msgid "Nothing is emailed to anybody by setting this up."
+msgstr "このセットアップによって誰かにメールが送信されることはありません。"
+
+#: includes/quick-actions.php:3156
+msgid "Setting it up…"
+msgstr "セットアップ中…"
+
+#: includes/quick-actions.php:3156
+#: includes/screens.php:1731
+msgid "Try again"
+msgstr "再試行"
+
+#: includes/quick-actions.php:3156
+msgid "Set it up"
+msgstr "セットアップ"
+
+#: includes/quick-actions.php:3178
+msgid "Your pop-up is live"
+msgstr "ポップアップが公開されました"
+
+#: includes/quick-actions.php:3179
+msgid "Your sign-up form is live"
+msgstr "購読フォームが公開されました"
+
+#: includes/quick-actions.php:3180
+msgid "Your contact form is live"
+msgstr "お問い合わせフォームが公開されました"
+
+#: includes/quick-actions.php:3181
+msgid "Your form now adds people to your list"
+msgstr "フォームから人がリストに追加されるようになりました"
+
+#: includes/quick-actions.php:3182
+msgid "Your shop is connected"
+msgstr "ショップが接続されました"
+
+#: includes/quick-actions.php:3183
+msgid "Your site's emails now go through SendBeam"
+msgstr "サイトのメールが SendBeam 経由で送信されるようになりました"
+
+#: includes/quick-actions.php:3184
+msgid "Your subscribers are on their way"
+msgstr "購読者がもうすぐ到着します"
+
+#: includes/quick-actions.php:3198
+msgid "Next"
+msgstr "次へ"
+
+#: includes/quick-actions.php:3212
+msgid "Put this shortcode wherever the button should be. It opens your pop-up."
+msgstr "ボタンを置きたい場所にこのショートコードを貼り付けてください。ポップアップが開きます。"
+
+#: includes/quick-actions.php:3216
+msgid "See it on your site"
+msgstr "サイトで確認"
+
+#: includes/quick-actions.php:3217
+msgid "You are signed in, so it shows to you every time. Visitors see it as you chose."
+msgstr "ログイン中のため、毎回表示されます。訪問者には選択した設定どおりに表示されます。"
+
+#: includes/quick-actions.php:3219
+msgid "Change it on Pop-ups"
+msgstr "ポップアップで変更"
+
+#: includes/quick-actions.php:3224
+#: includes/quick-actions.php:3259
+msgid "See the page"
+msgstr "ページを表示"
+
+#: includes/quick-actions.php:3234
+msgid "See it in your latest post"
+msgstr "最新の投稿で確認"
+
+#: includes/quick-actions.php:3237
+msgid "Change it on Forms"
+msgstr "フォームで変更"
+
+#. translators: %s: email address
+#: includes/quick-actions.php:3244
+#, php-format
+msgid "Test message sent. It should reach %s within a minute."
+msgstr "テストメッセージを送信しました。1分以内に %s に届くはずです。"
+
+#. translators: %s: the reason
+#: includes/quick-actions.php:3247
+#, php-format
+msgid "The test message was not sent: %s"
+msgstr "テストメッセージを送信できませんでした: %s"
+
+#. translators: %s: email address
+#: includes/quick-actions.php:3251
+#, php-format
+msgid "Send a message through the form now, to see it arrive at %s."
+msgstr "フォームからメッセージを送信して、%s に届くことを確認してください。"
+
+#: includes/quick-actions.php:3255
+msgid "Sending…"
+msgstr "送信中…"
+
+#: includes/quick-actions.php:3255
+msgid "Send a test message"
+msgstr "テストメッセージを送信"
+
+#: includes/quick-actions.php:3261
+msgid "Put this shortcode where the form should be, or add the SendBeam Contact block."
+msgstr "フォームを置きたい場所にこのショートコードを貼り付けるか、SendBeam のお問い合わせブロックを追加してください。"
+
+#: includes/quick-actions.php:3264
+msgid "See it on Forms"
+msgstr "フォームで確認"
+
+#: includes/quick-actions.php:3270
+msgid "Send the form once yourself, with the box ticked, and you will see yourself in the list in SendBeam a moment later."
+msgstr "ご自身でチェックボックスにチェックを入れてフォームを一度送信すると、しばらくして SendBeam のリストに自分が表示されます。"
+
+#. translators: %s: form plugin
+#: includes/quick-actions.php:3278
+#, php-format
+msgid "Open the form in %s"
+msgstr "%s でフォームを開く"
+
+#: includes/quick-actions.php:3280
+msgid "See it on Audience"
+msgstr "オーディエンスで確認"
+
+#: includes/quick-actions.php:3285
+msgid "One more step to remind people about their carts: in SendBeam, create an automation that starts with \"Cart left behind\". SendBeam sends the reminder; this site tells it when."
+msgstr "カートの放置をお知らせするには、あと1ステップ必要です。SendBeam で「カート放置」から始まる自動化を作成してください。リマインダーは SendBeam が送信し、このサイトがタイミングを通知します。"
+
+#: includes/quick-actions.php:3286
+msgid "Open automations in SendBeam"
+msgstr "SendBeam で自動化を開く"
+
+#: includes/quick-actions.php:3288
+msgid "Change it on E-commerce"
+msgstr "E コマースで変更"
+
+#. translators: %s: email address
+#: includes/quick-actions.php:3294
+#, php-format
+msgid "Test email sent to %s. Check your inbox: it says what it was sent from."
+msgstr "%s にテストメールを送信しました。受信トレイを確認してください。送信元が記載されています。"
+
+#: includes/quick-actions.php:3296
+msgid "See it on Site email"
+msgstr "サイトメールで確認"
+
+#: includes/quick-actions.php:3300
+msgid "Small lists are done already. Bigger ones carry on in the background, a few hundred people a minute, even if you close this page."
+msgstr "小規模なリストはすでに完了しています。大規模なリストは、このページを閉じてもバックグラウンドで1分あたり数百人ずつ処理が続きます。"
+
+#: includes/quick-actions.php:3301
+msgid "See the progress"
+msgstr "進捗を見る"
+
+#: includes/quick-actions.php:3304
+msgid "Back to Quick actions"
+msgstr "クイックアクションに戻る"
+
+#: includes/render.php:126
+msgid "SendBeam: no form ID. Add id=\"…\" to the shortcode or set a default form under Settings → SendBeam."
+msgstr "SendBeam: フォーム ID がありません。ショートコードに id=\"…\" を追加するか、設定 → SendBeam でデフォルトのフォームを設定してください。"
+
+#: includes/render.php:154
+#: includes/settings.php:68
+msgid "Contact form"
+msgstr "お問い合わせフォーム"
+
+#: includes/render.php:156
+msgid "SendBeam: no contact form chosen under Settings → SendBeam."
+msgstr "SendBeam: 設定 → SendBeam でお問い合わせフォームが選択されていません。"
+
+#: includes/render.php:170
+#: includes/screens.php:1500
+#: includes/screens.php:1514
+msgid "Subscribe"
+msgstr "購読"
+
+#: includes/render.php:194
+msgid "SendBeam: add a pop-up under Settings → SendBeam → Pop-ups first."
+msgstr "SendBeam: 先に 設定 → SendBeam → ポップアップ でポップアップを追加してください。"
+
+#: includes/screens.php:37
+msgid "Save changes"
+msgstr "変更を保存"
+
+#: includes/screens.php:109
+msgid "Recent site email"
+msgstr "最近のサイトメール"
+
+#: includes/screens.php:126
+msgid "Nothing has gone out through SendBeam from this site yet."
+msgstr "このサイトから SendBeam 経由で送信されたメールはまだありません。"
+
+#. translators: Short day and month, e.g. 13 Dec. See https://www.php.net/manual/datetime.format.php
+#: includes/screens.php:154
+msgid "j M"
+msgstr "n月j日"
+
+#: includes/screens.php:173
+msgid "View the log"
+msgstr "ログを表示"
+
+#: includes/screens.php:190
+#: includes/screens.php:197
+#: includes/screens.php:1914
+#: includes/screens.php:1953
+msgid "Connection"
+msgstr "接続"
+
+#: includes/screens.php:190
+msgid "Not connected yet."
+msgstr "まだ接続されていません。"
+
+#: includes/screens.php:221
+msgid "your domain"
+msgstr "お使いのドメイン"
+
+#: includes/screens.php:222
+msgid "SendBeam's shared address"
+msgstr "SendBeam の共有アドレス"
+
+#: includes/screens.php:223
+msgid "not a verified domain"
+msgstr "検証済みのドメインではありません"
+
+#. translators: %s: the address this site sends as
+#: includes/screens.php:228
+#, php-format
+msgid "Sends as %s"
+msgstr "%s として送信します"
+
+#. translators: 1: the address this site sends as, 2: what kind of address it is
+#: includes/screens.php:233
+#, php-format
+msgid "Sends as %1$s (%2$s)"
+msgstr "%1$s（%2$s）として送信します"
+
+#: includes/screens.php:259
+#: includes/screens.php:271
+msgid "Setup"
+msgstr "セットアップ"
+
+#: includes/screens.php:260
+msgid "Set up and sending."
+msgstr "セットアップが完了し、送信を行っています。"
+
+#: includes/screens.php:264
+msgid "Show the checklist again"
+msgstr "チェックリストを再表示"
+
+#. translators: %d: how many setup steps are left
+#: includes/screens.php:274
+#, php-format
+msgid "%d step left"
+msgid_plural "%d steps left"
+msgstr[0] "残り %d ステップ"
+
+#: includes/screens.php:275
+msgid "All done"
+msgstr "すべて完了"
+
+#: includes/screens.php:306
+msgid "Hide this checklist"
+msgstr "このチェックリストを非表示"
+
+#: includes/screens.php:364
+msgid "Sending from the wrong domain? Reconnect and enter the one you want."
+msgstr "別のドメインから送信されていますか？再接続して、使用したいドメインを入力してください。"
+
+#: includes/screens.php:392
+msgid "Reconnect with more permissions"
+msgstr "より多くの権限で再接続"
+
+#: includes/screens.php:396
+msgid "Switch to one-click Connect"
+msgstr "ワンクリック接続に切り替え"
+
+#: includes/screens.php:439
+msgid "Open Settings → Domains"
+msgstr "設定 → ドメイン を開く"
+
+#: includes/screens.php:449
+msgid "Proving that this domain is yours is what lets SendBeam send as you. It is also what keeps the mail out of spam folders: a mailbox provider that can check who sent a message treats it very differently from one it cannot."
+msgstr "このドメインがあなたのものであることを証明すると、SendBeam があなたとして送信できるようになります。また、メールが迷惑メールフォルダーに入るのを防ぐ効果もあります。送信者を確認できるメールボックスプロバイダーは、確認できないものとはまったく異なる扱いをします。"
+
+#: includes/screens.php:459
+msgid "The records SendBeam is using"
+msgstr "SendBeam が使用しているレコード"
+
+#: includes/screens.php:462
+msgid "Add these records to the DNS for this domain, wherever you bought it. Every value copies when you click it."
+msgstr "これらのレコードを、ドメインを取得した場所の DNS に追加してください。各値はクリックするとコピーされます。"
+
+#: includes/screens.php:471
+msgid "Then press Check now. DNS changes can take up to 24 hours to spread, so it is normal for the first check to find nothing."
+msgstr "その後、「今すぐ確認」を押してください。DNS の変更が反映されるまで最大24時間かかることがあるため、最初の確認で何も見つからないのは正常です。"
+
+#: includes/screens.php:474
+msgid "SendBeam has not sent the DNS records for this domain. Open Sending in SendBeam to see them."
+msgstr "SendBeam はこのドメインの DNS レコードを送信していません。SendBeam の送信設定を開いて確認してください。"
+
+#: includes/screens.php:487
+#: includes/settings.php:739
+msgid "Check again"
+msgstr "もう一度確認"
+
+#: includes/screens.php:487
+msgid "Check now"
+msgstr "今すぐ確認"
+
+#: includes/screens.php:495
+msgid "Set up DNS automatically"
+msgstr "DNS を自動設定"
+
+#: includes/screens.php:505
+msgid "Your registrar supports one-click set-up: that button signs you in there and adds the records for you. It opens in a new tab."
+msgstr "お使いのレジストラはワンクリック設定に対応しています。このボタンでレジストラにログインし、レコードを自動的に追加します。新しいタブで開きます。"
+
+#. translators: %s: when the DNS was last checked, in the site's own date and time format
+#: includes/screens.php:512
+#, php-format
+msgid "Last checked %s."
+msgstr "最終確認: %s"
+
+#. translators: %s: the sending domain
+#: includes/screens.php:538
+#, php-format
+msgid "Verified — %s"
+msgstr "検証済み — %s"
+
+#: includes/screens.php:553
+msgid "Pending"
+msgstr "保留中"
+
+#. translators: 1: records found, 2: records wanted, 3: the sending domain
+#: includes/screens.php:557
+#, php-format
+msgid "%1$d of %2$d records are live for %3$s. DNS changes can take up to 24 hours to spread."
+msgstr "%3$s の %2$d 件中 %1$d 件のレコードが有効です。DNS の変更が反映されるまで最大24時間かかることがあります。"
+
+#: includes/screens.php:566
+#: includes/site-health.php:422
+msgid "Not found"
+msgstr "見つかりません"
+
+#. translators: %s: the sending domain
+#: includes/screens.php:570
+#, php-format
+msgid "Nothing has been found in the DNS for %s yet."
+msgstr "%s の DNS にはまだ何も見つかっていません。"
+
+#: includes/screens.php:590
+#: includes/screens.php:613
+msgid "Type"
+msgstr "タイプ"
+
+#: includes/screens.php:591
+#: includes/screens.php:616
+msgid "Host"
+msgstr "ホスト"
+
+#: includes/screens.php:592
+#: includes/screens.php:619
+msgid "Value"
+msgstr "値"
+
+#: includes/screens.php:593
+#: includes/screens.php:622
+#: includes/screens.php:691
+msgid "Found"
+msgstr "検出済み"
+
+#. translators: %s: a DNS record type, e.g. CNAME
+#: includes/screens.php:600
+#, php-format
+msgid "Host for the %s record"
+msgstr "%s レコードのホスト"
+
+#. translators: %s: a DNS record type, e.g. CNAME
+#: includes/screens.php:602
+#, php-format
+msgid "Value for the %s record"
+msgstr "%s レコードの値"
+
+#: includes/screens.php:628
+msgid "Click any value to copy it. Your registrar may add the domain to the host for you — if it does, enter only the part shown here."
+msgstr "値をクリックするとコピーされます。レジストラによっては、ホストにドメインが自動的に追加される場合があります。その場合は、ここに表示されている部分のみを入力してください。"
+
+#: includes/screens.php:658
+msgid "Click to copy"
+msgstr "クリックしてコピー"
+
+#: includes/screens.php:688
+msgid "Not checked yet"
+msgstr "未確認"
+
+#: includes/screens.php:693
+msgid "Not found yet"
+msgstr "まだ見つかっていません"
+
+#: includes/screens.php:715
+msgid "Actually, it is not"
+msgstr "実は違います"
+
+#: includes/screens.php:758
+msgid "I've placed it elsewhere"
+msgstr "別の場所に設置しました"
+
+#. translators: %s: the verified sending domain
+#: includes/screens.php:793
+#, php-format
+msgid "Send from %s"
+msgstr "%s から送信"
+
+#: includes/screens.php:804
+#: includes/screens.php:1615
+#: includes/screens.php:1631
+msgid "Send a test email"
+msgstr "テストメールを送信"
+
+#. translators: %s: the address this site would send as instead
+#: includes/screens.php:812
+#, php-format
+msgid "That changes the From address to %s. Nothing else moves, and you can change it again under Site email."
+msgstr "送信元アドレスが %s に変更されます。それ以外は変更されず、サイトメールの設定でいつでも再変更できます。"
+
+#: includes/screens.php:833
+msgid "Switch on"
+msgstr "有効にする"
+
+#. translators: %s: the From address site email will use
+#: includes/screens.php:839
+#, php-format
+msgid "Email will be sent as %s. You can change that under Site email."
+msgstr "メールは %s として送信されます。サイトメールの設定で変更できます。"
+
+#: includes/screens.php:840
+msgid "your workspace sender"
+msgstr "ワークスペースの送信者"
+
+#: includes/screens.php:861
+msgid "I already have an API key"
+msgstr "すでに API キーを持っています"
+
+#. translators: %s: the SendBeam workspace name
+#: includes/screens.php:910
+#, php-format
+msgid "Connected to %s"
+msgstr "%s に接続済み"
+
+#: includes/screens.php:912
+msgid "Connected to SendBeam"
+msgstr "SendBeam に接続済み"
+
+#: includes/screens.php:919
+msgid "via Connect"
+msgstr "Connect 経由"
+
+#: includes/screens.php:920
+msgid "using an API key"
+msgstr "API キーを使用"
+
+#: includes/screens.php:924
+msgid "This site sends with the key defined as SENDBEAM_API_KEY in wp-config.php, not the one stored here. Change it there; Disconnect will not revoke it."
+msgstr "このサイトは、ここに保存されているキーではなく、wp-config.php で SENDBEAM_API_KEY として定義されたキーで送信します。変更はそちらで行ってください。接続解除してもこのキーは無効化されません。"
+
+#: includes/screens.php:950
+msgid "Reconnect"
+msgstr "再接続"
+
+#: includes/screens.php:972
+msgid "Disconnect"
+msgstr "接続解除"
+
+#: includes/screens.php:973
+#: includes/screens.php:1591
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: includes/screens.php:978
+msgid "Disconnect this site? Its key is revoked. Your list, form and sending domain stay in SendBeam. Forms already on your pages stop loading until you connect again."
+msgstr "このサイトの接続を解除しますか?キーは無効化されます。リスト、フォーム、送信ドメインは SendBeam に残ります。すでにページに設置されているフォームは、再接続するまで読み込まれなくなります。"
+
+#: includes/screens.php:979
+msgid "Disconnect this site? The saved key is removed from this site and nothing is revoked in SendBeam — a key you pasted may be in use somewhere else. Forms already on your pages stop loading until you connect again."
+msgstr "このサイトの接続を解除しますか?保存されているキーはこのサイトから削除されますが、SendBeam 側では何も無効化されません。貼り付けたキーは他の場所で使用されている可能性があります。すでにページに設置されているフォームは、再接続するまで読み込まれなくなります。"
+
+#: includes/screens.php:984
+msgid "Yes, disconnect"
+msgstr "はい、接続を解除します"
+
+#: includes/screens.php:1042
+msgid "Defaults"
+msgstr "デフォルト"
+
+#: includes/screens.php:1042
+msgid "Used when a block or shortcode does not name a form."
+msgstr "ブロックまたはショートコードでフォームが指定されていない場合に使用されます。"
+
+#: includes/screens.php:1048
+msgid "Appearance"
+msgstr "外観"
+
+#: includes/screens.php:1048
+msgid "How the form looks on your pages."
+msgstr "ページ上でのフォームの見た目を設定します。"
+
+#: includes/screens.php:1051
+msgid "Forms are served by SendBeam, so give them your site's colours and they will stop looking like something pasted in from elsewhere. Leave a field blank to keep the SendBeam default."
+msgstr "フォームは SendBeam から配信されるため、サイトの色を設定すると、他所から貼り付けたような違和感がなくなります。空白のままにすると SendBeam のデフォルトが使用されます。"
+
+#: includes/screens.php:1054
+msgid "Button colour"
+msgstr "ボタンの色"
+
+#: includes/screens.php:1055
+msgid "Text colour"
+msgstr "文字色"
+
+#: includes/screens.php:1056
+msgid "Field background"
+msgstr "フィールドの背景"
+
+#: includes/screens.php:1057
+msgid "Field border"
+msgstr "フィールドの枠線"
+
+#. translators: %s: the colour setting, such as "Button colour"
+#: includes/screens.php:1067
+#, php-format
+msgid "Pick %s from a palette"
+msgstr "パレットから %s を選択"
+
+#: includes/screens.php:1072
+msgid "Corner radius (px)"
+msgstr "角丸の半径 (px)"
+
+#: includes/screens.php:1077
+msgid "Text size (px)"
+msgstr "文字サイズ (px)"
+
+#: includes/screens.php:1081
+msgid "Match my theme"
+msgstr "テーマに合わせる"
+
+#: includes/screens.php:1082
+msgid "System UI"
+msgstr "システム UI"
+
+#: includes/screens.php:1083
+msgid "Sans serif"
+msgstr "サンセリフ"
+
+#: includes/screens.php:1084
+msgid "Serif"
+msgstr "セリフ"
+
+#: includes/screens.php:1085
+msgid "Monospace"
+msgstr "等幅"
+
+#: includes/screens.php:1087
+msgid "Typeface"
+msgstr "書体"
+
+#: includes/screens.php:1096
+msgid "Hide the form name and subtitle inside the embed (your page already has a heading)"
+msgstr "埋め込み内のフォーム名とサブタイトルを非表示にする (ページにすでに見出しがある場合)"
+
+#: includes/screens.php:1104
+msgid "Your forms"
+msgstr "フォーム"
+
+#: includes/screens.php:1105
+msgid "Every form in this workspace, ready to drop into a page."
+msgstr "このワークスペースのすべてのフォームです。ページにそのまま追加できます。"
+
+#: includes/screens.php:1106
+msgid "Search forms"
+msgstr "フォームを検索"
+
+#: includes/screens.php:1125
+msgid "Which list a form subscribes people to is set on the form itself, in SendBeam."
+msgstr "フォームがどのリストに購読者を登録するかは、SendBeam のフォーム自体で設定します。"
+
+#: includes/screens.php:1126
+msgid "Search lists"
+msgstr "リストを検索"
+
+#: includes/screens.php:1141
+msgid "Open a form and use its SendBeam tab."
+msgstr "フォームを開き、SendBeam タブを使用してください。"
+
+#: includes/screens.php:1142
+msgid "In the Form widget, add SendBeam under Actions After Submit."
+msgstr "フォームウィジェットで、「送信後のアクション」に SendBeam を追加してください。"
+
+#: includes/screens.php:1143
+msgid "In the form builder, open Settings, then SendBeam."
+msgstr "フォームビルダーで「設定」を開き、SendBeam を選択してください。"
+
+#: includes/screens.php:1144
+msgid "Open a form, then Settings, then SendBeam, and add a feed."
+msgstr "フォームを開き、「設定」から SendBeam を開いて、フィードを追加してください。"
+
+#: includes/screens.php:1145
+msgid "Choose the forms below."
+msgstr "以下のフォームを選択してください。"
+
+#: includes/screens.php:1150
+msgid "Form plugins"
+msgstr "フォームプラグイン"
+
+#: includes/screens.php:1151
+msgid "Send the people who fill in forms built with another plugin to SendBeam. Each form is switched on where that plugin keeps its settings, and sends someone only when they ticked the consent field you name — or every submission, when you mark the form as a signup form."
+msgstr "他のプラグインで作成したフォームに入力した人を SendBeam に送信します。各フォームは、そのプラグインが設定を保持している場所で有効にします。指定した同意フィールドにチェックを入れた人のみが送信されます。フォームを登録フォームとして指定した場合は、すべての送信内容が対象になります。"
+
+#: includes/screens.php:1154
+msgid "Form plugin"
+msgstr "フォームプラグイン"
+
+#: includes/screens.php:1154
+msgid "On this site"
+msgstr "このサイト上"
+
+#: includes/screens.php:1154
+msgid "Where to set it up"
+msgstr "設定する場所"
+
+#: includes/screens.php:1165
+msgid "Not active"
+msgstr "無効"
+
+#: includes/screens.php:1170
+msgid "The key needs Contacts (read and write), Lists (write) to add people to a list, and Tags (read and write) when a form adds a tag. Each person's source in SendBeam names the form plugin they came from."
+msgstr "キーには、連絡先(読み取りと書き込み)、リスト(書き込み)(人をリストに追加する場合)、およびタグ(読み取りと書き込み)(フォームでタグを追加する場合)の権限が必要です。SendBeam 上の各人のソースには、取得元のフォームプラグイン名が表示されます。"
+
+#: includes/screens.php:1188
+msgid "Fluent Forms"
+msgstr "Fluent Forms"
+
+#: includes/screens.php:1190
+msgid "Fluent Forms is active, but this version does not let its forms be listed here."
+msgstr "Fluent Forms は有効ですが、このバージョンではここにフォームを一覧表示できません。"
+
+#: includes/screens.php:1194
+msgid "There are no Fluent forms on this site yet."
+msgstr "このサイトには Fluent Forms のフォームがまだありません。"
+
+#. translators: %d: form ID
+#: includes/screens.php:1211
+#, php-format
+msgid "Form %d"
+msgstr "フォーム %d"
+
+#: includes/screens.php:1214
+msgid "Email field name"
+msgstr "メールフィールド名"
+
+#: includes/screens.php:1215
+msgid "First name field name"
+msgstr "名フィールド名"
+
+#: includes/screens.php:1216
+msgid "Last name field name"
+msgstr "姓フィールド名"
+
+#: includes/screens.php:1217
+msgid "Consent field name"
+msgstr "同意フィールド名"
+
+#: includes/screens.php:1250
+msgid "Field names are the names shown in each field's settings in Fluent Forms. A name field is written as names.first_name and names.last_name."
+msgstr "フィールド名は、Fluent Forms の各フィールドの設定に表示される名前です。名前フィールドは names.first_name および names.last_name と記述します。"
+
+#: includes/screens.php:1263
+msgid "Collect subscribers elsewhere on the site"
+msgstr "サイト内の他の場所で購読者を集める"
+
+#: includes/screens.php:1265
+msgid "Adds an opt-in tick box to things people already do here. Nobody is subscribed without ticking it, and the box is never pre-ticked."
+msgstr "ここで人々がすでに行っている操作にオプトインのチェックボックスを追加します。チェックを入れない限り誰も購読されず、チェックボックスが最初からオンになることはありません。"
+
+#: includes/screens.php:1268
+msgid "This needs at least one list, read with a key that has the Lists (read) permission. Connect this site under Settings, or add one in SendBeam."
+msgstr "少なくとも1つのリストが必要で、リスト(読み取り)権限を持つキーで取得されます。「設定」でこのサイトを接続するか、SendBeam でリストを追加してください。"
+
+#: includes/screens.php:1278
+msgid "When someone registers an account"
+msgstr "アカウント登録時"
+
+#: includes/screens.php:1279
+msgid "When someone leaves a comment"
+msgstr "コメント投稿時"
+
+#: includes/screens.php:1280
+msgid "When someone checks out in WooCommerce"
+msgstr "WooCommerce でのチェックアウト時"
+
+#: includes/screens.php:1283
+msgid "Ask on"
+msgstr "確認を表示する場所"
+
+#: includes/screens.php:1291
+msgid "WooCommerce is not active on this site."
+msgstr "このサイトでは WooCommerce が有効ではありません。"
+
+#: includes/screens.php:1305
+msgid "A list set to double opt-in still sends its own confirmation email before anyone receives anything."
+msgstr "ダブルオプトインに設定されたリストでは、誰かが何かを受信する前に、独自の確認メールが送信されます。"
+
+#: includes/screens.php:1310
+msgid "Wording next to the tick box"
+msgstr "チェックボックスの横の文言"
+
+#: includes/screens.php:1321
+msgid "Recent subscriptions"
+msgstr "最近の購読"
+
+#: includes/screens.php:1323
+#: includes/screens.php:1878
+msgid "Who"
+msgstr "対象者"
+
+#: includes/screens.php:1331
+msgid "Subscribed"
+msgstr "購読日時"
+
+#: includes/screens.php:1347
+msgid "First match wins, top to bottom."
+msgstr "上から順に、最初に一致したものが適用されます。"
+
+#: includes/screens.php:1349
+msgid "Add as many as you like and target each one. Only the first rule that matches a page opens by itself, so two pop-ups can never fight over the same visitor."
+msgstr "必要な数だけ追加して、それぞれを対象指定できます。ページに一致する最初のルールのみが自動的に開くため、同じ訪問者に対して2つのポップアップが競合することはありません。"
+
+#: includes/screens.php:1361
+msgid "+ Add a pop-up"
+msgstr "+ ポップアップを追加"
+
+#: includes/screens.php:1362
+msgid "Save pop-ups"
+msgstr "ポップアップを保存"
+
+#. translators: %s: the pop-up's position in the list
+#: includes/screens.php:1395
+#, php-format
+msgid "Pop-up %s"
+msgstr "ポップアップ %s"
+
+#. translators: %s: the first characters of the form ID
+#: includes/screens.php:1416
+#: includes/settings.php:608
+#: blocks/form/index.js:59
+#, php-format,js-format
+msgid "Saved form %s"
+msgstr "保存済みフォーム %s"
+
+#: includes/screens.php:1420
+msgid "This pop-up is not showing: its form is not in the connected workspace. Choose another form."
+msgstr "このポップアップは表示されません。フォームが接続されたワークスペースに存在しません。別のフォームを選択してください。"
+
+#: includes/screens.php:1426
+msgid "Show on"
+msgstr "表示場所"
+
+#: includes/screens.php:1432
+msgid "Never on the cart, checkout or account pages."
+msgstr "カート、チェックアウト、アカウントページには表示しません。"
+
+#: includes/screens.php:1436
+msgid "Address contains"
+msgstr "アドレスに次を含む"
+
+#: includes/screens.php:1441
+msgid "Open"
+msgstr "開く"
+
+#: includes/screens.php:1450
+msgid "Delay (seconds)"
+msgstr "遅延(秒)"
+
+#: includes/screens.php:1455
+msgid "Scroll depth (%)"
+msgstr "スクロール位置(%)"
+
+#: includes/screens.php:1460
+msgid "Headline shown in the pop-up"
+msgstr "ポップアップに表示する見出し"
+
+#: includes/screens.php:1462
+msgid "Get the monthly roast notes"
+msgstr "毎月のローストノートを受け取る"
+
+#: includes/screens.php:1466
+msgid "A line underneath it"
+msgstr "その下に表示される1行"
+
+#: includes/screens.php:1468
+msgid "One email a month. Unsubscribe any time."
+msgstr "メールは月に1通。購読はいつでも中止できます。"
+
+#: includes/screens.php:1472
+msgid "Style"
+msgstr "スタイル"
+
+#: includes/screens.php:1481
+msgid "Image"
+msgstr "画像"
+
+#: includes/screens.php:1485
+msgid "Choose"
+msgstr "選択"
+
+#: includes/screens.php:1487
+msgid "Shown beside the form in the split and slide-in styles. Pick one from your Media Library, or paste an https address."
+msgstr "分割スタイルとスライドインスタイルで、フォームの横に表示されます。メディアライブラリから選択するか、https のアドレスを貼り付けてください。"
+
+#: includes/screens.php:1492
+msgid "Eyebrow"
+msgstr "アイブロー(見出し上ラベル)"
+
+#: includes/screens.php:1494
+msgid "A short label above the headline, e.g. Monthly · Free"
+msgstr "見出しの上に表示される短いラベル(例: 月刊 · 無料)"
+
+#: includes/screens.php:1498
+#: includes/screens.php:1513
+msgid "Button label"
+msgstr "ボタンのラベル"
+
+#: includes/screens.php:1501
+msgid "The words on the pop-up's own button."
+msgstr "ポップアップ自体のボタンに表示される文言です。"
+
+#: includes/screens.php:1507
+msgid "Show subscriber count"
+msgstr "購読者数を表示"
+
+#: includes/screens.php:1508
+msgid "Shows \"Joined by N readers\" once the list has 50 people."
+msgstr "リストの登録者が50人になると「N人の読者が参加しています」と表示されます。"
+
+#: includes/screens.php:1518
+msgid "After it is closed"
+msgstr "閉じた後の動作"
+
+#: includes/screens.php:1546
+msgid "Email log"
+msgstr "メールログ"
+
+#: includes/screens.php:1548
+msgid "Search the log"
+msgstr "ログを検索"
+
+#: includes/screens.php:1561
+msgid "Every message this site has handed to SendBeam, and what became of each. Kept until you clear it; only the subject and the result are stored, never the message."
+msgstr "このサイトが SendBeam に渡したすべてのメッセージと、その結果です。消去するまで保持されます。保存されるのは件名と結果のみで、メッセージ本文は保存されません。"
+
+#. translators: %d: how many days the log is kept for
+#: includes/screens.php:1565
+#, php-format
+msgid "Every message this site has handed to SendBeam, and what became of each. Kept for %d day; only the subject and the result are stored, never the message."
+msgid_plural "Every message this site has handed to SendBeam, and what became of each. Kept for %d days; only the subject and the result are stored, never the message."
+msgstr[0] "このサイトが SendBeam に渡したすべてのメッセージと、その結果です。%d 日間保持されます。保存されるのは件名と結果のみで、メッセージ本文は保存されません。"
+
+#: includes/screens.php:1590
+msgid "Clear the log"
+msgstr "ログを消去"
+
+#: includes/screens.php:1594
+msgid "Delete every entry in the log? Nothing else changes — this is a record of what was sent, not the messages themselves, and clearing it does not unsend anything."
+msgstr "ログのすべてのエントリーを削除しますか?他には何も変更されません。これは送信内容の記録であってメッセージ自体ではなく、消去しても送信済みのメールが取り消されることはありません。"
+
+#: includes/screens.php:1598
+msgid "Yes, clear it"
+msgstr "はい、消去します"
+
+#: includes/screens.php:1646
+msgid "Send to"
+msgstr "送信先"
+
+#: includes/screens.php:1651
+msgid "Your own WordPress address. Changing it here would prove something about a different inbox."
+msgstr "あなた自身の WordPress のアドレスです。ここで変更すると、別の受信箱について確認することになってしまいます。"
+
+#. translators: %s: email address
+#: includes/screens.php:1667
+#, php-format
+msgid "Sent to %s — open your inbox to see it."
+msgstr "%s に送信しました。受信トレイを確認してください。"
+
+#: includes/screens.php:1671
+msgid "The message names the sending domain, the From address and the workspace it went through, so it is worth keeping. If it is not there in a minute, look in the spam folder — and then in the log below, which says whether SendBeam accepted it."
+msgstr "このメッセージには、送信ドメイン、From アドレス、経由したワークスペースが記載されているため、保管しておくことをおすすめします。1分経っても届かない場合は迷惑メールフォルダーを確認し、その後、SendBeam が受け付けたかどうかが分かる下のログを確認してください。"
+
+#: includes/screens.php:1694
+msgid "Send another"
+msgstr "もう一度送信"
+
+#: includes/screens.php:1705
+msgid "What it means"
+msgstr "意味"
+
+#: includes/screens.php:1706
+msgid "What to do"
+msgstr "対処方法"
+
+#. translators: %s: the raw error SendBeam returned
+#: includes/screens.php:1712
+#, php-format
+msgid "SendBeam said: %s"
+msgstr "SendBeam からの応答: %s"
+
+#: includes/screens.php:1719
+msgid "Details for support"
+msgstr "サポート用の詳細"
+
+#: includes/screens.php:1720
+msgid "Taken at the moment this send failed, so it describes that attempt and not this page."
+msgstr "この送信が失敗した時点で取得したものであり、このページではなくその試行について説明しています。"
+
+#: includes/screens.php:1726
+msgid "Copy these details"
+msgstr "この詳細をコピー"
+
+#: includes/screens.php:1770
+msgid "This list cannot be shown on this version of WordPress."
+msgstr "このバージョンの WordPress では、このリストを表示できません。"
+
+#: includes/screens.php:1817
+msgid "Cart Abandoned, Product Viewed, Order Placed"
+msgstr "カート放棄、商品閲覧、注文完了"
+
+#: includes/screens.php:1818
+msgid "Feeds the three native SendBeam automation triggers of the same names."
+msgstr "同名の3つの SendBeam ネイティブ自動化トリガーにデータを送ります。"
+
+#: includes/screens.php:1822
+msgid "WooCommerce is not active on this site. Every event here is a WooCommerce event, so none of them can fire without it."
+msgstr "このサイトでは WooCommerce が有効化されていません。ここにあるイベントはすべて WooCommerce のイベントのため、WooCommerce がないとどれも発生しません。"
+
+#: includes/screens.php:1834
+msgid "Order placed — reliable, fires from WooCommerce's own order-processed hook. Also adds the order total to the contact's lifetime_value."
+msgstr "注文完了 — 信頼性が高く、WooCommerce 自身の order-processed フックから発生します。また、注文合計をコンタクトの lifetime_value に加算します。"
+
+#: includes/screens.php:1839
+msgid "Product viewed — only for a known contact (logged in, or an email already entered this visit). No anonymous visitor tracking."
+msgstr "商品閲覧 — 既知のコンタクト(ログイン中、またはこの訪問中にメールアドレスが入力済み)のみ対象です。匿名の訪問者は追跡しません。"
+
+#: includes/screens.php:1844
+msgid "Cart abandoned — best effort. WooCommerce has no native \"abandoned cart\" event, so this is a heuristic: no order within the window below, and only when an email became known at some point."
+msgstr "カート放棄 — ベストエフォートです。WooCommerce にはネイティブの「カート放棄」イベントがないため、これは推定によるものです。下記の期間内に注文がなく、かつどこかの時点でメールアドレスが判明している場合に限ります。"
+
+#: includes/screens.php:1850
+msgid "Cart abandoned window (minutes)"
+msgstr "カート放棄の判定期間(分)"
+
+#: includes/screens.php:1854
+msgid "How long to wait after an item is added before deciding, if no order has followed, that the cart was abandoned."
+msgstr "商品がカートに追加された後、注文が続かない場合にカートが放棄されたと判断するまでの待機時間です。"
+
+#: includes/screens.php:1860
+msgid "Keep the product catalogue in SendBeam — products are sent as they are created, changed or removed, in the background, and every order carries its lines. Powers product and category automations, segments and the product block."
+msgstr "商品カタログを SendBeam で保持します。商品は作成、変更、削除のたびにバックグラウンドで送信され、すべての注文には明細が含まれます。商品やカテゴリーの自動化、セグメント、商品ブロックで利用されます。"
+
+#: includes/screens.php:1863
+msgid "None of this is a guarantee. \"Abandoned\" here means \"no order followed within the window\" — a shopper who orders later, on another device, still counts as abandoned by this measure. Treat the trigger as a nudge, not a fact."
+msgstr "いずれも保証されるものではありません。ここでの「放棄」とは「期間内に注文が続かなかった」という意味であり、後で別のデバイスから注文した購入者も、この基準では放棄とみなされます。このトリガーは事実ではなく、きっかけとして扱ってください。"
+
+#: includes/screens.php:1875
+msgid "Recent e-commerce events"
+msgstr "最近のEコマースイベント"
+
+#: includes/screens.php:1877
+msgid "Event"
+msgstr "イベント"
+
+#: includes/screens.php:1916
+msgid "Advanced"
+msgstr "詳細設定"
+
+#: includes/screens.php:1933
+msgid "Settings sections"
+msgstr "設定セクション"
+
+#: includes/screens.php:1953
+msgid "This site and the SendBeam workspace it talks to."
+msgstr "このサイトと、接続先の SendBeam ワークスペースです。"
+
+#: includes/screens.php:1970
+msgid "Replace the API key"
+msgstr "API キーを置き換える"
+
+#: includes/screens.php:1982
+msgid "The domain this site's email is sent from."
+msgstr "このサイトのメールの送信元となるドメインです。"
+
+#: includes/screens.php:1984
+msgid "Connect this site first and SendBeam will set the domain up and show you the records to add."
+msgstr "まずこのサイトを接続してください。SendBeam がドメインを設定し、追加するレコードを表示します。"
+
+#: includes/screens.php:1988
+msgid "Go to Connection"
+msgstr "接続に移動"
+
+#: includes/screens.php:2001
+#: includes/settings.php:51
+#: includes/site-health.php:371
+msgid "API key"
+msgstr "APIキー"
+
+#: includes/screens.php:2001
+msgid "For a key you already have, or one you would rather keep out of the database."
+msgstr "すでにお持ちのキー、またはデータベースに保存したくないキー用です。"
+
+#: includes/screens.php:2003
+msgid "This site sends with the key defined as SENDBEAM_API_KEY in wp-config.php. It wins over anything saved here, so there is nothing to paste: change it in wp-config.php, or remove that line to manage the key from this screen."
+msgstr "このサイトは wp-config.php で SENDBEAM_API_KEY として定義されたキーを使用して送信します。この設定はここで保存した内容よりも優先されるため、貼り付ける必要はありません。変更するには wp-config.php を編集するか、その行を削除してこの画面からキーを管理してください。"
+
+#: includes/screens.php:2011
+msgid "When this plugin is deleted"
+msgstr "このプラグインを削除したとき"
+
+#: includes/screens.php:2013
+msgid "Everything this plugin stored on this site is removed: the settings, the saved key, the pop-up rules, the recent email and event logs, and the cached answers from SendBeam."
+msgstr "このプラグインがこのサイトに保存したものはすべて削除されます。設定、保存されたキー、ポップアップのルール、最近のメールログとイベントログ、SendBeam からのキャッシュされた応答が対象です。"
+
+#: includes/screens.php:2014
+msgid "Nothing is removed from your SendBeam workspace. Your lists, forms, subscribers and sending domain stay exactly as they are."
+msgstr "SendBeam のワークスペースからは何も削除されません。リスト、フォーム、購読者、送信ドメインはそのまま残ります。"
+
+#: includes/screens.php:2015
+msgid "Deactivating changes nothing at either end. Only deleting the plugin clears this site's settings."
+msgstr "停止してもどちら側にも変更はありません。プラグインを削除した場合にのみ、このサイトの設定が消去されます。"
+
+#: includes/screens.php:2076
+msgid "Set up SendBeam again"
+msgstr "SendBeam を再設定"
+
+#: includes/screens.php:2077
+msgid "The four-step guide a new site sees once: connect, verify the sending domain, switch on site email, place a form. Nothing is undone by opening it — it walks through what is already set up and shows you what is not."
+msgstr "新しいサイトで一度だけ表示される4ステップのガイドです。接続、送信ドメインの認証、サイトメールの有効化、フォームの配置を行います。開いても何も元に戻ることはありません。設定済みの内容を確認しながら、未設定の項目を案内します。"
+
+#: includes/screens.php:2081
+msgid "Run the setup guide again"
+msgstr "セットアップガイドをもう一度実行"
+
+#: includes/screens.php:2096
+msgid "System status"
+msgstr "システムステータス"
+
+#: includes/screens.php:2096
+msgid "Nothing here is secret."
+msgstr "ここに機密情報はありません。"
+
+#: includes/screens.php:2097
+msgid "What this site holds about its SendBeam connection. The API key is reported only as where it is kept and its last four characters, so this is safe to paste into an email."
+msgstr "このサイトが保持している SendBeam 接続に関する情報です。APIキーは保管場所と末尾4文字のみ表示されるため、メールに貼り付けても安全です。"
+
+#: includes/screens.php:2104
+msgid "Copy for support"
+msgstr "サポート用にコピー"
+
+#: includes/screens.php:2106
+msgid "Open Site Health"
+msgstr "サイトヘルスを開く"
+
+#: includes/screens.php:2115
+msgid "Support"
+msgstr "サポート"
+
+#: includes/screens.php:2116
+msgid "A real person reads these. Paste the system status above into whichever you use — it answers the first four questions anybody would ask."
+msgstr "実際の担当者が確認します。上記のシステムステータスを、ご利用の連絡手段に貼り付けてください。誰もが最初に尋ねる4つの質問への答えが含まれています。"
+
+#: includes/screens.php:2121
+msgid "anything about your account, your sending domain or a message that did not arrive"
+msgstr "アカウント、送信ドメイン、届かなかったメッセージに関するすべてのこと"
+
+#: includes/screens.php:2126
+msgid "the WordPress.org support forum"
+msgstr "WordPress.org サポートフォーラム"
+
+#: includes/screens.php:2127
+msgid "for questions about the plugin itself, in public, where the next person with the same question can find the answer"
+msgstr "プラグイン自体に関する質問向けです。同じ疑問を持つ次の方が答えを見つけられるよう、公開の場で投稿してください"
+
+#: includes/screens.php:2132
+msgid "GitHub issues"
+msgstr "GitHub の Issues"
+
+#: includes/screens.php:2133
+msgid "for a bug with a reproduction, or a feature request"
+msgstr "再現手順のあるバグ報告や機能リクエスト向け"
+
+#: includes/screens.php:2143
+msgid "Documentation"
+msgstr "ドキュメント"
+
+#: includes/screens.php:2145
+msgid "The essentials are below. The full documentation is kept with SendBeam itself, so it stays current with the product rather than with whichever version of this plugin you happen to have installed."
+msgstr "要点を以下に示します。完全なドキュメントは SendBeam 本体で管理されているため、インストールされているこのプラグインのバージョンではなく、製品に合わせて最新の状態に保たれます。"
+
+#: includes/screens.php:2149
+msgid "Open the full documentation"
+msgstr "完全なドキュメントを開く"
+
+#: includes/screens.php:2153
+msgid "Forms on a page"
+msgstr "ページ上のフォーム"
+
+#: includes/screens.php:2153
+msgid "The block, the shortcodes, and giving forms your own colours."
+msgstr "ブロック、ショートコード、フォームへの独自の配色の設定。"
+
+#: includes/screens.php:2154
+msgid "Targeting, the five triggers, and how often someone sees one."
+msgstr "ターゲット設定、5つのトリガー、表示頻度。"
+
+#: includes/screens.php:2155
+msgid "Collecting opt-ins"
+msgstr "オプトインの収集"
+
+#: includes/screens.php:2155
+msgid "The tick box at registration, comments and checkout."
+msgstr "登録、コメント、チェックアウト時のチェックボックス。"
+
+#: includes/screens.php:2156
+msgid "Sending WordPress mail from your verified domain."
+msgstr "認証済みドメインからの WordPress メール送信。"
+
+#: includes/screens.php:2164
+msgid "Read"
+msgstr "読む"
+
+#: includes/screens.php:2172
+msgid "Cart Abandoned, Product Viewed and Order Placed, plus the Shopify webhook."
+msgstr "カート放棄、商品閲覧、注文完了、および Shopify の Webhook。"
+
+#: includes/screens.php:2181
+msgid "Shortcodes"
+msgstr "ショートコード"
+
+#: includes/screens.php:2181
+msgid "Anywhere shortcodes work: a block, a widget, a page builder."
+msgstr "ショートコードが使える場所ならどこでも利用できます。ブロック、ウィジェット、ページビルダーなど。"
+
+#: includes/screens.php:2183
+msgid "The default signup form"
+msgstr "デフォルトの登録フォーム"
+
+#: includes/screens.php:2184
+msgid "Any form, as often as you like"
+msgstr "任意のフォーム(何度でも配置可能)"
+
+#: includes/screens.php:2185
+msgid "The contact form chosen under Forms"
+msgstr "「フォーム」で選択したコンタクトフォーム"
+
+#: includes/screens.php:2186
+msgid "Any contact form, as often as you like"
+msgstr "任意のコンタクトフォーム(何度でも配置可能)"
+
+#: includes/screens.php:2187
+msgid "A button that opens a pop-up"
+msgstr "ポップアップを開くボタン"
+
+#: includes/screens.php:2188
+msgid "A height attribute works on all of them, but you rarely want one: an embedded form measures itself and the frame follows."
+msgstr "height 属性はすべてに使用できますが、ほとんど必要ありません。埋め込まれたフォームは自身の高さを測定し、フレームがそれに合わせます。"
+
+#: includes/screens.php:2197
+msgid "API key permissions"
+msgstr "APIキーの権限"
+
+#: includes/screens.php:2197
+msgid "Only what you use."
+msgstr "使用するものだけ。"
+
+#: includes/screens.php:2199
+msgid "Placing a form or a pop-up needs no key at all. Everything else asks for one thing:"
+msgstr "フォームやポップアップの配置にはキーはまったく必要ありません。それ以外の機能では、次のものが必要です:"
+
+#: includes/screens.php:2200
+msgid "Permission"
+msgstr "権限"
+
+#: includes/screens.php:2200
+msgid "Needed for"
+msgstr "必要な用途"
+
+#: includes/screens.php:2202
+msgid "Listing your forms here and in the block"
+msgstr "ここやブロックでのフォーム一覧の表示"
+
+#: includes/screens.php:2203
+msgid "The Audience screen and its counts"
+msgstr "オーディエンス画面とその件数"
+
+#: includes/screens.php:2204
+msgid "The opt-in box at registration, comments or checkout, and forms from Contact Form 7, Elementor Pro, WPForms, Gravity Forms and Fluent Forms"
+msgstr "登録、コメント、チェックアウト時のオプトインボックス、および Contact Form 7、Elementor Pro、WPForms、Gravity Forms、Fluent Forms のフォーム"
+
+#: includes/screens.php:2205
+msgid "A form plugin form that adds a tag"
+msgstr "タグを追加するフォームプラグインのフォーム"
+
+#: includes/screens.php:2207
+msgid "E-commerce events: Cart Abandoned, Product Viewed, Order Placed"
+msgstr "Eコマースイベント: カート放棄、商品の閲覧、注文の確定"
+
+#: includes/screens.php:2208
+msgid "Keeping the WooCommerce product catalogue in SendBeam"
+msgstr "WooCommerce の商品カタログを SendBeam に保持する"
+
+#: includes/screens.php:2209
+msgid "Email new posts (Audience screen)"
+msgstr "新規投稿をメールで送信 (オーディエンス画面)"
+
+#: includes/screens.php:2216
+msgid "Give each site its own key so one can be revoked without disturbing the others. Defining SENDBEAM_API_KEY in wp-config.php keeps the key out of the database entirely."
+msgstr "サイトごとに個別のキーを発行すると、他に影響を与えずに1つだけ無効化できます。wp-config.php で SENDBEAM_API_KEY を定義すると、キーをデータベースにまったく保存せずに済みます。"
+
+#: includes/screens.php:2226
+msgid "For developers"
+msgstr "開発者向け"
+
+#: includes/screens.php:2228
+msgid "A page can react to a submission, and a self-hosted SendBeam can be pointed at with a filter."
+msgstr "ページ側で送信に反応させたり、フィルターを使ってセルフホストの SendBeam を指定したりできます。"
+
+#: includes/screens.php:2229
+msgid "Fires when a form in the page is submitted"
+msgstr "ページ内のフォームが送信されたときに実行されます"
+
+#: includes/screens.php:2230
+msgid "Point at your own SendBeam"
+msgstr "独自の SendBeam を指定"
+
+#: includes/screens.php:2233
+msgid "Source, issues and releases:"
+msgstr "ソースコード、問題報告、リリース:"
+
+#: includes/screens.php:2235
+msgid "sendbeam-io/sendbeam-wordpress"
+msgstr "sendbeam-io/sendbeam-wordpress"
+
+#: includes/settings.php:63
+msgid "Used by the SendBeam Form block and [sendbeam_form] when no ID is given."
+msgstr "ID が指定されていない場合に、SendBeam フォームブロックと [sendbeam_form] で使用されます。"
+
+#: includes/settings.php:75
+msgid "Used by [sendbeam_contact]. Messages are emailed to you by SendBeam."
+msgstr "[sendbeam_contact] で使用されます。メッセージは SendBeam からあなた宛にメールで送信されます。"
+
+#: includes/settings.php:89
+msgid "Everything WordPress sends with wp_mail(): order confirmations, password resets, comment and form notifications, plugin alerts."
+msgstr "wp_mail() で WordPress が送信するすべてのメール: 注文確認、パスワードのリセット、コメントやフォームの通知、プラグインのアラートなど。"
+
+#: includes/settings.php:102
+msgid "Leave empty to use the name the sending plugin sets, or the workspace sender."
+msgstr "空欄にすると、送信元プラグインが設定した名前、またはワークスペースの送信者を使用します。"
+
+#: includes/settings.php:115
+msgid "Must be on a domain verified in the SendBeam workspace. Leave empty to use the workspace sender."
+msgstr "SendBeam ワークスペースで認証済みのドメインである必要があります。空欄にするとワークスペースの送信者を使用します。"
+
+#: includes/settings.php:120
+msgid "Keep log entries for"
+msgstr "ログの保存期間"
+
+#: includes/settings.php:127
+msgid "Older entries are deleted once a day. Whatever you choose, the log is capped at 20,000 messages and the oldest go first — the contents of a message are never stored, only who it went to, its subject and what became of it."
+msgstr "古いエントリーは1日1回削除されます。どの設定でも、ログは最大20,000件に制限され、古いものから削除されます。メッセージの本文は保存されず、宛先、件名、結果のみが記録されます。"
+
+#: includes/settings.php:132
+msgid "If SendBeam cannot send"
+msgstr "SendBeam で送信できない場合"
+
+#: includes/settings.php:138
+msgid "Fall back to the server's own mailer"
+msgstr "サーバー標準のメーラーに切り替える"
+
+#: includes/settings.php:140
+msgid "On: a refused or failed message goes out the way it did before this plugin (recommended). Off: it fails and the sending plugin is told."
+msgstr "オン: 拒否または失敗したメッセージは、このプラグインを導入する前と同じ方法で送信されます (推奨)。オフ: 送信に失敗し、送信元プラグインに通知されます。"
+
+#. translators: %s: the offending value
+#: includes/settings.php:288
+#, php-format
+msgid "\"%s\" is not a SendBeam form ID. It looks like 8f3c1a2e-…, and is shown under Forms in SendBeam."
+msgstr "「%s」は SendBeam のフォーム ID ではありません。ID は 8f3c1a2e-… のような形式で、SendBeam の「フォーム」に表示されます。"
+
+#: includes/settings.php:350
+msgid "That does not look like a SendBeam API key. Copy it from Settings → API keys in SendBeam."
+msgstr "SendBeam の API キーではないようです。SendBeam の「設定 → API キー」からコピーしてください。"
+
+#. translators: %s: link to the SendBeam forms page
+#: includes/settings.php:428
+#, php-format
+msgid "Form IDs are under %s in SendBeam: open a form and copy the ID from its Embed panel. Forms load from sendbeam.io, so any change you make there shows on your site straight away."
+msgstr "フォーム ID は SendBeam の %s にあります。フォームを開き、埋め込みパネルから ID をコピーしてください。フォームは sendbeam.io から読み込まれるため、そこでの変更はすぐにサイトへ反映されます。"
+
+#: includes/settings.php:443
+msgid "Optional. Routes the email this site sends to its own users — password resets, receipts, comment and form notifications — through your verified SendBeam domain, without SMTP. The key above needs the \"Send site email\" permission. Messages with attachments are left to the server's mailer."
+msgstr "任意。このサイトがユーザーに送信するメール (パスワードのリセット、領収書、コメントやフォームの通知など) を、SMTP なしで認証済みの SendBeam ドメイン経由にします。上記のキーには「サイトメールの送信」権限が必要です。添付ファイル付きのメッセージはサーバーのメーラーで送信されます。"
+
+#: includes/settings.php:465
+msgid "This site has no SendBeam API key, so its email is still going out through the web server's own mailer. Connect the site on the Overview to start using this."
+msgstr "このサイトには SendBeam の API キーがないため、メールは引き続きウェブサーバー標準のメーラーから送信されます。この機能を使うには、概要でサイトを接続してください。"
+
+#: includes/settings.php:478
+msgid "is defined in wp-config.php and is being used."
+msgstr "は wp-config.php で定義されており、使用されています。"
+
+#: includes/settings.php:488
+msgid "Remove the saved key"
+msgstr "保存済みのキーを削除"
+
+#: includes/settings.php:489
+msgid "A key is saved. Paste a new one to replace it, or leave this empty to keep it."
+msgstr "キーが保存されています。置き換えるには新しいキーを貼り付け、そのままにするには空欄のままにしてください。"
+
+#: includes/settings.php:493
+msgid "Stored in this site's options table. For a key that never touches the database, define SENDBEAM_API_KEY in wp-config.php."
+msgstr "このサイトのオプションテーブルに保存されます。キーをデータベースに保存したくない場合は、wp-config.php で SENDBEAM_API_KEY を定義してください。"
+
+#: includes/settings.php:510
+msgid "This site was connected with the Connect button, so removing the key also revokes it in SendBeam — the same as Disconnect on the Overview."
+msgstr "このサイトは「接続」ボタンで接続されているため、キーを削除すると SendBeam 側でも無効になります。概要の「接続解除」と同じ動作です。"
+
+#: includes/settings.php:511
+msgid "This key was pasted in, so it is only forgotten here. It stays live in SendBeam, where anything else using it keeps working."
+msgstr "このキーは貼り付けられたものなので、ここで削除されるだけです。SendBeam では有効なままで、このキーを使っている他のものも引き続き動作します。"
+
+#. translators: %s: link to create a form in SendBeam
+#: includes/settings.php:550
+#, php-format
+msgid "This workspace has no contact form yet. %s, or create one here."
+msgstr "このワークスペースにはまだお問い合わせフォームがありません。%s か、ここで作成してください。"
+
+#. translators: %s: link to create a form in SendBeam
+#: includes/settings.php:552
+#, php-format
+msgid "This workspace has no contact form yet. %s, then come back and refresh."
+msgstr "このワークスペースにはまだお問い合わせフォームがありません。%s してから、ここに戻って更新してください。"
+
+#. translators: %s: link to create a form in SendBeam
+#: includes/settings.php:556
+#, php-format
+msgid "This workspace has no sign-up form yet. %s, or create one here."
+msgstr "このワークスペースにはまだ登録フォームがありません。%s か、ここで作成してください。"
+
+#. translators: %s: link to create a form in SendBeam
+#: includes/settings.php:558
+#, php-format
+msgid "This workspace has no sign-up form yet. %s, then come back and refresh."
+msgstr "このワークスペースにはまだ登録フォームがありません。%s してから、ここに戻って更新してください。"
+
+#. translators: %s: link to create a form in SendBeam
+#: includes/settings.php:562
+#, php-format
+msgid "This workspace has no forms yet. %s, or create one here."
+msgstr "このワークスペースにはまだフォームがありません。%s か、ここで作成してください。"
+
+#. translators: %s: link to create a form in SendBeam
+#: includes/settings.php:564
+#, php-format
+msgid "This workspace has no forms yet. %s, then come back and refresh."
+msgstr "このワークスペースにはまだフォームがありません。%s してから、ここに戻って更新してください。"
+
+#: includes/settings.php:569
+msgid "Create one in SendBeam"
+msgstr "SendBeam で作成してください"
+
+#: includes/settings.php:589
+msgid "— none —"
+msgstr "— なし —"
+
+#: includes/settings.php:614
+msgid "The form saved here is not in the connected workspace, so nothing shows where it is used. Choose another."
+msgstr "ここに保存されているフォームは接続中のワークスペースにないため、使用場所が表示されません。別のフォームを選択してください。"
+
+#: includes/settings.php:686
+msgid "Placing forms"
+msgstr "フォームの配置"
+
+#: includes/settings.php:688
+msgid "Add the <strong>SendBeam Form</strong> block to any post or page and pick the form from its dropdown — search \"SendBeam\" in the block inserter."
+msgstr "投稿または固定ページに <strong>SendBeam フォーム</strong>ブロックを追加し、ドロップダウンからフォームを選択してください。ブロックインサーターで「SendBeam」を検索できます。"
+
+#: includes/settings.php:689
+msgid "<code>[sendbeam_form id=\"…\"]</code> places any form, as often as you like. <code>height=\"600\"</code> sets a different height."
+msgstr "<code>[sendbeam_form id=\"…\"]</code> で任意のフォームを何度でも配置できます。<code>height=\"600\"</code> で高さを変更できます。"
+
+#: includes/settings.php:690
+msgid "<code>[sendbeam_contact]</code> shows the contact form chosen above."
+msgstr "<code>[sendbeam_contact]</code> は、上で選択したお問い合わせフォームを表示します。"
+
+#: includes/settings.php:691
+msgid "<code>[sendbeam_popup_button label=\"Subscribe\"]</code> opens the pop-up on click, on pages where it is not shown by itself."
+msgstr "<code>[sendbeam_popup_button label=\"Subscribe\"]</code> は、ポップアップが自動表示されないページで、クリックするとポップアップを開きます。"
+
+#. translators: %s: link to the API keys page
+#: includes/settings.php:703
+#, php-format
+msgid "One key connects this site to a SendBeam workspace. Make one under %s. Give it <strong>Forms (read)</strong> so this page can list your forms, and <strong>Send site email</strong> if you want WordPress email to go through SendBeam."
+msgstr "1つのキーでこのサイトを SendBeam ワークスペースに接続します。キーは %s で作成してください。このページでフォームを一覧表示するには<strong>フォーム (読み取り)</strong>、WordPress のメールを SendBeam 経由で送信するには<strong>サイトメールの送信</strong>の権限を付与してください。"
+
+#: includes/settings.php:704
+msgid "Settings → API keys"
+msgstr "設定 → API キー"
+
+#. translators: %d: number of forms
+#: includes/settings.php:725
+#, php-format
+msgid "Connected. %d form found in this workspace."
+msgid_plural "Connected. %d forms found in this workspace."
+msgstr[0] "接続しました。このワークスペースで %d 件のフォームが見つかりました。"
+
+#: includes/site-health.php:39
+msgid "SendBeam connection"
+msgstr "SendBeam 接続"
+
+#: includes/site-health.php:43
+msgid "SendBeam sending domain"
+msgstr "SendBeam 送信ドメイン"
+
+#: includes/site-health.php:47
+msgid "SendBeam site email"
+msgstr "SendBeam サイトメール"
+
+#: includes/site-health.php:101
+msgid "Open SendBeam settings"
+msgstr "SendBeam 設定を開く"
+
+#: includes/site-health.php:105
+msgid "SendBeam is not connected"
+msgstr "SendBeam に接続されていません"
+
+#: includes/site-health.php:108
+msgid "The SendBeam plugin is active but this site has no API key, so its forms, lists and site email are not available. Nothing is broken by this — the plugin simply does nothing until it is connected."
+msgstr "SendBeam プラグインは有効ですが、このサイトには API キーがないため、フォーム、リスト、サイトメールは利用できません。これによる不具合はありません。接続されるまでプラグインは何も行いません。"
+
+#: includes/site-health.php:116
+msgid "SendBeam rejected this site's key"
+msgstr "SendBeam がこのサイトのキーを拒否しました"
+
+#: includes/site-health.php:119
+msgid "SendBeam will not accept the key this site is using. Any form, list or email that depends on it has stopped working. The usual causes are a key that was revoked in SendBeam and a key copied only in part."
+msgstr "SendBeam はこのサイトが使用しているキーを受け付けません。このキーに依存するフォーム、リスト、メールはすべて動作を停止しています。主な原因は、SendBeam でキーが無効化されたこと、またはキーが一部しかコピーされていないことです。"
+
+#: includes/site-health.php:127
+msgid "SendBeam could not be reached from this server"
+msgstr "このサーバーから SendBeam に接続できませんでした"
+
+#. translators: %s: the error this server reported
+#: includes/site-health.php:133
+#, php-format
+msgid "The last attempt to reach sendbeam.io failed: %s. That is usually the host blocking outbound requests, or a temporary outage. Stored settings are unaffected."
+msgstr "sendbeam.io への直近の接続試行が失敗しました: %s。通常は、ホスティング側で外部へのリクエストがブロックされているか、一時的な障害が原因です。保存済みの設定には影響しません。"
+
+#: includes/site-health.php:144
+msgid "SendBeam is connected with a limited key"
+msgstr "SendBeam は制限付きキーで接続されています"
+
+#: includes/site-health.php:147
+msgid "The key works, but it was not given permission to read this workspace's forms, so they cannot be listed in wp-admin. Everything the key was given permission for still works."
+msgstr "キーは機能していますが、このワークスペースのフォームを読み取る権限が付与されていないため、wp-admin でフォームを一覧表示できません。キーに付与された権限の範囲内の機能はすべて動作します。"
+
+#: includes/site-health.php:154
+msgid "SendBeam is connected"
+msgstr "SendBeam に接続されています"
+
+#: includes/site-health.php:157
+msgid "This site's API key works and SendBeam is answering to it."
+msgstr "このサイトの API キーは有効で、SendBeam が応答しています。"
+
+#: includes/site-health.php:173
+#: includes/site-health.php:204
+msgid "SendBeam has no sending domain yet"
+msgstr "SendBeam の送信ドメインがまだありません"
+
+#: includes/site-health.php:176
+msgid "This site is not connected to SendBeam, so there is no sending domain to check."
+msgstr "このサイトは SendBeam に接続されていないため、確認する送信ドメインがありません。"
+
+#: includes/site-health.php:187
+msgid "The SendBeam sending domain is verified"
+msgstr "SendBeam の送信ドメインは確認済みです"
+
+#. translators: %s: the sending domain
+#: includes/site-health.php:193
+#, php-format
+msgid "SendBeam has found the DNS records for %s, so email can be sent as that domain."
+msgstr "SendBeam が %s の DNS レコードを確認したため、このドメインからメールを送信できます。"
+
+#: includes/site-health.php:214
+msgid "The SendBeam sending domain is not verified"
+msgstr "SendBeam の送信ドメインは未確認です"
+
+#. translators: %s: the sending domain
+#: includes/site-health.php:220
+#, php-format
+msgid "SendBeam has not yet found the DNS records for %s. Until it does, email cannot be sent as that domain. The records, and a button to check again, are on the SendBeam settings screen."
+msgstr "SendBeam はまだ %s の DNS レコードを確認できていません。確認されるまで、このドメインからメールを送信できません。レコードと再確認ボタンは SendBeam の設定画面にあります。"
+
+#: includes/site-health.php:236
+msgid "Nothing — this site has no key"
+msgstr "なし — このサイトにはキーがありません"
+
+#: includes/site-health.php:239
+msgid "The Connect button"
+msgstr "接続ボタン"
+
+#: includes/site-health.php:240
+msgid "A pasted key"
+msgstr "貼り付けたキー"
+
+#: includes/site-health.php:258
+msgid "Not asked — this site has no key"
+msgstr "確認していません — このサイトにはキーがありません"
+
+#: includes/site-health.php:259
+#: includes/site-health.php:388
+msgid "Not reported"
+msgstr "報告されていません"
+
+#: includes/site-health.php:273
+msgid "Open the site email settings"
+msgstr "サイトメール設定を開く"
+
+#: includes/site-health.php:279
+msgid "This site's email does not go through SendBeam"
+msgstr "このサイトのメールは SendBeam を経由していません"
+
+#: includes/site-health.php:282
+msgid "Site email is switched off, so WordPress sends its own email the way it did before this plugin was installed. This is not a fault; it is optional."
+msgstr "サイトメールがオフのため、WordPress はこのプラグインをインストールする前と同じ方法で独自にメールを送信します。これは不具合ではなく、オプション機能です。"
+
+#: includes/site-health.php:298
+msgid "This site's email does not go through SendBeam yet"
+msgstr "このサイトのメールはまだ SendBeam を経由していません"
+
+#: includes/site-health.php:301
+msgid "Site email is switched on, but this site has no SendBeam API key, so WordPress is still sending its own email the way it did before. Connect the site and it will start going through SendBeam."
+msgstr "サイトメールはオンですが、このサイトには SendBeam の API キーがないため、WordPress は以前と同じ方法で独自にメールを送信しています。サイトを接続すると、SendBeam 経由での送信が始まります。"
+
+#: includes/site-health.php:311
+msgid "This site's email is being sent from an unverified domain"
+msgstr "このサイトのメールは未確認のドメインから送信されています"
+
+#: includes/site-health.php:314
+msgid "Site email is switched on, but SendBeam has not verified the sending domain. Messages this site sends — password resets included — are likely to be refused or filed as spam. Either finish verifying the domain or switch site email off until it is done."
+msgstr "サイトメールはオンですが、SendBeam は送信ドメインを確認していません。このサイトが送信するメール(パスワードリセットを含む)は、拒否されるか迷惑メールとして処理される可能性が高くなります。ドメインの確認を完了するか、完了するまでサイトメールをオフにしてください。"
+
+#: includes/site-health.php:321
+msgid "A message SendBeam cannot take falls back to the server's own mailer, so nothing is lost."
+msgstr "SendBeam が処理できないメッセージはサーバー自体のメーラーにフォールバックされるため、失われることはありません。"
+
+#: includes/site-health.php:322
+msgid "The fallback to the server's own mailer is off, so a message SendBeam cannot take is not sent at all and the plugin that tried is told."
+msgstr "サーバー自体のメーラーへのフォールバックはオフになっています。そのため、SendBeam が処理できないメッセージは送信されず、送信を試みたプラグインにその旨が通知されます。"
+
+#: includes/site-health.php:325
+msgid "This site's email goes through SendBeam"
+msgstr "このサイトのメールは SendBeam を経由しています"
+
+#: includes/site-health.php:328
+msgid "Site email is on and the sending domain is verified."
+msgstr "サイトメールはオンで、送信ドメインは確認済みです。"
+
+#: includes/site-health.php:351
+msgid "Not set"
+msgstr "未設定"
+
+#: includes/site-health.php:354
+msgid "wp-config.php constant"
+msgstr "wp-config.php の定数"
+
+#: includes/site-health.php:355
+msgid "Stored in the options table"
+msgstr "オプションテーブルに保存済み"
+
+#: includes/site-health.php:363
+msgid "Plugin version"
+msgstr "プラグインのバージョン"
+
+#: includes/site-health.php:367
+msgid "SendBeam address"
+msgstr "SendBeam のアドレス"
+
+#: includes/site-health.php:375
+msgid "Connected by"
+msgstr "接続元"
+
+#: includes/site-health.php:383
+msgid "Connection state"
+msgstr "接続状態"
+
+#: includes/site-health.php:391
+msgid "Permissions granted"
+msgstr "付与された権限"
+
+#: includes/site-health.php:392
+msgid "Not recorded"
+msgstr "記録なし"
+
+#: includes/site-health.php:396
+msgid "None"
+msgstr "なし"
+
+#: includes/site-health.php:399
+msgid "Sending domain state"
+msgstr "送信ドメインの状態"
+
+#: includes/site-health.php:405
+msgid "Sending domain last checked"
+msgstr "送信ドメインの最終確認"
+
+#: includes/site-health.php:406
+msgid "Never"
+msgstr "なし"
+
+#: includes/site-health.php:410
+#: includes/site-health.php:418
+msgid "Off"
+msgstr "オフ"
+
+#: includes/site-health.php:413
+msgid "Site email From address"
+msgstr "サイトメールの送信元アドレス"
+
+#: includes/site-health.php:414
+msgid "The workspace sender"
+msgstr "ワークスペースの送信者"
+
+#: includes/site-health.php:417
+msgid "Site email fallback"
+msgstr "サイトメールへのフォールバック"
+
+#: includes/site-health.php:421
+msgid "A SendBeam form on the site"
+msgstr "サイト上の SendBeam フォーム"
+
+#: includes/site-health.php:425
+msgid "Hourly domain re-check"
+msgstr "1時間ごとのドメイン再確認"
+
+#: includes/site-health.php:426
+msgid "Not scheduled"
+msgstr "スケジュールされていません"
+
+#: includes/site-health.php:429
+msgid "WordPress cron"
+msgstr "WordPress cron"
+
+#: includes/site-health.php:430
+msgid "Disabled in wp-config.php"
+msgstr "wp-config.php で無効化されています"
+
+#: includes/site-health.php:430
+msgid "Enabled"
+msgstr "有効"
+
+#: includes/site-health.php:436
+msgid "What this site holds about its SendBeam connection. None of it is a secret: the API key is reported only as where it is kept and its last four characters."
+msgstr "このサイトが保持している SendBeam 接続に関する情報です。秘密情報は含まれません。API キーは、保存場所と末尾4文字のみが表示されます。"
+
+#: includes/sync.php:99
+msgid "Email me occasional updates. You can unsubscribe at any time."
+msgstr "ときどき更新情報をメールで受け取る。購読はいつでも中止できます。"
+
+#: includes/sync.php:388
+msgid "The tag could not be found or created. The key needs the Tags (read and write) permission."
+msgstr "タグが見つからないか、作成できませんでした。キーには「タグ(読み取りと書き込み)」の権限が必要です。"
+
+#: includes/wizard.php:41
+msgid "Connect"
+msgstr "接続"
+
+#: includes/wizard.php:53
+msgid "Place a form"
+msgstr "フォームを設置"
+
+#. translators: 1: step number, 2: total steps, 3: the step's name
+#: includes/wizard.php:208
+#, php-format
+msgid "Set up SendBeam — step %1$d of %2$d, %3$s"
+msgstr "SendBeam のセットアップ — ステップ %1$d / %2$d、%3$s"
+
+#. translators: 1: step number, 2: total steps
+#: includes/wizard.php:230
+#, php-format
+msgid "Step %1$d of %2$d"
+msgstr "ステップ %1$d / %2$d"
+
+#: includes/wizard.php:305
+msgid "Verify the domain your email is sent from"
+msgstr "メールの送信元ドメインを確認する"
+
+#: includes/wizard.php:331
+msgid "Finish"
+msgstr "完了"
+
+#: includes/wizard.php:337
+msgid "Skip this step"
+msgstr "このステップをスキップ"
+
+#: includes/wizard.php:343
+msgid "Go back to the Dashboard"
+msgstr "ダッシュボードに戻る"
+
+#: includes/wizard.php:346
+msgid "Nothing here has to be done now. Every step is also on the Overview, and skipping one leaves it there for later."
+msgstr "ここでの作業は今すぐ行う必要はありません。すべてのステップは概要にも表示され、スキップしたステップはそこに残ります。"
+
+#. translators: %s: the SendBeam workspace name
+#: includes/wizard.php:362
+#, php-format
+msgid "Connected to %s. Nothing more to do here."
+msgstr "%s に接続しました。ここでの作業はこれ以上ありません。"
+
+#: includes/wizard.php:363
+msgid "This site is connected. Nothing more to do here."
+msgstr "このサイトは接続されています。ここでの作業はこれ以上ありません。"
+
+#: includes/wizard.php:376
+#: includes/wizard.php:387
+#: includes/wizard.php:407
+msgid "This step needs a connected site. Go back to step 1, or skip this one and come back to it from the Overview."
+msgstr "このステップには接続済みのサイトが必要です。ステップ1に戻るか、このステップをスキップして後で概要から戻ってきてください。"
+
+#: includes/wizard.php:392
+msgid "Optional, and easy to change later. With this on, the email WordPress already sends — password resets, receipts, comment and form notifications — goes out through your verified SendBeam domain instead of the web server's own mailer."
+msgstr "任意の設定で、後から簡単に変更できます。オンにすると、パスワードリセット、領収書、コメントやフォームの通知など、WordPress がすでに送信しているメールが、ウェブサーバー自身のメーラーではなく、確認済みの SendBeam ドメインから送信されます。"
+
+#: includes/wizard.php:398
+msgid "Site email waits on step 2: a site must never have its password resets routed through a domain nothing has verified yet."
+msgstr "サイトメールはステップ2の完了後に利用できます。まだ確認されていないドメインを経由してパスワードリセットのメールを送信してはいけないためです。"
+
+#: includes/wizard.php:416
+msgid "In the editor, press the <strong>+</strong> button and search for \"SendBeam\", or type <code>/sendbeam</code> on a new line."
+msgstr "エディターで <strong>+</strong> ボタンを押して「SendBeam」を検索するか、新しい行に <code>/sendbeam</code> と入力してください。"
+
+#: assets/connect-native.js:35
+msgid "Choose one (optional)"
+msgstr "1つを選択 (任意)"
+
+#: assets/connect-native.js:36
+msgid "Shop or e-commerce"
+msgstr "ショップまたは EC"
+
+#: assets/connect-native.js:37
+msgid "Professional services"
+msgstr "専門サービス"
+
+#: assets/connect-native.js:38
+msgid "Agency or freelancer"
+msgstr "代理店またはフリーランス"
+
+#: assets/connect-native.js:39
+msgid "Software or app"
+msgstr "ソフトウェアまたはアプリ"
+
+#: assets/connect-native.js:40
+msgid "Media, blog or newsletter"
+msgstr "メディア、ブログ、ニュースレター"
+
+#: assets/connect-native.js:41
+msgid "Education or training"
+msgstr "教育または研修"
+
+#: assets/connect-native.js:42
+msgid "Health and wellbeing"
+msgstr "健康とウェルビーイング"
+
+#: assets/connect-native.js:43
+msgid "Food, travel or hospitality"
+msgstr "飲食、旅行、ホスピタリティ"
+
+#: assets/connect-native.js:44
+msgid "Property"
+msgstr "不動産"
+
+#: assets/connect-native.js:45
+msgid "Charity or non-profit"
+msgstr "慈善団体または非営利団体"
+
+#: assets/connect-native.js:46
+msgid "Club or community"
+msgstr "クラブまたはコミュニティ"
+
+#: assets/connect-native.js:47
+msgid "Something else"
+msgstr "その他"
+
+#: assets/connect-native.js:126
+msgid "Something went wrong. Try again."
+msgstr "問題が発生しました。もう一度お試しください。"
+
+#: assets/connect-native.js:163
+msgid "SendBeam could not be reached. Check your connection and try again."
+msgstr "SendBeam に接続できませんでした。接続を確認して、もう一度お試しください。"
+
+#: assets/connect-native.js:189
+msgid "This site could not be reached. Try again."
+msgstr "このサイトに接続できませんでした。もう一度お試しください。"
+
+#: assets/connect-native.js:211
+msgid "Security check"
+msgstr "セキュリティチェック"
+
+#: assets/connect-native.js:249
+msgid "Create an account"
+msgstr "アカウントを作成"
+
+#: assets/connect-native.js:250
+msgid "I have an account"
+msgstr "アカウントをお持ちの方"
+
+#: assets/connect-native.js:266
+msgid "Please complete the security check first."
+msgstr "先にセキュリティチェックを完了してください。"
+
+#: assets/connect-native.js:275
+msgid "Create your SendBeam account"
+msgstr "SendBeam アカウントを作成"
+
+#: assets/connect-native.js:275
+msgid "Free to start. We will email you a code to confirm your address."
+msgstr "無料で始められます。メールアドレスを確認するためのコードをメールで送信します。"
+
+#: assets/connect-native.js:278
+#: assets/connect-native.js:405
+msgid "Email address"
+msgstr "メールアドレス"
+
+#: assets/connect-native.js:302
+msgid "Check your email"
+msgstr "メールをご確認ください"
+
+#. translators: %s: the email address the code was sent to
+#: assets/connect-native.js:304
+#, js-format
+msgid "We sent a 6-digit code to %s. It can take a minute to arrive."
+msgstr "%s に6桁のコードを送信しました。届くまで1分ほどかかる場合があります。"
+
+#: assets/connect-native.js:309
+#: assets/connect-native.js:437
+msgid "Code"
+msgstr "コード"
+
+#: assets/connect-native.js:310
+#: assets/connect-native.js:437
+msgid "Confirm"
+msgstr "確認"
+
+#: assets/connect-native.js:311
+msgid "Use a different email address"
+msgstr "別のメールアドレスを使用"
+
+#: assets/connect-native.js:354
+msgid "Your name"
+msgstr "お名前"
+
+#: assets/connect-native.js:355
+msgid "Choose a password"
+msgstr "パスワードを選択"
+
+#: assets/connect-native.js:355
+msgid "At least 12 characters."
+msgstr "12文字以上で入力してください。"
+
+#: assets/connect-native.js:356
+msgid "Business name"
+msgstr "事業者名"
+
+#: assets/connect-native.js:356
+msgid "Shown as who your emails are from."
+msgstr "メールの送信者として表示されます。"
+
+#: assets/connect-native.js:357
+msgid "Website"
+msgstr "ウェブサイト"
+
+#: assets/connect-native.js:359
+msgid "Business address"
+msgstr "事業所の住所"
+
+#: assets/connect-native.js:360
+msgid "The law requires marketing email to show a postal address. It goes in your email footer."
+msgstr "法律により、マーケティングメールには郵送先住所の表示が義務付けられています。住所はメールのフッターに表示されます。"
+
+#: assets/connect-native.js:361
+msgid "Street address"
+msgstr "番地"
+
+#: assets/connect-native.js:362
+msgid "Town or city"
+msgstr "市区町村"
+
+#: assets/connect-native.js:362
+msgid "Postcode"
+msgstr "郵便番号"
+
+#: assets/connect-native.js:363
+msgid "Country"
+msgstr "国"
+
+#: assets/connect-native.js:365
+msgid "What kind of business is it?"
+msgstr "どのような事業ですか?"
+
+#: assets/connect-native.js:366
+msgid "Send email from"
+msgstr "メールの送信元"
+
+#: assets/connect-native.js:366
+msgid "The domain your emails come from. We add it to your account and show you the DNS records here."
+msgstr "メールの送信元となるドメインです。アカウントに追加し、DNS レコードをここに表示します。"
+
+#: assets/connect-native.js:367
+msgid "Create account and connect"
+msgstr "アカウントを作成して接続"
+
+#: assets/connect-native.js:369
+msgid "About your business"
+msgstr "事業について"
+
+#: assets/connect-native.js:369
+msgid "Almost done. We filled in what we could from this site."
+msgstr "もう少しで完了です。このサイトから取得できた情報は入力済みです。"
+
+#: assets/connect-native.js:402
+msgid "Sign in to SendBeam"
+msgstr "SendBeam にログイン"
+
+#: assets/connect-native.js:402
+msgid "Connect this site to your existing account."
+msgstr "このサイトを既存のアカウントに接続します。"
+
+#: assets/connect-native.js:405
+msgid "Password"
+msgstr "パスワード"
+
+#: assets/connect-native.js:405
+msgid "Sign in"
+msgstr "ログイン"
+
+#: assets/connect-native.js:436
+msgid "Two-step verification"
+msgstr "2段階認証"
+
+#: assets/connect-native.js:436
+msgid "Enter the 6-digit code from your authenticator app."
+msgstr "認証アプリに表示される6桁のコードを入力してください。"
+
+#: assets/connect-native.js:469
+msgid "Choose a workspace"
+msgstr "ワークスペースを選択"
+
+#: assets/connect-native.js:469
+msgid "Which SendBeam workspace should this site use?"
+msgstr "このサイトではどの SendBeam ワークスペースを使用しますか?"
+
+#: assets/connect-native.js:480
+msgid "Connecting this site…"
+msgstr "このサイトを接続しています…"
+
+#: assets/connect-native.js:503
+msgid "Finishing the connection…"
+msgstr "接続を完了しています…"
+
+#: assets/connect-native.js:506
+msgid "This site is connected."
+msgstr "このサイトは接続されています。"
+
+#. translators: %s: the SendBeam workspace's name
+#: assets/connect-native.js:509
+#, js-format
+msgid "This site is connected to %s."
+msgstr "このサイトは %s に接続されています。"
+
+#: assets/connect-native.js:515
+msgid "The connection could not be finished."
+msgstr "接続を完了できませんでした。"
+
+#: assets/connect-native.js:515
+msgid "Start again"
+msgstr "最初からやり直す"
+
+#: assets/connect-native.js:520
+msgid "Finish in the SendBeam window"
+msgstr "SendBeam のウィンドウで完了"
+
+#: assets/connect-native.js:520
+msgid "Your account signs in with a method that needs SendBeam’s own window (a passkey, single sign-on, or your organisation’s sign-in rules). It opens on top of this page and closes when you are done."
+msgstr "お使いのアカウントのログイン方法には、SendBeam 独自のウィンドウが必要です (パスキー、シングルサインオン、または組織のログインルール)。このページの上にウィンドウが開き、完了すると閉じます。"
+
+#: assets/connect-native.js:521
+msgid "Open the SendBeam window"
+msgstr "SendBeam のウィンドウを開く"
+
+#: assets/connect-native.js:550
+msgid "Getting ready…"
+msgstr "準備しています…"
+
+#: assets/connect-native.js:573
+msgid "Use the SendBeam window instead"
+msgstr "代わりに SendBeam のウィンドウを使用"
+
+#: blocks/form/index.js:46
+#: blocks/form/index.js:72
+msgid "Default form (from Settings → SendBeam)"
+msgstr "デフォルトのフォーム (設定 → SendBeam)"
+
+#. translators: %s: the form's name
+#: blocks/form/index.js:53
+#, js-format
+msgid "%s — contact"
+msgstr "%s — お問い合わせ"
+
+#: blocks/form/index.js:62
+#: blocks/form/index.js:134
+#: blocks/form/index.js:149
+msgid "SendBeam form"
+msgstr "SendBeam フォーム"
+
+#: blocks/form/index.js:70
+msgid "Form ID"
+msgstr "フォーム ID"
+
+#: blocks/form/index.js:74
+msgid "From SendBeam → Forms → your form → Embed. Leave empty to use the default form."
+msgstr "SendBeam → フォーム → 対象のフォーム → 埋め込み から確認できます。空のままにするとデフォルトのフォームを使用します。"
+
+#. translators: %s: the form's name
+#: blocks/form/index.js:98
+#, js-format
+msgid "%s — contact form"
+msgstr "%s — お問い合わせフォーム"
+
+#. translators: %s: the form's name
+#: blocks/form/index.js:101
+#, js-format
+msgid "%s — signup form"
+msgstr "%s — 登録フォーム"
+
+#: blocks/form/index.js:137
+msgid "Your default form"
+msgstr "デフォルトのフォーム"
+
+#: blocks/form/index.js:140
+msgid "The form appears here on the published page."
+msgstr "公開したページには、ここにフォームが表示されます。"
+
+#: blocks/form/index.js:150
+msgid "Paste a form ID, or set a default form under Settings → SendBeam."
+msgstr "フォーム ID を貼り付けるか、「設定」→「SendBeam」でデフォルトのフォームを設定してください。"
+
+#: blocks/form/index.js:151
+msgid "Open your forms in SendBeam"
+msgstr "SendBeam でフォームを開く"
+
+#: blocks/form/index.js:158
+msgid "Height (px)"
+msgstr "高さ (px)"
+
+#: blocks/form/index.js:164
+msgid "Enough to show every field without a scrollbar inside the form."
+msgstr "フォーム内にスクロールバーを表示せずにすべてのフィールドを表示するのに十分な高さ。"
+
+#: blocks/form/block.json
+msgctxt "block title"
+msgid "SendBeam Form"
+msgstr "SendBeam フォーム"
+
+#: blocks/form/block.json
+msgctxt "block description"
+msgid "A newsletter signup or contact form from your SendBeam account."
+msgstr "SendBeam アカウントのニュースレター登録フォームまたはお問い合わせフォーム。"
+
+#: blocks/form/block.json
+msgctxt "block keyword"
+msgid "newsletter"
+msgstr "ニュースレター"
+
+#: blocks/form/block.json
+msgctxt "block keyword"
+msgid "signup"
+msgstr "登録"
+
+#: blocks/form/block.json
+msgctxt "block keyword"
+msgid "subscribe"
+msgstr "購読"
+
+#: blocks/form/block.json
+msgctxt "block keyword"
+msgid "contact"
+msgstr "お問い合わせ"
+
+#: blocks/form/block.json
+msgctxt "block keyword"
+msgid "email"
+msgstr "メール"

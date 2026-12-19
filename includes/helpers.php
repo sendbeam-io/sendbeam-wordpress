@@ -8,6 +8,26 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
+ * Where WordPress should look for this plugin's script translations.
+ *
+ * WordPress 6.9 and later work it out from the translation registry, so a
+ * language pack from translate.wordpress.org is used if there is one and the
+ * bundled files in /languages otherwise. Earlier versions look only in the
+ * global languages folder unless given a path, so they are given the same
+ * answer the registry would give.
+ *
+ * @return string Folder to look in, or '' to leave it to WordPress.
+ */
+function sendbeam_script_i18n_path() {
+	global $wp_version, $wp_textdomain_registry;
+	if ( ! isset( $wp_version, $wp_textdomain_registry ) || version_compare( $wp_version, '6.9', '>=' ) ) {
+		return '';
+	}
+	$path = $wp_textdomain_registry->get( 'sendbeam', determine_locale() );
+	return $path ? untrailingslashit( $path ) : '';
+}
+
+/**
  * The SendBeam app the forms are served from.
  *
  * Hosted forms live at <app>/f/<form id>. Self-hosters can point this
@@ -221,4 +241,22 @@ function sendbeam_popup_script_url( $form_id, $popup = array() ) {
 
 	$stamp = substr( md5( SENDBEAM_VERSION . wp_json_encode( sendbeam_appearance_args() ) . wp_json_encode( $look ) ), 0, 8 );
 	return add_query_arg( 'v', $stamp, $url );
+}
+
+/**
+ * A number as this language writes it, kept in reading order.
+ *
+ * WordPress's Arabic thousands separator (U+066C) makes a right-to-left line
+ * reorder the digit groups around it, so 250,000 was shown as 000,250. In a
+ * right-to-left language the number is wrapped in a left-to-right isolate,
+ * which is plain text and safe in attributes as well as in markup.
+ *
+ * @param float|int $number   The number.
+ * @param int       $decimals Decimal places.
+ * @param string    $unit     What follows the digits directly, e.g. '%'.
+ * @return string
+ */
+function sendbeam_number( $number, $decimals = 0, $unit = '' ) {
+	$text = number_format_i18n( $number, $decimals ) . $unit;
+	return is_rtl() ? "\u{2066}" . $text . "\u{2069}" : $text;
 }

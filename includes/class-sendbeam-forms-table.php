@@ -181,8 +181,11 @@ class SendBeam_Forms_Table extends WP_List_Table {
 	 * @return string
 	 */
 	public function column_kind( $item ) {
-		$kind = isset( $item['kind'] ) ? (string) $item['kind'] : 'signup';
-		return '<span class="sb-chip sb-chip--' . esc_attr( 'contact' === $kind ? 'contact' : 'signup' ) . '">' . esc_html( $kind ) . '</span>';
+		$kind    = isset( $item['kind'] ) ? (string) $item['kind'] : 'signup';
+		$contact = 'contact' === $kind;
+		// The API value ("contact", "signup") is not a word to show: name the kind in the reader's language.
+		$label = $contact ? __( 'Contact form', 'sendbeam' ) : __( 'Signup form', 'sendbeam' );
+		return '<span class="sb-chip sb-chip--' . esc_attr( $contact ? 'contact' : 'signup' ) . '">' . esc_html( $label ) . '</span>';
 	}
 
 	/**
@@ -192,7 +195,7 @@ class SendBeam_Forms_Table extends WP_List_Table {
 	 * @return string
 	 */
 	public function column_views( $item ) {
-		return isset( $item['views'] ) ? esc_html( number_format_i18n( (int) $item['views'] ) ) : '&mdash;';
+		return isset( $item['views'] ) ? esc_html( sendbeam_number( (int) $item['views'] ) ) : '&mdash;';
 	}
 
 	/**
@@ -202,7 +205,7 @@ class SendBeam_Forms_Table extends WP_List_Table {
 	 * @return string
 	 */
 	public function column_signups( $item ) {
-		return isset( $item['submissions'] ) ? esc_html( number_format_i18n( (int) $item['submissions'] ) ) : '&mdash;';
+		return isset( $item['submissions'] ) ? esc_html( sendbeam_number( (int) $item['submissions'] ) ) : '&mdash;';
 	}
 
 	/**
@@ -272,6 +275,9 @@ class SendBeam_Forms_Table extends WP_List_Table {
 		}
 		if ( ( $default || $contact ) && isset( $where[ $this->placement ] ) ) {
 			$out[] = '<span class="sb-note">' . esc_html( $where[ $this->placement ] ) . '</span>';
+		}
+		if ( sendbeam_form_in_posts( $id ) ) {
+			$out[] = '<span class="sb-note">' . esc_html__( 'Forms inside posts', 'sendbeam' ) . '</span>';
 		}
 		if ( ! $out ) {
 			$out[] = '<span class="sb-note">' . esc_html__( 'Not a default — place it by shortcode', 'sendbeam' ) . '</span>';

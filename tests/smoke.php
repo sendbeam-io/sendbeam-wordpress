@@ -129,6 +129,8 @@ has( $html, 'title="A &quot;quoted&quot; title"', 'title escaped' );
 ok( ! empty( $GLOBALS['stub']['inline']['sendbeam-relay'] ), 'relay script added once' );
 $relay = $GLOBALS['stub']['inline']['sendbeam-relay'][0];
 has( $relay, 'e.origin!==SB_ORIGIN', 'the relay ignores messages from any other origin' );
+has( $relay, 'd.event==="closed"', 'the relay takes away a form that was deleted or paused' );
+has( $relay, 'contentWindow===e.source', 'and only the frame that said so' );
 has( $relay, 'sendbeam.io', 'the expected origin is pinned to the app URL' );
 sendbeam_form_html( $form );
 ok( count( $GLOBALS['stub']['inline']['sendbeam-relay'] ) === 1, 'relay not duplicated' );
@@ -1474,6 +1476,8 @@ has( sb_notices( 'toplevel_page_sendbeam', array( 'sendbeam_mail' => 'on' ) ), '
 has( sb_notices( 'toplevel_page_sendbeam', array( 'sendbeam_mail' => 'on' ) ), 'is-dismissible', 'notices: and every one can be closed' );
 has( sb_notices( 'sendbeam_page_sendbeam-popups', array( 'sendbeam_saved' => '3' ) ), '3 pop-ups saved', 'notices: a count is printed as a count' );
 has( sb_notices( 'sendbeam_page_sendbeam-audience', array( 'sendbeam_sync_saved' => '1' ) ), 'Saved.', 'notices: a save on another SendBeam screen is reported there' );
+has( sb_notices( 'sendbeam_page_sendbeam-forms', array( 'sendbeam_rules_saved' => '1' ) ), 'Saved.', 'notices: saving the rules for forms inside posts says so' );
+lacks( sb_notices( 'sendbeam_page_sendbeam-forms', array( 'sendbeam_rules_saved' => '1' ) ), 'pop-up', 'notices: and does not call them pop-ups' );
 ok( '' === sb_notices( 'plugins', array( 'sendbeam_mail' => 'on' ) ), 'notices: nothing is printed on the Plugins screen' );
 ok( '' === sb_notices( 'edit-post', array( 'sendbeam_saved' => '3' ) ), 'notices: nor on the posts list' );
 ok( '' === sb_notices( 'woocommerce_page_wc-settings', array( 'sendbeam_domain' => 'verified' ) ), 'notices: nor on another plugin\'s settings screen' );
@@ -2698,7 +2702,7 @@ has( $sb_dom['domain'], 'You did not allow SendBeam to set up a sending domain',
 ok( '1' === $sb_dom['domain:reconnect'], 'domain state: not_granted offers a way to reconnect' );
 
 $sb_dom = sb_step_details( array( 'domain_state' => 'no_permission' ) );
-has( $sb_dom['domain'], 'made before domains could be read', 'domain state: no_permission says the key is too old' );
+has( $sb_dom['domain'], 'connected without access to sending domains', 'domain state: no_permission says the connection has no domain access' );
 ok( '1' === $sb_dom['domain:reconnect'], 'domain state: no_permission offers a way to reconnect' );
 
 $sb_dom = sb_step_details( array( 'domain_state' => 'no_site' ) );
@@ -4097,11 +4101,8 @@ $r = sb_sender( array_merge( $sb_base, array( 'mail_from_email' => 'hi@mail.send
 ok( 'shared' === $r['kind'], 'sender: and so is the other host the platform sends shared mail from' );
 
 /*
- * "Anywhere under sendbeam.io" was the rule, and it was wrong: a customer
- * whose verified domain is a subdomain of SendBeam's own — which every site
- * on the staging host is — was told their own domain was the shared address.
- * post. and mail. are the two hosts the platform actually sends from;
- * nothing else under that domain is shared.
+ * A site whose own verified domain is a subdomain of SendBeam's sends as
+ * itself: that domain is not the shared address.
  */
 $sb_sub_status = sendbeam_connect_normalise_status(
 	array(
@@ -5048,6 +5049,21 @@ sendbeam_domain_panel( $sb_status, true );
 $sb_panel = ob_get_clean();
 has( $sb_panel, 'no longer in the workspace', 'domain: the Sending domain screen says as much as the checklist does' );
 
+// That standing sentence only exists in English, so another language gets the plugin's own line, which is translated.
+$GLOBALS['stub']['locale'] = 'ar';
+$sb_sentence               = sendbeam_domain_missing_sentence( $sb_status );
+lacks( $sb_sentence, 'no longer in the workspace', 'domain: no English sentence in the middle of a translated one' );
+has( $sb_sentence, 'Settings → Domains', 'domain: another language still says where to go' );
+$sb_limited                = $sb_status;
+$sb_limited['domain_note'] = 'Your plan allows 1 sending domain.';
+has( sendbeam_domain_missing_sentence( $sb_limited ), 'Your plan allows 1 sending domain', 'domain: a reason only SendBeam knows is still shown' );
+
+// Arabic's thousands separator swaps the digit groups in a right-to-left line.
+ok( "\u{2066}250,000\u{2069}" === sendbeam_number( 250000 ), 'numbers: kept in reading order in a right-to-left language' );
+ok( "\u{2066}12.5%\u{2069}" === sendbeam_form_rate( array( 'conversion_rate' => 0.125 ) ), 'numbers: the percent sign stays with its number' );
+unset( $GLOBALS['stub']['locale'] );
+ok( '250,000' === sendbeam_number( 250000 ), 'numbers: untouched everywhere else' );
+
 // With no note, the plugin's own instruction is the only one there is.
 sendbeam_connect_cache_status(
 	sendbeam_connect_normalise_status(
@@ -5399,7 +5415,27 @@ has( $sb_cr, "strtolower( (string) get_option( 'admin_email' ) )", 'create: the 
 has( $sb_cr, "strtolower( (string) get_option( 'sendbeam_account_email', '' ) )", 'create: the SendBeam account address is tried first' );
 has( $sb_src, 'update_option( \'sendbeam_account_email\', strtolower( $account_email ), false );', 'native: the account address is remembered on finish' );
 $sb_un = file_get_contents( dirname( __DIR__ ) . '/uninstall.php' );
-foreach ( array( 'sendbeam_placements', 'sendbeam_topic_tags', 'sendbeam_posts_email', 'sendbeam_import', 'sendbeam_account_email', '_sendbeam_no_form', 'sendbeam_import_tick', 'sendbeam_posts_email_feed', 'sendbeam_posts_error_' ) as $sb_left ) {
+// Arabic and Hebrew mirror the screens, which only works for styles that say start and end, not left and right.
+foreach ( array( 'includes/admin-ui.php', 'includes/screens.php', 'includes/placement-screen.php', 'assets/connect-native.css' ) as $sb_file ) {
+	$sb_sided = preg_match( '/(?:margin|padding|border)-(?:left|right)\\b|text-align: ?(?:left|right)|[;{ ](?:left|right): ?-?[0-9]/', file_get_contents( dirname( __DIR__ ) . '/' . $sb_file ), $sb_m );
+	ok( ! $sb_sided, "right to left: $sb_file has a style that cannot be mirrored: " . ( $sb_m[0] ?? '' ) );
+}
+
+// Every option and every piece of user meta the plugin writes is on the uninstall list, or under a prefix it sweeps.
+$sb_un_src = file_get_contents( dirname( __DIR__ ) . '/uninstall.php' );
+has( $sb_un_src, "array( 'sendbeam_' )", 'uninstall: sweeps every transient of the plugin' );
+has( $sb_un_src, "esc_like( 'sendbeam_last_' )", 'uninstall: and the kept copy of each cache' );
+foreach ( glob( dirname( __DIR__ ) . '/includes/*.php' ) as $sb_file ) {
+	preg_match_all( "/(?:(?:update|add)_option|update_user_meta)\\(\\s*(?:get_current_user_id\\(\\),\\s*)?('[a-z_]+'|SENDBEAM_[A-Z_]+)\\s*,/", file_get_contents( $sb_file ), $sb_m );
+	foreach ( array_unique( $sb_m[1] ) as $sb_name ) {
+		$sb_value = "'" === $sb_name[0] ? trim( $sb_name, "'" ) : constant( $sb_name );
+		has( $sb_un_src, "'$sb_value'", "uninstall: removes $sb_value" );
+	}
+}
+foreach ( array( 'sendbeam_forms_per_page', 'sendbeam_lists_per_page', 'sendbeam_mail_log_per_page' ) as $sb_value ) {
+	has( $sb_un_src, "'$sb_value'", "uninstall: removes $sb_value" );
+}
+foreach ( array( 'sendbeam_placements', 'sendbeam_topic_tags', 'sendbeam_posts_email', 'sendbeam_import', 'sendbeam_account_email', '_sendbeam_no_form', 'sendbeam_import_tick', 'sendbeam_posts_email_feed' ) as $sb_left ) {
 	has( $sb_un, "'" . $sb_left . "'", 'uninstall: removes ' . $sb_left );
 }
 $GLOBALS['sendbeam_create_forms'] = array( 'sb-create-contact-contact_form' => 'https://example.test/wp-admin/admin-post.php?action=sendbeam_create_form&kind=contact' );
@@ -5491,6 +5527,10 @@ update_option(
 		array_merge( sendbeam_placement_defaults(), array( 'form' => $sb_fd, 'scope' => 'cats', 'cats' => array( 20 ), 'enabled' => 0 ) ),
 	)
 );
+$sb_col = ( new SendBeam_Forms_Table() )->column_placed( array( 'id' => strtoupper( $sb_fb ) ) );
+has( $sb_col, 'Forms inside posts', 'in-post: the forms list says a rule places the form' );
+lacks( $sb_col, 'Not a default', 'in-post: and no longer asks for a shortcode' );
+has( ( new SendBeam_Forms_Table() )->column_placed( array( 'id' => $sb_fd ) ), 'Not a default', 'in-post: a switched-off rule does not count as placed' );
 ok( $sb_fc === sendbeam_placement_for_post( 501 )['form'], 'in-post: a rule for the post\'s own category beats one for its parent' );
 ok( $sb_fb === sendbeam_placement_for_post( 504 )['form'], 'in-post: a category rule beats "every post"' );
 ok( $sb_fa === sendbeam_placement_for_post( 502 )['form'], 'in-post: a switched-off rule is skipped, so "every post" applies' );
@@ -6135,5 +6175,106 @@ sendbeam_flush_cache();
 ok( null === sendbeam_prefetched( '/api/v1/plan' ), 'speed: and is forgotten the moment the site changes something' );
 has( file_get_contents( dirname( __DIR__ ) . '/includes/screens.php' ), "function sendbeam_screen_overview() {\n\tsendbeam_overview_prefetch();", 'speed: the Overview fetches ahead before it reads anything' );
 $stub['remote_reply'] = array( 'response' => array( 'code' => 200 ), 'body' => '{"ok":true}' );
+
+// #10: a tile the key cannot read says so in words, never a bare dash.
+ob_start();
+sendbeam_overview_tiles( array( array( 'id' => 'f' ) ), null, null );
+$sb_tiles = ob_get_clean();
+has( $sb_tiles, 'Not shared', 'overview: a figure the key cannot read says it is not shared' );
+ok( false === strpos( $sb_tiles, '&mdash;' ), 'overview: and never shows a bare dash' );
+ok( 2 === substr_count( $sb_tiles, 'Not shared' ), 'overview: only the two unreadable tiles say so' );
+has( $sb_tiles, '<span class="sb-tile__fig">1</span>', 'overview: the readable figure still shows' );
+
+// Usage meters: named by the plugin in the site's language, not by the English label SendBeam sends.
+ok( 'Emails this month' === sendbeam_meter_label( array( 'key' => 'emails', 'label' => 'x' ) ), 'i18n: the emails meter is named by the plugin' );
+ok( 'Contacts' === sendbeam_meter_label( array( 'key' => 'contacts', 'label' => 'x' ) ), 'i18n: and the contacts meter' );
+ok( 'Sending domains' === sendbeam_meter_label( array( 'key' => 'domains', 'label' => 'x' ) ), 'i18n: and sending domains' );
+ok( 'Live automations' === sendbeam_meter_label( array( 'key' => 'automations', 'label' => 'x' ) ), 'i18n: and automations' );
+ok( 'Webhook endpoints' === sendbeam_meter_label( array( 'key' => 'webhooks', 'label' => 'Webhook endpoints' ) ), 'i18n: a meter the plugin does not know keeps the label it came with' );
+sb_seed_settings( array( 'api_key' => 'sb_live_usagecheckkey' ) );
+set_transient( 'sendbeam_connection', array( 'state' => 'ok', 'message' => '', 'count' => 1 ) );
+set_transient(
+	SENDBEAM_CACHE_PLAN,
+	array(
+		'plan'   => array( 'name' => 'Starter' ),
+		'period' => array( 'resets_at' => '2027-01-01T00:00:00Z' ),
+		'meters' => array(
+			array( 'key' => 'emails', 'label' => 'EMAILS FROM API', 'used' => 9500, 'limit' => 10000 ),
+			array( 'key' => 'contacts', 'label' => 'CONTACTS FROM API', 'used' => 10, 'limit' => 1000 ),
+		),
+	)
+);
+ob_start();
+sendbeam_usage_section();
+$sb_usage = ob_get_clean();
+has( $sb_usage, 'You have used 95% of your 10,000 emails this month.', 'i18n: the warning is one whole sentence, unchanged in English' );
+has( $sb_usage, '<span>Emails this month</span>', 'i18n: the meter shows the plugin\'s own name for it' );
+lacks( $sb_usage, 'FROM API', 'i18n: and not the English label from SendBeam' );
+has( $sb_usage, 'sending waits until 1 January.', 'i18n: the reset date uses the translatable day-and-month format' );
+set_transient(
+	SENDBEAM_CACHE_PLAN,
+	array(
+		'meters' => array(
+			array( 'key' => 'emails', 'label' => 'x', 'used' => 1, 'limit' => 10000 ),
+			array( 'key' => 'contacts', 'label' => 'x', 'used' => 990, 'limit' => 1000 ),
+		),
+	)
+);
+ob_start();
+sendbeam_usage_section();
+has( ob_get_clean(), 'You have used 99% of your 1,000 contacts.', 'i18n: the contacts warning is its own sentence too' );
+
+/*
+ * Script translations: WordPress 6.9+ finds the bundled JSON itself; earlier
+ * versions are handed the folder the translation registry picks.
+ */
+class SendBeam_Stub_Textdomain_Registry {
+	public $answer = false;
+	public function get( $domain, $locale ) { return 'sendbeam' === $domain && 'de_DE' === $locale ? $this->answer : false; }
+}
+ok( '' === sendbeam_script_i18n_path(), 'i18n: without a WordPress version, script translations are left to WordPress' );
+$GLOBALS['wp_textdomain_registry']         = new SendBeam_Stub_Textdomain_Registry();
+$GLOBALS['wp_textdomain_registry']->answer = '/srv/wp-content/plugins/sendbeam/languages/';
+$GLOBALS['stub']['locale']                 = 'de_DE';
+$GLOBALS['wp_version']                     = '6.9';
+ok( '' === sendbeam_script_i18n_path(), 'i18n: 6.9 finds the bundled script translations itself' );
+$GLOBALS['wp_version'] = '6.5.2';
+ok( '/srv/wp-content/plugins/sendbeam/languages' === sendbeam_script_i18n_path(), 'i18n: before 6.9 the registry\'s folder is passed on' );
+$GLOBALS['stub']['script_i18n_path'] = array();
+sendbeam_native_enqueue();
+sendbeam_register_block();
+ok( '/srv/wp-content/plugins/sendbeam/languages' === $GLOBALS['stub']['script_i18n_path']['sendbeam-connect-native'], 'i18n: the connect screen gets that folder' );
+ok( '/srv/wp-content/plugins/sendbeam/languages' === $GLOBALS['stub']['script_i18n_path']['sendbeam-form-editor-script'], 'i18n: and so does the block' );
+$GLOBALS['stub']['locale']           = 'en_US';
+$GLOBALS['stub']['script_i18n_path'] = array();
+sendbeam_register_block();
+ok( ! isset( $GLOBALS['stub']['script_i18n_path']['sendbeam-form-editor-script'] ), 'i18n: in English the block is left alone' );
+unset( $GLOBALS['wp_version'], $GLOBALS['wp_textdomain_registry'], $GLOBALS['stub']['locale'] );
+
+// #10: a site that only shows forms reads the subscriber total and each list's members from GET /lists, never /contacts.
+sendbeam_prefetched( '', null, true );
+delete_transient( 'sendbeam_remote_lists' );
+delete_transient( 'sendbeam_subscriber_count' );
+$stub['remote']       = array();
+$stub['remote_reply'] = function ( $url, $args ) {
+	$path = parse_url( $url, PHP_URL_PATH );
+	if ( '/api/v1/lists' === $path ) { return array( 'response' => array( 'code' => 200 ), 'body' => '{"lists":[{"id":"l1","name":"News","member_count":12},{"id":"l2","name":"Shop","member_count":0}],"total_subscribers":40}' ); }
+	return array( 'response' => array( 'code' => 403 ), 'body' => '{"error":"Forbidden"}' );
+};
+ok( 40 === sendbeam_subscriber_count( true ), 'overview: the subscriber total comes from GET /lists' );
+$sb_l = sendbeam_lists( true );
+ok( 12 === $sb_l[0]['count'] && 0 === $sb_l[1]['count'], 'overview: each list count comes with the list' );
+$sb_paths = array_map( function ( $r ) { return parse_url( $r['url'], PHP_URL_PATH ); }, $stub['remote'] );
+ok( ! in_array( '/api/v1/contacts', $sb_paths, true ) && 1 === count( array_unique( $sb_paths ) ), 'overview: and nothing reads contacts — got ' . implode( ', ', $sb_paths ) );
+// An older SendBeam without the total: the contacts count, as before.
+delete_transient( 'sendbeam_subscriber_count' );
+$stub['remote_reply'] = function ( $url, $args ) {
+	$path = parse_url( $url, PHP_URL_PATH );
+	if ( '/api/v1/lists' === $path ) { return array( 'response' => array( 'code' => 200 ), 'body' => '{"lists":[]}' ); }
+	return array( 'response' => array( 'code' => 200 ), 'body' => '{"contacts":[],"pagination":{"total":7}}' );
+};
+ok( 7 === sendbeam_subscriber_count( true ), 'overview: without the total it falls back to the contacts count' );
+delete_transient( 'sendbeam_remote_lists' );
+delete_transient( 'sendbeam_subscriber_count' );
 
 echo "smoke: $pass checks passed\n";

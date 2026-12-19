@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.8.8
+
+- The plugin now speaks 39 languages, up from English only: every screen, the block in the editor, the sign-up and sign-in steps, and the words visitors see around a form. Right-to-left languages are laid out right to left.
+- A form you delete or pause in SendBeam disappears from your site straight away, with no empty box left behind. A paused form comes back when you publish it again.
+- Far fewer requests to SendBeam: visitors' pages check the list of forms once an hour instead of every five minutes, with one request instead of two. The plugin's own screens still show changes at once.
+- Overview: the subscriber and list figures are shown for sites connected only to show forms, and a figure that cannot be shown says why.
+- Quick actions: no PHP warning on a Contact Form 7 form that already has SendBeam settings.
+- Forms inside posts: saving your rules no longer says a pop-up was saved, and the forms list shows when a rule already places a form in posts.
+- Deleting the plugin now also removes its saved copies of your forms, lists and plan figures, and each person's screen settings.
+
 ## 1.8.7
 
 - Connecting to SendBeam now starts only when you press Connect: before, opening the plugin's screens on a site not yet connected already told SendBeam the site's address and the administrator's email address. The readme's list of what is sent to SendBeam now also covers the product catalogue and the items in an order.

@@ -308,6 +308,7 @@ function sendbeam_native_panel() {
  * Load the screens' script and style on the plugin's own pages.
  */
 function sendbeam_native_enqueue() {
-	wp_enqueue_script( 'sendbeam-connect-native', plugins_url( 'assets/connect-native.js', SENDBEAM_FILE ), array(), SENDBEAM_VERSION, true );
+	wp_enqueue_script( 'sendbeam-connect-native', plugins_url( 'assets/connect-native.js', SENDBEAM_FILE ), array( 'wp-i18n' ), SENDBEAM_VERSION, true );
+	wp_set_script_translations( 'sendbeam-connect-native', 'sendbeam', sendbeam_script_i18n_path() );
 	wp_enqueue_style( 'sendbeam-connect-native', plugins_url( 'assets/connect-native.css', SENDBEAM_FILE ), array(), SENDBEAM_VERSION );
 }

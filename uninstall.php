@@ -33,6 +33,8 @@ $sendbeam_options = array(
 	'sendbeam_topic_tags',
 	'sendbeam_posts_email',
 	'sendbeam_import',
+	'sendbeam_setup_done',
+	'sendbeam_quick_done',    // Which quick actions have been used.
 	'sendbeam_account_email', // The address the owner signed in to SendBeam with, from the plugin's own screens.
 );
 foreach ( $sendbeam_options as $sendbeam_option ) {
@@ -64,6 +66,7 @@ $sendbeam_transients = array(
 	'sendbeam_subscriber_count',
 	'sendbeam_form_placed',
 	'sendbeam_posts_email_feed',
+	'sendbeam_public_fresh',
 );
 foreach ( $sendbeam_transients as $sendbeam_transient ) {
 	delete_transient( $sendbeam_transient );
@@ -73,6 +76,12 @@ foreach ( $sendbeam_transients as $sendbeam_transient ) {
 // set-up notice.
 delete_metadata( 'user', 0, 'sendbeam_setup_dismissed', '', true );
 delete_metadata( 'user', 0, 'sendbeam_rated', '', true );
+delete_metadata( 'user', 0, 'sendbeam_checklist_hidden', '', true );
+delete_metadata( 'user', 0, 'sendbeam_wizard_step', '', true );
+// Screen Options: how many rows each of the plugin's lists shows.
+delete_metadata( 'user', 0, 'sendbeam_mail_log_per_page', '', true );
+delete_metadata( 'user', 0, 'sendbeam_forms_per_page', '', true );
+delete_metadata( 'user', 0, 'sendbeam_lists_per_page', '', true );
 
 // Contact Form 7 keeps each form's SendBeam tab as post meta, and a
 // subscription queued a moment before deletion must not run afterwards.
@@ -107,7 +116,8 @@ sendbeam_uninstall_unschedule_catalogue();
 // user ID (sendbeam_connect_<id>) — so a prefix sweep is the only way to find
 // them all. delete_transient() for the current user would leave every other
 // administrator's behind.
-$sendbeam_transient_prefixes = array( 'sendbeam_cart_', 'sendbeam_connect_', 'sendbeam_posts_error_' );
+// Everything the plugin caches starts with its own name, so that is the prefix.
+$sendbeam_transient_prefixes = array( 'sendbeam_' );
 
 /**
  * Delete every transient whose name starts with one of the prefixes.
@@ -119,6 +129,9 @@ function sendbeam_uninstall_sweep_transients( $prefixes ) {
 	if ( ! isset( $wpdb ) ) {
 		return;
 	}
+	// The last good copy of each cache, kept as an option so it can outlive the cache.
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off cleanup, no equivalent WP API for a prefix sweep.
+	$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( 'sendbeam_last_' ) . '%' ) );
 	foreach ( $prefixes as $sendbeam_prefix ) {
 		foreach ( array( '_transient_', '_transient_timeout_' ) as $sendbeam_key_prefix ) {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off cleanup, no equivalent WP API for a prefix sweep.

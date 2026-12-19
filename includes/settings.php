@@ -604,7 +604,7 @@ function sendbeam_field_form_id( $args ) {
 			esc_html(
 				sendbeam_form_gone( $current )
 					? __( 'A form that is not in your workspace any more', 'sendbeam' )
-					/* translators: %s: form ID */
+					/* translators: %s: the first characters of the form ID */
 					: sprintf( __( 'Saved form %s', 'sendbeam' ), substr( $current, 0, 8 ) )
 			)
 		);

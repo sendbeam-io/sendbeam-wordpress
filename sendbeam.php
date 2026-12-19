@@ -3,7 +3,7 @@
  * Plugin Name:       SendBeam
  * Plugin URI:        https://sendbeam.io/docs/wordpress
  * Description:       Newsletter signup forms, pop-ups, opt-ins at registration and checkout, and your site's own email, from your SendBeam account.
- * Version:           1.8.7
+ * Version:           1.8.8
  * Requires at least: 6.1
  * Requires PHP:      7.4
  * Author:            SendBeam
@@ -11,15 +11,27 @@
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       sendbeam
+ * Domain Path:       /languages
  *
  * @package SendBeam
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SENDBEAM_VERSION', '1.8.7' );
+define( 'SENDBEAM_VERSION', '1.8.8' );
 define( 'SENDBEAM_FILE', __FILE__ );
 define( 'SENDBEAM_DIR', plugin_dir_path( __FILE__ ) );
+
+/*
+ * WordPress 6.8 and later find the bundled translations in /languages from the
+ * Domain Path header by themselves. Earlier versions only learn that path from
+ * load_plugin_textdomain(), which Plugin Check discourages, so tell the
+ * registry directly, as 6.8 does. Language packs from translate.wordpress.org
+ * still take priority over the bundled files.
+ */
+if ( isset( $GLOBALS['wp_textdomain_registry'], $GLOBALS['wp_version'] ) && version_compare( $GLOBALS['wp_version'], '6.8', '<' ) ) {
+	$GLOBALS['wp_textdomain_registry']->set_custom_path( 'sendbeam', SENDBEAM_DIR . 'languages' );
+}
 
 require SENDBEAM_DIR . 'includes/helpers.php';
 require SENDBEAM_DIR . 'includes/api.php';

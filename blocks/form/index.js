@@ -47,10 +47,16 @@
 					value: '',
 				} ];
 				forms.forEach( function ( f ) {
-					options.push( { label: f.name + ( 'contact' === f.kind ? ' — ' + __( 'contact', 'sendbeam' ) : '' ), value: f.id } );
+					var label = f.name;
+					if ( 'contact' === f.kind ) {
+						/* translators: %s: the form's name */
+						label = sprintf( __( '%s — contact', 'sendbeam' ), f.name );
+					}
+					options.push( { label: label, value: f.id } );
 				} );
 				if ( a.formId && ! forms.some( function ( f ) { return f.id === a.formId; } ) ) {
-					options.push( { label: __( 'Saved form', 'sendbeam' ) + ' ' + a.formId.slice( 0, 8 ), value: a.formId } );
+					/* translators: %s: the first characters of the form ID */
+					options.push( { label: sprintf( __( 'Saved form %s', 'sendbeam' ), a.formId.slice( 0, 8 ) ), value: a.formId } );
 				}
 				idField = el( SelectControl, {
 					label: __( 'SendBeam form', 'sendbeam' ),
@@ -87,11 +93,12 @@
 				if ( ! match ) {
 					return null;
 				}
-				return 'contact' === match.kind
+				if ( 'contact' === match.kind ) {
 					/* translators: %s: the form's name */
-					? sprintf( __( '%s — contact form', 'sendbeam' ), match.name )
-					/* translators: %s: the form's name */
-					: sprintf( __( '%s — signup form', 'sendbeam' ), match.name );
+					return sprintf( __( '%s — contact form', 'sendbeam' ), match.name );
+				}
+				/* translators: %s: the form's name */
+				return sprintf( __( '%s — signup form', 'sendbeam' ), match.name );
 			}
 
 			var body;

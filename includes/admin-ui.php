@@ -367,20 +367,20 @@ function sendbeam_admin_css() {
 	.sb-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin:0 0 20px}
 	.sb-card__head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;
 		padding:16px 22px;border-bottom:1px solid var(--hair)}
-	.sb-card__head h2,.sb-card__head h3{margin:0;font-size:16px;font-weight:600;letter-spacing:-.01em;margin-right:auto}
+	.sb-card__head h2,.sb-card__head h3{margin:0;font-size:16px;font-weight:600;letter-spacing:-.01em;margin-inline-end:auto}
 	.sb-card__action{flex:0 0 auto}
 	.sb-card__body{padding:18px 22px}
 	.sb-note{font-size:13px;color:var(--ink-60)}
 	/* A setting that is switched on and cannot act. Amber, not red: nothing
 	   is broken, something is simply not connected yet. */
-	.sendbeam-app .description.sb-warn{color:var(--ink);border-left:3px solid var(--a);padding-left:10px;margin:6px 0 0}
+	.sendbeam-app .description.sb-warn{color:var(--ink);border-inline-start:3px solid var(--a);padding-inline-start:10px;margin:6px 0 0}
 
 	/* ── Type ─────────────────────────────────────────────────────────── */
 	.sb-label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin:0 0 5px}
 	.sb-fig{font-size:30px;font-weight:600;line-height:1;letter-spacing:-.02em;display:block;font-variant-numeric:tabular-nums}
-	.sb-bullets{margin:0;padding-left:1.3em;list-style:disc}
+	.sb-bullets{margin:0;padding-inline-start:1.3em;list-style:disc}
 	.sb-bullets li{margin:0 0 6px}
-	.sb-numbered{margin:0 0 4px;padding-left:1.4em;list-style:decimal}
+	.sb-numbered{margin:0 0 4px;padding-inline-start:1.4em;list-style:decimal}
 	.sb-numbered>li{display:list-item;margin:0 0 14px}
 	.sb-numbered>li::marker{font-weight:700}
 
@@ -394,7 +394,7 @@ function sendbeam_admin_css() {
 	   gets a button that belongs to it. Black read as disabled to half the
 	   people who saw it, and as a third-party widget to the rest. */
 	.sendbeam-app .sb-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
-		min-height:36px;padding:0 16px;cursor:pointer;font-size:14px;font-weight:600;text-decoration:none;
+		min-height:36px;padding:7px 16px;cursor:pointer;font-size:14px;font-weight:600;text-decoration:none;
 		border:1px solid var(--brand);border-radius:6px;background:var(--brand);color:#fff;line-height:1.2}
 	.sendbeam-app .sb-btn:hover,.sendbeam-app .sb-btn:focus{background:var(--brand-dark);border-color:var(--brand-dark);color:#fff}
 	.sendbeam-app .sb-btn:focus{outline:2px solid var(--ink);outline-offset:1px;box-shadow:none}
@@ -441,10 +441,11 @@ function sendbeam_admin_css() {
 	.sendbeam-app .sb-toggle input[type=checkbox]{appearance:none;-webkit-appearance:none;
 		flex:0 0 auto;width:38px;height:22px;margin:1px 0 0;border:1px solid var(--field);border-radius:11px;
 		background:#fff;position:relative;cursor:pointer;transition:background .12s ease}
-	.sendbeam-app .sb-toggle input[type=checkbox]::before{content:"";position:absolute;top:2px;left:2px;
+	.sendbeam-app .sb-toggle input[type=checkbox]::before{content:"";position:absolute;top:2px;inset-inline-start:2px;
 		width:16px;height:16px;border-radius:50%;background:var(--ink-60);margin:0;transition:transform .12s ease}
 	.sendbeam-app .sb-toggle input[type=checkbox]:checked{background:var(--brand);border-color:var(--brand)}
 	.sendbeam-app .sb-toggle input[type=checkbox]:checked::before{background:#fff;transform:translateX(16px)}
+	.rtl .sendbeam-app .sb-toggle input[type=checkbox]:checked::before{transform:translateX(-16px)}
 	.sendbeam-app .sb-toggle input[type=checkbox]:disabled{opacity:.5;cursor:not-allowed}
 	.sendbeam-app .sb-toggle input[type=checkbox]:focus{outline:2px solid var(--brand);outline-offset:2px;box-shadow:none}
 	.sendbeam-app .sb-toggle .sb-note{display:block;margin-top:2px}
@@ -460,7 +461,7 @@ function sendbeam_admin_css() {
 	.sb-scroll{overflow-x:auto;display:block;width:100%;min-width:0;box-sizing:border-box;margin:0 0 10px;max-width:100%;contain:layout inline-size}
 	.sb-scroll>.sb-dns{width:100%}
 	.sb-table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:#fff}
-	.sb-table th{text-align:left;font-size:13px;color:var(--ink-60);font-weight:600;background:var(--paper);
+	.sb-table th{text-align:start;font-size:13px;color:var(--ink-60);font-weight:600;background:var(--paper);
 		padding:10px 12px;border-bottom:1px solid var(--line)}
 	.sb-table td{padding:11px 12px;border-bottom:1px solid var(--hair);vertical-align:middle}
 	.sb-table tr:last-child td{border-bottom:0}
@@ -503,8 +504,8 @@ function sendbeam_admin_css() {
 	.sb-tick{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;
 		background:var(--m);color:#fff;font-size:11px;flex:0 0 auto;border-radius:50%}
 	.sb-granted{list-style:none;margin:0 0 12px;padding:0;font-size:13px;color:var(--ink-60)}
-	.sb-granted li{position:relative;padding-left:16px;margin:0 0 4px}
-	.sb-granted li::before{content:"\2713";position:absolute;left:0;color:var(--m)}
+	.sb-granted li{position:relative;padding-inline-start:16px;margin:0 0 4px}
+	.sb-granted li::before{content:"\2713";position:absolute;inset-inline-start:0;color:var(--m)}
 
 	/* Recent activity: a row per message, readable at a glance and narrow
 	   enough for the column it sits in. */
@@ -564,8 +565,8 @@ function sendbeam_admin_css() {
 	.sb-rail{display:flex;gap:0;list-style:none;margin:12px 0 0;padding:0;background:#fff;
 		border:1px solid var(--line);border-radius:var(--r);overflow:hidden;flex-wrap:wrap}
 	.sb-rail__step{display:flex;gap:9px;align-items:center;padding:12px 16px;flex:1 1 auto;min-width:0;
-		font-size:13px;color:var(--ink-60);border-right:1px solid var(--hair)}
-	.sb-rail__step:last-child{border-right:0}
+		font-size:13px;color:var(--ink-60);border-inline-end:1px solid var(--hair)}
+	.sb-rail__step:last-child{border-inline-end:0}
 	.sb-rail__num{flex:0 0 auto;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;
 		font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:50%}
 	.sb-rail__label{overflow-wrap:anywhere}
@@ -578,10 +579,10 @@ function sendbeam_admin_css() {
 	.sb-wizard__note{margin:0}
 
 	/* ── Results and details ──────────────────────────────────────────── */
-	.sb-result{border:1px solid var(--line);border-left-width:4px;border-radius:6px;background:#fff;padding:14px 16px;margin:0 0 16px}
-	.sb-result--ok{border-left-color:var(--m)}
-	.sb-result--bad{border-left-color:var(--danger)}
-	.sb-result--warn{border-left-color:var(--a);background:#FDF6E7}
+	.sb-result{border:1px solid var(--line);border-inline-start-width:4px;border-radius:6px;background:#fff;padding:14px 16px;margin:0 0 16px}
+	.sb-result--ok{border-inline-start-color:var(--m)}
+	.sb-result--bad{border-inline-start-color:var(--danger)}
+	.sb-result--warn{border-inline-start-color:var(--a);background:#FDF6E7}
 	.sb-result__title{margin:0 0 8px;font-size:16px;font-weight:700;display:flex;gap:8px;align-items:center}
 	.sb-result p{margin:0 0 10px}
 	.sb-result p:last-child{margin-bottom:0}
@@ -604,16 +605,16 @@ function sendbeam_admin_css() {
 	.sb-confirm__label--open{display:none}
 	.sb-confirm[open]>summary .sb-confirm__label--shut{display:none}
 	.sb-confirm[open]>summary .sb-confirm__label--open{display:inline}
-	.sb-confirm__box{border-left:4px solid var(--danger);border-radius:0 6px 6px 0;background:var(--paper);padding:12px 14px;margin-top:10px}
+	.sb-confirm__box{border-inline-start:4px solid var(--danger);border-radius:6px;border-start-start-radius:0;border-end-start-radius:0;background:var(--paper);padding:12px 14px;margin-top:10px}
 	.sb-confirm__box p{margin:0 0 10px}
 	.sb-confirm__box form{margin:0}
 
-	.sb-msg{padding:11px 14px;border-left:4px solid var(--ink-60);background:#fff;border-top:1px solid var(--line);
-		border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:6px;margin:0 0 14px;
+	.sb-msg{padding:11px 14px;border-inline-start:4px solid var(--ink-60);background:#fff;border-top:1px solid var(--line);
+		border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:6px;margin:0 0 14px;
 		display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
-	.sb-msg--ok{border-left-color:var(--m)} .sb-msg--warn{border-left-color:var(--a)}
+	.sb-msg--ok{border-inline-start-color:var(--m)} .sb-msg--warn{border-inline-start-color:var(--a)}
 	.sendbeam-app .sb-inline-form{display:inline-block;margin:0}.sendbeam-app .sb-when-cats{border:0;margin:14px 0 0;padding:0}.sendbeam-app .sb-catlist{max-height:220px;overflow:auto;border:1px solid #dcdcde;border-radius:6px;padding:8px 10px;margin:6px 0 8px;background:#fff}.sendbeam-app .sb-cat{display:block;padding-top:3px;padding-bottom:3px}.sendbeam-app .sb-placement .sb-move{min-width:32px}
-	.sb-msg--bad{border-left-color:var(--danger)}
+	.sb-msg--bad{border-inline-start-color:var(--danger)}
 
 	.sb-scopes{list-style:none;margin:0 0 14px;padding:0}
 	.sb-scopes li{margin:0 0 8px}
@@ -626,7 +627,7 @@ function sendbeam_admin_css() {
 	.sb-scope input[type=checkbox]:focus{box-shadow:0 0 0 2px var(--brand)}
 	.sb-scopes li{padding:0 0 8px;border-bottom:1px solid var(--hair)}
 	.sb-scopes li:last-child{border-bottom:0}
-	.sb-scope .sb-note{margin-left:4px}
+	.sb-scope .sb-note{margin-inline-start:4px}
 	.sb-inline{display:inline-flex;align-items:center;gap:8px;font-size:14px}
 	.sendbeam-app [hidden]{display:none!important}
 	/* Server-rendered "not applicable yet", so nothing draws and then goes.
@@ -666,7 +667,7 @@ function sendbeam_admin_css() {
 	/* ── Help ─────────────────────────────────────────────────────────── */
 	.sb-doc h3{font-size:15px;margin:0 0 6px}
 	.sb-doc p{margin:0 0 10px;max-width:62ch}
-	.sb-doc ul{margin:0 0 10px 1.1em;list-style:disc}
+	.sb-doc ul{margin:0 0 10px;margin-inline-start:1.1em;list-style:disc}
 	.sb-doc li{margin:4px 0}
 	.sb-doc code{font-size:12px;background:var(--paper);padding:2px 5px;border:1px solid var(--rule);border-radius:4px}
 	.sb-doc__row{display:flex;gap:12px;align-items:center;justify-content:space-between;
@@ -682,10 +683,10 @@ function sendbeam_admin_css() {
 	#screen-meta-links{position:absolute;visibility:hidden}
 	.sb-head__right #screen-meta-links.is-placed{position:static;visibility:visible;float:none;margin:0;display:flex}
 	.sb-head__right #screen-meta-links .screen-meta-toggle{float:none;position:static;margin:0;height:auto;border:0;background:none;box-shadow:none}
-	.sb-head__right #screen-meta-links .show-settings{display:inline-flex;align-items:center;min-height:36px;padding:0 12px 0 14px;
+	.sb-head__right #screen-meta-links .show-settings{display:inline-flex;align-items:center;min-height:36px;padding-block:0;padding-inline:14px 12px;
 		border:1px solid var(--line);border-radius:var(--r);background:#fff;color:var(--ink-60);font-size:13px;box-shadow:none}
 	.sb-head__right #screen-meta-links .show-settings:hover{color:var(--ink);border-color:var(--field)}
-	.sb-head__right #screen-meta-links .show-settings:after{position:static;margin-left:4px}
+	.sb-head__right #screen-meta-links .show-settings:after{position:static;margin-inline-start:4px}
 
 	/* ── Quick actions ────────────────────────────────────────────────── */
 	.sb-qa [hidden]{display:none!important}
@@ -697,7 +698,7 @@ function sendbeam_admin_css() {
 	.sb-qa__crumb{margin:0 0 12px;font-size:13px}
 	.sb-qa__crumb a{text-decoration:none}
 	.sb-qa__connect{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;
-		padding:14px 16px;margin:0 0 18px;border:1px solid var(--line);border-left:3px solid var(--v);border-radius:var(--r);background:var(--paper)}
+		padding:14px 16px;margin:0 0 18px;border:1px solid var(--line);border-inline-start:3px solid var(--v);border-radius:var(--r);background:var(--paper)}
 	.sb-qa__connect p{margin:0}
 	.sb-qa__tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin:0;padding:0;list-style:none}
 	.sb-qa__tiles li{margin:0;display:flex}
@@ -727,7 +728,7 @@ function sendbeam_admin_css() {
 	.sb-qa__form:not(.is-stepped) .sb-qa__step{padding-bottom:18px;border-bottom:1px solid var(--hair);margin-bottom:18px}
 	.sb-qa__step-label:focus{outline:none}
 	.sb-qa__field{margin:0 0 18px;max-width:46em}
-	.sb-qa__field--sub{margin:-6px 0 18px 14px;padding:12px 0 2px 16px;border-left:2px solid var(--line)}
+	.sb-qa__field--sub{margin:-6px 0 18px;margin-inline-start:14px;padding:12px 0 2px;padding-inline-start:16px;border-inline-start:2px solid var(--line)}
 	.sb-qa__group{border:0;margin:0;padding:0;min-width:0}
 	.sb-qa__q{display:block;font-size:16px;font-weight:600;padding:0;margin:0 0 10px;color:var(--ink)}
 	.sb-qa__field--sub .sb-qa__q{font-size:14px}
@@ -742,7 +743,7 @@ function sendbeam_admin_css() {
 	.sb-qa__opt-text{display:flex;flex-direction:column;gap:3px;min-width:0}
 	.sb-qa__opt-label{font-weight:600;font-size:14px;overflow-wrap:anywhere}
 	.sb-qa__opt-hint{font-size:13px;color:var(--ink-60);line-height:1.45}
-	.sb-qa__rec,.sb-qa__badge{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;vertical-align:1px;margin-left:4px}
+	.sb-qa__rec,.sb-qa__badge{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;vertical-align:1px;margin-inline-start:4px}
 	.sb-qa__rec{background:#e6f3e8;color:var(--m)}
 	.sb-qa__badge{background:#e8edfb;color:var(--c)}
 	.sb-qa__chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -773,14 +774,14 @@ function sendbeam_admin_css() {
 	.sb-qa__summary dd{display:flex;justify-content:space-between;gap:12px;margin:0;font-size:14px}
 	.sb-qa__summary dd span{overflow-wrap:anywhere}
 	.sb-qa__summary dd a{flex:0 0 auto;font-size:13px}
-	.sb-qa__plan{margin:0;padding:0 0 0 22px}
+	.sb-qa__plan{margin:0;padding:0;padding-inline-start:22px}
 	.sb-qa__plan li{margin:0 0 6px;font-size:14px}
 	.sb-qa__plan--done{list-style:none;padding:0}
 	.sb-qa__plan--done li,.sb-qa__plan li.is-done{position:relative}
-	.sb-qa__plan--done li{padding-left:26px}
-	.sb-qa__plan--done li::before{content:"";position:absolute;left:2px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--m);
+	.sb-qa__plan--done li{padding-inline-start:26px}
+	.sb-qa__plan--done li::before{content:"";position:absolute;inset-inline-start:2px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--m);
 		-webkit-mask:none;box-shadow:inset 0 0 0 4px var(--m)}
-	.sb-qa__plan--done li::after{content:"";position:absolute;left:7px;top:5px;width:4px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+	.sb-qa__plan--done li::after{content:"";position:absolute;inset-inline-start:7px;top:5px;width:4px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 	.sb-qa__done-head{display:flex;align-items:center;gap:12px;margin:0 0 16px}
 	.sb-qa__done-head .sb-qa__title{margin:0}
 	.sb-qa__tick{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#e6f3e8;color:var(--m);flex:0 0 auto}
@@ -800,7 +801,7 @@ function sendbeam_admin_css() {
 		   the first thing an owner reaches for and the one they miss. The
 		   padding grows with the height so a wider target is not a taller
 		   sliver, and full-width primaries stay full width. */
-		.sendbeam-app .sb-btn{min-height:44px;padding:0 18px}
+		.sendbeam-app .sb-btn{min-height:44px;padding:7px 18px}
 		/* 44 as well, not 40. This is the group an owner actually presses on
 		   a phone — Copy, Remove, Choose, Check now, Set up DNS
 		   automatically, Reconnect, Send a test email, and both of the "Yes,
@@ -822,13 +823,13 @@ function sendbeam_admin_css() {
 		.sb-wrap{padding-top:16px}
 		.sb-card__body{padding:16px}
 		.sb-card__head{padding:14px 16px}
-		.sb-rail__step{flex:1 1 100%;border-right:0;border-bottom:1px solid var(--hair);padding:10px 14px}
+		.sb-rail__step{flex:1 1 100%;border-inline-end:0;border-bottom:1px solid var(--hair);padding:10px 14px}
 		.sb-rail__step:last-child{border-bottom:0}
 		.sb-wizard__foot .sb-btn{flex:1 1 100%}
 		.sb-doc__row code{flex:1 1 100%}
 		.sb-rule__pair{grid-template-columns:1fr}
 		/* The card header wraps rather than squeezing the title to nothing. */
-		.sb-card__head h3{margin-right:0;flex:1 1 100%}
+		.sb-card__head h3{margin-inline-end:0;flex:1 1 100%}
 		/* Three single digits still fit across 393px, and stacking them made
 		   three numbers occupy half a card. Only a genuinely narrow screen
 		   gets the column. */
@@ -858,7 +859,7 @@ function sendbeam_admin_css() {
 		.sb-dns td,.sb-dns td.sb-dns__type,.sb-dns td.sb-dns__host,
 		.sb-dns td.sb-dns__found{width:auto;padding:0;border:0}
 		.sb-dns td.sb-dns__type{grid-column:1;grid-row:1;font-weight:700;font-size:13px}
-		.sb-dns td.sb-dns__found{grid-column:2;grid-row:1;text-align:right}
+		.sb-dns td.sb-dns__found{grid-column:2;grid-row:1;text-align:end}
 		.sb-dns td.sb-dns__host,.sb-dns td.sb-dns__value{grid-column:1/-1;margin-top:8px}
 		/* The header row is gone, so each field says which one it is. */
 		.sb-dns td.sb-dns__host::before,.sb-dns td.sb-dns__value::before{
@@ -877,7 +878,7 @@ function sendbeam_admin_css() {
 		.sb-qa__opts--grid{grid-template-columns:1fr}
 		.sb-qa__opt{min-height:44px}
 		.sb-qa__chip span{min-height:44px}
-		.sb-qa__field--sub{margin-left:4px;padding-left:12px}
+		.sb-qa__field--sub{margin-inline-start:4px;padding-inline-start:12px}
 		.sb-qa__field input[type=text],.sb-qa__field input[type=email],.sb-qa__field select{min-height:44px;max-width:none}
 		.sb-qa__summary>div{grid-template-columns:1fr}
 		.sb-qa__bar .sb-btn{flex:1 1 40%}

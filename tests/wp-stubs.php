@@ -66,13 +66,17 @@ function delete_option( $k ) { unset( $GLOBALS['stub']['options'][ $k ] ); }
 function add_settings_error( $s, $c, $m ) { $GLOBALS['stub']['errors'][] = $m; }
 function shortcode_atts( $pairs, $atts, $tag = '' ) { $atts = (array) $atts; $out = array(); foreach ( $pairs as $k => $v ) { $out[ $k ] = array_key_exists( $k, $atts ) ? $atts[ $k ] : $v; } return $out; }
 function current_user_can( $cap ) { return ! empty( $GLOBALS['stub']['caps'][ $cap ] ); }
-function is_admin() { return false; }
+function is_admin() { return ! empty( $GLOBALS['stub']['is_admin'] ); }
+function wp_doing_cron() { return ! empty( $GLOBALS['stub']['doing_cron'] ); }
 function is_singular( $t = '' ) { return ! empty( $GLOBALS['stub']['query'][ 'singular:' . $t ] ); }
 function is_page() { return ! empty( $GLOBALS['stub']['query']['page'] ); }
 function is_front_page() { return ! empty( $GLOBALS['stub']['query']['front'] ); }
 function wp_register_script( $h, $src, $deps, $ver, $footer ) { $GLOBALS['stub']['scripts'][ $h ] = $src; }
 function wp_enqueue_script( $h ) { $GLOBALS['stub']['scripts'][ $h . ':enqueued' ] = true; }
 function wp_add_inline_script( $h, $js, $pos = 'after' ) { $GLOBALS['stub']['inline'][ $h ][] = $js; }
+function wp_set_script_translations( $h, $domain = 'default', $path = '' ) { $GLOBALS['stub']['script_i18n'][ $h ] = $domain; $GLOBALS['stub']['script_i18n_path'][ $h ] = $path; return true; }
+function is_rtl() { return in_array( determine_locale(), array( 'ar', 'he_IL' ), true ); }
+function determine_locale() { return $GLOBALS['stub']['locale'] ?? 'en_US'; }
 function wp_json_encode( $v ) { return json_encode( $v ); }
 function register_block_type( $dir ) { $GLOBALS['stub']['block'] = $dir; }
 function get_block_wrapper_attributes( $extra = array() ) { return 'class="wp-block-sendbeam-form ' . esc_attr( $extra['class'] ) . '"'; }
@@ -140,10 +144,35 @@ function get_user_meta( $user_id, $key = '', $single = false ) {
  * sanitiser drops the cache whenever the key changes.
  */
 function get_transient( $key ) {
-	return isset( $GLOBALS['stub']['transients'][ $key ] ) ? $GLOBALS['stub']['transients'][ $key ] : false;
+	$value = isset( $GLOBALS['stub']['transients'][ $key ] ) ? $GLOBALS['stub']['transients'][ $key ] : false;
+	if ( empty( $GLOBALS['stub']['live_transients'] ) ) {
+		return $value;
+	}
+	// Run out on time, and fire the hooks WordPress fires.
+	$ends = isset( $GLOBALS['stub']['transient_ends'][ $key ] ) ? $GLOBALS['stub']['transient_ends'][ $key ] : 0;
+	if ( $ends && $ends < $GLOBALS['stub']['now'] ) {
+		unset( $GLOBALS['stub']['transients'][ $key ], $GLOBALS['stub']['transient_ends'][ $key ] );
+		$value = false;
+	}
+	return apply_filters( 'transient_' . $key, $value, $key );
 }
-function set_transient( $key, $value, $ttl = 0 ) { $GLOBALS['stub']['transients'][ $key ] = $value; return true; }
-function delete_transient( $key ) { unset( $GLOBALS['stub']['transients'][ $key ] ); return true; }
+function set_transient( $key, $value, $ttl = 0 ) {
+	$GLOBALS['stub']['transients'][ $key ] = $value;
+	if ( ! empty( $GLOBALS['stub']['live_transients'] ) ) {
+		$GLOBALS['stub']['transient_ends'][ $key ] = $ttl ? $GLOBALS['stub']['now'] + $ttl : 0;
+		if ( isset( $GLOBALS['stub']['hooks'][ 'set_transient_' . $key ] ) ) {
+			call_user_func( $GLOBALS['stub']['hooks'][ 'set_transient_' . $key ], $value, $ttl, $key );
+		}
+	}
+	return true;
+}
+function delete_transient( $key ) {
+	if ( ! empty( $GLOBALS['stub']['live_transients'] ) && isset( $GLOBALS['stub']['hooks'][ 'delete_transient_' . $key ] ) ) {
+		call_user_func( $GLOBALS['stub']['hooks'][ 'delete_transient_' . $key ], $key );
+	}
+	unset( $GLOBALS['stub']['transients'][ $key ], $GLOBALS['stub']['transient_ends'][ $key ] );
+	return true;
+}
 
 /** GET counterpart of the wp_remote_post stub, sharing the same recorder. */
 function wp_remote_get( $url, $args = array() ) {
