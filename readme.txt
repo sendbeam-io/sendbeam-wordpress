@@ -59,15 +59,11 @@ This plugin puts your SendBeam forms on a WordPress site without copying embed c
 
 = Connecting =
 
-It has its own menu in wp-admin, with a page per section — Overview, Quick actions, Forms, Pop-ups, Audience, Site email, E-commerce, Settings and Help — and walks a new site through connecting, verifying its sending domain, switching on site email and placing a form the first time it is activated. That guide can be skipped a step at a time or left entirely; every step is also on the Overview.
+The plugin has its own menu in wp-admin: Overview, Quick actions, Forms, Pop-ups, Audience, Site email, E-commerce, Settings and Help. A short guide opens the first time you activate it, and you can skip any step.
 
-Connecting is one button: sign in or create your account without leaving WordPress, tick what this site may do, and the key arrives on its own. If your account signs in with a passkey or single sign-on, SendBeam opens its own window for that step. You choose the domain you send from — this site's, or a brand domain you own — and the plugin shows you its DNS records, checks them again on its own for a day afterwards, and switches your site email on once they are live. If you did not give a permission, the step that needs it offers to reconnect; disconnecting revokes this site's key and leaves everything in your workspace where it is. [Connecting the plugin](https://sendbeam.io/docs/wordpress/connecting?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing).
+Connecting is one button: sign in or create your account without leaving WordPress, tick what this site may do, and the key arrives on its own. If your account signs in with a passkey or single sign-on, SendBeam opens its own window for that step. The plugin shows the DNS records for the domain you send from and checks them for you. Disconnecting revokes this site's key and leaves everything in your workspace where it is. [Connecting the plugin](https://sendbeam.io/docs/wordpress/connecting?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing).
 
-Forms are shown exactly as configured in SendBeam (fields, double opt-in, the thank-you message, the list they join), so changing a form there changes it on your site straight away. Displaying a form makes no request from your server — the visitor's browser fetches it. Site email, when you switch it on, is one HTTPS call per message to SendBeam's API.
-
-Your forms, your lists and the site's email log are proper WordPress list tables: search, sort out how many rows you want per screen, and delete log entries in bulk, the same way the Posts screen works. **SendBeam → Help** carries the documentation links, the shortcodes, what each API key permission is for, and a system-status block that copies in one press for a support email; the same information is in Tools → Site Health, along with three checks — your key works, your sending domain is verified, and your site's email is not being sent from a domain nothing has verified.
-
-A site can listen for `sendbeam:submitted` on `document` to track a signup as an analytics goal or redirect to a thank-you page.
+Forms are shown exactly as configured in SendBeam, so a change there shows on your site straight away. **SendBeam → Help** and Tools → Site Health show what is working and what is not.
 
 = External service =
 

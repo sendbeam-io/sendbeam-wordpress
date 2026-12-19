@@ -1459,6 +1459,15 @@ has( $report, 'WordPress 6.7.1', 'system status: and the WordPress version' );
 lacks( $report, 'sb_live_healthhealthhealth', 'system status: and never the key itself' );
 has( $report, 'Stored in the options table (…alth)', 'system status: only where the key lives and how it ends' );
 
+// ── The plugin page ─────────────────────────────────────────────────────
+// WordPress.org cuts a readme section off past its word limit: 2,500, or 5,000 for the FAQ and the changelog.
+$sb_page = preg_split( '/^== *(.+?) *==\s*$/m', file_get_contents( __DIR__ . '/../readme.txt' ), -1, PREG_SPLIT_DELIM_CAPTURE );
+for ( $i = 1; $i < count( $sb_page ) - 1; $i += 2 ) {
+	$sb_limit = in_array( $sb_page[ $i ], array( 'Frequently Asked Questions', 'Changelog' ), true ) ? 5000 : 2500;
+	$sb_words = count( preg_split( '/\s+/', trim( $sb_page[ $i + 1 ] ) ) );
+	ok( $sb_words <= $sb_limit - 50, "readme: {$sb_page[ $i ]} fits on the plugin page ($sb_words of $sb_limit words)" );
+}
+
 // ── Notices ─────────────────────────────────────────────────────────────
 /** Capture what admin_notices prints on a given screen with a given query. */
 function sb_notices( $screen, $get ) {
