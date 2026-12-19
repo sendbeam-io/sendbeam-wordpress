@@ -24,6 +24,10 @@ add_action( 'wp_footer', 'sendbeam_print_popup_loader' );
  */
 function sendbeam_register_block() {
 	register_block_type( SENDBEAM_DIR . 'blocks/form' );
+	$i18n_path = sendbeam_script_i18n_path();
+	if ( '' !== $i18n_path ) {
+		wp_set_script_translations( 'sendbeam-form-editor-script', 'sendbeam', $i18n_path );
+	}
 }
 
 /**
@@ -79,6 +83,11 @@ function sendbeam_form_html( $form_id, $height = 520, $title = '' ) {
  * "submitted" message into a DOM event a site can listen for
  * (`document.addEventListener('sendbeam:submitted', …)`) — for analytics
  * goals, a thank-you redirect, and so on.
+ *
+ * It also takes a form away the moment SendBeam says it was deleted or
+ * paused, so no visitor is left looking at an empty or closed box. That does
+ * not wait for this site's own copy of the forms list, and it covers forms
+ * placed by hand. Only the frame that sent the message is hidden.
  */
 function sendbeam_enqueue_relay() {
 	static $done = false;
@@ -96,7 +105,7 @@ function sendbeam_enqueue_relay() {
 	wp_add_inline_script(
 		'sendbeam-relay',
 		'var SB_ORIGIN=' . wp_json_encode( sendbeam_app_url() ) . ';' .
-		'window.addEventListener("message",function(e){if(e.origin!==SB_ORIGIN)return;var d=e.data;if(!d||d.sendbeam!=="form")return;if(d.event==="submitted"){document.dispatchEvent(new CustomEvent("sendbeam:submitted",{detail:{formId:d.id}}));return}if(d.event==="height"){var h=parseInt(d.height,10);if(!isFinite(h)||h<120||h>2000)return;var fr=document.querySelectorAll("iframe.sendbeam-form");for(var i=0;i<fr.length;i++){if(fr[i].src.indexOf(d.id)!==-1){fr[i].style.height=h+"px"}}}});'
+		'window.addEventListener("message",function(e){if(e.origin!==SB_ORIGIN)return;var d=e.data;if(!d||d.sendbeam!=="form")return;if(d.event==="submitted"){document.dispatchEvent(new CustomEvent("sendbeam:submitted",{detail:{formId:d.id}}));return}if(d.event==="closed"){var cl=document.querySelectorAll("iframe.sendbeam-form");for(var c=0;c<cl.length;c++){if(cl[c].contentWindow===e.source&&cl[c].src.indexOf(d.id)!==-1){var w=cl[c].closest(".sendbeam-form-wrap")||cl[c];w.style.setProperty("display","none","important")}}return}if(d.event==="height"){var h=parseInt(d.height,10);if(!isFinite(h)||h<120||h>2000)return;var fr=document.querySelectorAll("iframe.sendbeam-form");for(var i=0;i<fr.length;i++){if(fr[i].src.indexOf(d.id)!==-1){fr[i].style.height=h+"px"}}}});'
 	);
 }
 

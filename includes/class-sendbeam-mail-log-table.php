@@ -91,7 +91,7 @@ class SendBeam_Mail_Log_Table extends WP_List_Table {
 				esc_url( $url ),
 				$key === $now ? ' class="current" aria-current="page"' : '',
 				esc_html( $label ),
-				esc_html( number_format_i18n( $count ) )
+				esc_html( sendbeam_number( $count ) )
 			);
 		}
 		return $views;

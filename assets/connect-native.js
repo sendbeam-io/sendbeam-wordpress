@@ -14,9 +14,13 @@
 
 	var root = document.getElementById( 'sb-native' );
 	var popupForm = document.getElementById( 'sb-connect-form' );
-	if ( ! root || ! popupForm || ! window.fetch || ! window.URLSearchParams ) {
+	if ( ! root || ! popupForm || ! window.fetch || ! window.URLSearchParams || ! window.wp || ! window.wp.i18n ) {
 		return;
 	}
+
+	// window.wp by name: wp() below is this file's own call to this site.
+	var __ = window.wp.i18n.__;
+	var sprintf = window.wp.i18n.sprintf;
 
 	var ajax = root.getAttribute( 'data-ajax' );
 	var nonce = root.getAttribute( 'data-nonce' );
@@ -28,19 +32,19 @@
 	}
 
 	var INDUSTRIES = [
-		[ '', 'Choose one (optional)' ],
-		[ 'retail', 'Shop or e-commerce' ],
-		[ 'services', 'Professional services' ],
-		[ 'agency', 'Agency or freelancer' ],
-		[ 'software', 'Software or app' ],
-		[ 'media', 'Media, blog or newsletter' ],
-		[ 'education', 'Education or training' ],
-		[ 'health', 'Health and wellbeing' ],
-		[ 'hospitality', 'Food, travel or hospitality' ],
-		[ 'property', 'Property' ],
-		[ 'nonprofit', 'Charity or non-profit' ],
-		[ 'community', 'Club or community' ],
-		[ 'other', 'Something else' ],
+		[ '', __( 'Choose one (optional)', 'sendbeam' ) ],
+		[ 'retail', __( 'Shop or e-commerce', 'sendbeam' ) ],
+		[ 'services', __( 'Professional services', 'sendbeam' ) ],
+		[ 'agency', __( 'Agency or freelancer', 'sendbeam' ) ],
+		[ 'software', __( 'Software or app', 'sendbeam' ) ],
+		[ 'media', __( 'Media, blog or newsletter', 'sendbeam' ) ],
+		[ 'education', __( 'Education or training', 'sendbeam' ) ],
+		[ 'health', __( 'Health and wellbeing', 'sendbeam' ) ],
+		[ 'hospitality', __( 'Food, travel or hospitality', 'sendbeam' ) ],
+		[ 'property', __( 'Property', 'sendbeam' ) ],
+		[ 'nonprofit', __( 'Charity or non-profit', 'sendbeam' ) ],
+		[ 'community', __( 'Club or community', 'sendbeam' ) ],
+		[ 'other', __( 'Something else', 'sendbeam' ) ],
 	];
 
 	/* ── state ─────────────────────────────────────────────────────────── */
@@ -119,7 +123,7 @@
 
 	var live = el( 'p', { class: 'sb-n-error', role: 'alert', 'aria-live': 'assertive', hidden: true } );
 	function showError( msg ) {
-		live.textContent = msg || 'Something went wrong. Try again.';
+		live.textContent = msg || __( 'Something went wrong. Try again.', 'sendbeam' );
 		live.hidden = false;
 	}
 	function clearError() {
@@ -156,7 +160,7 @@
 				);
 			},
 			function () {
-				return { status: 0, data: { message: 'SendBeam could not be reached. Check your connection and try again.' } };
+				return { status: 0, data: { message: __( 'SendBeam could not be reached. Check your connection and try again.', 'sendbeam' ) } };
 			}
 		);
 	}
@@ -182,7 +186,7 @@
 				} );
 			},
 			function () {
-				return { success: false, data: { message: 'This site could not be reached. Try again.' } };
+				return { success: false, data: { message: __( 'This site could not be reached. Try again.', 'sendbeam' ) } };
 			}
 		);
 	}
@@ -204,7 +208,7 @@
 		s.pass = '';
 		frame = el( 'iframe', {
 			class: 'sb-n-check',
-			title: 'Security check',
+			title: __( 'Security check', 'sendbeam' ),
 			src: s.checkUrl + '?origin=' + encodeURIComponent( window.location.origin ),
 			sandbox: 'allow-scripts allow-same-origin',
 			loading: 'eager',
@@ -242,8 +246,8 @@
 
 	function tabs( active ) {
 		return el( 'div', { class: 'sb-n-tabs', role: 'tablist' }, [
-			el( 'button', { type: 'button', role: 'tab', 'aria-selected': 'signup' === active ? 'true' : 'false', class: 'sb-n-tab', text: 'Create an account', onclick: showSignup } ),
-			el( 'button', { type: 'button', role: 'tab', 'aria-selected': 'signin' === active ? 'true' : 'false', class: 'sb-n-tab', text: 'I have an account', onclick: showSignin } ),
+			el( 'button', { type: 'button', role: 'tab', 'aria-selected': 'signup' === active ? 'true' : 'false', class: 'sb-n-tab', text: __( 'Create an account', 'sendbeam' ), onclick: showSignup } ),
+			el( 'button', { type: 'button', role: 'tab', 'aria-selected': 'signin' === active ? 'true' : 'false', class: 'sb-n-tab', text: __( 'I have an account', 'sendbeam' ), onclick: showSignin } ),
 		] );
 	}
 
@@ -259,7 +263,7 @@
 
 	function needPass() {
 		if ( ! s.pass ) {
-			showError( 'Please complete the security check first.' );
+			showError( __( 'Please complete the security check first.', 'sendbeam' ) );
 			return true;
 		}
 		return false;
@@ -268,10 +272,10 @@
 	// 1. Sign up: the email address.
 	function showSignup() {
 		var email = input( 'email', 'email', s.email, { autocomplete: 'email', required: true } );
-		screen( 'Create your SendBeam account', 'Free to start. We will email you a code to confirm your address.', [
+		screen( __( 'Create your SendBeam account', 'sendbeam' ), __( 'Free to start. We will email you a code to confirm your address.', 'sendbeam' ), [
 			tabs( 'signup' ),
 			form(
-				[ field( 'Email address', email ), botCheck(), button( 'Continue', true, null, 'submit' ) ],
+				[ field( __( 'Email address', 'sendbeam' ), email ), botCheck(), button( __( 'Continue', 'sendbeam' ), true, null, 'submit' ) ],
 				function ( f ) {
 					if ( needPass() ) {
 						return;
@@ -295,12 +299,16 @@
 	// 2. Sign up: the code.
 	function showCode() {
 		var code = input( 'code', 'text', '', { inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: '10', required: true } );
-		screen( 'Check your email', 'We sent a 6-digit code to ' + s.email + '. It can take a minute to arrive.', [
+		screen( __( 'Check your email', 'sendbeam' ), sprintf(
+			/* translators: %s: the email address the code was sent to */
+			__( 'We sent a 6-digit code to %s. It can take a minute to arrive.', 'sendbeam' ),
+			s.email
+		), [
 			form(
 				[
-					field( 'Code', code ),
-					button( 'Confirm', true, null, 'submit' ),
-					el( 'p', { class: 'sb-n-row' }, [ linkButton( 'Use a different email address', showSignup ) ] ),
+					field( __( 'Code', 'sendbeam' ), code ),
+					button( __( 'Confirm', 'sendbeam' ), true, null, 'submit' ),
+					el( 'p', { class: 'sb-n-row' }, [ linkButton( __( 'Use a different email address', 'sendbeam' ), showSignup ) ] ),
 				],
 				function ( f ) {
 					busy( f, true );
@@ -343,22 +351,22 @@
 		var wantsDomain = scopes().indexOf( 'domain' ) !== -1;
 
 		var kids = [
-			field( 'Your name', f.name ),
-			s.passwordRequired ? field( 'Choose a password', f.password, 'At least 12 characters.' ) : null,
-			field( 'Business name', f.business, 'Shown as who your emails are from.' ),
-			field( 'Website', f.website ),
+			field( __( 'Your name', 'sendbeam' ), f.name ),
+			s.passwordRequired ? field( __( 'Choose a password', 'sendbeam' ), f.password, __( 'At least 12 characters.', 'sendbeam' ) ) : null,
+			field( __( 'Business name', 'sendbeam' ), f.business, __( 'Shown as who your emails are from.', 'sendbeam' ) ),
+			field( __( 'Website', 'sendbeam' ), f.website ),
 			el( 'fieldset', { class: 'sb-n-fieldset' }, [
-				el( 'legend', { text: 'Business address' } ),
-				el( 'p', { class: 'sb-n-hint', text: 'The law requires marketing email to show a postal address. It goes in your email footer.' } ),
-				field( 'Street address', f.line1 ),
-				el( 'div', { class: 'sb-n-cols' }, [ field( 'Town or city', f.city ), field( 'Postcode', f.postcode ) ] ),
-				field( 'Country', f.country ),
+				el( 'legend', { text: __( 'Business address', 'sendbeam' ) } ),
+				el( 'p', { class: 'sb-n-hint', text: __( 'The law requires marketing email to show a postal address. It goes in your email footer.', 'sendbeam' ) } ),
+				field( __( 'Street address', 'sendbeam' ), f.line1 ),
+				el( 'div', { class: 'sb-n-cols' }, [ field( __( 'Town or city', 'sendbeam' ), f.city ), field( __( 'Postcode', 'sendbeam' ), f.postcode ) ] ),
+				field( __( 'Country', 'sendbeam' ), f.country ),
 			] ),
-			field( 'What kind of business is it?', f.industry ),
-			wantsDomain ? field( 'Send email from', f.host, 'The domain your emails come from. We add it to your account and show you the DNS records here.' ) : null,
-			button( 'Create account and connect', true, null, 'submit' ),
+			field( __( 'What kind of business is it?', 'sendbeam' ), f.industry ),
+			wantsDomain ? field( __( 'Send email from', 'sendbeam' ), f.host, __( 'The domain your emails come from. We add it to your account and show you the DNS records here.', 'sendbeam' ) ) : null,
+			button( __( 'Create account and connect', 'sendbeam' ), true, null, 'submit' ),
 		];
-		screen( 'About your business', 'Almost done. We filled in what we could from this site.', [
+		screen( __( 'About your business', 'sendbeam' ), __( 'Almost done. We filled in what we could from this site.', 'sendbeam' ), [
 			form( kids, function ( fm ) {
 				busy( fm, true );
 				sb( 'create', {
@@ -391,10 +399,10 @@
 	function showSignin() {
 		var email = input( 'email', 'email', s.email, { autocomplete: 'email', required: true } );
 		var password = input( 'password', 'password', '', { autocomplete: 'current-password', required: true } );
-		screen( 'Sign in to SendBeam', 'Connect this site to your existing account.', [
+		screen( __( 'Sign in to SendBeam', 'sendbeam' ), __( 'Connect this site to your existing account.', 'sendbeam' ), [
 			tabs( 'signin' ),
 			form(
-				[ field( 'Email address', email ), field( 'Password', password ), botCheck(), button( 'Sign in', true, null, 'submit' ) ],
+				[ field( __( 'Email address', 'sendbeam' ), email ), field( __( 'Password', 'sendbeam' ), password ), botCheck(), button( __( 'Sign in', 'sendbeam' ), true, null, 'submit' ) ],
 				function ( f ) {
 					if ( needPass() ) {
 						return;
@@ -425,8 +433,8 @@
 
 	function showMfa() {
 		var code = input( 'code', 'text', '', { inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: '6', required: true } );
-		screen( 'Two-step verification', 'Enter the 6-digit code from your authenticator app.', [
-			form( [ field( 'Code', code ), button( 'Confirm', true, null, 'submit' ) ], function ( f ) {
+		screen( __( 'Two-step verification', 'sendbeam' ), __( 'Enter the 6-digit code from your authenticator app.', 'sendbeam' ), [
+			form( [ field( __( 'Code', 'sendbeam' ), code ), button( __( 'Confirm', 'sendbeam' ), true, null, 'submit' ) ], function ( f ) {
 				busy( f, true );
 				sb( 'mfa', { mfa_token: s.mfaToken, code: code.value.trim() } ).then( function ( r ) {
 					busy( f, false );
@@ -458,8 +466,8 @@
 			}
 			pick.appendChild( o );
 		} );
-		screen( 'Choose a workspace', 'Which SendBeam workspace should this site use?', [
-			form( [ field( 'Workspace', pick ), button( 'Connect this site', true, null, 'submit' ) ], function ( f ) {
+		screen( __( 'Choose a workspace', 'sendbeam' ), __( 'Which SendBeam workspace should this site use?', 'sendbeam' ), [
+			form( [ field( __( 'Workspace', 'sendbeam' ), pick ), button( __( 'Connect this site', 'sendbeam' ), true, null, 'submit' ) ], function ( f ) {
 				grantFor( pick.value, f );
 			} ),
 		] );
@@ -469,7 +477,7 @@
 		if ( f ) {
 			busy( f, true );
 		} else {
-			working( 'Connecting this site…' );
+			working( __( 'Connecting this site…', 'sendbeam' ) );
 		}
 		sb( 'grant', { signin_token: s.signinToken, workspace_id: workspaceId, approved: scopes() } ).then( function ( r ) {
 			if ( 200 === r.status && r.data.grant ) {
@@ -492,20 +500,25 @@
 
 	// The grant goes to this site's server, which swaps it for the key.
 	function finish( grant, f ) {
-		working( 'Finishing the connection…' );
+		working( __( 'Finishing the connection…', 'sendbeam' ) );
 		wp( 'sendbeam_native_finish', { grant: grant, email: s.email || '' } ).then( function ( r ) {
 			if ( r && r.success ) {
-				screen( 'Connected', r.data && r.data.workspace ? 'This site is connected to ' + r.data.workspace + '.' : 'This site is connected.', [] );
+				var done = __( 'This site is connected.', 'sendbeam' );
+				if ( r.data && r.data.workspace ) {
+					/* translators: %s: the SendBeam workspace's name */
+					done = sprintf( __( 'This site is connected to %s.', 'sendbeam' ), r.data.workspace );
+				}
+				screen( __( 'Connected', 'sendbeam' ), done, [] );
 				window.location.href = ( r.data && r.data.next ) || window.location.href;
 				return;
 			}
-			screen( 'Not connected', '', [ el( 'p', { text: ( r && r.data && r.data.message ) || 'The connection could not be finished.' } ), button( 'Start again', true, start ) ] );
+			screen( __( 'Not connected', 'sendbeam' ), '', [ el( 'p', { text: ( r && r.data && r.data.message ) || __( 'The connection could not be finished.', 'sendbeam' ) } ), button( __( 'Start again', 'sendbeam' ), true, start ) ] );
 		} );
 	}
 
 	function browserNeeded() {
-		screen( 'Finish in the SendBeam window', 'Your account signs in with a method that needs SendBeam’s own window (a passkey, single sign-on, or your organisation’s sign-in rules). It opens on top of this page and closes when you are done.', [
-			button( 'Open the SendBeam window', true, usePopup ),
+		screen( __( 'Finish in the SendBeam window', 'sendbeam' ), __( 'Your account signs in with a method that needs SendBeam’s own window (a passkey, single sign-on, or your organisation’s sign-in rules). It opens on top of this page and closes when you are done.', 'sendbeam' ), [
+			button( __( 'Open the SendBeam window', 'sendbeam' ), true, usePopup ),
 		] );
 	}
 
@@ -534,7 +547,7 @@
 	}
 
 	function start() {
-		working( 'Getting ready…' );
+		working( __( 'Getting ready…', 'sendbeam' ) );
 		wp( 'sendbeam_native_begin', { scopes: scopes() } ).then( function ( r ) {
 			if ( ! r || ! r.success || ! r.data || ! r.data.native ) {
 				// SendBeam could not check this site, or the path is off: the pop-up, as before.
@@ -557,7 +570,7 @@
 	root.appendChild( body );
 	root.appendChild(
 		el( 'p', { class: 'sb-n-foot' }, [
-			linkButton( 'Use the SendBeam window instead', usePopup ),
+			linkButton( __( 'Use the SendBeam window instead', 'sendbeam' ), usePopup ),
 		] )
 	);
 

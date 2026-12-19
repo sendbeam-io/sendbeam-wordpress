@@ -6,6 +6,9 @@
 .wordpress-org
 CHANGELOG.md
 CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+SECURITY.md
+*.po
 README.md
 bin
 build

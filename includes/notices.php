@@ -74,6 +74,9 @@ function sendbeam_notice_messages() {
 		'sendbeam_bridges_saved'   => array(
 			'1' => array( 'success', __( 'Saved. Those forms now send their submissions to SendBeam.', 'sendbeam' ) ),
 		),
+		'sendbeam_rules_saved'     => array(
+			'1' => array( 'success', __( 'Saved.', 'sendbeam' ) ),
+		),
 		'sendbeam_ecommerce_saved' => array(
 			'1' => array( 'success', __( 'Saved. The events you ticked will reach SendBeam from now on.', 'sendbeam' ) ),
 		),

@@ -86,6 +86,21 @@ function sendbeam_placements() {
 }
 
 /**
+ * Does a rule that is switched on put this form inside posts?
+ *
+ * @param string $form_id Form ID.
+ * @return bool
+ */
+function sendbeam_form_in_posts( $form_id ) {
+	foreach ( sendbeam_placements() as $rule ) {
+		if ( ! empty( $rule['enabled'] ) && 0 === strcasecmp( (string) $rule['form'], (string) $form_id ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
  * Clean one posted rule.
  *
  * @param array $raw Raw input (already unslashed).
@@ -147,7 +162,7 @@ function sendbeam_handle_save_placements() {
 	update_option( SENDBEAM_PLACEMENTS_OPTION, array_slice( $rules, 0, 50 ), false );
 	update_option( SENDBEAM_TOPIC_OPTION, empty( $_POST['sendbeam_topic_tags'] ) ? 0 : 1, false );
 
-	wp_safe_redirect( add_query_arg( 'sendbeam_saved', count( $rules ), sendbeam_tab_url( 'forms' ) ) . '#sendbeam-inpost' );
+	wp_safe_redirect( add_query_arg( 'sendbeam_rules_saved', '1', sendbeam_tab_url( 'forms' ) ) . '#sendbeam-inpost' );
 	exit;
 }
 

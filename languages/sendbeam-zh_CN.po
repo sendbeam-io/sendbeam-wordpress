@@ -1,0 +1,5656 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: SendBeam\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sendbeam\n"
+"Last-Translator: SendBeam <support@sendbeam.io>\n"
+"Language-Team: Chinese (China)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-15T00:04:58+00:00\n"
+"PO-Revision-Date: 2026-12-15T08:43:27+00:00\n"
+"Language: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: SendBeam translation files\n"
+"X-Domain: sendbeam\n"
+
+#. Plugin Name of the plugin
+#. Author of the plugin
+#: sendbeam.php
+#: includes/bridges/cf7.php:47
+#: includes/bridges/cf7.php:63
+#: includes/bridges/class-sendbeam-elementor-action.php:33
+#: includes/bridges/class-sendbeam-elementor-action.php:45
+#: includes/bridges/class-sendbeam-gf-addon.php:121
+#: includes/bridges/wpforms.php:26
+#: includes/bridges/wpforms.php:42
+#: includes/menu.php:123
+#: includes/menu.php:124
+#: includes/placement.php:377
+#: includes/privacy.php:30
+#: includes/privacy.php:44
+#: includes/site-health.php:435
+msgid "SendBeam"
+msgstr "SendBeam"
+
+#. Plugin URI of the plugin
+#: sendbeam.php
+msgid "https://sendbeam.io/docs/wordpress"
+msgstr "https://sendbeam.io/docs/wordpress"
+
+#. Description of the plugin
+#: sendbeam.php
+msgid "Newsletter signup forms, pop-ups, opt-ins at registration and checkout, and your site's own email, from your SendBeam account."
+msgstr "通过您的 SendBeam 账户使用邮件订阅表单、弹窗、注册和结账时的订阅选项，以及您网站自己的邮件。"
+
+#. Author URI of the plugin
+#: sendbeam.php
+msgid "https://sendbeam.io"
+msgstr "https://sendbeam.io"
+
+#: blocks/form/render.php:17
+msgid "SendBeam: choose a form ID in the block settings, or set a default form under Settings → SendBeam."
+msgstr "SendBeam：请在区块设置中选择表单 ID，或在“设置 → SendBeam”下设置默认表单。"
+
+#: includes/admin-ui.php:79
+msgid "SendBeam sections"
+msgstr "SendBeam 版块"
+
+#: includes/admin-ui.php:108
+#: includes/connect.php:463
+#: assets/connect-native.js:511
+msgid "Connected"
+msgstr "已连接"
+
+#: includes/admin-ui.php:109
+msgid "Limited key"
+msgstr "受限密钥"
+
+#: includes/admin-ui.php:110
+msgid "Key rejected"
+msgstr "密钥被拒绝"
+
+#: includes/admin-ui.php:111
+msgid "Unreachable"
+msgstr "无法访问"
+
+#: includes/admin-ui.php:112
+#: includes/connect.php:432
+#: includes/connect.php:442
+#: includes/connect.php:452
+#: includes/connect.php:473
+#: assets/connect-native.js:515
+msgid "Not connected"
+msgstr "未连接"
+
+#: includes/admin-ui.php:128
+#: includes/screens.php:104
+msgid "Open SendBeam"
+msgstr "打开 SendBeam"
+
+#: includes/api.php:41
+#: includes/api.php:390
+#: includes/api.php:611
+#: includes/import.php:182
+#: includes/posts-email.php:43
+msgid "No API key saved."
+msgstr "尚未保存 API 密钥。"
+
+#: includes/api.php:124
+msgid "SendBeam rejected this key. Check you copied all of it, and that it belongs to the workspace you meant."
+msgstr "SendBeam 拒绝了此密钥。请检查是否完整复制，以及它是否属于您想要的工作区。"
+
+#: includes/api.php:130
+msgid "The key works, but it cannot read your forms, so they cannot be listed here. Either add the Forms (read) permission to it in SendBeam, or enter form IDs by hand below — both work."
+msgstr "该密钥可用，但无法读取您的表单，因此无法在此列出。请在 SendBeam 中为其添加“表单（读取）”权限，或在下方手动输入表单 ID——两种方式均可。"
+
+#: includes/api.php:136
+msgid "SendBeam is rate-limiting this site. Wait a minute and refresh."
+msgstr "SendBeam 正在对此站点进行限流。请等待一分钟后刷新。"
+
+#: includes/api.php:142
+msgid "Could not reach sendbeam.io from this server."
+msgstr "此服务器无法访问 sendbeam.io。"
+
+#: includes/api.php:227
+#: includes/api.php:360
+#: includes/class-sendbeam-forms-table.php:159
+#: includes/form-stats.php:72
+msgid "(untitled form)"
+msgstr "（未命名表单）"
+
+#: includes/api.php:306
+msgid "(untitled list)"
+msgstr "（未命名列表）"
+
+#: includes/bridges.php:321
+#: includes/catalogue.php:907
+#: includes/class-sendbeam-mail-log-table.php:146
+#: includes/connect-native.php:100
+#: includes/connect-status.php:514
+#: includes/connect-status.php:570
+#: includes/connect-status.php:817
+#: includes/connect.php:336
+#: includes/connect.php:398
+#: includes/connect.php:845
+#: includes/create.php:259
+#: includes/create.php:317
+#: includes/ecommerce.php:138
+#: includes/footer.php:110
+#: includes/import.php:226
+#: includes/mail-log.php:508
+#: includes/mail.php:738
+#: includes/onboarding.php:600
+#: includes/onboarding.php:618
+#: includes/onboarding.php:690
+#: includes/placement.php:129
+#: includes/popups.php:184
+#: includes/posts-email.php:215
+#: includes/quick-actions.php:2604
+#: includes/settings.php:747
+#: includes/sync.php:472
+#: includes/wizard.php:157
+#: includes/wizard.php:450
+msgid "You do not have permission to do that."
+msgstr "您没有权限执行此操作。"
+
+#: includes/bridges/cf7.php:64
+msgid "Add the people who submit this form to SendBeam. Use the field names from the Form tab, without the square brackets."
+msgstr "将提交此表单的用户添加到 SendBeam。请使用“表单”标签页中的字段名称，不含方括号。"
+
+#: includes/bridges/cf7.php:70
+msgid "Send submissions from this form to SendBeam"
+msgstr "将此表单的提交内容发送到 SendBeam"
+
+#: includes/bridges/cf7.php:74
+#: includes/bridges/wpforms.php:50
+#: includes/quick-actions.php:1540
+msgid "Email field"
+msgstr "邮箱字段"
+
+#: includes/bridges/cf7.php:75
+msgid "Name or first name field"
+msgstr "姓名或名字字段"
+
+#: includes/bridges/cf7.php:76
+msgid "Last name field (optional)"
+msgstr "姓氏字段（可选）"
+
+#: includes/bridges/cf7.php:78
+#: includes/bridges/class-sendbeam-elementor-action.php:77
+#: includes/bridges/class-sendbeam-gf-addon.php:154
+#: includes/bridges/wpforms.php:72
+#: includes/quick-actions.php:1234
+msgid "Consent"
+msgstr "同意"
+
+#: includes/bridges/cf7.php:82
+msgid "Only when this acceptance or checkbox field is ticked:"
+msgstr "仅当此同意或复选框字段被勾选时："
+
+#: includes/bridges/cf7.php:88
+msgid "Everyone who submits this form is asking to subscribe — it is a signup form"
+msgstr "每位提交此表单的用户都是在请求订阅——这是一个订阅表单"
+
+#: includes/bridges/cf7.php:92
+#: includes/bridges/class-sendbeam-elementor-action.php:98
+#: includes/bridges/class-sendbeam-gf-addon.php:174
+#: includes/bridges/wpforms.php:97
+#: includes/import.php:419
+#: includes/screens.php:1235
+#: includes/screens.php:1295
+msgid "Add them to"
+msgstr "添加到"
+
+#: includes/bridges/cf7.php:103
+msgid "Your lists appear here once Settings → SendBeam has a key with the Lists (read) permission."
+msgstr "当“设置 → SendBeam”中的密钥拥有“列表（读取）”权限后，您的列表将显示在此处。"
+
+#: includes/bridges/cf7.php:107
+#: includes/bridges/class-sendbeam-elementor-action.php:107
+#: includes/bridges/class-sendbeam-gf-addon.php:180
+#: includes/bridges/wpforms.php:107
+#: includes/screens.php:1218
+msgid "Tag (optional)"
+msgstr "标签（可选）"
+
+#: includes/bridges/class-sendbeam-elementor-action.php:53
+msgid "Email field ID"
+msgstr "邮箱字段 ID"
+
+#: includes/bridges/class-sendbeam-elementor-action.php:56
+msgid "The ID from the field's Advanced tab."
+msgstr "字段“高级”标签页中的 ID。"
+
+#: includes/bridges/class-sendbeam-elementor-action.php:62
+msgid "Name or first name field ID"
+msgstr "姓名或名字字段 ID"
+
+#: includes/bridges/class-sendbeam-elementor-action.php:70
+msgid "Last name field ID (optional)"
+msgstr "姓氏字段 ID（可选）"
+
+#: includes/bridges/class-sendbeam-elementor-action.php:81
+msgid "Only when a consent field is ticked"
+msgstr "仅当同意字段被勾选时"
+
+#: includes/bridges/class-sendbeam-elementor-action.php:82
+msgid "Everyone who submits — this is a signup form"
+msgstr "所有提交者——这是一个订阅表单"
+
+#: includes/bridges/class-sendbeam-elementor-action.php:89
+msgid "Consent field ID"
+msgstr "同意字段 ID"
+
+#: includes/bridges/class-sendbeam-elementor-action.php:91
+msgid "An Acceptance or checkbox field."
+msgstr "同意或复选框字段。"
+
+#: includes/bridges/class-sendbeam-elementor-action.php:101
+#: includes/bridges/class-sendbeam-gf-addon.php:108
+#: includes/bridges/wpforms.php:99
+#: includes/screens.php:1236
+msgid "— No list —"
+msgstr "— 无列表 —"
+
+#: includes/bridges/class-sendbeam-gf-addon.php:125
+#: includes/bridges/class-sendbeam-gf-addon.php:200
+#: includes/quick-actions.php:1152
+msgid "Name"
+msgstr "名称"
+
+#: includes/bridges/class-sendbeam-gf-addon.php:133
+msgid "Map fields"
+msgstr "映射字段"
+
+#: includes/bridges/class-sendbeam-gf-addon.php:138
+#: includes/site-health.php:69
+msgid "Email"
+msgstr "邮箱"
+
+#: includes/bridges/class-sendbeam-gf-addon.php:144
+msgid "First name"
+msgstr "名字"
+
+#: includes/bridges/class-sendbeam-gf-addon.php:149
+msgid "Last name"
+msgstr "姓氏"
+
+#: includes/bridges/class-sendbeam-gf-addon.php:162
+#: includes/render.php:70
+msgid "Signup form"
+msgstr "订阅表单"
+
+#: includes/bridges/class-sendbeam-gf-addon.php:164
+msgid "Leave this off and map a Consent field, unless the whole point of the form is to subscribe."
+msgstr "除非表单的唯一目的就是订阅，否则请不要开启此项，而是映射一个同意字段。"
+
+#: includes/bridges/class-sendbeam-gf-addon.php:168
+#: includes/screens.php:1232
+msgid "Everyone who submits this form is asking to subscribe, so no consent field is needed"
+msgstr "每位提交此表单的用户都是在请求订阅，因此无需同意字段"
+
+#: includes/bridges/class-sendbeam-gf-addon.php:186
+msgid "Conditional logic"
+msgstr "条件逻辑"
+
+#: includes/bridges/wpforms.php:44
+msgid "Send entries from this form to SendBeam"
+msgstr "将此表单的条目发送到 SendBeam"
+
+#: includes/bridges/wpforms.php:53
+#: includes/bridges/wpforms.php:89
+msgid "— Select a field —"
+msgstr "— 选择字段 —"
+
+#: includes/bridges/wpforms.php:61
+#: includes/quick-actions.php:1550
+msgid "Name field"
+msgstr "姓名字段"
+
+#: includes/bridges/wpforms.php:64
+msgid "— None —"
+msgstr "— 无 —"
+
+#: includes/bridges/wpforms.php:75
+msgid "Only when the consent field below is ticked"
+msgstr "仅当勾选下方的同意字段时"
+
+#: includes/bridges/wpforms.php:76
+msgid "Everyone who submits it — this is a signup form"
+msgstr "所有提交该表单的人 — 这是一个订阅表单"
+
+#: includes/bridges/wpforms.php:86
+msgid "Consent field"
+msgstr "同意字段"
+
+#. translators: %d: the product's ID
+#: includes/catalogue.php:311
+#, php-format
+msgid "Product %d"
+msgstr "产品 %d"
+
+#: includes/catalogue.php:554
+msgid "SendBeam refused the key. It needs the e-commerce permission: reconnect and tick \"Send WooCommerce order, cart and product events\"."
+msgstr "SendBeam 拒绝了该密钥。它需要电子商务权限：请重新连接并勾选“发送 WooCommerce 订单、购物车和产品事件”。"
+
+#: includes/catalogue.php:556
+msgid "SendBeam's hourly limit on API writes was reached. The sync carries on by itself when it refills."
+msgstr "已达到 SendBeam 每小时 API 写入次数的上限。额度恢复后，同步将自动继续。"
+
+#. translators: %s: the error, e.g. "cURL error 28: timed out"
+#: includes/catalogue.php:559
+#, php-format
+msgid "SendBeam could not be reached (%s). Trying again shortly."
+msgstr "无法连接到 SendBeam(%s)。稍后将重试。"
+
+#. translators: %s: the error SendBeam gave
+#: includes/catalogue.php:562
+#, php-format
+msgid "SendBeam refused the products: %s"
+msgstr "SendBeam 拒绝了这些产品： %s"
+
+#: includes/catalogue.php:782
+msgid "Stopped: WooCommerce, the key or the catalogue switch went away part-way through."
+msgstr "已停止：WooCommerce、密钥或产品目录开关在同步中途失效。"
+
+#. translators: 1: products sent so far, 2: products in the shop
+#: includes/catalogue.php:932
+#: includes/catalogue.php:1026
+#, php-format
+msgid "Syncing: %1$s of %2$s products sent."
+msgstr "正在同步:已发送 %1$s / %2$s 个产品。"
+
+#: includes/catalogue.php:989
+msgid "Product catalogue"
+msgstr "产品目录"
+
+#: includes/catalogue.php:989
+msgid "Your products in SendBeam, for product and category automations, segments and the product block."
+msgstr "您在 SendBeam 中的产品,用于产品和分类自动化、细分以及产品区块。"
+
+#: includes/catalogue.php:994
+msgid "Sync started. Products are sent in the background, a hundred at a time."
+msgstr "同步已开始。产品将在后台发送,每次一百个。"
+
+#: includes/catalogue.php:996
+msgid "Nothing to sync: switch on \"Keep the product catalogue in SendBeam\" and save first."
+msgstr "没有可同步的内容:请先开启“在 SendBeam 中保持产品目录同步”并保存。"
+
+#: includes/catalogue.php:1002
+msgid "This site's connection does not include the e-commerce permission, so SendBeam will refuse the products."
+msgstr "此站点的连接不包含电子商务权限,因此 SendBeam 会拒绝这些产品。"
+
+#: includes/catalogue.php:1004
+msgid "Reconnect with it"
+msgstr "使用该权限重新连接"
+
+#: includes/catalogue.php:1009
+msgid "Off. Switch it on above to send your products to SendBeam."
+msgstr "已关闭。请在上方开启,以将您的产品发送到 SendBeam。"
+
+#. translators: 1: number of products, 2: date and time
+#: includes/catalogue.php:1040
+#, php-format
+msgid "Last full sync: %1$s product, finished %2$s."
+msgid_plural "Last full sync: %1$s products, finished %2$s."
+msgstr[0] "上次完整同步:%1$s 个产品,完成于 %2$s。"
+
+#. translators: 1: products sent, 2: products in the shop
+#: includes/catalogue.php:1049
+#, php-format
+msgid "The last full sync stopped after %1$s of %2$s products."
+msgstr "上次完整同步在 %1$s / %2$s 个产品后停止。"
+
+#: includes/catalogue.php:1055
+msgid "Not synced yet. New and changed products are sent as they are saved; send the rest with the button below."
+msgstr "尚未同步。新增和更改的产品会在保存时发送;其余产品请使用下方按钮发送。"
+
+#. translators: %s: number of products
+#: includes/catalogue.php:1062
+#, php-format
+msgid "%s product was refused by SendBeam and left out."
+msgid_plural "%s products were refused by SendBeam and left out."
+msgstr[0] "%s 个产品被 SendBeam 拒绝并已排除。"
+
+#. translators: %s: date and time
+#: includes/catalogue.php:1072
+#, php-format
+msgid "Last sent to SendBeam: %s"
+msgstr "上次发送到 SendBeam:%s"
+
+#: includes/catalogue.php:1081
+msgid "Start the sync again"
+msgstr "重新开始同步"
+
+#: includes/catalogue.php:1081
+msgid "Sync products now"
+msgstr "立即同步产品"
+
+#: includes/class-sendbeam-forms-table.php:46
+#: includes/form-stats.php:68
+#: includes/placement-screen.php:79
+#: includes/quick-actions.php:913
+#: includes/quick-actions.php:1480
+#: includes/screens.php:1405
+#: blocks/form/index.js:155
+msgid "Form"
+msgstr "表单"
+
+#: includes/class-sendbeam-forms-table.php:47
+msgid "Kind"
+msgstr "类型"
+
+#: includes/class-sendbeam-forms-table.php:48
+#: includes/form-stats.php:68
+msgid "Views"
+msgstr "浏览量"
+
+#: includes/class-sendbeam-forms-table.php:49
+#: includes/form-stats.php:68
+msgid "Sign-ups"
+msgstr "注册数"
+
+#: includes/class-sendbeam-forms-table.php:50
+#: includes/form-stats.php:68
+msgid "Rate"
+msgstr "转化率"
+
+#: includes/class-sendbeam-forms-table.php:51
+msgid "Shortcode"
+msgstr "短代码"
+
+#: includes/class-sendbeam-forms-table.php:52
+msgid "Placed on"
+msgstr "放置位置"
+
+#: includes/class-sendbeam-forms-table.php:125
+msgid "This site is not connected to SendBeam yet, so there are no forms to show. Connect it on the Overview."
+msgstr "此站点尚未连接到 SendBeam,因此没有可显示的表单。请在概览中进行连接。"
+
+#: includes/class-sendbeam-forms-table.php:128
+msgid "Your forms cannot be read with the current key. Give it the Forms (read) permission in SendBeam, or reconnect this site."
+msgstr "当前密钥无法读取您的表单。请在 SendBeam 中为其授予表单(读取)权限,或重新连接此站点。"
+
+#: includes/class-sendbeam-forms-table.php:132
+msgid "No form here matches that."
+msgstr "没有与之匹配的表单。"
+
+#. translators: %s: link to create a form in SendBeam
+#: includes/class-sendbeam-forms-table.php:138
+#, php-format
+msgid "No forms in this workspace yet. %s, and it will appear here."
+msgstr "此工作区中还没有表单。%s,它就会显示在这里。"
+
+#: includes/class-sendbeam-forms-table.php:139
+msgid "Create your first form"
+msgstr "创建您的第一个表单"
+
+#: includes/class-sendbeam-forms-table.php:165
+#: blocks/form/index.js:143
+msgid "Preview"
+msgstr "预览"
+
+#: includes/class-sendbeam-forms-table.php:170
+msgid "Edit in SendBeam"
+msgstr "在 SendBeam 中编辑"
+
+#: includes/class-sendbeam-forms-table.php:235
+#: includes/screens.php:657
+#: includes/screens.php:751
+#: includes/screens.php:1725
+#: includes/screens.php:2103
+msgid "Copied"
+msgstr "已复制"
+
+#: includes/class-sendbeam-forms-table.php:236
+#: includes/screens.php:752
+#: includes/screens.php:2050
+msgid "Copy"
+msgstr "复制"
+
+#: includes/class-sendbeam-forms-table.php:258
+msgid "Somewhere you told us about"
+msgstr "您告知过我们的某个位置"
+
+#: includes/class-sendbeam-forms-table.php:259
+msgid "A pop-up"
+msgstr "弹窗"
+
+#: includes/class-sendbeam-forms-table.php:260
+msgid "A page or post"
+msgstr "页面或文章"
+
+#: includes/class-sendbeam-forms-table.php:261
+msgid "A theme template"
+msgstr "主题模板"
+
+#: includes/class-sendbeam-forms-table.php:262
+msgid "A widget"
+msgstr "小工具"
+
+#: includes/class-sendbeam-forms-table.php:263
+msgid "A page builder layout"
+msgstr "页面构建器布局"
+
+#: includes/class-sendbeam-forms-table.php:268
+#: includes/settings.php:56
+msgid "Default signup form"
+msgstr "默认注册表单"
+
+#: includes/class-sendbeam-forms-table.php:271
+msgid "Default contact form"
+msgstr "默认联系表单"
+
+#: includes/class-sendbeam-forms-table.php:277
+msgid "Not a default — place it by shortcode"
+msgstr "非默认项,请通过短代码放置"
+
+#: includes/class-sendbeam-lists-table.php:35
+#: includes/quick-actions.php:459
+#: includes/quick-actions.php:1230
+#: includes/quick-actions.php:1623
+msgid "List"
+msgstr "列表"
+
+#: includes/class-sendbeam-lists-table.php:36
+#: includes/look.php:287
+msgid "Subscribers"
+msgstr "订阅者"
+
+#: includes/class-sendbeam-lists-table.php:37
+msgid "Confirmation"
+msgstr "确认"
+
+#: includes/class-sendbeam-lists-table.php:108
+msgid "This site is not connected to SendBeam yet, so there are no lists to show. Connect it on the Overview."
+msgstr "此站点尚未连接到 SendBeam,因此没有可显示的列表。请在概述页面进行连接。"
+
+#: includes/class-sendbeam-lists-table.php:111
+msgid "Your lists cannot be read with the current key. Give it the Lists (read) permission in SendBeam, or reconnect this site."
+msgstr "当前密钥无法读取您的列表。请在 SendBeam 中为其授予“列表(读取)”权限,或重新连接此站点。"
+
+#: includes/class-sendbeam-lists-table.php:115
+msgid "No list here matches that."
+msgstr "没有与之匹配的列表。"
+
+#: includes/class-sendbeam-lists-table.php:118
+msgid "This workspace has no lists yet. Connecting a site creates one called Subscribers; you can add more in SendBeam."
+msgstr "此工作区还没有列表。连接站点会创建一个名为“订阅者”的列表;您可以在 SendBeam 中添加更多列表。"
+
+#: includes/class-sendbeam-lists-table.php:132
+msgid "Open in SendBeam"
+msgstr "在 SendBeam 中打开"
+
+#: includes/class-sendbeam-lists-table.php:156
+#: includes/screens.php:1302
+msgid "Double opt-in"
+msgstr "双重选择加入"
+
+#: includes/class-sendbeam-lists-table.php:158
+msgid "Single opt-in"
+msgstr "单次选择加入"
+
+#: includes/class-sendbeam-mail-log-table.php:39
+msgid "Date"
+msgstr "日期"
+
+#: includes/class-sendbeam-mail-log-table.php:40
+#: includes/posts-email.php:359
+msgid "To"
+msgstr "收件人"
+
+#: includes/class-sendbeam-mail-log-table.php:41
+#: includes/privacy.php:155
+msgid "Subject"
+msgstr "主题"
+
+#: includes/class-sendbeam-mail-log-table.php:42
+#: includes/privacy.php:159
+#: includes/screens.php:1324
+#: includes/screens.php:1878
+msgid "Result"
+msgstr "结果"
+
+#: includes/class-sendbeam-mail-log-table.php:43
+msgid "Sent by"
+msgstr "发送者"
+
+#: includes/class-sendbeam-mail-log-table.php:44
+msgid "Note"
+msgstr "备注"
+
+#: includes/class-sendbeam-mail-log-table.php:75
+msgid "All"
+msgstr "全部"
+
+#: includes/class-sendbeam-mail-log-table.php:76
+#: includes/mail.php:396
+#: includes/privacy.php:151
+#: includes/screens.php:131
+#: includes/screens.php:1663
+#: includes/screens.php:1885
+msgid "Sent"
+msgstr "已发送"
+
+#: includes/class-sendbeam-mail-log-table.php:77
+#: includes/class-sendbeam-mail-log-table.php:260
+#: includes/screens.php:132
+msgid "Server mailer"
+msgstr "服务器邮件程序"
+
+#: includes/class-sendbeam-mail-log-table.php:78
+#: includes/class-sendbeam-mail-log-table.php:261
+#: includes/screens.php:133
+#: includes/screens.php:1331
+#: includes/screens.php:1885
+msgid "Failed"
+msgstr "失败"
+
+#: includes/class-sendbeam-mail-log-table.php:130
+msgid "Delete"
+msgstr "删除"
+
+#: includes/class-sendbeam-mail-log-table.php:193
+msgid "No message here matches that."
+msgstr "没有与之匹配的邮件。"
+
+#: includes/class-sendbeam-mail-log-table.php:197
+msgid "Nothing in the log ended that way."
+msgstr "日志中没有以该结果结束的记录。"
+
+#: includes/class-sendbeam-mail-log-table.php:200
+msgid "Nothing has been sent through SendBeam from this site yet. Send yourself a test above and it will show up here."
+msgstr "此站点尚未通过 SendBeam 发送任何邮件。请在上方给自己发送一封测试邮件,它将显示在这里。"
+
+#: includes/class-sendbeam-mail-log-table.php:236
+msgid "WordPress"
+msgstr "WordPress"
+
+#: includes/class-sendbeam-mail-log-table.php:259
+msgid "Sent via SendBeam"
+msgstr "通过 SendBeam 发送"
+
+#: includes/connect-native.php:104
+msgid "This site uses the key in wp-config.php."
+msgstr "此站点使用 wp-config.php 中的密钥。"
+
+#: includes/connect-native.php:226
+msgid "This connection was left too long, or was started somewhere else. Nothing was changed. Press Connect again."
+msgstr "此连接等待时间过长,或是在其他地方发起的。未做任何更改。请再次点击连接。"
+
+#: includes/connect-native.php:229
+#: includes/connect.php:453
+msgid "SendBeam did not send anything this site could use. Nothing was changed."
+msgstr "SendBeam 没有发送此站点可用的内容。未做任何更改。"
+
+#: includes/connect-status.php:439
+msgid "SendBeam is rate-limiting this site. Wait a few minutes and try again."
+msgstr "SendBeam 正在对此站点进行限流。请等待几分钟后重试。"
+
+#: includes/connect-status.php:441
+msgid "SendBeam would not answer with this site's key. Reconnect the site."
+msgstr "SendBeam 不接受此站点的密钥。请重新连接站点。"
+
+#: includes/connect-status.php:443
+msgid "Could not read this site's set-up from SendBeam just now."
+msgstr "暂时无法从 SendBeam 读取此站点的设置。"
+
+#: includes/connect-status.php:473
+msgid "SendBeam answered with nothing this site could read."
+msgstr "SendBeam 的响应中没有此站点可读取的内容。"
+
+#: includes/connect.php:47
+msgid "Show your forms on the site"
+msgstr "在站点上显示您的表单"
+
+#: includes/connect.php:51
+msgid "Create forms, lists and pop-ups from WordPress"
+msgstr "在 WordPress 中创建表单、列表和弹窗"
+
+#: includes/connect.php:55
+msgid "Add people who tick an opt-in box at registration, in comments or at checkout"
+msgstr "添加在注册、评论或结账时勾选订阅选项的用户"
+
+#: includes/connect.php:59
+msgid "Send the site's own email (password resets, order emails, notifications) through SendBeam"
+msgstr "通过 SendBeam 发送站点自身的邮件(密码重置、订单邮件、通知)"
+
+#: includes/connect.php:63
+msgid "Send WooCommerce order, cart and product events to SendBeam"
+msgstr "将 WooCommerce 的订单、购物车和产品事件发送到 SendBeam"
+
+#: includes/connect.php:67
+msgid "Email this site's new posts to your subscribers"
+msgstr "将此站点的新文章通过邮件发送给您的订阅者"
+
+#. translators: %s: a domain name, e.g. harbourlane.co.uk
+#: includes/connect.php:72
+#: includes/screens.php:1016
+#, php-format
+msgid "Set up this site's sending domain (%s) in SendBeam"
+msgstr "在 SendBeam 中设置此站点的发送域名(%s)"
+
+#: includes/connect.php:365
+msgid "This site has no https address, so it cannot be connected to SendBeam. Add a certificate, or paste an API key instead."
+msgstr "此站点没有 https 地址,因此无法连接到 SendBeam。请添加证书,或改为粘贴 API 密钥。"
+
+#: includes/connect.php:433
+msgid "This window did not come back from the request this site started. Nothing was changed. Close it and press Connect SendBeam again."
+msgstr "此窗口未从此站点发起的请求中返回。未做任何更改。请关闭它,然后再次点击连接 SendBeam。"
+
+#: includes/connect.php:443
+msgid "You did not approve the connection, so this site was given nothing. You can press Connect SendBeam again whenever you like."
+msgstr "您未批准此连接,因此此站点未获得任何授权。您可以随时再次点击连接 SendBeam。"
+
+#. translators: %s: the SendBeam workspace name
+#: includes/connect.php:466
+#, php-format
+msgid "This site is connected to %s. You can close this window."
+msgstr "此站点已连接到 %s。您可以关闭此窗口。"
+
+#: includes/connect.php:467
+msgid "This site is connected. You can close this window."
+msgstr "此站点已连接。您可以关闭此窗口。"
+
+#: includes/connect.php:512
+msgid "This server could not reach sendbeam.io to finish the connection. Nothing was changed. Try again, or paste an API key instead."
+msgstr "此服务器无法访问 sendbeam.io 以完成连接。未做任何更改。请重试,或改为粘贴 API 密钥。"
+
+#: includes/connect.php:524
+msgid "That connection had already been used, or it was left too long. Nothing was changed. Press Connect SendBeam again to start a fresh one."
+msgstr "该连接已被使用,或等待时间过长。未做任何更改。请再次点击连接 SendBeam 以开始新的连接。"
+
+#: includes/connect.php:531
+msgid "SendBeam is rate-limiting this site. Wait a few minutes and press Connect SendBeam again."
+msgstr "SendBeam 正在对此站点进行限流。请等待几分钟后再次点击连接 SendBeam。"
+
+#: includes/connect.php:538
+msgid "SendBeam refused to finish the connection. Nothing was changed. Press Connect SendBeam again, or paste an API key instead."
+msgstr "SendBeam 拒绝完成连接。未做任何更改。请再次点击“连接 SendBeam”,或改为粘贴 API 密钥。"
+
+#: includes/connect.php:551
+msgid "SendBeam sent something that does not look like an API key, so nothing was saved. Press Connect SendBeam again, or paste a key instead."
+msgstr "SendBeam 发送的内容看起来不像 API 密钥,因此未保存任何内容。请再次点击“连接 SendBeam”,或改为粘贴密钥。"
+
+#: includes/connect.php:1001
+msgid "Back to SendBeam settings"
+msgstr "返回 SendBeam 设置"
+
+#: includes/connect.php:1001
+msgid "Back to the site"
+msgstr "返回站点"
+
+#: includes/connect.php:1060
+msgid "This site sends with the key defined as SENDBEAM_API_KEY in wp-config.php. That key wins over anything saved here, so connecting would store a second key nothing would ever use. Change it in wp-config.php, or remove that line to connect from this screen instead."
+msgstr "此站点使用在 wp-config.php 中定义为 SENDBEAM_API_KEY 的密钥发送邮件。该密钥优先于此处保存的任何内容,因此连接只会存储一个永远不会被使用的第二个密钥。请在 wp-config.php 中更改它,或删除该行,改为在此页面进行连接。"
+
+#: includes/connect.php:1065
+msgid "This site is not served over https, so SendBeam cannot connect to it. Paste an API key below instead."
+msgstr "此站点未通过 https 提供服务,因此 SendBeam 无法连接。请改为在下方粘贴 API 密钥。"
+
+#: includes/connect.php:1069
+msgid "Create your SendBeam account, or sign in, right here, and this site is connected — no key to copy."
+msgstr "直接在这里创建 SendBeam 账户或登录,此站点即可完成连接——无需复制密钥。"
+
+#: includes/connect.php:1084
+msgid "What this site will ask SendBeam for"
+msgstr "此站点将向 SendBeam 请求的权限"
+
+#: includes/connect.php:1095
+msgid "(always)"
+msgstr "(始终)"
+
+#: includes/connect.php:1097
+msgid "Also reads your form, list, subscriber and sending domain numbers for the Overview. It cannot change anything."
+msgstr "同时读取概览所需的表单、列表、订阅者和发送域名数据。它不能更改任何内容。"
+
+#: includes/connect.php:1104
+msgid "Connect SendBeam"
+msgstr "连接 SendBeam"
+
+#: includes/create.php:61
+msgid "Reconnect and tick \"Create forms, lists and pop-ups\" to make forms from here."
+msgstr "重新连接并勾选“创建表单、列表和弹窗”,即可从这里创建表单。"
+
+#: includes/create.php:67
+msgid "Create a contact form"
+msgstr "创建联系表单"
+
+#: includes/create.php:67
+msgid "Create a sign-up form"
+msgstr "创建订阅表单"
+
+#: includes/create.php:263
+msgid "Use the button."
+msgstr "使用此按钮。"
+
+#. translators: %s: the site name
+#: includes/create.php:283
+#, php-format
+msgid "%s contact form"
+msgstr "%s 联系表单"
+
+#. translators: %s: the site name
+#: includes/create.php:288
+#: includes/quick-actions.php:273
+#: includes/quick-actions.php:2082
+#, php-format
+msgid "%s newsletter"
+msgstr "%s 新闻简报"
+
+#. translators: %s: the site name
+#: includes/create.php:290
+#, php-format
+msgid "%s sign-up"
+msgstr "%s 订阅"
+
+#: includes/create.php:332
+#: includes/quick-actions.php:562
+#: includes/quick-actions.php:790
+#: includes/quick-actions.php:3213
+msgid "Join our newsletter"
+msgstr "订阅我们的新闻简报"
+
+#: includes/create.php:333
+msgid "Get our latest news by email. You can unsubscribe at any time."
+msgstr "通过邮箱获取我们的最新消息。您可以随时退订。"
+
+#: includes/create.php:356
+msgid "Create a sign-up page"
+msgstr "创建订阅页面"
+
+#: includes/footer.php:52
+msgid "Thank you for using SendBeam."
+msgstr "感谢您使用 SendBeam。"
+
+#. translators: 1: opening link tag, 2: the stars, 3: closing link tag.
+#: includes/footer.php:57
+#, php-format
+msgid "Enjoying SendBeam? Please rate it %1$s%2$s%3$s on WordPress.org."
+msgstr "喜欢 SendBeam 吗?请在 WordPress.org 上给它打 %1$s%2$s%3$s。"
+
+#: includes/footer.php:59
+msgid "five stars (opens in a new tab)"
+msgstr "五星(在新标签页中打开)"
+
+#. translators: %s: the plugin version.
+#: includes/footer.php:76
+#, php-format
+msgid "SendBeam %s"
+msgstr "SendBeam %s"
+
+#: includes/footer.php:88
+#: includes/menu.php:83
+#: includes/menu.php:84
+msgid "Help"
+msgstr "帮助"
+
+#: includes/footer.php:89
+msgid "Docs"
+msgstr "文档"
+
+#: includes/footer.php:90
+msgid "Support forum"
+msgstr "支持论坛"
+
+#: includes/footer.php:91
+msgid "sendbeam.io"
+msgstr "sendbeam.io"
+
+#: includes/footer.php:94
+msgid "Made by the SendBeam team"
+msgstr "由 SendBeam 团队打造"
+
+#: includes/footer.php:95
+msgid "SendBeam help"
+msgstr "SendBeam 帮助"
+
+#: includes/form-stats.php:35
+msgid "SendBeam forms"
+msgstr "SendBeam 表单"
+
+#: includes/form-stats.php:42
+msgid "Your forms cannot be read just now."
+msgstr "暂时无法读取您的表单。"
+
+#: includes/form-stats.php:42
+msgid "Check the connection"
+msgstr "检查连接"
+
+#: includes/form-stats.php:46
+msgid "No forms yet."
+msgstr "暂无表单。"
+
+#: includes/form-stats.php:46
+msgid "Add one"
+msgstr "添加一个"
+
+#: includes/form-stats.php:64
+msgid "sign-up"
+msgid_plural "sign-ups"
+msgstr[0] "注册用户"
+
+#: includes/form-stats.php:66
+msgid "view"
+msgid_plural "views"
+msgstr[0] "次浏览"
+
+#: includes/form-stats.php:79
+msgid "All forms"
+msgstr "所有表单"
+
+#: includes/import.php:351
+msgid "Bring your subscribers"
+msgstr "导入您的订阅者"
+
+#: includes/import.php:351
+msgid "From another newsletter plugin on this site."
+msgstr "来自此站点上的其他时事通讯插件。"
+
+#: includes/import.php:356
+msgid "This connection cannot add people. Reconnect and tick \"Add people who tick an opt-in box\"."
+msgstr "此连接无法添加联系人。请重新连接并勾选“添加勾选订阅选项的联系人”。"
+
+#: includes/import.php:357
+msgid "Choose where to bring them from."
+msgstr "请选择导入来源。"
+
+#: includes/import.php:358
+msgid "Tick the box to confirm these people signed up to hear from you."
+msgstr "请勾选此框，确认这些人已订阅接收您的消息。"
+
+#: includes/import.php:367
+msgid "Importing. This page shows the progress when you reload it."
+msgstr "正在导入。重新加载此页面即可查看进度。"
+
+#. translators: %s: the reason SendBeam gave
+#: includes/import.php:370
+#, php-format
+msgid "The import stopped: %s"
+msgstr "导入已停止： %s"
+
+#: includes/import.php:372
+msgid "Import finished."
+msgstr "导入完成。"
+
+#. translators: 1: new subscribers, 2: already in SendBeam, 3: unsubscribed people, 4: skipped
+#: includes/import.php:380
+#, php-format
+msgid "%1$d new subscribers, %2$d already in SendBeam, %3$d people who unsubscribed (kept unsubscribed), %4$d skipped."
+msgstr "%1$d 位新订阅者，%2$d 位已在 SendBeam 中，%3$d 位已退订（保持退订状态），%4$d 位已跳过。"
+
+#: includes/import.php:397
+#: includes/quick-actions.php:1133
+#: includes/quick-actions.php:1168
+#: includes/quick-actions.php:1218
+#: includes/screens.php:1324
+msgid "From"
+msgstr "来自"
+
+#. translators: 1: plugin name, 2: confirmed subscribers, 3: people who unsubscribed
+#: includes/import.php:407
+#, php-format
+msgid "%1$s: %2$d confirmed subscribers, %3$d who unsubscribed"
+msgstr "%1$s:%2$d 位已确认的订阅者,%3$d 位已退订"
+
+#: includes/import.php:419
+msgid "No list (all subscribers)"
+msgstr "无列表（所有订阅者）"
+
+#: includes/import.php:427
+msgid "These people signed up to hear from this site. I can show when and how each one did."
+msgstr "这些人注册是为了接收来自本站的邮件。我可以显示每个人注册的时间和方式。"
+
+#: includes/import.php:429
+msgid "Only people who confirmed are brought in as subscribers, with when and where they signed up. People who unsubscribed come in unsubscribed, so they are never emailed. Anyone still unconfirmed is left out. Nobody is emailed by the import."
+msgstr "仅已确认的人会作为订阅者导入，并附带注册时间和来源。已退订的人将以退订状态导入，因此不会收到邮件。仍未确认的人将被排除在外。导入过程不会向任何人发送邮件。"
+
+#: includes/import.php:430
+msgid "Import"
+msgstr "导入"
+
+#: includes/look.php:81
+msgid "Emails this month"
+msgstr "本月邮件"
+
+#: includes/look.php:83
+msgid "Contacts"
+msgstr "联系人"
+
+#: includes/look.php:85
+msgid "Sending domains"
+msgstr "发送域名"
+
+#: includes/look.php:87
+msgid "Live automations"
+msgstr "运行中的自动化"
+
+#. translators: %s: the plan's name, e.g. Free
+#: includes/look.php:143
+#, php-format
+msgid "%s plan"
+msgstr "%s 套餐"
+
+#: includes/look.php:148
+msgid "Upgrade"
+msgstr "升级"
+
+#. translators: Day and month, e.g. 13 December. See https://www.php.net/manual/datetime.format.php
+#: includes/look.php:167
+msgid "j F"
+msgstr "F j日"
+
+#: includes/look.php:172
+msgid "Plan usage warning"
+msgstr "套餐用量警告"
+
+#. translators: 1: percentage used, 2: the monthly email limit, a number
+#: includes/look.php:177
+#, php-format
+msgid "You have used %1$d%% of your %2$s emails this month."
+msgstr "本月您已使用 %2$s 封邮件额度的 %1$d%%。"
+
+#. translators: 1: percentage used, 2: the contact limit, a number
+#: includes/look.php:180
+#, php-format
+msgid "You have used %1$d%% of your %2$s contacts."
+msgstr "您已使用 %2$s 个联系人额度的 %1$d%%。"
+
+#. translators: %s: the date the monthly count starts again
+#: includes/look.php:185
+#, php-format
+msgid "At the limit, sending waits until %s. Upgrade for more, with nothing to set up again."
+msgstr "达到上限后，发送将暂停至 %s。升级可获得更多额度，无需重新设置任何内容。"
+
+#: includes/look.php:187
+msgid "Upgrade for more, with nothing to set up again."
+msgstr "升级可获得更多额度，无需重新设置任何内容。"
+
+#: includes/look.php:190
+msgid "See plans"
+msgstr "查看套餐"
+
+#. translators: %s: the plan's name
+#: includes/look.php:196
+#, php-format
+msgid "Your %s plan"
+msgstr "您的 %s 套餐"
+
+#. translators: %s: the plan's name
+#: includes/look.php:196
+msgid "Your plan"
+msgstr "您的套餐"
+
+#. translators: %s: the date the monthly counts start again
+#: includes/look.php:198
+#, php-format
+msgid "Monthly counts start again on %s"
+msgstr "每月计数将于 %s 重新开始"
+
+#. translators: 1: amount used, 2: the limit
+#: includes/look.php:215
+#, php-format
+msgid "<b>%1$s</b> of %2$s"
+msgstr "<b>%1$s</b> / %2$s"
+
+#: includes/look.php:265
+msgid "Reconnect to show it"
+msgstr "重新连接以显示"
+
+#: includes/look.php:268
+msgid "This site's key cannot read it"
+msgstr "本站的密钥无法读取"
+
+#: includes/look.php:287
+msgid "People, not list memberships"
+msgstr "按人数统计，而非列表成员数"
+
+#: includes/look.php:288
+#: includes/menu.php:50
+#: includes/menu.php:51
+#: includes/settings.php:429
+msgid "Forms"
+msgstr "表单"
+
+#: includes/look.php:288
+msgid "In this workspace"
+msgstr "在此工作区中"
+
+#: includes/look.php:289
+#: includes/screens.php:1124
+msgid "Lists"
+msgstr "列表"
+
+#: includes/look.php:289
+msgid "People can join"
+msgstr "用户可以加入"
+
+#: includes/look.php:290
+msgid "Site email sent"
+msgstr "站点已发送邮件"
+
+#: includes/look.php:290
+msgid "Last 30 days, from this site"
+msgstr "最近 30 天，来自本站"
+
+#: includes/look.php:292
+msgid "This workspace"
+msgstr "此工作区"
+
+#: includes/look.php:303
+#: includes/screens.php:1033
+msgid "Not shared"
+msgstr "未共享"
+
+#: includes/look.php:316
+#: includes/look.php:413
+msgid "Grow your list"
+msgstr "扩大您的列表"
+
+#: includes/look.php:316
+msgid "A sign-up form on any page, ready in a minute."
+msgstr "可放在任意页面的注册表单，一分钟即可就绪。"
+
+#: includes/look.php:317
+msgid "Welcome new subscribers"
+msgstr "欢迎新订阅者"
+
+#: includes/look.php:317
+msgid "A welcome email that sends itself."
+msgstr "自动发送的欢迎邮件。"
+
+#: includes/look.php:318
+msgid "Win back abandoned carts"
+msgstr "挽回弃购客户"
+
+#: includes/look.php:318
+msgid "Remind shoppers who left items behind."
+msgstr "提醒遗留商品的购物者。"
+
+#: includes/look.php:319
+#: includes/quick-actions.php:63
+msgid "Show a pop-up"
+msgstr "显示弹窗"
+
+#: includes/look.php:319
+msgid "Offer something for signing up."
+msgstr "为注册提供一份优惠。"
+
+#: includes/look.php:321
+#: includes/menu.php:45
+#: includes/menu.php:46
+msgid "Quick actions"
+msgstr "快捷操作"
+
+#: includes/look.php:350
+msgid "Reply to customers from your inbox"
+msgstr "从您的收件箱回复客户"
+
+#: includes/look.php:351
+msgid "Approve campaigns before they go out"
+msgstr "在活动发送前进行审批"
+
+#: includes/look.php:352
+msgid "See new subscribers the moment they join"
+msgstr "新订阅者一加入即可看到"
+
+#: includes/look.php:355
+msgid "The SendBeam app"
+msgstr "SendBeam 应用"
+
+#: includes/look.php:356
+msgid "Your email business, in your pocket"
+msgstr "您的邮件业务，随身掌握"
+
+#: includes/look.php:365
+msgid "Download on the App Store"
+msgstr "在 App Store 下载"
+
+#: includes/look.php:371
+msgid "Get it on Google Play"
+msgstr "在 Google Play 获取"
+
+#: includes/look.php:374
+msgid "QR code to get the SendBeam app"
+msgstr "获取 SendBeam 应用的二维码"
+
+#: includes/look.php:375
+msgid "On a computer?"
+msgstr "在电脑上？"
+
+#: includes/look.php:375
+msgid "Point your phone's camera here to get the app."
+msgstr "请用手机相机对准此处，获取应用。"
+
+#: includes/look.php:379
+msgid "The SendBeam app: replies and campaigns waiting for review, and new subscribers"
+msgstr "SendBeam 应用：待审核的回复和营销活动，以及新订阅者"
+
+#: includes/look.php:390
+msgid "Email for your WordPress site."
+msgstr "为您的 WordPress 站点提供邮箱服务。"
+
+#: includes/look.php:390
+msgid "Free to start, free to keep."
+msgstr "免费开始，免费使用。"
+
+#: includes/look.php:391
+msgid "Sign-up forms, pop-ups, newsletters, shop emails and your site's own mail, all from one account."
+msgstr "订阅表单、弹窗、新闻简报、商店邮件以及站点自身的邮件，全部在一个账户中完成。"
+
+#: includes/look.php:392
+#: includes/look.php:401
+msgid "Create your free account"
+msgstr "创建您的免费账户"
+
+#: includes/look.php:397
+#: includes/look.php:402
+#: assets/connect-native.js:470
+msgid "Connect this site"
+msgstr "连接此站点"
+
+#: includes/look.php:401
+msgid "A name, an email and a password, in a window over this one."
+msgstr "在叠加于本页的窗口中填写名称、邮箱和密码。"
+
+#: includes/look.php:402
+msgid "Approve it once; this page picks it up."
+msgstr "批准一次即可,本页会自动获取。"
+
+#: includes/look.php:403
+msgid "Pick a quick action"
+msgstr "选择一个快捷操作"
+
+#: includes/look.php:403
+msgid "A sign-up form, a welcome email or cart reminders."
+msgstr "注册表单、欢迎邮件或购物车提醒。"
+
+#: includes/look.php:405
+msgid "Up and running in three steps"
+msgstr "三步即可上线运行"
+
+#: includes/look.php:413
+msgid "Forms and pop-ups that add people straight to SendBeam."
+msgstr "可将人员直接添加到 SendBeam 的表单和弹窗。"
+
+#: includes/look.php:414
+msgid "Email that sends itself"
+msgstr "自动发送的邮件"
+
+#: includes/look.php:414
+msgid "Welcome series, cart reminders, thank-yous after an order."
+msgstr "欢迎系列邮件、购物车提醒、下单后的感谢邮件。"
+
+#: includes/look.php:415
+msgid "Know what sells"
+msgstr "了解哪些产品热销"
+
+#: includes/look.php:415
+msgid "Orders, products and revenue from email, side by side."
+msgstr "订单、产品和邮件带来的收入,一目了然。"
+
+#: includes/look.php:416
+msgid "Site mail that arrives"
+msgstr "能够送达的站点邮件"
+
+#: includes/look.php:416
+msgid "Password resets and order emails sent from your domain."
+msgstr "使用您的域名发送密码重置和订单邮件。"
+
+#: includes/look.php:418
+msgid "What it does on this site"
+msgstr "它在此站点上的作用"
+
+#: includes/look.php:430
+msgid "Have an API key?"
+msgstr "已有 API 密钥？"
+
+#: includes/mail-log.php:447
+msgid "7 days"
+msgstr "7 天"
+
+#: includes/mail-log.php:448
+msgid "30 days"
+msgstr "30 天"
+
+#: includes/mail-log.php:449
+msgid "90 days"
+msgstr "90 天"
+
+#: includes/mail-log.php:450
+msgid "For ever"
+msgstr "永久"
+
+#: includes/mail.php:330
+msgid "has attachments"
+msgstr "含有附件"
+
+#: includes/mail.php:378
+msgid "Site"
+msgstr "站点"
+
+#: includes/mail.php:382
+#: includes/mail.php:385
+#: includes/settings.php:107
+msgid "From address"
+msgstr "发件人地址"
+
+#: includes/mail.php:382
+msgid "Your workspace sender — this site has not set one of its own"
+msgstr "您的工作区发件人,此站点尚未设置自己的发件人"
+
+#: includes/mail.php:384
+#: includes/settings.php:94
+msgid "From name"
+msgstr "发件人名称"
+
+#: includes/mail.php:384
+#: includes/mail.php:433
+#: includes/mail.php:508
+msgid "the workspace sender"
+msgstr "工作区发件人"
+
+#: includes/mail.php:391
+msgid "Signed by"
+msgstr "签名者"
+
+#: includes/mail.php:391
+#: includes/mail.php:395
+msgid "not reported"
+msgstr "未报告"
+
+#: includes/mail.php:394
+#: includes/screens.php:1915
+#: includes/screens.php:1982
+#: includes/site-health.php:395
+#: includes/wizard.php:45
+msgid "Sending domain"
+msgstr "发送域名"
+
+#: includes/mail.php:395
+#: includes/site-health.php:387
+#: assets/connect-native.js:470
+msgid "Workspace"
+msgstr "工作区"
+
+#: includes/mail.php:397
+msgid "Plugin"
+msgstr "插件"
+
+#. translators: %s: the From address
+#: includes/mail.php:414
+#, php-format
+msgid "%s — SendBeam's shared address, not your domain"
+msgstr "%s(SendBeam 的共享地址,并非您的域名)"
+
+#. translators: 1: the From address this site asked for, 2: its domain, 3: the address SendBeam used instead
+#: includes/mail.php:420
+#, php-format
+msgid "%1$s was asked for, but %2$s is not a domain verified in this workspace, so SendBeam sent this as %3$s"
+msgstr "您请求使用 %1$s,但 %2$s 不是此工作区中已验证的域名,因此 SendBeam 改用 %3$s 发送了此邮件"
+
+#. translators: 1: the From address, 2: its domain
+#: includes/mail.php:428
+#, php-format
+msgid "%1$s — %2$s is not a domain verified in this workspace"
+msgstr "%1$s — %2$s 不是此工作区中已验证的域名"
+
+#: includes/mail.php:446
+msgid "None set up"
+msgstr "尚未设置"
+
+#. translators: %s: the sending domain
+#: includes/mail.php:450
+#, php-format
+msgid "%s — not verified yet"
+msgstr "%s — 尚未验证"
+
+#. translators: %s: the sending domain
+#: includes/mail.php:454
+#, php-format
+msgid "%s — verified and in use"
+msgstr "%s — 已验证并正在使用"
+
+#. translators: %s: the sending domain
+#: includes/mail.php:457
+#, php-format
+msgid "%s — verified, but not in use yet"
+msgstr "%s——已验证,但尚未使用"
+
+#. translators: %s: the sending domain
+#: includes/mail.php:470
+#, php-format
+msgid "Your site can send email through SendBeam from %s"
+msgstr "您的站点可以通过 SendBeam 使用 %s 发送邮件"
+
+#: includes/mail.php:475
+msgid "Your site can send email through SendBeam (from the shared address for now)"
+msgstr "您的站点可以通过 SendBeam 发送邮件(目前使用共享地址)"
+
+#: includes/mail.php:477
+msgid "Your site can send email through SendBeam"
+msgstr "您的站点可以通过 SendBeam 发送邮件"
+
+#: includes/mail.php:503
+#: includes/mail.php:517
+#: includes/mail.php:529
+msgid "Next step"
+msgstr "下一步"
+
+#. translators: 1: the From address's domain, 2: the address SendBeam used instead
+#: includes/mail.php:506
+#, php-format
+msgid "%1$s is not a domain this workspace has verified, so SendBeam sent this under its own address, %2$s, rather than yours. Change the From address to one on your verified sending domain, or verify that domain."
+msgstr "%1$s 不是此工作区已验证的域名,因此 SendBeam 使用自己的地址 %2$s 而非您的地址发送了此邮件。请将发件人地址改为您已验证的发送域名下的地址,或验证该域名。"
+
+#: includes/mail.php:510
+#: includes/mail.php:523
+msgid "Open Site email"
+msgstr "打开站点邮件"
+
+#. translators: %s: the verified sending domain
+#: includes/mail.php:520
+#, php-format
+msgid "Send from your own domain: open Site email in wp-admin and press Send from %s. Mail from your own domain is what mailbox providers trust."
+msgstr "使用您自己的域名发送:在 wp-admin 中打开“站点邮件”,然后点击“使用 %s 发送”。来自您自己域名的邮件更受邮箱服务商信任。"
+
+#: includes/mail.php:530
+msgid "Add the DNS records under Settings → Sending domain so SendBeam can send as you. Until then mail goes out from the shared address on your behalf."
+msgstr "请在“设置 → 发送域名”下添加 DNS 记录,以便 SendBeam 以您的身份发送邮件。在此之前,邮件将代表您从共享地址发出。"
+
+#: includes/mail.php:531
+#: includes/site-health.php:169
+msgid "Open the sending domain"
+msgstr "打开发送域名"
+
+#: includes/mail.php:606
+msgid "SendBeam test email"
+msgstr "SendBeam 测试邮件"
+
+#: includes/mail.php:636
+#: includes/mail.php:681
+msgid "This message was sent by your WordPress site, through SendBeam, using the settings below."
+msgstr "此邮件由您的 WordPress 站点通过 SendBeam 并使用以下设置发送。"
+
+#: includes/mail.php:648
+#: includes/mail.php:696
+msgid "What happens now"
+msgstr "接下来会发生什么"
+
+#: includes/mail.php:650
+#: includes/mail.php:697
+msgid "Every email this site already sends goes out this way from now on: order confirmations, password resets, and comment and form notifications."
+msgstr "此站点已发送的每一封邮件今后都将通过这种方式发出:订单确认、密码重置,以及评论和表单通知。"
+
+#: includes/mail.php:653
+#: includes/mail.php:698
+msgid "Each one is recorded in the email log in wp-admin, with whether it was sent, fell back to the server's own mailer, or failed."
+msgstr "每封邮件都会记录在 wp-admin 的邮件日志中,并注明是已发送、回退到服务器自带的邮件程序,还是发送失败。"
+
+#: includes/mail.php:656
+msgid "Open the email log"
+msgstr "打开邮件日志"
+
+#: includes/mail.php:700
+msgid "Open the email log:"
+msgstr "打开邮件日志:"
+
+#: includes/mail.php:756
+msgid "This site is not connected to SendBeam"
+msgstr "此站点尚未连接到 SendBeam"
+
+#: includes/mail.php:757
+msgid "Site email is switched on, but there is no API key to send with, so this site is still handing its email to the web server's own mailer. Nothing was sent."
+msgstr "站点邮件已启用,但没有可用于发送的 API 密钥,因此此站点仍在将邮件交给网络服务器自带的邮件程序。未发送任何邮件。"
+
+#: includes/mail.php:758
+msgid "Connect the site on the Overview, or paste a key under Settings → Advanced. The key needs the \"Send site email\" permission."
+msgstr "请在概览页面连接站点,或在“设置 → 高级”下粘贴密钥。该密钥需要具备“发送站点邮件”权限。"
+
+#: includes/mail.php:770
+msgid "Site email is not switched on yet"
+msgstr "站点邮件尚未启用"
+
+#: includes/mail.php:771
+msgid "Nothing was sent, because this site is still handing its email to the web server's own mailer."
+msgstr "未发送任何邮件,因为此站点仍在将邮件交给网络服务器自带的邮件程序。"
+
+#: includes/mail.php:772
+msgid "Tick \"Send this site's email through SendBeam\" above, save, and try again. It needs a working API key with the \"Send site email\" permission."
+msgstr "请勾选上方的“通过 SendBeam 发送此站点的邮件”,保存后重试。这需要一个具备“发送站点邮件”权限且可用的 API 密钥。"
+
+#. translators: %s: site name
+#: includes/mail.php:783
+#: includes/quick-actions.php:2329
+#, php-format
+msgid "Test email from %s via SendBeam"
+msgstr "通过 SendBeam 从 %s 发送的测试邮件"
+
+#: includes/mail.php:789
+#: includes/quick-actions.php:1178
+#: includes/quick-actions.php:2334
+msgid "Test email"
+msgstr "测试邮件"
+
+#: includes/mail.php:813
+msgid "SendBeam would not send that message"
+msgstr "SendBeam 拒绝发送该邮件"
+
+#: includes/mail.php:836
+msgid "This server could not reach sendbeam.io at all, so SendBeam never saw the message."
+msgstr "此服务器完全无法连接到 sendbeam.io,因此 SendBeam 从未收到该邮件。"
+
+#: includes/mail.php:839
+msgid "SendBeam did not accept this site's API key."
+msgstr "SendBeam 未接受此站点的 API 密钥。"
+
+#: includes/mail.php:842
+msgid "The key works, but it was not given permission to send this site's email, or the From address is not on a verified domain."
+msgstr "该密钥有效,但未被授予发送此站点邮件的权限,或者发件人地址不在已验证的域名上。"
+
+#: includes/mail.php:845
+msgid "SendBeam is rate-limiting this site, or the workspace has reached its sending limit."
+msgstr "SendBeam 正在对此站点进行限流,或者工作区已达到发送上限。"
+
+#: includes/mail.php:848
+msgid "SendBeam accepted the request and then failed on it. That is an error at SendBeam's end, not at yours."
+msgstr "SendBeam 已接受该请求,但处理时失败。这是 SendBeam 一侧的错误,而不是您这边的问题。"
+
+#: includes/mail.php:850
+msgid "SendBeam refused the message. The reason it gave is below."
+msgstr "SendBeam 拒绝了该邮件。其给出的原因如下。"
+
+#: includes/mail.php:862
+msgid "Check that this server can make outbound HTTPS requests. A firewall, a proxy or a host that blocks outbound traffic will stop this and nothing else on the site will look wrong."
+msgstr "请检查此服务器能否发起出站 HTTPS 请求。防火墙、代理或屏蔽出站流量的主机会导致连接失败,而站点上的其他功能看起来都不会有异常。"
+
+#: includes/mail.php:865
+msgid "Reconnect this site under Settings → Connection, or paste a fresh key under Settings → Advanced."
+msgstr "请在“设置 → 连接”下重新连接此站点,或在“设置 → 高级”下粘贴新的密钥。"
+
+#: includes/mail.php:868
+msgid "Check the sending domain is verified under Settings → Sending domain, and that the From address above is on it. If the key is missing the permission, reconnect and tick \"Send the site's own email\"."
+msgstr "请检查发送域名是否已在“设置 → 发送域名”下通过验证,并确认上方的发件人地址属于该域名。如果密钥缺少权限,请重新连接并勾选“发送站点自身的邮件”。"
+
+#: includes/mail.php:871
+msgid "Wait a few minutes and try again. If it keeps happening, check the workspace's plan and usage in SendBeam."
+msgstr "请等待几分钟后重试。如果问题持续出现,请在 SendBeam 中检查工作区的套餐和用量。"
+
+#: includes/mail.php:874
+msgid "Try again in a few minutes. If it persists, send the details below to support@sendbeam.io."
+msgstr "请几分钟后重试。如果问题仍然存在,请将以下详细信息发送至 support@sendbeam.io。"
+
+#: includes/mail.php:876
+msgid "Copy the details below and send them to support@sendbeam.io — they say exactly what this site asked for and what came back."
+msgstr "请复制以下详细信息并发送至 support@sendbeam.io——其中准确说明了此站点的请求内容以及返回的结果。"
+
+#: includes/menu.php:40
+#: includes/menu.php:41
+msgid "Overview"
+msgstr "概览"
+
+#: includes/menu.php:53
+msgid "Forms per page"
+msgstr "每页表单数"
+
+#: includes/menu.php:56
+#: includes/menu.php:57
+#: includes/screens.php:1347
+#: includes/screens.php:2154
+msgid "Pop-ups"
+msgstr "弹窗"
+
+#: includes/menu.php:61
+#: includes/menu.php:62
+msgid "Audience"
+msgstr "受众"
+
+#: includes/menu.php:64
+msgid "Lists per page"
+msgstr "每页列表数"
+
+#: includes/menu.php:67
+#: includes/menu.php:68
+#: includes/screens.php:1537
+#: includes/screens.php:2156
+#: includes/screens.php:2206
+#: includes/settings.php:82
+#: includes/site-health.php:409
+#: includes/wizard.php:49
+msgid "Site email"
+msgstr "站点邮件"
+
+#: includes/menu.php:70
+msgid "Messages per page"
+msgstr "每页邮件数"
+
+#: includes/menu.php:73
+msgid "E-commerce"
+msgstr "电子商务"
+
+#: includes/menu.php:74
+#: includes/screens.php:2171
+msgid "E-commerce events"
+msgstr "电子商务事件"
+
+#: includes/menu.php:78
+#: includes/menu.php:79
+#: includes/settings.php:32
+msgid "Settings"
+msgstr "设置"
+
+#: includes/menu.php:88
+#: includes/menu.php:89
+#: includes/onboarding.php:587
+#: includes/wizard.php:309
+msgid "Set up SendBeam"
+msgstr "设置 SendBeam"
+
+#. translators: %s: the section name, e.g. Site email
+#: includes/menu.php:270
+#, php-format
+msgid "SendBeam — %s"
+msgstr "SendBeam — %s"
+
+#: includes/notices.php:39
+msgid "Verified. SendBeam can now send email as your domain."
+msgstr "已验证。SendBeam 现在可以以您的域名发送邮件。"
+
+#: includes/notices.php:40
+msgid "Verified, and this site's email has been switched on — it was waiting on exactly this. Send yourself a test below."
+msgstr "已验证,并且此站点的邮件已启用——它一直在等待这一步。请在下方给自己发送一封测试邮件。"
+
+#: includes/notices.php:41
+msgid "Not verified yet. DNS changes can take anything from a few minutes to a day to spread; the records are below, unchanged."
+msgstr "尚未验证。DNS 更改可能需要几分钟到一天时间才能生效;记录保持不变,如下所示。"
+
+#: includes/notices.php:42
+msgid "There is no sending domain on this workspace yet. Add one under Sending in SendBeam."
+msgstr "此工作区尚未设置发送域名。请在 SendBeam 的“发送”下添加一个。"
+
+#: includes/notices.php:43
+msgid "Could not ask SendBeam to check just now. Nothing was changed."
+msgstr "暂时无法请求 SendBeam 进行检查。未做任何更改。"
+
+#: includes/notices.php:46
+msgid "Noted — the form step is ticked. Say so again if you take the form off the site."
+msgstr "已记录——表单步骤已勾选。如果您从站点上移除了该表单,请再次告知。"
+
+#: includes/notices.php:47
+msgid "The form step will look for itself again."
+msgstr "表单步骤将重新自行检查。"
+
+#: includes/notices.php:50
+msgid "Site email is on. Password resets, receipts and notifications now go out through SendBeam."
+msgstr "站点邮件已启用。密码重置、收据和通知现在都将通过 SendBeam 发送。"
+
+#: includes/notices.php:51
+msgid "This site's key was not given permission to send your site's email, so it was not switched on. Reconnect and tick that box."
+msgstr "此站点的密钥未被授予发送站点邮件的权限,因此未启用。请重新连接并勾选该选项。"
+
+#: includes/notices.php:52
+msgid "The sending domain is not verified, so site email was not switched on. Finish step 2 first."
+msgstr "发送域名尚未验证,因此未启用站点邮件。请先完成第 2 步。"
+
+#: includes/notices.php:55
+msgid "Disconnected. The key was revoked in SendBeam."
+msgstr "已断开连接。该密钥已在 SendBeam 中撤销。"
+
+#: includes/notices.php:56
+msgid "Disconnected. The saved key was removed from this site; nothing was revoked in SendBeam, because a key you pasted may be in use somewhere else."
+msgstr "已断开连接。已保存的密钥已从此站点中移除;SendBeam 中未撤销任何内容,因为您粘贴的密钥可能正在其他地方使用。"
+
+#: includes/notices.php:57
+msgid "Disconnected, but this server could not reach SendBeam; revoke it under Settings → API keys."
+msgstr "已断开连接,但此服务器无法连接到 SendBeam;请在“设置 → API 密钥”下撤销该密钥。"
+
+#: includes/notices.php:58
+msgid "Disconnected here, and nothing was revoked: this site sends with the key defined as SENDBEAM_API_KEY in wp-config.php, which is not the one this button issued. Remove it there, and revoke it under Settings → API keys."
+msgstr "已在此处断开连接,但未撤销任何内容:此站点使用的是 wp-config.php 中定义为 SENDBEAM_API_KEY 的密钥,它并非此按钮签发的密钥。请在该处将其移除,并在“设置 → API 密钥”下撤销它。"
+
+#: includes/notices.php:61
+msgid "This site now sends as your own domain. Send yourself a test to be sure."
+msgstr "此站点现在将以您自己的域名发送邮件。请给自己发送一封测试邮件以确认。"
+
+#: includes/notices.php:62
+msgid "There is no verified sending domain to send from yet, so nothing was changed. Finish step 2 first."
+msgstr "目前还没有可用于发送的已验证发送域名,因此未做任何更改。请先完成第 2 步。"
+
+#: includes/notices.php:65
+msgid "Sign-up form created, with a list of its own, and chosen here. Add it to a page, or create a sign-up page from the Overview."
+msgstr "已创建订阅表单(附带专属列表),并已在此处选定。请将其添加到页面,或从概览创建订阅页面。"
+
+#: includes/notices.php:66
+msgid "Contact form created and chosen here."
+msgstr "已创建联系表单并在此处选定。"
+
+#: includes/notices.php:67
+msgid "This site was not given permission to create forms. Reconnect and tick \"Create forms, lists and pop-ups from WordPress\"."
+msgstr "此站点未被授予创建表单的权限。请重新连接并勾选“从 WordPress 创建表单、列表和弹窗”。"
+
+#: includes/notices.php:68
+msgid "Choose or create a sign-up form first."
+msgstr "请先选择或创建一个订阅表单。"
+
+#: includes/notices.php:69
+msgid "SendBeam did not create the form. Nothing was changed. Try again in a moment."
+msgstr "SendBeam 未能创建表单。未做任何更改。请稍后再试。"
+
+#: includes/notices.php:72
+msgid "Saved. The opt-in box is live where you asked for it."
+msgstr "已保存。订阅勾选框已按您的要求在相应位置生效。"
+
+#: includes/notices.php:75
+msgid "Saved. Those forms now send their submissions to SendBeam."
+msgstr "已保存。这些表单现在会将提交内容发送到 SendBeam。"
+
+#: includes/notices.php:78
+msgid "Saved. The events you ticked will reach SendBeam from now on."
+msgstr "已保存。您勾选的事件今后将同步到 SendBeam。"
+
+#. translators: %d: number of pop-ups
+#: includes/notices.php:113
+#, php-format
+msgid "%d pop-up saved."
+msgid_plural "%d pop-ups saved."
+msgstr[0] "已保存 %d 个弹窗。"
+
+#. translators: %d: number of log rows
+#: includes/notices.php:123
+#, php-format
+msgid "The log is empty. %d entry was deleted."
+msgid_plural "The log is empty. %d entries were deleted."
+msgstr[0] "日志已清空。已删除 %d 条记录。"
+
+#. translators: %d: number of log rows
+#: includes/notices.php:131
+#, php-format
+msgid "%d message removed from the log."
+msgid_plural "%d messages removed from the log."
+msgstr[0] "已从日志中移除 %d 封邮件。"
+
+#: includes/notices.php:150
+msgid "Your registrar added the records. Checked just now."
+msgstr "您的域名注册商已添加记录。刚刚已检查。"
+
+#. translators: %s: SendBeam's reason the registrar refused, e.g. "state mismatch"
+#: includes/notices.php:162
+#, php-format
+msgid "Your registrar could not add the records (%s). Add them by hand below."
+msgstr "您的域名注册商无法添加记录(%s)。请在下方手动添加。"
+
+#: includes/notices.php:163
+msgid "no reason given"
+msgstr "未给出原因"
+
+#: includes/onboarding.php:272
+msgid "Your key works."
+msgstr "您的密钥可用。"
+
+#: includes/onboarding.php:275
+msgid "This site's key is the one in wp-config.php, and SendBeam is not answering to it. Change it there."
+msgstr "此站点的密钥是 wp-config.php 中的密钥,而 SendBeam 不接受它。请在该处更改。"
+
+#: includes/onboarding.php:277
+msgid "Press Connect SendBeam, approve what this site may do, and the key arrives on its own."
+msgstr "点击“连接 SendBeam”,批准此站点可执行的操作,密钥将自动送达。"
+
+#. translators: %s: the sending domain, e.g. harbourlane.co.uk
+#: includes/onboarding.php:303
+#, php-format
+msgid "%s is verified."
+msgstr "%s 已验证。"
+
+#. translators: %s: the sending domain, e.g. harbourlane.co.uk
+#: includes/onboarding.php:306
+#, php-format
+msgid "Add these records to the DNS for %s, then press Check now. Until they are in place SendBeam cannot send as you."
+msgstr "请将这些记录添加到 %s 的 DNS 中,然后点击“立即检查”。在记录生效之前,SendBeam 无法以您的域名发送邮件。"
+
+#: includes/onboarding.php:330
+msgid "No sending domain is set up for this site."
+msgstr "此站点尚未设置发送域名。"
+
+#: includes/onboarding.php:335
+msgid "Add one under Settings → Domains in SendBeam."
+msgstr "请在 SendBeam 的“设置 → 域名”下添加一个。"
+
+#: includes/onboarding.php:381
+msgid "Connect the site first and SendBeam will set the domain up and show you the records."
+msgstr "请先连接站点,SendBeam 将为您设置域名并显示所需记录。"
+
+#: includes/onboarding.php:383
+msgid "You did not allow SendBeam to set up a sending domain, so this site has none."
+msgstr "您未允许 SendBeam 设置发送域名,因此此站点没有发送域名。"
+
+#: includes/onboarding.php:387
+msgid "This site was connected without access to sending domains."
+msgstr "此站点连接时未授予访问发送域名的权限。"
+
+#: includes/onboarding.php:388
+msgid "The key this site is using cannot read sending domains, so this step has nothing to show."
+msgstr "此站点使用的密钥无法读取发送域名,因此此步骤没有可显示的内容。"
+
+#: includes/onboarding.php:393
+msgid "This site runs on a hosting company's own domain, so mail cannot be sent from it. Add a domain you own under Settings → Domains in SendBeam."
+msgstr "此站点运行在托管服务商自己的域名上,因此无法从该域名发送邮件。请在 SendBeam 的“设置 → 域名”下添加您自己的域名。"
+
+#: includes/onboarding.php:405
+msgid "Add one under Settings → Domains in SendBeam, or reconnect and choose a different one."
+msgstr "请在 SendBeam 的“设置 → 域名”下添加一个,或重新连接并选择其他域名。"
+
+#: includes/onboarding.php:407
+msgid "SendBeam could not be reached; showing the last known state."
+msgstr "无法连接到 SendBeam;当前显示的是最近一次已知的状态。"
+
+#: includes/onboarding.php:431
+msgid "You said a SendBeam form is on the site."
+msgstr "您表示站点上有 SendBeam 表单。"
+
+#: includes/onboarding.php:432
+msgid "A SendBeam pop-up is live on the site."
+msgstr "站点上有一个 SendBeam 弹窗正在运行。"
+
+#: includes/onboarding.php:433
+msgid "A SendBeam form is on a published page or post."
+msgstr "已发布的页面或文章中有 SendBeam 表单。"
+
+#: includes/onboarding.php:434
+msgid "A SendBeam form is in one of the theme's block templates."
+msgstr "主题的区块模板中有 SendBeam 表单。"
+
+#: includes/onboarding.php:435
+msgid "A SendBeam form is in a widget."
+msgstr "小工具中有 SendBeam 表单。"
+
+#: includes/onboarding.php:436
+msgid "A SendBeam form is in a layout stored with a page — a page builder, most likely."
+msgstr "页面所存储的布局中有 SendBeam 表单——很可能来自页面构建器。"
+
+#: includes/onboarding.php:438
+msgid "A SendBeam form is on the site."
+msgstr "站点上有 SendBeam 表单。"
+
+#: includes/onboarding.php:440
+msgid "Your form"
+msgstr "您的表单"
+
+#. translators: %s: the form name, e.g. Newsletter signup
+#: includes/onboarding.php:442
+#, php-format
+msgid "%s is ready — add the SendBeam Form block to a page. In the editor press the + button and search for \"SendBeam\", or type /sendbeam on a new line. The shortcode [sendbeam_form] does the same anywhere shortcodes work."
+msgstr "%s 已就绪——请将 SendBeam 表单区块添加到页面。在编辑器中点击 + 按钮并搜索“SendBeam”,或在新行中输入 /sendbeam。简码 [sendbeam_form] 在任何支持简码的位置都有同样的效果。"
+
+#: includes/onboarding.php:444
+msgid "Choose a signup, contact or pop-up form below."
+msgstr "请在下方选择订阅表单、联系表单或弹窗表单。"
+
+#. translators: %s: the From address, e.g. hello@harbourlane.co.uk
+#: includes/onboarding.php:454
+#, php-format
+msgid "On, sending as %s. Send yourself a test to be sure."
+msgstr "已启用,发件人为 %s。请给自己发送一封测试邮件以确认。"
+
+#. translators: 1: the shared From address, 2: the verified sending domain
+#: includes/onboarding.php:464
+#, php-format
+msgid "On — but sending as %1$s, which is SendBeam's shared address, not %2$s. Your domain is verified, so it does not have to be."
+msgstr "已启用——但发件人为 %1$s(SendBeam 的共享地址),而不是 %2$s。您的域名已验证,因此无需如此。"
+
+#. translators: %s: the shared From address
+#: includes/onboarding.php:473
+#, php-format
+msgid "On, sending as %s — SendBeam's shared address. Once your sending domain is verified you can send as your own."
+msgstr "已启用,发件人为 %s——SendBeam 的共享地址。验证发送域名后,您就可以使用自己的地址发送。"
+
+#. translators: 1: the From address, 2: its domain
+#: includes/onboarding.php:479
+#, php-format
+msgid "On, sending as %1$s — but %2$s is not a domain this workspace has verified, so SendBeam refuses these messages. Change the From address under Site email."
+msgstr "已启用,发件人为 %1$s——但 %2$s 不是此工作区已验证的域名,因此 SendBeam 拒绝发送这些邮件。请在“站点邮件”下更改发件人地址。"
+
+#: includes/onboarding.php:486
+msgid "On. Send yourself a test to be sure."
+msgstr "已开启。请给自己发送一封测试邮件以确认。"
+
+#: includes/onboarding.php:488
+msgid "This site's key was not given permission to send your site's email. Reconnect and tick that box to use it."
+msgstr "此站点的密钥未获授权发送您站点的邮件。请重新连接并勾选该选项以使用。"
+
+#: includes/onboarding.php:491
+msgid "Waiting on step 2: this site's email can only go out once the sending domain is verified."
+msgstr "正在等待第 2 步:发信域名验证完成后,此站点的邮件才能发出。"
+
+#: includes/onboarding.php:501
+msgid "Ready. Switch it on and password resets, receipts and notifications go out through your own domain."
+msgstr "已就绪。开启后,密码重置、收据和通知邮件将通过您自己的域名发送。"
+
+#: includes/onboarding.php:508
+#: includes/wizard.php:304
+msgid "Connect your SendBeam account"
+msgstr "连接您的 SendBeam 账户"
+
+#: includes/onboarding.php:519
+msgid "Verify your sending domain"
+msgstr "验证您的发信域名"
+
+#: includes/onboarding.php:534
+#: includes/wizard.php:307
+msgid "Put a form on the site"
+msgstr "在站点上添加表单"
+
+#: includes/onboarding.php:543
+#: includes/settings.php:88
+#: includes/wizard.php:306
+msgid "Send this site's email through SendBeam"
+msgstr "通过 SendBeam 发送此站点的邮件"
+
+#: includes/onboarding.php:584
+msgid "SendBeam is installed."
+msgstr "SendBeam 已安装。"
+
+#: includes/onboarding.php:585
+msgid "Connect your account in one click and the plugin will list your forms for you, so you never have to copy a key or an ID by hand."
+msgstr "一键连接您的账户,插件会自动列出您的表单,您无需手动复制密钥或 ID。"
+
+#: includes/onboarding.php:588
+msgid "Not now"
+msgstr "暂不"
+
+#: includes/placement-screen.php:16
+msgid "Forms inside posts"
+msgstr "文章内的表单"
+
+#: includes/placement-screen.php:16
+#: includes/quick-actions.php:724
+msgid "Added as each post is shown. No post is edited."
+msgstr "在每篇文章显示时添加,不会修改任何文章。"
+
+#: includes/placement-screen.php:17
+msgid "Choose a form for every post or for some categories, and where it goes. A post gets one form: when several rules match, the one for its own category wins, then the one higher in this list. Posts that already show a SendBeam form, and posts marked \"Do not add a sign-up form\", are left alone."
+msgstr "为所有文章或部分分类选择一个表单及其位置。每篇文章只显示一个表单:多条规则匹配时,优先使用其所属分类的规则,其次使用此列表中靠前的规则。已显示 SendBeam 表单的文章,以及标记为“不添加订阅表单”的文章,不会受到影响。"
+
+#: includes/placement-screen.php:28
+msgid "+ Add a rule"
+msgstr "+ 添加规则"
+
+#: includes/placement-screen.php:33
+msgid "Tag people with the category of the post they signed up from"
+msgstr "为订阅者添加其订阅所在文章的分类标签"
+
+#: includes/placement-screen.php:34
+msgid "Works for any SendBeam form shown in a post: a block, a shortcode or a rule above. The form needs the \"Page topic\" tag rule in SendBeam; forms made by Connect or by the Create buttons here already have it."
+msgstr "适用于文章中显示的任何 SendBeam 表单:区块、短代码或上述规则。表单需要在 SendBeam 中设置“页面主题”标签规则;通过连接或此处的创建按钮生成的表单已包含该规则。"
+
+#: includes/placement-screen.php:36
+#: includes/posts-email.php:368
+#: includes/screens.php:1251
+#: includes/screens.php:1315
+#: includes/screens.php:1865
+msgid "Save"
+msgstr "保存"
+
+#. translators: %s: the rule's position in the list
+#: includes/placement-screen.php:67
+#, php-format
+msgid "Rule %s"
+msgstr "规则 %s"
+
+#: includes/placement-screen.php:70
+#: includes/screens.php:1165
+#: includes/screens.php:1398
+msgid "Active"
+msgstr "启用"
+
+#: includes/placement-screen.php:72
+msgid "Move this rule up"
+msgstr "上移此规则"
+
+#: includes/placement-screen.php:73
+msgid "Move this rule down"
+msgstr "下移此规则"
+
+#: includes/placement-screen.php:74
+#: includes/screens.php:1400
+msgid "Remove"
+msgstr "移除"
+
+#: includes/placement-screen.php:84
+#: includes/screens.php:1411
+#: blocks/form/index.js:46
+msgid "— choose a form —"
+msgstr "— 选择表单 —"
+
+#: includes/placement-screen.php:89
+#: includes/screens.php:1416
+#: includes/settings.php:606
+msgid "A form that is not in your workspace any more"
+msgstr "已不在您工作区中的表单"
+
+#: includes/placement-screen.php:93
+msgid "Not showing: this form is not in the connected workspace. Choose another."
+msgstr "未显示:此表单不在已连接的工作区中。请选择其他表单。"
+
+#: includes/placement-screen.php:98
+msgid "Posts"
+msgstr "文章"
+
+#: includes/placement-screen.php:100
+#: includes/quick-actions.php:756
+msgid "Every post"
+msgstr "所有文章"
+
+#: includes/placement-screen.php:101
+msgid "Posts in these categories"
+msgstr "这些分类中的文章"
+
+#: includes/placement-screen.php:105
+#: includes/quick-actions.php:578
+#: includes/quick-actions.php:584
+#: includes/quick-actions.php:714
+#: includes/quick-actions.php:720
+#: includes/quick-actions.php:962
+msgid "Where"
+msgstr "位置"
+
+#: includes/placement-screen.php:113
+msgid "After paragraph"
+msgstr "在段落之后"
+
+#: includes/placement-screen.php:115
+msgid "A shorter post gets it at the end."
+msgstr "较短的文章会将其显示在末尾。"
+
+#: includes/placement-screen.php:119
+msgid "Categories"
+msgstr "分类"
+
+#: includes/placement-screen.php:123
+msgid "Include their subcategories"
+msgstr "包含其子分类"
+
+#: includes/placement.php:66
+msgid "After a paragraph"
+msgstr "在某一段落之后"
+
+#: includes/placement.php:67
+msgid "In the middle of the post"
+msgstr "文章中间"
+
+#: includes/placement.php:68
+msgid "At the end of the post"
+msgstr "文章末尾"
+
+#: includes/placement.php:272
+msgid "Newsletter sign-up"
+msgstr "时事通讯订阅"
+
+#: includes/placement.php:390
+msgid "Do not add a sign-up form to this post"
+msgstr "不要在此文章中添加订阅表单"
+
+#: includes/popups.php:54
+#: includes/quick-actions.php:634
+msgid "Split with image"
+msgstr "图文分栏"
+
+#: includes/popups.php:55
+#: includes/quick-actions.php:639
+msgid "Editorial"
+msgstr "杂志风"
+
+#: includes/popups.php:56
+#: includes/quick-actions.php:643
+msgid "Bold colour"
+msgstr "醒目配色"
+
+#: includes/popups.php:57
+#: includes/quick-actions.php:647
+msgid "Slide-in"
+msgstr "滑入式"
+
+#: includes/popups.php:64
+msgid "After a delay"
+msgstr "延迟后"
+
+#: includes/popups.php:65
+msgid "When they scroll far enough"
+msgstr "滚动到足够位置时"
+
+#: includes/popups.php:66
+msgid "When they move to leave (desktop)"
+msgstr "当访客准备离开时(桌面端)"
+
+#: includes/popups.php:67
+msgid "From a floating button"
+msgstr "通过悬浮按钮"
+
+#: includes/popups.php:68
+msgid "Only from a button I place"
+msgstr "仅通过我放置的按钮"
+
+#: includes/popups.php:75
+#: includes/quick-actions.php:587
+msgid "Every page"
+msgstr "所有页面"
+
+#: includes/popups.php:76
+#: includes/quick-actions.php:592
+msgid "Home page only"
+msgstr "仅首页"
+
+#: includes/popups.php:77
+msgid "Single posts"
+msgstr "单篇文章"
+
+#: includes/popups.php:78
+msgid "Pages"
+msgstr "页面"
+
+#: includes/popups.php:79
+msgid "Pages whose address contains…"
+msgstr "地址包含以下内容的页面…"
+
+#: includes/popups.php:86
+msgid "Stay hidden for a day"
+msgstr "隐藏一天"
+
+#: includes/popups.php:87
+msgid "Stay hidden for a week"
+msgstr "隐藏一周"
+
+#: includes/popups.php:88
+msgid "Never show it again"
+msgstr "不再显示"
+
+#: includes/popups.php:89
+#: includes/quick-actions.php:696
+msgid "Show it on every visit"
+msgstr "每次访问都显示"
+
+#. translators: %s: the site name
+#: includes/posts-email.php:200
+#, php-format
+msgid "%s: new posts"
+msgstr "%s:新文章"
+
+#: includes/posts-email.php:278
+msgid "Email new posts"
+msgstr "通过邮箱发送新文章"
+
+#: includes/posts-email.php:278
+msgid "Your subscribers hear about each new post without you writing an email."
+msgstr "无需撰写邮件,您的订阅者即可获知每篇新文章。"
+
+#: includes/posts-email.php:284
+msgid "Reconnect and tick \"Email this site's new posts\" to switch this on."
+msgstr "重新连接并勾选“通过邮箱发送本站新文章”即可启用此功能。"
+
+#: includes/posts-email.php:293
+msgid "Done. The next post you publish will be emailed. Posts already on the site will not be."
+msgstr "完成。您发布的下一篇文章将通过邮箱发送。站点上已有的文章不会发送。"
+
+#: includes/posts-email.php:294
+msgid "Saved."
+msgstr "已保存。"
+
+#: includes/posts-email.php:295
+msgid "Paused. Nothing is emailed until you resume."
+msgstr "已暂停。恢复之前不会发送任何邮件。"
+
+#: includes/posts-email.php:296
+msgid "Resumed."
+msgstr "已恢复。"
+
+#: includes/posts-email.php:297
+msgid "Stopped. New posts are no longer emailed."
+msgstr "已停止。新文章不再通过邮箱发送。"
+
+#: includes/posts-email.php:298
+msgid "This connection is not allowed to do that. Reconnect and tick \"Email this site's new posts\"."
+msgstr "此连接无权执行该操作。请重新连接并勾选“通过邮箱发送本站新文章”。"
+
+#: includes/posts-email.php:299
+msgid "That did not work."
+msgstr "操作未成功。"
+
+#: includes/posts-email.php:313
+msgid "SendBeam could not be reached just now. Reload the page to try again."
+msgstr "暂时无法连接到 SendBeam。请重新加载页面后重试。"
+
+#: includes/posts-email.php:326
+msgid "Paused"
+msgstr "已暂停"
+
+#: includes/posts-email.php:326
+#: includes/posts-email.php:347
+#: includes/site-health.php:410
+#: includes/site-health.php:418
+msgid "On"
+msgstr "已开启"
+
+#. translators: %s: the reason SendBeam gave
+#: includes/posts-email.php:327
+#, php-format
+msgid "Last check failed: %s"
+msgstr "上次检查失败:%s"
+
+#: includes/posts-email.php:336
+#: includes/privacy.php:181
+#: includes/quick-actions.php:499
+#: includes/quick-actions.php:505
+#: includes/screens.php:1323
+#: includes/screens.php:1877
+msgid "When"
+msgstr "时间"
+
+#: includes/posts-email.php:338
+msgid "As each post is published"
+msgstr "每篇文章发布时"
+
+#: includes/posts-email.php:339
+msgid "A daily round-up"
+msgstr "每日汇总"
+
+#: includes/posts-email.php:340
+msgid "A weekly round-up"
+msgstr "每周汇总"
+
+#: includes/posts-email.php:346
+msgid "Sunday"
+msgstr "星期日"
+
+#: includes/posts-email.php:346
+msgid "Monday"
+msgstr "星期一"
+
+#: includes/posts-email.php:346
+msgid "Tuesday"
+msgstr "星期二"
+
+#: includes/posts-email.php:346
+msgid "Wednesday"
+msgstr "星期三"
+
+#: includes/posts-email.php:346
+msgid "Thursday"
+msgstr "星期四"
+
+#: includes/posts-email.php:346
+msgid "Friday"
+msgstr "星期五"
+
+#: includes/posts-email.php:346
+msgid "Saturday"
+msgstr "星期六"
+
+#: includes/posts-email.php:353
+msgid "At"
+msgstr "时刻"
+
+#: includes/posts-email.php:357
+msgid "In this site's time zone."
+msgstr "按本站时区计算。"
+
+#: includes/posts-email.php:360
+msgid "Everyone subscribed"
+msgstr "所有订阅者"
+
+#: includes/posts-email.php:368
+msgid "Start emailing new posts"
+msgstr "开始通过邮箱发送新文章"
+
+#: includes/posts-email.php:370
+msgid "Resume"
+msgstr "恢复"
+
+#: includes/posts-email.php:370
+msgid "Pause"
+msgstr "暂停"
+
+#: includes/posts-email.php:371
+msgid "Stop"
+msgstr "停止"
+
+#: includes/posts-email.php:375
+msgid "Posts already on the site are not emailed: it starts with the next one you publish. The email shows each post's title and opening lines, with a link to read the rest on your site."
+msgstr "站点上已有的文章不会发送:将从您发布的下一篇文章开始。邮件会显示每篇文章的标题和开头几行,并附带链接,供读者前往您的站点阅读全文。"
+
+#: includes/privacy.php:147
+msgid "Site email sent through SendBeam"
+msgstr "通过 SendBeam 发送的站点邮件"
+
+#: includes/privacy.php:169
+msgid "Sign-ups sent to SendBeam"
+msgstr "发送到 SendBeam 的注册信息"
+
+#: includes/privacy.php:170
+msgid "Store events sent to SendBeam"
+msgstr "发送到 SendBeam 的商店事件"
+
+#: includes/privacy.php:185
+msgid "What"
+msgstr "什么"
+
+#: includes/privacy.php:245
+msgid "SendBeam: records on this site were removed. A subscriber held in your SendBeam workspace is not deleted from here; delete the contact in SendBeam."
+msgstr "SendBeam:本站上的记录已被移除。保存在您的 SendBeam 工作区中的订阅者不会从此处删除;请在 SendBeam 中删除该联系人。"
+
+#: includes/privacy.php:255
+msgid "Edit this to say which of these you use."
+msgstr "请编辑此处,说明您使用了其中哪些功能。"
+
+#: includes/privacy.php:256
+msgid "Our newsletter and sign-up forms are provided by SendBeam. When you sign up, the details you enter are sent to SendBeam, which stores them and sends our emails on our behalf. Every email has a link to unsubscribe."
+msgstr "我们的时事通讯和注册表单由 SendBeam 提供。注册时,您输入的信息会发送给 SendBeam,由其存储并代表我们发送邮件。每封邮件都附有退订链接。"
+
+#: includes/privacy.php:257
+msgid "If you tick the box to hear from us when you register, comment or place an order, your email address and name are sent to SendBeam to add you to our list."
+msgstr "如果您在注册、评论或下单时勾选了接收我们信息的选项,您的邮箱地址和姓名将发送到 SendBeam,以便将您添加到我们的列表中。"
+
+#: includes/privacy.php:258
+msgid "Emails this site sends you, such as password resets and order emails, may be delivered through SendBeam. We keep a log of who each one was sent to and whether it was delivered."
+msgstr "本站发送给您的邮件,例如密码重置和订单邮件,可能通过 SendBeam 投递。我们会记录每封邮件的收件人以及是否投递成功。"
+
+#: includes/quick-actions.php:55
+msgid "Collect newsletter sign-ups"
+msgstr "收集时事通讯订阅"
+
+#: includes/quick-actions.php:56
+msgid "Put a sign-up form in your posts, on a page of its own, or both."
+msgstr "在文章中、独立页面上,或两者同时放置订阅表单。"
+
+#: includes/quick-actions.php:64
+msgid "Ask visitors to join, at the right moment and on the right pages."
+msgstr "在合适的时机、合适的页面邀请访客加入。"
+
+#: includes/quick-actions.php:71
+msgid "Add a contact form"
+msgstr "添加联系表单"
+
+#: includes/quick-actions.php:72
+msgid "Let people message you. Spam is blocked, and messages arrive by email."
+msgstr "让访客给您留言。垃圾信息会被拦截,留言将通过邮箱送达。"
+
+#: includes/quick-actions.php:83
+msgid "Add sign-ups from my other forms"
+msgstr "添加来自我其他表单的订阅"
+
+#. translators: %s: the form plugins found, e.g. "Contact Form 7 and WPForms"
+#: includes/quick-actions.php:85
+#, php-format
+msgid "Found on this site: %s. People who tick a box join your list."
+msgstr "在此站点上发现:%s。勾选复选框的访客将加入您的列表。"
+
+#: includes/quick-actions.php:95
+msgid "Turn shoppers into subscribers"
+msgstr "将购物者转化为订阅者"
+
+#: includes/quick-actions.php:96
+msgid "A box at checkout, carts people leave behind, and your orders in SendBeam."
+msgstr "结账时的订阅框、顾客遗弃的购物车,以及您在 SendBeam 中的订单。"
+
+#: includes/quick-actions.php:105
+msgid "Send my site's emails through SendBeam"
+msgstr "通过 SendBeam 发送我站点的邮件"
+
+#: includes/quick-actions.php:106
+msgid "Order emails, password resets and form notices, delivered properly."
+msgstr "订单邮件、密码重置邮件和表单通知,都能可靠送达。"
+
+#: includes/quick-actions.php:115
+msgid "Bring in people I already have"
+msgstr "导入我已有的联系人"
+
+#: includes/quick-actions.php:116
+msgid "Move the subscribers from your old newsletter plugin, with their consent records."
+msgstr "迁移旧时事通讯插件中的订阅者及其同意记录。"
+
+#. translators: 1: list name, 2: number of people
+#: includes/quick-actions.php:257
+#, php-format
+msgid "%1$s (%2$s person)"
+msgid_plural "%1$s (%2$s people)"
+msgstr[0] "%1$s(%2$s 人)"
+
+#: includes/quick-actions.php:356
+msgid "A new sign-up form, made for you"
+msgstr "为您创建的新订阅表单"
+
+#: includes/quick-actions.php:357
+msgid "Name and email, in your site's colours. You can change it in SendBeam later."
+msgstr "包含姓名和邮箱,采用您站点的配色。之后您可以在 SendBeam 中修改。"
+
+#: includes/quick-actions.php:359
+#: includes/quick-actions.php:852
+msgid "This site was not given permission to create forms. Reconnect and tick \"Create forms, lists and pop-ups\" to use this."
+msgstr "此站点未获得创建表单的权限。请重新连接并勾选“创建表单、列表和弹窗”后再使用。"
+
+#: includes/quick-actions.php:362
+msgid "A form I already have"
+msgstr "我已有的表单"
+
+#: includes/quick-actions.php:363
+msgid "Choose one of your SendBeam sign-up forms."
+msgstr "选择您的一个 SendBeam 订阅表单。"
+
+#. translators: %s: the new list's name
+#: includes/quick-actions.php:374
+#: includes/quick-actions.php:442
+#, php-format
+msgid "A new list: \"%s\""
+msgstr "新列表:“%s”"
+
+#: includes/quick-actions.php:375
+#: includes/quick-actions.php:443
+msgid "Keeps these sign-ups together, so you can email them as a group."
+msgstr "将这些订阅者集中在一起,方便您以群组形式发送邮件。"
+
+#: includes/quick-actions.php:379
+#: includes/quick-actions.php:449
+msgid "A list I already have"
+msgstr "我已有的列表"
+
+#: includes/quick-actions.php:380
+#: includes/quick-actions.php:450
+msgid "Add them to people you already email."
+msgstr "将他们添加到您已在发送邮件的人群中。"
+
+#: includes/quick-actions.php:396
+msgid "People join"
+msgstr "访客加入"
+
+#: includes/quick-actions.php:403
+#: includes/quick-actions.php:1479
+msgid "Which form?"
+msgstr "使用哪个表单?"
+
+#: includes/quick-actions.php:412
+#: includes/quick-actions.php:1031
+#: includes/quick-actions.php:1231
+#: includes/quick-actions.php:1598
+msgid "Which list should they join?"
+msgstr "他们应加入哪个列表?"
+
+#: includes/quick-actions.php:420
+#: includes/quick-actions.php:466
+msgid "Which list?"
+msgstr "哪个列表?"
+
+#: includes/quick-actions.php:495
+#: includes/quick-actions.php:808
+msgid "What they join"
+msgstr "他们加入的内容"
+
+#: includes/quick-actions.php:496
+#: includes/quick-actions.php:809
+msgid "What should people join?"
+msgstr "访客应加入什么?"
+
+#: includes/quick-actions.php:504
+msgid "When should it appear?"
+msgstr "何时显示?"
+
+#: includes/quick-actions.php:508
+msgid "A few seconds after they arrive"
+msgstr "访客到达几秒后"
+
+#: includes/quick-actions.php:509
+msgid "Gives people a moment to look around first."
+msgstr "让访客先浏览一会儿。"
+
+#: includes/quick-actions.php:513
+msgid "When they have scrolled part of the way down"
+msgstr "访客向下滚动一部分页面后"
+
+#: includes/quick-actions.php:514
+msgid "Shows to people who are reading, not leaving."
+msgstr "向正在阅读而非准备离开的访客显示。"
+
+#: includes/quick-actions.php:517
+msgid "When they are about to leave"
+msgstr "访客即将离开时"
+
+#: includes/quick-actions.php:518
+msgid "Computers only: on a phone there is no mouse to watch."
+msgstr "仅限电脑:手机上没有鼠标可供监测。"
+
+#: includes/quick-actions.php:521
+msgid "From a small button in the corner"
+msgstr "通过角落里的小按钮"
+
+#: includes/quick-actions.php:522
+msgid "Nothing jumps out. People open it when they want."
+msgstr "不会突然弹出。访客想打开时再打开即可。"
+
+#: includes/quick-actions.php:525
+msgid "Only from a button I put on a page"
+msgstr "仅通过我放在页面上的按钮"
+
+#: includes/quick-actions.php:526
+msgid "You decide exactly where it can be opened."
+msgstr "由您决定可以在哪里打开它。"
+
+#: includes/quick-actions.php:534
+msgid "How many seconds?"
+msgstr "多少秒?"
+
+#: includes/quick-actions.php:536
+msgid "5 seconds"
+msgstr "5 秒"
+
+#: includes/quick-actions.php:537
+msgid "10 seconds"
+msgstr "10 秒"
+
+#: includes/quick-actions.php:538
+msgid "20 seconds"
+msgstr "20 秒"
+
+#: includes/quick-actions.php:539
+msgid "30 seconds"
+msgstr "30 秒"
+
+#: includes/quick-actions.php:548
+msgid "How far down the page?"
+msgstr "滚动到页面多深处?"
+
+#: includes/quick-actions.php:561
+msgid "What should the button say?"
+msgstr "按钮上应显示什么文字?"
+
+#: includes/quick-actions.php:571
+msgid "After you press Set it up, we show you the button to put on any page, as a shortcode."
+msgstr "点击“设置”后,我们会以简码形式向您展示可放置在任意页面上的按钮。"
+
+#: includes/quick-actions.php:583
+msgid "Where should it show?"
+msgstr "应在哪里显示?"
+
+#: includes/quick-actions.php:588
+msgid "The most people see it."
+msgstr "触达的人数最多。"
+
+#: includes/quick-actions.php:593
+msgid "Quiet everywhere else."
+msgstr "其他地方保持安静。"
+
+#: includes/quick-actions.php:596
+msgid "Blog posts only"
+msgstr "仅限博客文章"
+
+#: includes/quick-actions.php:597
+msgid "For people already reading what you write."
+msgstr "适合已经在阅读您内容的访客。"
+
+#: includes/quick-actions.php:600
+msgid "Pages only"
+msgstr "仅限页面"
+
+#: includes/quick-actions.php:601
+msgid "Like About or Contact, not posts."
+msgstr "例如“关于”或“联系”页面,不包括文章。"
+
+#: includes/quick-actions.php:604
+msgid "Only pages whose address contains…"
+msgstr "仅限地址包含以下内容的页面…"
+
+#: includes/quick-actions.php:605
+msgid "For one section of the site."
+msgstr "适合网站的某一个板块。"
+
+#: includes/quick-actions.php:613
+msgid "The address contains"
+msgstr "地址包含"
+
+#: includes/quick-actions.php:614
+msgid "For example /blog shows it on every page under /blog."
+msgstr "例如 /blog 会在 /blog 下的每个页面显示。"
+
+#: includes/quick-actions.php:624
+#: includes/quick-actions.php:631
+msgid "Look"
+msgstr "外观"
+
+#: includes/quick-actions.php:630
+msgid "How should it look?"
+msgstr "外观应该是什么样的?"
+
+#: includes/quick-actions.php:635
+msgid "A picture beside the form."
+msgstr "表单旁边配一张图片。"
+
+#: includes/quick-actions.php:640
+msgid "Calm, centred, serif."
+msgstr "沉静、居中、衬线字体。"
+
+#: includes/quick-actions.php:644
+msgid "Your brand colour, hard to miss."
+msgstr "使用您的品牌色,醒目突出。"
+
+#: includes/quick-actions.php:648
+msgid "A small card in the corner. No dark background."
+msgstr "角落里的小卡片,没有深色背景。"
+
+#: includes/quick-actions.php:656
+#: includes/quick-actions.php:657
+msgid "Heading"
+msgstr "标题"
+
+#. translators: %s: the site name
+#: includes/quick-actions.php:659
+#, php-format
+msgid "Join the %s newsletter"
+msgstr "订阅 %s 时事通讯"
+
+#: includes/quick-actions.php:666
+msgid "A line under it"
+msgstr "下方的一行说明"
+
+#: includes/quick-actions.php:667
+msgid "We wrote these from your site's name. Change them if you like."
+msgstr "这些内容根据您的网站名称生成,您可以按需修改。"
+
+#: includes/quick-actions.php:668
+msgid "News and offers by email. Unsubscribe any time."
+msgstr "通过邮箱接收资讯和优惠。可随时退订。"
+
+#: includes/quick-actions.php:674
+msgid "How often"
+msgstr "显示频率"
+
+#: includes/quick-actions.php:679
+msgid "After someone closes it"
+msgstr "访客关闭之后"
+
+#: includes/quick-actions.php:680
+msgid "After closing"
+msgstr "关闭之后"
+
+#: includes/quick-actions.php:683
+msgid "Hide it for a day"
+msgstr "隐藏一天"
+
+#: includes/quick-actions.php:684
+msgid "Friendly: they may be ready tomorrow."
+msgstr "友好:他们明天也许就准备好了。"
+
+#: includes/quick-actions.php:688
+msgid "Hide it for a week"
+msgstr "隐藏一周"
+
+#: includes/quick-actions.php:689
+msgid "For sites people visit every day."
+msgstr "适合访客每天都会访问的网站。"
+
+#: includes/quick-actions.php:692
+msgid "Never show it to them again"
+msgstr "不再向他们显示"
+
+#: includes/quick-actions.php:693
+msgid "One chance only."
+msgstr "只有一次机会。"
+
+#: includes/quick-actions.php:697
+msgid "Can annoy people. Best for a short offer."
+msgstr "可能会让人反感。最适合限时优惠。"
+
+#: includes/quick-actions.php:719
+msgid "Where should people find the form?"
+msgstr "访客应该在哪里看到表单?"
+
+#: includes/quick-actions.php:723
+msgid "In my blog posts"
+msgstr "在我的博客文章中"
+
+#: includes/quick-actions.php:728
+msgid "On a page of its own"
+msgstr "在单独的页面上"
+
+#: includes/quick-actions.php:729
+msgid "A page you can link to from your menu, emails and social posts."
+msgstr "一个可以从菜单、邮件和社交媒体帖子链接过来的页面。"
+
+#: includes/quick-actions.php:732
+msgid "Both"
+msgstr "两者都要"
+
+#: includes/quick-actions.php:733
+msgid "In your posts, and on a page of its own."
+msgstr "显示在文章中,同时也有单独的页面。"
+
+#: includes/quick-actions.php:741
+msgid "Where in each post?"
+msgstr "显示在每篇文章的哪个位置?"
+
+#: includes/quick-actions.php:743
+msgid "After the 3rd paragraph"
+msgstr "第 3 段之后"
+
+#: includes/quick-actions.php:744
+msgid "In the middle"
+msgstr "中间"
+
+#: includes/quick-actions.php:745
+msgid "At the end"
+msgstr "结尾"
+
+#: includes/quick-actions.php:754
+msgid "Which posts?"
+msgstr "哪些文章?"
+
+#: includes/quick-actions.php:757
+msgid "Posts in some categories"
+msgstr "某些分类下的文章"
+
+#: includes/quick-actions.php:766
+msgid "Which categories?"
+msgstr "哪些分类?"
+
+#: includes/quick-actions.php:776
+msgid "Which page?"
+msgstr "哪个页面?"
+
+#: includes/quick-actions.php:778
+#: includes/quick-actions.php:780
+msgid "A new page"
+msgstr "新页面"
+
+#: includes/quick-actions.php:779
+msgid "A page I already have"
+msgstr "我已有的页面"
+
+#: includes/quick-actions.php:788
+#: includes/quick-actions.php:969
+msgid "Page title"
+msgstr "页面标题"
+
+#: includes/quick-actions.php:789
+#: includes/quick-actions.php:970
+msgid "It goes live straight away. Add it to your menu from Appearance."
+msgstr "页面将立即发布。请在“外观”中将其添加到菜单。"
+
+#: includes/quick-actions.php:799
+msgid "Add it to"
+msgstr "添加到"
+
+#: includes/quick-actions.php:812
+#: includes/quick-actions.php:818
+msgid "Tags"
+msgstr "标签"
+
+#: includes/quick-actions.php:817
+msgid "Tag people with what they were reading?"
+msgstr "根据访客阅读的内容为其添加标签?"
+
+#: includes/quick-actions.php:821
+msgid "Yes, tag them with the post's category"
+msgstr "是,使用文章分类为其添加标签"
+
+#: includes/quick-actions.php:822
+msgid "Someone who joins from a post about brewing is tagged \"Brewing\", so you can send them more of it."
+msgstr "通过一篇关于酿造的文章加入的人会被标记为“酿造”,这样你就可以向他们发送更多相关内容。"
+
+#: includes/quick-actions.php:826
+#: includes/quick-actions.php:1008
+#: includes/quick-actions.php:1050
+#: includes/quick-actions.php:1087
+#: includes/quick-actions.php:1187
+msgid "No"
+msgstr "否"
+
+#: includes/quick-actions.php:827
+msgid "Everyone joins the same way."
+msgstr "所有人都以同样的方式加入。"
+
+#: includes/quick-actions.php:836
+msgid "Nothing to ask here: tags come from the post someone is reading, and this form is on a page of its own. Press Continue."
+msgstr "这里无需设置:标签来自访客正在阅读的文章,而此表单位于独立页面上。请点击“继续”。"
+
+#: includes/quick-actions.php:846
+msgid "A new SendBeam contact form"
+msgstr "新的 SendBeam 联系表单"
+
+#: includes/quick-actions.php:847
+msgid "Spam is blocked for you, and messages arrive by email."
+msgstr "垃圾信息会自动为你拦截,消息将通过邮箱送达。"
+
+#. translators: 1: form plugin, 2: form title
+#: includes/quick-actions.php:858
+#, php-format
+msgid "My %1$s form: %2$s"
+msgstr "我的 %1$s 表单:%2$s"
+
+#: includes/quick-actions.php:859
+msgid "Keep the form you have, and add the people who send it to your list."
+msgstr "保留你现有的表单,并将提交表单的人添加到你的列表中。"
+
+#: includes/quick-actions.php:860
+#: includes/quick-actions.php:893
+msgid "Found on this site"
+msgstr "在此站点上找到"
+
+#: includes/quick-actions.php:869
+msgid "The address you sign in to SendBeam with."
+msgstr "你登录 SendBeam 所用的邮箱地址。"
+
+#: includes/quick-actions.php:871
+msgid "Your address on this site."
+msgstr "你在此站点上的邮箱地址。"
+
+#: includes/quick-actions.php:873
+msgid "This site's admin address."
+msgstr "此站点的管理员邮箱地址。"
+
+#: includes/quick-actions.php:882
+#: includes/quick-actions.php:1123
+msgid "Another address"
+msgstr "其他邮箱地址"
+
+#: includes/quick-actions.php:883
+msgid "One of your team, or an address on your own domain, such as orders@."
+msgstr "你团队中的某位成员,或你自己域名下的邮箱地址,例如 orders@。"
+
+#. translators: %s: the page's title
+#: includes/quick-actions.php:890
+#, php-format
+msgid "On my \"%s\" page"
+msgstr "在我的“%s”页面上"
+
+#: includes/quick-actions.php:891
+msgid "You already have this page. We add the form at the bottom."
+msgstr "你已经有这个页面。我们会把表单添加到页面底部。"
+
+#: includes/quick-actions.php:897
+msgid "On a new page"
+msgstr "在新页面上"
+
+#: includes/quick-actions.php:898
+msgid "We make the page for you."
+msgstr "我们为你创建页面。"
+
+#: includes/quick-actions.php:902
+msgid "I will put it in myself"
+msgstr "我自己来放置"
+
+#: includes/quick-actions.php:903
+msgid "We give you a shortcode to place anywhere."
+msgstr "我们为你提供一个简码,你可以将其放置在任何位置。"
+
+#: includes/quick-actions.php:907
+#: includes/quick-actions.php:1611
+msgid "Which form"
+msgstr "使用哪个表单"
+
+#: includes/quick-actions.php:912
+msgid "Which form should people use?"
+msgstr "人们应该使用哪个表单?"
+
+#: includes/quick-actions.php:920
+msgid "Continue takes you to the questions for your existing form."
+msgstr "点击“继续”将进入现有表单的相关问题。"
+
+#: includes/quick-actions.php:927
+msgid "Who gets messages"
+msgstr "谁接收消息"
+
+#: includes/quick-actions.php:932
+msgid "Who should get the messages?"
+msgstr "谁应该接收这些消息?"
+
+#: includes/quick-actions.php:933
+msgid "Messages go to"
+msgstr "消息发送至"
+
+#: includes/quick-actions.php:940
+#: includes/quick-actions.php:1140
+msgid "Which address?"
+msgstr "哪个邮箱地址?"
+
+#: includes/quick-actions.php:951
+msgid "Messages can only go to your team or an address on your own domain, so nobody can use your form to send email to strangers."
+msgstr "消息只能发送给你的团队或你自己域名下的邮箱地址,这样就没有人能利用你的表单向陌生人发送邮件。"
+
+#: includes/quick-actions.php:956
+msgid "Where it goes"
+msgstr "放置位置"
+
+#: includes/quick-actions.php:961
+msgid "Where should it go?"
+msgstr "应该放在哪里?"
+
+#: includes/quick-actions.php:971
+msgid "Get in touch"
+msgstr "联系我们"
+
+#: includes/quick-actions.php:971
+msgid "Contact"
+msgstr "联系"
+
+#: includes/quick-actions.php:993
+msgid "Checkout"
+msgstr "结账"
+
+#: includes/quick-actions.php:999
+msgid "Ask shoppers to join at checkout?"
+msgstr "在结账时邀请顾客加入?"
+
+#: includes/quick-actions.php:1000
+msgid "At checkout"
+msgstr "在结账时"
+
+#: includes/quick-actions.php:1003
+msgid "Yes, with a box they can tick"
+msgstr "是,提供一个可勾选的复选框"
+
+#: includes/quick-actions.php:1004
+msgid "The box starts unticked, so only people who want your emails get them."
+msgstr "复选框默认不勾选,因此只有想收到你邮件的人才会收到。"
+
+#: includes/quick-actions.php:1009
+msgid "Checkout stays as it is."
+msgstr "结账页面保持不变。"
+
+#: includes/quick-actions.php:1017
+#: includes/quick-actions.php:1580
+msgid "Words beside the box"
+msgstr "复选框旁的文字"
+
+#: includes/quick-actions.php:1036
+msgid "Carts"
+msgstr "购物车"
+
+#: includes/quick-actions.php:1041
+msgid "Tell SendBeam when someone leaves a cart behind?"
+msgstr "当有人遗弃购物车时通知 SendBeam?"
+
+#: includes/quick-actions.php:1042
+msgid "Left carts"
+msgstr "遗弃的购物车"
+
+#: includes/quick-actions.php:1045
+#: includes/quick-actions.php:1082
+msgid "Yes"
+msgstr "是"
+
+#: includes/quick-actions.php:1046
+msgid "Then a \"cart left behind\" automation in SendBeam can remind them. Only for shoppers whose email we know."
+msgstr "这样 SendBeam 中的“购物车遗弃”自动化就可以提醒他们。仅适用于我们已知其邮箱的顾客。"
+
+#: includes/quick-actions.php:1051
+msgid "Nothing is sent about carts."
+msgstr "不会发送任何与购物车相关的信息。"
+
+#: includes/quick-actions.php:1059
+msgid "Count a cart as left behind after"
+msgstr "在以下时间后将购物车视为已遗弃"
+
+#: includes/quick-actions.php:1061
+msgid "30 minutes"
+msgstr "30 分钟"
+
+#: includes/quick-actions.php:1062
+msgid "1 hour"
+msgstr "1 小时"
+
+#: includes/quick-actions.php:1063
+msgid "3 hours"
+msgstr "3 小时"
+
+#: includes/quick-actions.php:1064
+msgid "24 hours"
+msgstr "24 小时"
+
+#: includes/quick-actions.php:1073
+msgid "Orders"
+msgstr "订单"
+
+#: includes/quick-actions.php:1078
+msgid "Send your orders and products to SendBeam?"
+msgstr "将您的订单和产品发送到 SendBeam？"
+
+#: includes/quick-actions.php:1079
+msgid "Orders and products"
+msgstr "订单和产品"
+
+#: includes/quick-actions.php:1083
+msgid "So you can thank first-time buyers, and email people about products they bought or looked at."
+msgstr "这样您就可以感谢首次购买的顾客，并就他们购买或浏览过的产品向他们发送邮件。"
+
+#: includes/quick-actions.php:1088
+msgid "SendBeam knows nothing about orders."
+msgstr "SendBeam 对订单一无所知。"
+
+#. translators: %s: the sending domain
+#: includes/quick-actions.php:1111
+#, php-format
+msgid "On %s, which SendBeam has verified. The best choice."
+msgstr "位于 %s，已通过 SendBeam 验证。最佳选择。"
+
+#: includes/quick-actions.php:1118
+msgid "Your workspace's own SendBeam address. Works straight away."
+msgstr "您的工作区专属 SendBeam 地址。立即可用。"
+
+#: includes/quick-actions.php:1124
+msgid "It is used as written once its domain is verified in SendBeam."
+msgstr "其域名在 SendBeam 中通过验证后，将按所填内容原样使用。"
+
+#: includes/quick-actions.php:1132
+msgid "Who should the emails come from?"
+msgstr "邮件应以谁的名义发送？"
+
+#: includes/quick-actions.php:1151
+msgid "Name people see"
+msgstr "收件人看到的名称"
+
+#. translators: %s: the sending domain
+#: includes/quick-actions.php:1163
+#, php-format
+msgid "%s is not verified in SendBeam yet, so your emails go from your workspace address until it is. Verifying it takes two DNS records."
+msgstr "%s 尚未在 SendBeam 中通过验证，因此在验证完成之前，您的邮件将通过工作区地址发送。验证需要添加两条 DNS 记录。"
+
+#: includes/quick-actions.php:1172
+msgid "Test"
+msgstr "测试"
+
+#: includes/quick-actions.php:1177
+msgid "Send yourself a test email now?"
+msgstr "现在给自己发送一封测试邮件？"
+
+#. translators: %s: the person's email address
+#: includes/quick-actions.php:1182
+#, php-format
+msgid "Yes, to %s"
+msgstr "是，发送到 %s"
+
+#: includes/quick-actions.php:1183
+msgid "So you can see it arrives, and how it looks."
+msgstr "这样您可以确认邮件能否送达，以及它的显示效果。"
+
+#: includes/quick-actions.php:1188
+msgid "You can send one later from Site email."
+msgstr "您以后可以在“站点邮件”中发送。"
+
+#. translators: 1: people who confirmed, 2: people who unsubscribed or bounced
+#: includes/quick-actions.php:1205
+#, php-format
+msgid "%1$s confirmed subscribers come in as subscribed; %2$s who said no come in as unsubscribed, so they are never emailed."
+msgstr "%1$s 位已确认的订阅者将作为已订阅导入；%2$s 位表示拒绝的人将作为已退订导入，因此绝不会收到邮件。"
+
+#: includes/quick-actions.php:1212
+msgid "From where"
+msgstr "来源"
+
+#: includes/quick-actions.php:1217
+msgid "Where are they now?"
+msgstr "他们现在在哪里？"
+
+#: includes/quick-actions.php:1225
+msgid "People who never confirmed are left behind: there is no consent to email them."
+msgstr "从未确认的人将被排除在外：因为没有向他们发送邮件的同意。"
+
+#: includes/quick-actions.php:1239
+msgid "Before we bring them in"
+msgstr "导入之前"
+
+#. translators: %s: the site name
+#: includes/quick-actions.php:1242
+#, php-format
+msgid "These people signed up to hear from %s, and I can show when and where."
+msgstr "这些人订阅是为了收到 %s 的消息，我可以展示订阅的时间和位置。"
+
+#: includes/quick-actions.php:1246
+msgid "Tick the box to confirm these people agreed to hear from you."
+msgstr "请勾选此框，确认这些人已同意接收您的邮件。"
+
+#: includes/quick-actions.php:1251
+msgid "An import emails nobody and starts no automation."
+msgstr "导入不会向任何人发送邮件，也不会触发任何自动化。"
+
+#. translators: %s: form plugin
+#: includes/quick-actions.php:1469
+#, php-format
+msgid "%s · already adds people to SendBeam. Going through this changes how."
+msgstr "%s · 已经在向 SendBeam 添加联系人。通过此处操作会改变添加方式。"
+
+#. translators: %s: Gravity Forms and/or Elementor Pro
+#: includes/quick-actions.php:1491
+#, php-format
+msgid "%s forms are connected inside those plugins: open the form there and add the SendBeam feed or action."
+msgstr "%s 表单在这些插件内部连接：请在那里打开表单，然后添加 SendBeam 的订阅源或动作。"
+
+#: includes/quick-actions.php:1499
+msgid "No forms were found in Contact Form 7, WPForms or Fluent Forms. Make one there first, then come back."
+msgstr "在 Contact Form 7、WPForms 或 Fluent Forms 中未找到任何表单。请先在那里创建一个，然后再回来。"
+
+#: includes/quick-actions.php:1509
+msgid "There is no name field"
+msgstr "没有姓名字段"
+
+#. translators: %s: the field's label
+#: includes/quick-actions.php:1522
+#, php-format
+msgid "Use the \"%s\" box already on the form"
+msgstr "使用表单上已有的“%s”框"
+
+#: includes/quick-actions.php:1523
+msgid "Only if it asks people whether they want your emails, not to accept your terms."
+msgstr "仅当表单询问人们是否愿意接收您的邮件，而不是询问是否接受您的条款时。"
+
+#: includes/quick-actions.php:1532
+msgid "This form has no email field, so there is nobody to add. Add an email field to it first, or pick another form."
+msgstr "此表单没有邮箱字段，因此没有可添加的人。请先为其添加一个邮箱字段，或选择其他表单。"
+
+#: includes/quick-actions.php:1539
+msgid "Which field is their email?"
+msgstr "哪个字段是他们的邮箱？"
+
+#: includes/quick-actions.php:1549
+msgid "Which field is their name?"
+msgstr "哪个字段是他们的姓名？"
+
+#: includes/quick-actions.php:1558
+msgid "Only people who tick a box. Add the box for me"
+msgstr "仅限勾选复选框的人。请为我添加该复选框"
+
+#: includes/quick-actions.php:1559
+msgid "We add an unticked box to the form. This keeps you within UK and EU privacy law."
+msgstr "我们会在表单中添加一个未勾选的复选框。这可让您遵守英国和欧盟的隐私法律。"
+
+#: includes/quick-actions.php:1564
+msgid "Everyone who sends the form"
+msgstr "所有提交表单的人"
+
+#: includes/quick-actions.php:1565
+msgid "Only if the form itself is a newsletter sign-up."
+msgstr "仅当表单本身就是时事通讯订阅表单时才添加。"
+
+#: includes/quick-actions.php:1571
+msgid "Who should join your list?"
+msgstr "谁应该加入您的列表？"
+
+#: includes/quick-actions.php:1572
+#: includes/quick-actions.php:1619
+msgid "Who joins"
+msgstr "谁加入"
+
+#. translators: %s: the site name
+#: includes/quick-actions.php:1582
+#, php-format
+msgid "Send me the %s newsletter"
+msgstr "向我发送 %s 时事通讯"
+
+#: includes/quick-actions.php:1583
+msgid "The box starts unticked."
+msgstr "该复选框默认未勾选。"
+
+#: includes/quick-actions.php:1592
+msgid "Only choose this if the form already asks people for permission to email them. Adding people who did not agree breaks UK and EU privacy law."
+msgstr "仅当表单已经征求了人们接收邮件的许可时才选择此项。添加未同意的人会违反英国和欧盟的隐私法律。"
+
+#: includes/quick-actions.php:1602
+msgid "Tag them with"
+msgstr "为他们添加标签"
+
+#: includes/quick-actions.php:1603
+msgid "Tag"
+msgstr "标签"
+
+#: includes/quick-actions.php:1604
+msgid "So you can see in SendBeam where they came from."
+msgstr "这样您可以在 SendBeam 中看到他们的来源。"
+
+#: includes/quick-actions.php:1615
+msgid "Fields"
+msgstr "字段"
+
+#: includes/quick-actions.php:1742
+#: includes/quick-actions.php:2931
+msgid "This needs an answer."
+msgstr "此项需要填写。"
+
+#: includes/quick-actions.php:1746
+msgid "That is not an email address."
+msgstr "这不是有效的邮箱地址。"
+
+#. translators: %s: the reason SendBeam gave
+#: includes/quick-actions.php:1918
+#, php-format
+msgid "SendBeam would not create the list: %s"
+msgstr "SendBeam 无法创建列表:%s"
+
+#. translators: %s: the reason SendBeam gave
+#: includes/quick-actions.php:1948
+#: includes/quick-actions.php:2162
+#, php-format
+msgid "SendBeam would not create the form: %s"
+msgstr "SendBeam 无法创建表单:%s"
+
+#: includes/quick-actions.php:1968
+msgid "That page is no longer there."
+msgstr "该页面已不存在。"
+
+#. translators: %s: the new list's name
+#: includes/quick-actions.php:2015
+#, php-format
+msgid "Create the list \"%s\" in SendBeam"
+msgstr "在 SendBeam 中创建列表“%s”"
+
+#. translators: %s: the new form's name
+#: includes/quick-actions.php:2027
+#, php-format
+msgid "Create the sign-up form \"%s\", in your site's colours"
+msgstr "以您站点的配色创建注册表单“%s”"
+
+#. translators: %s: the site name
+#: includes/quick-actions.php:2038
+#, php-format
+msgid "%s pop-up"
+msgstr "%s 弹窗"
+
+#: includes/quick-actions.php:2046
+msgid "Add the pop-up, opened only from a button you place"
+msgstr "添加弹窗,仅通过您放置的按钮打开"
+
+#: includes/quick-actions.php:2047
+msgid "Add the pop-up and switch it on"
+msgstr "添加弹窗并启用"
+
+#: includes/quick-actions.php:2089
+msgid "after the 3rd paragraph"
+msgstr "在第 3 段之后"
+
+#: includes/quick-actions.php:2090
+msgid "in the middle"
+msgstr "在中间"
+
+#: includes/quick-actions.php:2091
+msgid "at the end"
+msgstr "在末尾"
+
+#. translators: %s: where in the post
+#: includes/quick-actions.php:2097
+#, php-format
+msgid "Show the form in posts in the categories you picked, %s"
+msgstr "在您所选分类的文章中显示表单:%s"
+
+#. translators: %s: where in the post
+#: includes/quick-actions.php:2099
+#, php-format
+msgid "Show the form in every post, %s"
+msgstr "在每篇文章中显示表单:%s"
+
+#. translators: %s: page title
+#: includes/quick-actions.php:2128
+#: includes/quick-actions.php:2188
+#, php-format
+msgid "Publish a page called \"%s\" with the form on it"
+msgstr "发布一个名为“%s”的页面,并在其中放置表单"
+
+#. translators: %s: the page title
+#: includes/quick-actions.php:2130
+#, php-format
+msgid "Add the form to the end of \"%s\""
+msgstr "将表单添加到“%s”的末尾"
+
+#. translators: %s: the site name
+#: includes/quick-actions.php:2149
+#, php-format
+msgid "%s contact"
+msgstr "%s 联系人"
+
+#. translators: 1: form name, 2: email address
+#: includes/quick-actions.php:2154
+#, php-format
+msgid "Create the contact form \"%1$s\", sending messages to %2$s"
+msgstr "创建联系表单“%1$s”,并将消息发送到 %2$s"
+
+#. translators: %s: the reason SendBeam gave
+#: includes/quick-actions.php:2160
+#, php-format
+msgid "SendBeam would not send messages to that address. It has to belong to someone in your SendBeam team, or be on a domain you have verified. (%s)"
+msgstr "SendBeam 不会向该地址发送消息。该地址必须属于您的 SendBeam 团队成员,或位于您已验证的域名下。(%s)"
+
+#: includes/quick-actions.php:2172
+msgid "Make it this site's contact form, for the Contact block and shortcode"
+msgstr "将其设为本站的联系表单,用于“联系”区块和短代码"
+
+#. translators: %s: page title
+#: includes/quick-actions.php:2186
+#, php-format
+msgid "Add the form to the end of your \"%s\" page"
+msgstr "将表单添加到您的“%s”页面末尾"
+
+#. translators: 1: the box's words, 2: form title
+#: includes/quick-actions.php:2215
+#, php-format
+msgid "Add an unticked box, \"%1$s\", to \"%2$s\""
+msgstr "向“%2$s”添加一个未勾选的复选框“%1$s”"
+
+#: includes/quick-actions.php:2222
+msgid "The box could not be added to the form."
+msgstr "无法将该复选框添加到表单。"
+
+#. translators: %s: form title
+#: includes/quick-actions.php:2232
+#, php-format
+msgid "Add everyone who sends \"%s\" to the list"
+msgstr "将每位提交“%s”的人添加到列表"
+
+#. translators: %s: form title
+#: includes/quick-actions.php:2234
+#, php-format
+msgid "Add people who tick the box on \"%s\" to the list"
+msgstr "将在“%s”上勾选该复选框的人添加到列表"
+
+#. translators: %s: tag
+#: includes/quick-actions.php:2234
+#, php-format
+msgid ", tagged \"%s\""
+msgstr ",标签为“%s”"
+
+#: includes/quick-actions.php:2251
+msgid "Add an unticked \"join our newsletter\" box to checkout"
+msgstr "在结账页添加一个未勾选的“订阅我们的时事通讯”复选框"
+
+#: includes/quick-actions.php:2269
+msgid "carts left behind"
+msgstr "遗弃的购物车"
+
+#: includes/quick-actions.php:2272
+msgid "orders, product views and your product catalogue"
+msgstr "订单、商品浏览记录和您的商品目录"
+
+#. translators: %s: what is sent, e.g. "carts left behind and orders"
+#: includes/quick-actions.php:2277
+#, php-format
+msgid "Send %s to SendBeam"
+msgstr "将%s发送到 SendBeam"
+
+#. translators: 1: sender name, 2: sender address
+#: includes/quick-actions.php:2305
+#, php-format
+msgid "Send every email this site sends through SendBeam, from %1$s <%2$s>"
+msgstr "通过 SendBeam 发送本站发出的所有邮件,发件人为 %1$s <%2$s>"
+
+#. translators: 1: sender name, 2: sender address
+#: includes/quick-actions.php:2305
+msgid "your workspace address"
+msgstr "您的工作区地址"
+
+#. translators: %s: email address
+#: includes/quick-actions.php:2320
+#, php-format
+msgid "Send a test email to %s"
+msgstr "向 %s 发送测试邮件"
+
+#. translators: 1: number of people, 2: plugin name
+#: includes/quick-actions.php:2355
+#, php-format
+msgid "Bring in %1$s people from %2$s, unsubscribed people first"
+msgstr "从 %2$s 导入 %1$s 人,已退订的人优先"
+
+#: includes/quick-actions.php:2394
+msgid "The box could not be added to the form. Add a tick-box to it in the form plugin, then choose \"Use the box already on the form\"."
+msgstr "无法将该复选框添加到表单中。请在表单插件中为其添加一个复选框,然后选择“使用表单中已有的复选框”。"
+
+#: includes/quick-actions.php:2426
+#: includes/quick-actions.php:2467
+msgid "Newsletter"
+msgstr "时事通讯"
+
+#: includes/quick-actions.php:2534
+msgid "The form could not be read."
+msgstr "无法读取该表单。"
+
+#: includes/quick-actions.php:2544
+msgid "WPForms would not save the form."
+msgstr "WPForms 无法保存该表单。"
+
+#: includes/quick-actions.php:2554
+msgid "That form plugin is not supported here."
+msgstr "此处不支持该表单插件。"
+
+#. translators: %s: site name
+#: includes/quick-actions.php:2581
+#, php-format
+msgid "This is a test message from Quick actions on %s. If it reached you, your contact form works."
+msgstr "这是来自 %s 上“快捷操作”的测试消息。如果您收到了它,说明您的联系表单工作正常。"
+
+#: includes/quick-actions.php:2671
+msgid "This site needs one more permission from SendBeam first. Press \"Give permission\", then come back and press Set it up again."
+msgstr "本站需要先获得 SendBeam 的另一项权限。请点击“授予权限”,然后返回并再次点击“设置”。"
+
+#: includes/quick-actions.php:2810
+msgid "That set-up was left for over an hour, so its answers were cleared. Nothing was changed. Pick it again below."
+msgstr "该设置已搁置超过一小时,其答案已被清除。未做任何更改。请在下方重新选择。"
+
+#: includes/quick-actions.php:2814
+msgid "What do you want to do?"
+msgstr "您想做什么?"
+
+#: includes/quick-actions.php:2815
+msgid "Pick a goal and answer a few questions. We pick the best answer for you at every step, so you can just press Continue. Nothing changes until you have checked it and pressed Set it up."
+msgstr "选择一个目标并回答几个问题。我们会在每一步为您选出最佳答案,您只需点击“继续”即可。在您检查并点击“设置”之前,不会有任何更改。"
+
+#: includes/quick-actions.php:2819
+msgid "Connect this site to SendBeam first."
+msgstr "请先将本站连接到 SendBeam。"
+
+#: includes/quick-actions.php:2819
+msgid "It takes one click, and every goal below needs it."
+msgstr "只需点击一下,下面的每个目标都需要此步骤。"
+
+#: includes/quick-actions.php:2820
+msgid "Connect to SendBeam"
+msgstr "连接到 SendBeam"
+
+#. translators: 1: number of questions, 2: number of minutes
+#: includes/quick-actions.php:2829
+#, php-format
+msgid "%1$d questions · about %2$d minute"
+msgid_plural "%1$d questions · about %2$d minutes"
+msgstr[0] "%1$d 个问题 · 约 %2$d 分钟"
+
+#: includes/quick-actions.php:2836
+#: includes/wizard.php:222
+msgid "Set up"
+msgstr "设置"
+
+#: includes/quick-actions.php:2836
+msgid "Run it again to add another"
+msgstr "再次运行以添加另一个"
+
+#: includes/quick-actions.php:2846
+msgid "Everything a quick action sets up appears on the normal screens, Forms, Pop-ups, Audience and the rest, and that is where you change it later."
+msgstr "快捷操作所设置的一切都会显示在常规界面中,如表单、弹窗、受众等,您以后可以在那里进行修改。"
+
+#: includes/quick-actions.php:2858
+msgid "Check"
+msgstr "检查"
+
+#: includes/quick-actions.php:2859
+msgid "Steps"
+msgstr "步骤"
+
+#: includes/quick-actions.php:2882
+#: includes/quick-actions.php:3188
+msgid "← Quick actions"
+msgstr "← 快捷操作"
+
+#: includes/quick-actions.php:2898
+msgid "This site needs one more permission from SendBeam."
+msgstr "此站点还需要 SendBeam 的一项权限。"
+
+#: includes/quick-actions.php:2898
+msgid "When this site was connected, it was not allowed to do everything this needs. Give permission once and come back: your answers are kept for an hour."
+msgstr "连接此站点时,并未授予它执行此操作所需的全部权限。请授予一次权限后再返回:您填写的内容将保留一小时。"
+
+#: includes/quick-actions.php:2899
+msgid "Give permission"
+msgstr "授予权限"
+
+#: includes/quick-actions.php:2928
+msgid "One answer needs another look. It is marked below."
+msgstr "有一个回答需要再检查一下,已在下方标出。"
+
+#. translators: 1: step number, 2: number of steps, 3: step name
+#: includes/quick-actions.php:2947
+#, php-format
+msgid "Step %1$d of %2$d · %3$s"
+msgstr "第 %1$d 步,共 %2$d 步 · %3$s"
+
+#: includes/quick-actions.php:2961
+#: includes/quick-actions.php:3155
+msgid "Back"
+msgstr "返回"
+
+#: includes/quick-actions.php:2962
+#: includes/wizard.php:331
+#: assets/connect-native.js:278
+msgid "Continue"
+msgstr "继续"
+
+#: includes/quick-actions.php:3017
+msgid "Recommended"
+msgstr "推荐"
+
+#: includes/quick-actions.php:3068
+msgid "There is nothing to choose from yet."
+msgstr "暂无可选项。"
+
+#: includes/quick-actions.php:3107
+msgid "That did not finish."
+msgstr "未能完成。"
+
+#: includes/quick-actions.php:3109
+msgid "The steps with a tick are done and will not be repeated. Press Set it up to try the rest again."
+msgstr "带勾号的步骤已完成,不会重复执行。点击“开始设置”可重试其余步骤。"
+
+#: includes/quick-actions.php:3114
+msgid "Your answers"
+msgstr "您的回答"
+
+#: includes/quick-actions.php:3130
+msgid "Change"
+msgstr "更改"
+
+#: includes/quick-actions.php:3135
+msgid "What will happen"
+msgstr "将发生什么"
+
+#: includes/quick-actions.php:3139
+msgid "Done"
+msgstr "完成"
+
+#: includes/quick-actions.php:3142
+msgid "Nothing is emailed to anybody by setting this up."
+msgstr "完成此设置不会向任何人发送邮件。"
+
+#: includes/quick-actions.php:3156
+msgid "Setting it up…"
+msgstr "正在设置…"
+
+#: includes/quick-actions.php:3156
+#: includes/screens.php:1731
+msgid "Try again"
+msgstr "重试"
+
+#: includes/quick-actions.php:3156
+msgid "Set it up"
+msgstr "开始设置"
+
+#: includes/quick-actions.php:3178
+msgid "Your pop-up is live"
+msgstr "您的弹窗已上线"
+
+#: includes/quick-actions.php:3179
+msgid "Your sign-up form is live"
+msgstr "您的订阅表单已上线"
+
+#: includes/quick-actions.php:3180
+msgid "Your contact form is live"
+msgstr "您的联系表单已上线"
+
+#: includes/quick-actions.php:3181
+msgid "Your form now adds people to your list"
+msgstr "您的表单现在会将用户添加到列表中"
+
+#: includes/quick-actions.php:3182
+msgid "Your shop is connected"
+msgstr "您的商店已连接"
+
+#: includes/quick-actions.php:3183
+msgid "Your site's emails now go through SendBeam"
+msgstr "您站点的邮件现在通过 SendBeam 发送"
+
+#: includes/quick-actions.php:3184
+msgid "Your subscribers are on their way"
+msgstr "您的订阅者正在导入中"
+
+#: includes/quick-actions.php:3198
+msgid "Next"
+msgstr "下一步"
+
+#: includes/quick-actions.php:3212
+msgid "Put this shortcode wherever the button should be. It opens your pop-up."
+msgstr "将此短代码放在按钮应出现的位置,它会打开您的弹窗。"
+
+#: includes/quick-actions.php:3216
+msgid "See it on your site"
+msgstr "在您的站点上查看"
+
+#: includes/quick-actions.php:3217
+msgid "You are signed in, so it shows to you every time. Visitors see it as you chose."
+msgstr "您已登录,因此每次都会向您显示。访客将按您的选择看到它。"
+
+#: includes/quick-actions.php:3219
+msgid "Change it on Pop-ups"
+msgstr "在弹窗中更改"
+
+#: includes/quick-actions.php:3224
+#: includes/quick-actions.php:3259
+msgid "See the page"
+msgstr "查看页面"
+
+#: includes/quick-actions.php:3234
+msgid "See it in your latest post"
+msgstr "在您的最新文章中查看"
+
+#: includes/quick-actions.php:3237
+msgid "Change it on Forms"
+msgstr "在表单中更改"
+
+#. translators: %s: email address
+#: includes/quick-actions.php:3244
+#, php-format
+msgid "Test message sent. It should reach %s within a minute."
+msgstr "测试消息已发送,应在一分钟内送达 %s。"
+
+#. translators: %s: the reason
+#: includes/quick-actions.php:3247
+#, php-format
+msgid "The test message was not sent: %s"
+msgstr "测试消息未能发送:%s"
+
+#. translators: %s: email address
+#: includes/quick-actions.php:3251
+#, php-format
+msgid "Send a message through the form now, to see it arrive at %s."
+msgstr "现在通过表单发送一条消息,查看它是否送达 %s。"
+
+#: includes/quick-actions.php:3255
+msgid "Sending…"
+msgstr "正在发送…"
+
+#: includes/quick-actions.php:3255
+msgid "Send a test message"
+msgstr "发送测试消息"
+
+#: includes/quick-actions.php:3261
+msgid "Put this shortcode where the form should be, or add the SendBeam Contact block."
+msgstr "将此短代码放在表单应出现的位置,或添加 SendBeam 联系区块。"
+
+#: includes/quick-actions.php:3264
+msgid "See it on Forms"
+msgstr "在表单中查看"
+
+#: includes/quick-actions.php:3270
+msgid "Send the form once yourself, with the box ticked, and you will see yourself in the list in SendBeam a moment later."
+msgstr "自己提交一次表单并勾选该选项,稍后您就会在 SendBeam 的列表中看到自己。"
+
+#. translators: %s: form plugin
+#: includes/quick-actions.php:3278
+#, php-format
+msgid "Open the form in %s"
+msgstr "在 %s 中打开表单"
+
+#: includes/quick-actions.php:3280
+msgid "See it on Audience"
+msgstr "在受众中查看"
+
+#: includes/quick-actions.php:3285
+msgid "One more step to remind people about their carts: in SendBeam, create an automation that starts with \"Cart left behind\". SendBeam sends the reminder; this site tells it when."
+msgstr "提醒用户购物车的最后一步:在 SendBeam 中创建一个以“弃置购物车”开头的自动化。SendBeam 负责发送提醒,此站点负责告知发送时机。"
+
+#: includes/quick-actions.php:3286
+msgid "Open automations in SendBeam"
+msgstr "在 SendBeam 中打开自动化"
+
+#: includes/quick-actions.php:3288
+msgid "Change it on E-commerce"
+msgstr "在电子商务中更改"
+
+#. translators: %s: email address
+#: includes/quick-actions.php:3294
+#, php-format
+msgid "Test email sent to %s. Check your inbox: it says what it was sent from."
+msgstr "测试邮件已发送至 %s。请查看您的收件箱:邮件中会注明发件来源。"
+
+#: includes/quick-actions.php:3296
+msgid "See it on Site email"
+msgstr "在站点邮件中查看"
+
+#: includes/quick-actions.php:3300
+msgid "Small lists are done already. Bigger ones carry on in the background, a few hundred people a minute, even if you close this page."
+msgstr "小型列表已经完成。较大的列表会在后台继续处理,每分钟处理几百人,即使您关闭此页面也不会中断。"
+
+#: includes/quick-actions.php:3301
+msgid "See the progress"
+msgstr "查看进度"
+
+#: includes/quick-actions.php:3304
+msgid "Back to Quick actions"
+msgstr "返回快捷操作"
+
+#: includes/render.php:126
+msgid "SendBeam: no form ID. Add id=\"…\" to the shortcode or set a default form under Settings → SendBeam."
+msgstr "SendBeam:缺少表单 ID。请在简码中添加 id=\"…\",或在“设置 → SendBeam”下设置默认表单。"
+
+#: includes/render.php:154
+#: includes/settings.php:68
+msgid "Contact form"
+msgstr "联系表单"
+
+#: includes/render.php:156
+msgid "SendBeam: no contact form chosen under Settings → SendBeam."
+msgstr "SendBeam:尚未在“设置 → SendBeam”下选择联系表单。"
+
+#: includes/render.php:170
+#: includes/screens.php:1500
+#: includes/screens.php:1514
+msgid "Subscribe"
+msgstr "订阅"
+
+#: includes/render.php:194
+msgid "SendBeam: add a pop-up under Settings → SendBeam → Pop-ups first."
+msgstr "SendBeam:请先在“设置 → SendBeam → 弹窗”下添加弹窗。"
+
+#: includes/screens.php:37
+msgid "Save changes"
+msgstr "保存更改"
+
+#: includes/screens.php:109
+msgid "Recent site email"
+msgstr "最近的站点邮件"
+
+#: includes/screens.php:126
+msgid "Nothing has gone out through SendBeam from this site yet."
+msgstr "此站点尚未通过 SendBeam 发送任何邮件。"
+
+#. translators: Short day and month, e.g. 13 Dec. See https://www.php.net/manual/datetime.format.php
+#: includes/screens.php:154
+msgid "j M"
+msgstr "n月j日"
+
+#: includes/screens.php:173
+msgid "View the log"
+msgstr "查看日志"
+
+#: includes/screens.php:190
+#: includes/screens.php:197
+#: includes/screens.php:1914
+#: includes/screens.php:1953
+msgid "Connection"
+msgstr "连接"
+
+#: includes/screens.php:190
+msgid "Not connected yet."
+msgstr "尚未连接。"
+
+#: includes/screens.php:221
+msgid "your domain"
+msgstr "您的域名"
+
+#: includes/screens.php:222
+msgid "SendBeam's shared address"
+msgstr "SendBeam 的共享地址"
+
+#: includes/screens.php:223
+msgid "not a verified domain"
+msgstr "非已验证域名"
+
+#. translators: %s: the address this site sends as
+#: includes/screens.php:228
+#, php-format
+msgid "Sends as %s"
+msgstr "以 %s 作为发件人发送"
+
+#. translators: 1: the address this site sends as, 2: what kind of address it is
+#: includes/screens.php:233
+#, php-format
+msgid "Sends as %1$s (%2$s)"
+msgstr "以 %1$s(%2$s)作为发件人发送"
+
+#: includes/screens.php:259
+#: includes/screens.php:271
+msgid "Setup"
+msgstr "设置"
+
+#: includes/screens.php:260
+msgid "Set up and sending."
+msgstr "已设置,正在发送。"
+
+#: includes/screens.php:264
+msgid "Show the checklist again"
+msgstr "再次显示清单"
+
+#. translators: %d: how many setup steps are left
+#: includes/screens.php:274
+#, php-format
+msgid "%d step left"
+msgid_plural "%d steps left"
+msgstr[0] "还剩 %d 步"
+
+#: includes/screens.php:275
+msgid "All done"
+msgstr "全部完成"
+
+#: includes/screens.php:306
+msgid "Hide this checklist"
+msgstr "隐藏此清单"
+
+#: includes/screens.php:364
+msgid "Sending from the wrong domain? Reconnect and enter the one you want."
+msgstr "发件域名不对?请重新连接并输入您想使用的域名。"
+
+#: includes/screens.php:392
+msgid "Reconnect with more permissions"
+msgstr "使用更多权限重新连接"
+
+#: includes/screens.php:396
+msgid "Switch to one-click Connect"
+msgstr "切换为一键连接"
+
+#: includes/screens.php:439
+msgid "Open Settings → Domains"
+msgstr "打开“设置 → 域名”"
+
+#: includes/screens.php:449
+msgid "Proving that this domain is yours is what lets SendBeam send as you. It is also what keeps the mail out of spam folders: a mailbox provider that can check who sent a message treats it very differently from one it cannot."
+msgstr "证明您拥有此域名,SendBeam 才能以您的名义发送邮件。这也有助于避免邮件进入垃圾邮件文件夹:邮箱服务商能够核实发件人的邮件,与无法核实的邮件,处理方式截然不同。"
+
+#: includes/screens.php:459
+msgid "The records SendBeam is using"
+msgstr "SendBeam 正在使用的记录"
+
+#: includes/screens.php:462
+msgid "Add these records to the DNS for this domain, wherever you bought it. Every value copies when you click it."
+msgstr "请在购买此域名的服务商处,将这些记录添加到该域名的 DNS 中。点击任意值即可复制。"
+
+#: includes/screens.php:471
+msgid "Then press Check now. DNS changes can take up to 24 hours to spread, so it is normal for the first check to find nothing."
+msgstr "然后点击“立即检查”。DNS 更改可能需要长达 24 小时才能生效,因此首次检查未发现记录属于正常情况。"
+
+#: includes/screens.php:474
+msgid "SendBeam has not sent the DNS records for this domain. Open Sending in SendBeam to see them."
+msgstr "SendBeam 尚未发送此域名的 DNS 记录。请在 SendBeam 中打开“发送”查看。"
+
+#: includes/screens.php:487
+#: includes/settings.php:739
+msgid "Check again"
+msgstr "再次检查"
+
+#: includes/screens.php:487
+msgid "Check now"
+msgstr "立即检查"
+
+#: includes/screens.php:495
+msgid "Set up DNS automatically"
+msgstr "自动设置 DNS"
+
+#: includes/screens.php:505
+msgid "Your registrar supports one-click set-up: that button signs you in there and adds the records for you. It opens in a new tab."
+msgstr "您的域名注册商支持一键设置:该按钮会让您登录注册商并自动添加记录。将在新标签页中打开。"
+
+#. translators: %s: when the DNS was last checked, in the site's own date and time format
+#: includes/screens.php:512
+#, php-format
+msgid "Last checked %s."
+msgstr "上次检查时间:%s。"
+
+#. translators: %s: the sending domain
+#: includes/screens.php:538
+#, php-format
+msgid "Verified — %s"
+msgstr "已验证 — %s"
+
+#: includes/screens.php:553
+msgid "Pending"
+msgstr "待处理"
+
+#. translators: 1: records found, 2: records wanted, 3: the sending domain
+#: includes/screens.php:557
+#, php-format
+msgid "%1$d of %2$d records are live for %3$s. DNS changes can take up to 24 hours to spread."
+msgstr "%3$s 的 %2$d 条记录中有 %1$d 条已生效。DNS 更改可能需要长达 24 小时才能生效。"
+
+#: includes/screens.php:566
+#: includes/site-health.php:422
+msgid "Not found"
+msgstr "未找到"
+
+#. translators: %s: the sending domain
+#: includes/screens.php:570
+#, php-format
+msgid "Nothing has been found in the DNS for %s yet."
+msgstr "尚未在 DNS 中找到 %s 的任何记录。"
+
+#: includes/screens.php:590
+#: includes/screens.php:613
+msgid "Type"
+msgstr "类型"
+
+#: includes/screens.php:591
+#: includes/screens.php:616
+msgid "Host"
+msgstr "主机"
+
+#: includes/screens.php:592
+#: includes/screens.php:619
+msgid "Value"
+msgstr "值"
+
+#: includes/screens.php:593
+#: includes/screens.php:622
+#: includes/screens.php:691
+msgid "Found"
+msgstr "已找到"
+
+#. translators: %s: a DNS record type, e.g. CNAME
+#: includes/screens.php:600
+#, php-format
+msgid "Host for the %s record"
+msgstr "%s 记录的主机"
+
+#. translators: %s: a DNS record type, e.g. CNAME
+#: includes/screens.php:602
+#, php-format
+msgid "Value for the %s record"
+msgstr "%s 记录的值"
+
+#: includes/screens.php:628
+msgid "Click any value to copy it. Your registrar may add the domain to the host for you — if it does, enter only the part shown here."
+msgstr "点击任意值即可复制。您的域名注册商可能会自动为您在主机后添加域名——如果是这样,请只填写此处显示的部分。"
+
+#: includes/screens.php:658
+msgid "Click to copy"
+msgstr "点击复制"
+
+#: includes/screens.php:688
+msgid "Not checked yet"
+msgstr "尚未检查"
+
+#: includes/screens.php:693
+msgid "Not found yet"
+msgstr "尚未找到"
+
+#: includes/screens.php:715
+msgid "Actually, it is not"
+msgstr "其实不是"
+
+#: includes/screens.php:758
+msgid "I've placed it elsewhere"
+msgstr "我已放在别处"
+
+#. translators: %s: the verified sending domain
+#: includes/screens.php:793
+#, php-format
+msgid "Send from %s"
+msgstr "从 %s 发送"
+
+#: includes/screens.php:804
+#: includes/screens.php:1615
+#: includes/screens.php:1631
+msgid "Send a test email"
+msgstr "发送测试邮件"
+
+#. translators: %s: the address this site would send as instead
+#: includes/screens.php:812
+#, php-format
+msgid "That changes the From address to %s. Nothing else moves, and you can change it again under Site email."
+msgstr "这会将发件人地址更改为 %s。其他内容保持不变,您之后可以在“站点邮箱”中再次更改。"
+
+#: includes/screens.php:833
+msgid "Switch on"
+msgstr "启用"
+
+#. translators: %s: the From address site email will use
+#: includes/screens.php:839
+#, php-format
+msgid "Email will be sent as %s. You can change that under Site email."
+msgstr "邮件将以 %s 的名义发送。您可以在“站点邮箱”中更改。"
+
+#: includes/screens.php:840
+msgid "your workspace sender"
+msgstr "您的工作区发件人"
+
+#: includes/screens.php:861
+msgid "I already have an API key"
+msgstr "我已有 API 密钥"
+
+#. translators: %s: the SendBeam workspace name
+#: includes/screens.php:910
+#, php-format
+msgid "Connected to %s"
+msgstr "已连接到 %s"
+
+#: includes/screens.php:912
+msgid "Connected to SendBeam"
+msgstr "已连接到 SendBeam"
+
+#: includes/screens.php:919
+msgid "via Connect"
+msgstr "通过连接"
+
+#: includes/screens.php:920
+msgid "using an API key"
+msgstr "使用 API 密钥"
+
+#: includes/screens.php:924
+msgid "This site sends with the key defined as SENDBEAM_API_KEY in wp-config.php, not the one stored here. Change it there; Disconnect will not revoke it."
+msgstr "此站点使用在 wp-config.php 中定义为 SENDBEAM_API_KEY 的密钥发送,而不是此处保存的密钥。请在该处更改;断开连接不会撤销该密钥。"
+
+#: includes/screens.php:950
+msgid "Reconnect"
+msgstr "重新连接"
+
+#: includes/screens.php:972
+msgid "Disconnect"
+msgstr "断开连接"
+
+#: includes/screens.php:973
+#: includes/screens.php:1591
+msgid "Cancel"
+msgstr "取消"
+
+#: includes/screens.php:978
+msgid "Disconnect this site? Its key is revoked. Your list, form and sending domain stay in SendBeam. Forms already on your pages stop loading until you connect again."
+msgstr "确定要断开此站点的连接吗?其密钥将被撤销。您的列表、表单和发送域名仍保留在 SendBeam 中。在您重新连接之前,页面上已有的表单将停止加载。"
+
+#: includes/screens.php:979
+msgid "Disconnect this site? The saved key is removed from this site and nothing is revoked in SendBeam — a key you pasted may be in use somewhere else. Forms already on your pages stop loading until you connect again."
+msgstr "确定要断开此站点的连接吗?已保存的密钥将从此站点中移除,但不会在 SendBeam 中撤销——您粘贴的密钥可能正在其他地方使用。在您重新连接之前,页面上已有的表单将停止加载。"
+
+#: includes/screens.php:984
+msgid "Yes, disconnect"
+msgstr "是,断开连接"
+
+#: includes/screens.php:1042
+msgid "Defaults"
+msgstr "默认设置"
+
+#: includes/screens.php:1042
+msgid "Used when a block or shortcode does not name a form."
+msgstr "当区块或短代码未指定表单时使用。"
+
+#: includes/screens.php:1048
+msgid "Appearance"
+msgstr "外观"
+
+#: includes/screens.php:1048
+msgid "How the form looks on your pages."
+msgstr "表单在您页面上的显示效果。"
+
+#: includes/screens.php:1051
+msgid "Forms are served by SendBeam, so give them your site's colours and they will stop looking like something pasted in from elsewhere. Leave a field blank to keep the SendBeam default."
+msgstr "表单由 SendBeam 提供,请为其设置与您站点一致的颜色,这样它们就不会看起来像是从别处粘贴进来的。留空则保留 SendBeam 的默认值。"
+
+#: includes/screens.php:1054
+msgid "Button colour"
+msgstr "按钮颜色"
+
+#: includes/screens.php:1055
+msgid "Text colour"
+msgstr "文字颜色"
+
+#: includes/screens.php:1056
+msgid "Field background"
+msgstr "字段背景"
+
+#: includes/screens.php:1057
+msgid "Field border"
+msgstr "字段边框"
+
+#. translators: %s: the colour setting, such as "Button colour"
+#: includes/screens.php:1067
+#, php-format
+msgid "Pick %s from a palette"
+msgstr "从调色板中选取%s"
+
+#: includes/screens.php:1072
+msgid "Corner radius (px)"
+msgstr "圆角半径(px)"
+
+#: includes/screens.php:1077
+msgid "Text size (px)"
+msgstr "文字大小(px)"
+
+#: includes/screens.php:1081
+msgid "Match my theme"
+msgstr "匹配我的主题"
+
+#: includes/screens.php:1082
+msgid "System UI"
+msgstr "系统界面字体"
+
+#: includes/screens.php:1083
+msgid "Sans serif"
+msgstr "无衬线体"
+
+#: includes/screens.php:1084
+msgid "Serif"
+msgstr "衬线体"
+
+#: includes/screens.php:1085
+msgid "Monospace"
+msgstr "等宽字体"
+
+#: includes/screens.php:1087
+msgid "Typeface"
+msgstr "字体"
+
+#: includes/screens.php:1096
+msgid "Hide the form name and subtitle inside the embed (your page already has a heading)"
+msgstr "在嵌入内容中隐藏表单名称和副标题(您的页面已有标题)"
+
+#: includes/screens.php:1104
+msgid "Your forms"
+msgstr "您的表单"
+
+#: includes/screens.php:1105
+msgid "Every form in this workspace, ready to drop into a page."
+msgstr "此工作区中的所有表单,可直接放入页面。"
+
+#: includes/screens.php:1106
+msgid "Search forms"
+msgstr "搜索表单"
+
+#: includes/screens.php:1125
+msgid "Which list a form subscribes people to is set on the form itself, in SendBeam."
+msgstr "表单将订阅者添加到哪个列表,需在 SendBeam 中的表单本身进行设置。"
+
+#: includes/screens.php:1126
+msgid "Search lists"
+msgstr "搜索列表"
+
+#: includes/screens.php:1141
+msgid "Open a form and use its SendBeam tab."
+msgstr "打开一个表单并使用其 SendBeam 选项卡。"
+
+#: includes/screens.php:1142
+msgid "In the Form widget, add SendBeam under Actions After Submit."
+msgstr "在表单小工具中，于“提交后的操作”下添加 SendBeam。"
+
+#: includes/screens.php:1143
+msgid "In the form builder, open Settings, then SendBeam."
+msgstr "在表单构建器中，打开“设置”，然后选择 SendBeam。"
+
+#: includes/screens.php:1144
+msgid "Open a form, then Settings, then SendBeam, and add a feed."
+msgstr "打开一个表单，依次进入“设置”和 SendBeam，然后添加一个数据源。"
+
+#: includes/screens.php:1145
+msgid "Choose the forms below."
+msgstr "请选择下方的表单。"
+
+#: includes/screens.php:1150
+msgid "Form plugins"
+msgstr "表单插件"
+
+#: includes/screens.php:1151
+msgid "Send the people who fill in forms built with another plugin to SendBeam. Each form is switched on where that plugin keeps its settings, and sends someone only when they ticked the consent field you name — or every submission, when you mark the form as a signup form."
+msgstr "将使用其他插件创建的表单的填写者发送到 SendBeam。每个表单都在对应插件保存其设置的位置启用，并且仅在填写者勾选了您指定的同意字段时才会发送；如果您将该表单标记为注册表单，则会发送每一次提交。"
+
+#: includes/screens.php:1154
+msgid "Form plugin"
+msgstr "表单插件"
+
+#: includes/screens.php:1154
+msgid "On this site"
+msgstr "在本站点"
+
+#: includes/screens.php:1154
+msgid "Where to set it up"
+msgstr "在何处设置"
+
+#: includes/screens.php:1165
+msgid "Not active"
+msgstr "未启用"
+
+#: includes/screens.php:1170
+msgid "The key needs Contacts (read and write), Lists (write) to add people to a list, and Tags (read and write) when a form adds a tag. Each person's source in SendBeam names the form plugin they came from."
+msgstr "密钥需要具备联系人（读取和写入）权限；将用户添加到列表需要列表（写入）权限；表单添加标签时需要标签（读取和写入）权限。每位用户在 SendBeam 中的来源会注明其来自的表单插件。"
+
+#: includes/screens.php:1188
+msgid "Fluent Forms"
+msgstr "Fluent Forms"
+
+#: includes/screens.php:1190
+msgid "Fluent Forms is active, but this version does not let its forms be listed here."
+msgstr "Fluent Forms 已启用，但此版本不支持在此处列出其表单。"
+
+#: includes/screens.php:1194
+msgid "There are no Fluent forms on this site yet."
+msgstr "此站点上还没有 Fluent 表单。"
+
+#. translators: %d: form ID
+#: includes/screens.php:1211
+#, php-format
+msgid "Form %d"
+msgstr "表单 %d"
+
+#: includes/screens.php:1214
+msgid "Email field name"
+msgstr "邮箱字段名称"
+
+#: includes/screens.php:1215
+msgid "First name field name"
+msgstr "名字字段名称"
+
+#: includes/screens.php:1216
+msgid "Last name field name"
+msgstr "姓氏字段名称"
+
+#: includes/screens.php:1217
+msgid "Consent field name"
+msgstr "同意字段名称"
+
+#: includes/screens.php:1250
+msgid "Field names are the names shown in each field's settings in Fluent Forms. A name field is written as names.first_name and names.last_name."
+msgstr "字段名称即 Fluent Forms 中各字段设置里显示的名称。姓名字段写作 names.first_name 和 names.last_name。"
+
+#: includes/screens.php:1263
+msgid "Collect subscribers elsewhere on the site"
+msgstr "在站点其他位置收集订阅者"
+
+#: includes/screens.php:1265
+msgid "Adds an opt-in tick box to things people already do here. Nobody is subscribed without ticking it, and the box is never pre-ticked."
+msgstr "为用户在此处已有的操作添加一个选择加入的勾选框。未勾选则不会订阅任何人，且该勾选框默认不会被勾选。"
+
+#: includes/screens.php:1268
+msgid "This needs at least one list, read with a key that has the Lists (read) permission. Connect this site under Settings, or add one in SendBeam."
+msgstr "这至少需要一个列表，并使用具备列表（读取）权限的密钥读取。请在“设置”下连接此站点，或在 SendBeam 中添加一个列表。"
+
+#: includes/screens.php:1278
+msgid "When someone registers an account"
+msgstr "当有人注册账户时"
+
+#: includes/screens.php:1279
+msgid "When someone leaves a comment"
+msgstr "当有人发表评论时"
+
+#: includes/screens.php:1280
+msgid "When someone checks out in WooCommerce"
+msgstr "当有人在 WooCommerce 中结账时"
+
+#: includes/screens.php:1283
+msgid "Ask on"
+msgstr "询问位置"
+
+#: includes/screens.php:1291
+msgid "WooCommerce is not active on this site."
+msgstr "此站点上未启用 WooCommerce。"
+
+#: includes/screens.php:1305
+msgid "A list set to double opt-in still sends its own confirmation email before anyone receives anything."
+msgstr "设置为双重选择加入的列表，在任何人收到内容之前，仍会先发送其自己的确认邮件。"
+
+#: includes/screens.php:1310
+msgid "Wording next to the tick box"
+msgstr "勾选框旁的文字"
+
+#: includes/screens.php:1321
+msgid "Recent subscriptions"
+msgstr "最近的订阅"
+
+#: includes/screens.php:1323
+#: includes/screens.php:1878
+msgid "Who"
+msgstr "订阅者"
+
+#: includes/screens.php:1331
+msgid "Subscribed"
+msgstr "订阅时间"
+
+#: includes/screens.php:1347
+msgid "First match wins, top to bottom."
+msgstr "自上而下，第一个匹配的规则生效。"
+
+#: includes/screens.php:1349
+msgid "Add as many as you like and target each one. Only the first rule that matches a page opens by itself, so two pop-ups can never fight over the same visitor."
+msgstr "可添加任意数量并分别设置目标。只有匹配页面的第一条规则会自动打开，因此两个弹窗绝不会争抢同一位访客。"
+
+#: includes/screens.php:1361
+msgid "+ Add a pop-up"
+msgstr "+ 添加弹窗"
+
+#: includes/screens.php:1362
+msgid "Save pop-ups"
+msgstr "保存弹窗"
+
+#. translators: %s: the pop-up's position in the list
+#: includes/screens.php:1395
+#, php-format
+msgid "Pop-up %s"
+msgstr "弹窗 %s"
+
+#. translators: %s: the first characters of the form ID
+#: includes/screens.php:1416
+#: includes/settings.php:608
+#: blocks/form/index.js:59
+#, php-format,js-format
+msgid "Saved form %s"
+msgstr "已保存的表单 %s"
+
+#: includes/screens.php:1420
+msgid "This pop-up is not showing: its form is not in the connected workspace. Choose another form."
+msgstr "此弹窗未显示：其表单不在已连接的工作区中。请选择其他表单。"
+
+#: includes/screens.php:1426
+msgid "Show on"
+msgstr "显示位置"
+
+#: includes/screens.php:1432
+msgid "Never on the cart, checkout or account pages."
+msgstr "绝不在购物车、结账或账户页面上显示。"
+
+#: includes/screens.php:1436
+msgid "Address contains"
+msgstr "地址包含"
+
+#: includes/screens.php:1441
+msgid "Open"
+msgstr "打开"
+
+#: includes/screens.php:1450
+msgid "Delay (seconds)"
+msgstr "延迟（秒）"
+
+#: includes/screens.php:1455
+msgid "Scroll depth (%)"
+msgstr "滚动深度（%）"
+
+#: includes/screens.php:1460
+msgid "Headline shown in the pop-up"
+msgstr "弹窗中显示的标题"
+
+#: includes/screens.php:1462
+msgid "Get the monthly roast notes"
+msgstr "获取每月烘焙笔记"
+
+#: includes/screens.php:1466
+msgid "A line underneath it"
+msgstr "其下方的一行文字"
+
+#: includes/screens.php:1468
+msgid "One email a month. Unsubscribe any time."
+msgstr "每月一封邮件。随时可退订。"
+
+#: includes/screens.php:1472
+msgid "Style"
+msgstr "样式"
+
+#: includes/screens.php:1481
+msgid "Image"
+msgstr "图片"
+
+#: includes/screens.php:1485
+msgid "Choose"
+msgstr "选择"
+
+#: includes/screens.php:1487
+msgid "Shown beside the form in the split and slide-in styles. Pick one from your Media Library, or paste an https address."
+msgstr "在分栏和滑入样式中显示在表单旁边。可从媒体库中选择，或粘贴 https 地址。"
+
+#: includes/screens.php:1492
+msgid "Eyebrow"
+msgstr "小标题"
+
+#: includes/screens.php:1494
+msgid "A short label above the headline, e.g. Monthly · Free"
+msgstr "标题上方的简短标签，例如：每月 · 免费"
+
+#: includes/screens.php:1498
+#: includes/screens.php:1513
+msgid "Button label"
+msgstr "按钮文字"
+
+#: includes/screens.php:1501
+msgid "The words on the pop-up's own button."
+msgstr "弹窗自带按钮上的文字。"
+
+#: includes/screens.php:1507
+msgid "Show subscriber count"
+msgstr "显示订阅者数量"
+
+#: includes/screens.php:1508
+msgid "Shows \"Joined by N readers\" once the list has 50 people."
+msgstr "列表达到 50 人后，显示“已有 N 位读者加入”。"
+
+#: includes/screens.php:1518
+msgid "After it is closed"
+msgstr "关闭之后"
+
+#: includes/screens.php:1546
+msgid "Email log"
+msgstr "邮件日志"
+
+#: includes/screens.php:1548
+msgid "Search the log"
+msgstr "搜索日志"
+
+#: includes/screens.php:1561
+msgid "Every message this site has handed to SendBeam, and what became of each. Kept until you clear it; only the subject and the result are stored, never the message."
+msgstr "本站交给 SendBeam 的每一封邮件及其处理结果。日志会一直保留，直到您清除；仅存储主题和结果，绝不存储邮件内容。"
+
+#. translators: %d: how many days the log is kept for
+#: includes/screens.php:1565
+#, php-format
+msgid "Every message this site has handed to SendBeam, and what became of each. Kept for %d day; only the subject and the result are stored, never the message."
+msgid_plural "Every message this site has handed to SendBeam, and what became of each. Kept for %d days; only the subject and the result are stored, never the message."
+msgstr[0] "本站交给 SendBeam 的每一封邮件及其处理结果。日志保留 %d 天；仅存储主题和结果，绝不存储邮件内容。"
+
+#: includes/screens.php:1590
+msgid "Clear the log"
+msgstr "清除日志"
+
+#: includes/screens.php:1594
+msgid "Delete every entry in the log? Nothing else changes — this is a record of what was sent, not the messages themselves, and clearing it does not unsend anything."
+msgstr "确定删除日志中的所有条目吗？其他内容不会受到影响——这只是发送记录，而非邮件本身，清除日志也不会撤回任何已发送的邮件。"
+
+#: includes/screens.php:1598
+msgid "Yes, clear it"
+msgstr "是，清除"
+
+#: includes/screens.php:1646
+msgid "Send to"
+msgstr "发送至"
+
+#: includes/screens.php:1651
+msgid "Your own WordPress address. Changing it here would prove something about a different inbox."
+msgstr "您自己的 WordPress 邮箱地址。在此处更改会导致测试结果对应到另一个收件箱。"
+
+#. translators: %s: email address
+#: includes/screens.php:1667
+#, php-format
+msgid "Sent to %s — open your inbox to see it."
+msgstr "已发送至 %s——请打开您的收件箱查看。"
+
+#: includes/screens.php:1671
+msgid "The message names the sending domain, the From address and the workspace it went through, so it is worth keeping. If it is not there in a minute, look in the spam folder — and then in the log below, which says whether SendBeam accepted it."
+msgstr "该邮件会注明发信域名、发件人地址以及所经由的工作区，建议保留。如果一分钟后仍未收到，请检查垃圾邮件文件夹，然后查看下方的日志，其中会说明 SendBeam 是否已接收该邮件。"
+
+#: includes/screens.php:1694
+msgid "Send another"
+msgstr "再发送一封"
+
+#: includes/screens.php:1705
+msgid "What it means"
+msgstr "含义"
+
+#: includes/screens.php:1706
+msgid "What to do"
+msgstr "解决方法"
+
+#. translators: %s: the raw error SendBeam returned
+#: includes/screens.php:1712
+#, php-format
+msgid "SendBeam said: %s"
+msgstr "SendBeam 返回：%s"
+
+#: includes/screens.php:1719
+msgid "Details for support"
+msgstr "供技术支持使用的详细信息"
+
+#: includes/screens.php:1720
+msgid "Taken at the moment this send failed, so it describes that attempt and not this page."
+msgstr "此信息是在本次发送失败的那一刻获取的，因此反映的是当时的情况，而不是本页面当前的状态。"
+
+#: includes/screens.php:1726
+msgid "Copy these details"
+msgstr "复制这些详细信息"
+
+#: includes/screens.php:1770
+msgid "This list cannot be shown on this version of WordPress."
+msgstr "当前版本的 WordPress 无法显示此列表。"
+
+#: includes/screens.php:1817
+msgid "Cart Abandoned, Product Viewed, Order Placed"
+msgstr "购物车遗弃、商品浏览、订单已下"
+
+#: includes/screens.php:1818
+msgid "Feeds the three native SendBeam automation triggers of the same names."
+msgstr "为三个同名的 SendBeam 原生自动化触发器提供数据。"
+
+#: includes/screens.php:1822
+msgid "WooCommerce is not active on this site. Every event here is a WooCommerce event, so none of them can fire without it."
+msgstr "本站未启用 WooCommerce。此处的所有事件都是 WooCommerce 事件，没有它就无法触发。"
+
+#: includes/screens.php:1834
+msgid "Order placed — reliable, fires from WooCommerce's own order-processed hook. Also adds the order total to the contact's lifetime_value."
+msgstr "订单已下——可靠，由 WooCommerce 自身的订单处理钩子触发。同时会将订单总额计入联系人的 lifetime_value。"
+
+#: includes/screens.php:1839
+msgid "Product viewed — only for a known contact (logged in, or an email already entered this visit). No anonymous visitor tracking."
+msgstr "商品浏览——仅针对已知联系人（已登录，或本次访问中已输入过邮箱）。不跟踪匿名访客。"
+
+#: includes/screens.php:1844
+msgid "Cart abandoned — best effort. WooCommerce has no native \"abandoned cart\" event, so this is a heuristic: no order within the window below, and only when an email became known at some point."
+msgstr "购物车遗弃——尽力而为。WooCommerce 没有原生的“购物车遗弃”事件，因此这是一种推断：在下方设定的时间窗口内没有订单，且邮箱在某个时刻已被获知。"
+
+#: includes/screens.php:1850
+msgid "Cart abandoned window (minutes)"
+msgstr "购物车遗弃时间窗口（分钟）"
+
+#: includes/screens.php:1854
+msgid "How long to wait after an item is added before deciding, if no order has followed, that the cart was abandoned."
+msgstr "商品加入购物车后，若一直没有订单，需等待多久才判定购物车已被遗弃。"
+
+#: includes/screens.php:1860
+msgid "Keep the product catalogue in SendBeam — products are sent as they are created, changed or removed, in the background, and every order carries its lines. Powers product and category automations, segments and the product block."
+msgstr "在 SendBeam 中保留商品目录——商品在创建、更改或删除时会在后台同步发送，每个订单也会附带其商品明细。为商品和分类自动化、细分以及商品区块提供支持。"
+
+#: includes/screens.php:1863
+msgid "None of this is a guarantee. \"Abandoned\" here means \"no order followed within the window\" — a shopper who orders later, on another device, still counts as abandoned by this measure. Treat the trigger as a nudge, not a fact."
+msgstr "以上均不作保证。此处的“遗弃”是指“时间窗口内没有订单”——如果购物者稍后在另一台设备上下了单，按此标准仍算作遗弃。请将该触发器视为一种提醒，而非事实。"
+
+#: includes/screens.php:1875
+msgid "Recent e-commerce events"
+msgstr "最近的电商事件"
+
+#: includes/screens.php:1877
+msgid "Event"
+msgstr "事件"
+
+#: includes/screens.php:1916
+msgid "Advanced"
+msgstr "高级"
+
+#: includes/screens.php:1933
+msgid "Settings sections"
+msgstr "设置分区"
+
+#: includes/screens.php:1953
+msgid "This site and the SendBeam workspace it talks to."
+msgstr "本站及其所连接的 SendBeam 工作区。"
+
+#: includes/screens.php:1970
+msgid "Replace the API key"
+msgstr "更换 API 密钥"
+
+#: includes/screens.php:1982
+msgid "The domain this site's email is sent from."
+msgstr "本站发送邮件所使用的域名。"
+
+#: includes/screens.php:1984
+msgid "Connect this site first and SendBeam will set the domain up and show you the records to add."
+msgstr "请先连接本站，SendBeam 会为您设置域名并显示需要添加的记录。"
+
+#: includes/screens.php:1988
+msgid "Go to Connection"
+msgstr "前往连接"
+
+#: includes/screens.php:2001
+#: includes/settings.php:51
+#: includes/site-health.php:371
+msgid "API key"
+msgstr "API 密钥"
+
+#: includes/screens.php:2001
+msgid "For a key you already have, or one you would rather keep out of the database."
+msgstr "适用于您已有的密钥,或不想存放在数据库中的密钥。"
+
+#: includes/screens.php:2003
+msgid "This site sends with the key defined as SENDBEAM_API_KEY in wp-config.php. It wins over anything saved here, so there is nothing to paste: change it in wp-config.php, or remove that line to manage the key from this screen."
+msgstr "本站使用 wp-config.php 中定义为 SENDBEAM_API_KEY 的密钥发送。它的优先级高于此处保存的任何内容,因此无需粘贴:请在 wp-config.php 中修改,或删除该行以便在此屏幕中管理密钥。"
+
+#: includes/screens.php:2011
+msgid "When this plugin is deleted"
+msgstr "删除此插件时"
+
+#: includes/screens.php:2013
+msgid "Everything this plugin stored on this site is removed: the settings, the saved key, the pop-up rules, the recent email and event logs, and the cached answers from SendBeam."
+msgstr "此插件在本站存储的所有内容都将被删除:设置、已保存的密钥、弹窗规则、最近的邮件和事件日志,以及来自 SendBeam 的缓存数据。"
+
+#: includes/screens.php:2014
+msgid "Nothing is removed from your SendBeam workspace. Your lists, forms, subscribers and sending domain stay exactly as they are."
+msgstr "您的 SendBeam 工作区不会删除任何内容。您的列表、表单、订阅者和发送域名将保持原样。"
+
+#: includes/screens.php:2015
+msgid "Deactivating changes nothing at either end. Only deleting the plugin clears this site's settings."
+msgstr "停用不会对任何一端造成更改。只有删除插件才会清除本站的设置。"
+
+#: includes/screens.php:2076
+msgid "Set up SendBeam again"
+msgstr "重新设置 SendBeam"
+
+#: includes/screens.php:2077
+msgid "The four-step guide a new site sees once: connect, verify the sending domain, switch on site email, place a form. Nothing is undone by opening it — it walks through what is already set up and shows you what is not."
+msgstr "新站点首次看到的四步指南:连接、验证发送域名、开启站点邮件、放置表单。打开它不会撤销任何内容——它会逐步检查已设置的部分,并告诉您还缺少什么。"
+
+#: includes/screens.php:2081
+msgid "Run the setup guide again"
+msgstr "再次运行设置向导"
+
+#: includes/screens.php:2096
+msgid "System status"
+msgstr "系统状态"
+
+#: includes/screens.php:2096
+msgid "Nothing here is secret."
+msgstr "这里没有任何机密信息。"
+
+#: includes/screens.php:2097
+msgid "What this site holds about its SendBeam connection. The API key is reported only as where it is kept and its last four characters, so this is safe to paste into an email."
+msgstr "本站保存的有关其 SendBeam 连接的信息。API 密钥只显示其存放位置和最后四位字符,因此可以放心粘贴到邮件中。"
+
+#: includes/screens.php:2104
+msgid "Copy for support"
+msgstr "复制给支持人员"
+
+#: includes/screens.php:2106
+msgid "Open Site Health"
+msgstr "打开站点健康"
+
+#: includes/screens.php:2115
+msgid "Support"
+msgstr "支持"
+
+#: includes/screens.php:2116
+msgid "A real person reads these. Paste the system status above into whichever you use — it answers the first four questions anybody would ask."
+msgstr "这些渠道都有真人阅读。无论使用哪一个,请粘贴上方的系统状态——它回答了任何人都会问的前四个问题。"
+
+#: includes/screens.php:2121
+msgid "anything about your account, your sending domain or a message that did not arrive"
+msgstr "有关您的账户、发送域名或未送达邮件的任何问题"
+
+#: includes/screens.php:2126
+msgid "the WordPress.org support forum"
+msgstr "WordPress.org 支持论坛"
+
+#: includes/screens.php:2127
+msgid "for questions about the plugin itself, in public, where the next person with the same question can find the answer"
+msgstr "用于咨询插件本身的问题,公开提问,以便下一位有相同疑问的人找到答案"
+
+#: includes/screens.php:2132
+msgid "GitHub issues"
+msgstr "GitHub 问题"
+
+#: includes/screens.php:2133
+msgid "for a bug with a reproduction, or a feature request"
+msgstr "用于提交可复现的错误或功能请求"
+
+#: includes/screens.php:2143
+msgid "Documentation"
+msgstr "文档"
+
+#: includes/screens.php:2145
+msgid "The essentials are below. The full documentation is kept with SendBeam itself, so it stays current with the product rather than with whichever version of this plugin you happen to have installed."
+msgstr "要点如下。完整文档由 SendBeam 自身维护,因此它与产品保持同步,而不是与您碰巧安装的插件版本同步。"
+
+#: includes/screens.php:2149
+msgid "Open the full documentation"
+msgstr "打开完整文档"
+
+#: includes/screens.php:2153
+msgid "Forms on a page"
+msgstr "页面上的表单"
+
+#: includes/screens.php:2153
+msgid "The block, the shortcodes, and giving forms your own colours."
+msgstr "区块、短代码,以及为表单设置您自己的颜色。"
+
+#: includes/screens.php:2154
+msgid "Targeting, the five triggers, and how often someone sees one."
+msgstr "定位、五种触发方式,以及同一人看到弹窗的频率。"
+
+#: includes/screens.php:2155
+msgid "Collecting opt-ins"
+msgstr "收集订阅同意"
+
+#: includes/screens.php:2155
+msgid "The tick box at registration, comments and checkout."
+msgstr "注册、评论和结账时的勾选框。"
+
+#: includes/screens.php:2156
+msgid "Sending WordPress mail from your verified domain."
+msgstr "从您已验证的域名发送 WordPress 邮件。"
+
+#: includes/screens.php:2164
+msgid "Read"
+msgstr "阅读"
+
+#: includes/screens.php:2172
+msgid "Cart Abandoned, Product Viewed and Order Placed, plus the Shopify webhook."
+msgstr "弃置购物车、浏览商品和下订单,以及 Shopify webhook。"
+
+#: includes/screens.php:2181
+msgid "Shortcodes"
+msgstr "短代码"
+
+#: includes/screens.php:2181
+msgid "Anywhere shortcodes work: a block, a widget, a page builder."
+msgstr "短代码可用的任何位置:区块、小工具、页面构建器。"
+
+#: includes/screens.php:2183
+msgid "The default signup form"
+msgstr "默认订阅表单"
+
+#: includes/screens.php:2184
+msgid "Any form, as often as you like"
+msgstr "任意表单,可多次使用"
+
+#: includes/screens.php:2185
+msgid "The contact form chosen under Forms"
+msgstr "在“表单”下选择的联系表单"
+
+#: includes/screens.php:2186
+msgid "Any contact form, as often as you like"
+msgstr "任意联系表单,可多次使用"
+
+#: includes/screens.php:2187
+msgid "A button that opens a pop-up"
+msgstr "打开弹窗的按钮"
+
+#: includes/screens.php:2188
+msgid "A height attribute works on all of them, but you rarely want one: an embedded form measures itself and the frame follows."
+msgstr "height 属性对所有这些都有效,但您很少需要它:嵌入的表单会自行测量,框架会随之调整。"
+
+#: includes/screens.php:2197
+msgid "API key permissions"
+msgstr "API 密钥权限"
+
+#: includes/screens.php:2197
+msgid "Only what you use."
+msgstr "仅限您使用的功能。"
+
+#: includes/screens.php:2199
+msgid "Placing a form or a pop-up needs no key at all. Everything else asks for one thing:"
+msgstr "放置表单或弹窗完全不需要密钥。其他所有功能都只需要一项权限:"
+
+#: includes/screens.php:2200
+msgid "Permission"
+msgstr "权限"
+
+#: includes/screens.php:2200
+msgid "Needed for"
+msgstr "用途"
+
+#: includes/screens.php:2202
+msgid "Listing your forms here and in the block"
+msgstr "在此处和区块中列出您的表单"
+
+#: includes/screens.php:2203
+msgid "The Audience screen and its counts"
+msgstr "受众页面及其统计数据"
+
+#: includes/screens.php:2204
+msgid "The opt-in box at registration, comments or checkout, and forms from Contact Form 7, Elementor Pro, WPForms, Gravity Forms and Fluent Forms"
+msgstr "注册、评论或结账时的订阅勾选框,以及来自 Contact Form 7、Elementor Pro、WPForms、Gravity Forms 和 Fluent Forms 的表单"
+
+#: includes/screens.php:2205
+msgid "A form plugin form that adds a tag"
+msgstr "用于添加标签的表单插件表单"
+
+#: includes/screens.php:2207
+msgid "E-commerce events: Cart Abandoned, Product Viewed, Order Placed"
+msgstr "电商事件:购物车遗弃、商品浏览、订单提交"
+
+#: includes/screens.php:2208
+msgid "Keeping the WooCommerce product catalogue in SendBeam"
+msgstr "在 SendBeam 中保持 WooCommerce 商品目录同步"
+
+#: includes/screens.php:2209
+msgid "Email new posts (Audience screen)"
+msgstr "通过邮件发送新文章(受众界面)"
+
+#: includes/screens.php:2216
+msgid "Give each site its own key so one can be revoked without disturbing the others. Defining SENDBEAM_API_KEY in wp-config.php keeps the key out of the database entirely."
+msgstr "为每个站点分配独立的密钥,这样可以撤销其中一个而不影响其他站点。在 wp-config.php 中定义 SENDBEAM_API_KEY 可使密钥完全不进入数据库。"
+
+#: includes/screens.php:2226
+msgid "For developers"
+msgstr "面向开发者"
+
+#: includes/screens.php:2228
+msgid "A page can react to a submission, and a self-hosted SendBeam can be pointed at with a filter."
+msgstr "页面可以对提交事件作出响应,也可以通过过滤器指向自托管的 SendBeam。"
+
+#: includes/screens.php:2229
+msgid "Fires when a form in the page is submitted"
+msgstr "页面中的表单提交时触发"
+
+#: includes/screens.php:2230
+msgid "Point at your own SendBeam"
+msgstr "指向您自己的 SendBeam"
+
+#: includes/screens.php:2233
+msgid "Source, issues and releases:"
+msgstr "源码、问题和版本发布:"
+
+#: includes/screens.php:2235
+msgid "sendbeam-io/sendbeam-wordpress"
+msgstr "sendbeam-io/sendbeam-wordpress"
+
+#: includes/settings.php:63
+msgid "Used by the SendBeam Form block and [sendbeam_form] when no ID is given."
+msgstr "未指定 ID 时,SendBeam 表单区块和 [sendbeam_form] 将使用此项。"
+
+#: includes/settings.php:75
+msgid "Used by [sendbeam_contact]. Messages are emailed to you by SendBeam."
+msgstr "用于 [sendbeam_contact]。消息由 SendBeam 通过邮件发送给您。"
+
+#: includes/settings.php:89
+msgid "Everything WordPress sends with wp_mail(): order confirmations, password resets, comment and form notifications, plugin alerts."
+msgstr "WordPress 通过 wp_mail() 发送的所有邮件:订单确认、密码重置、评论和表单通知、插件提醒。"
+
+#: includes/settings.php:102
+msgid "Leave empty to use the name the sending plugin sets, or the workspace sender."
+msgstr "留空则使用发送插件设置的名称或工作区发件人。"
+
+#: includes/settings.php:115
+msgid "Must be on a domain verified in the SendBeam workspace. Leave empty to use the workspace sender."
+msgstr "必须属于 SendBeam 工作区中已验证的域名。留空则使用工作区发件人。"
+
+#: includes/settings.php:120
+msgid "Keep log entries for"
+msgstr "日志保留时间"
+
+#: includes/settings.php:127
+msgid "Older entries are deleted once a day. Whatever you choose, the log is capped at 20,000 messages and the oldest go first — the contents of a message are never stored, only who it went to, its subject and what became of it."
+msgstr "较早的记录每天删除一次。无论如何选择,日志最多保留 20,000 条消息,最早的先删除——不会存储消息内容,只记录收件人、主题和处理结果。"
+
+#: includes/settings.php:132
+msgid "If SendBeam cannot send"
+msgstr "如果 SendBeam 无法发送"
+
+#: includes/settings.php:138
+msgid "Fall back to the server's own mailer"
+msgstr "回退到服务器自带的邮件程序"
+
+#: includes/settings.php:140
+msgid "On: a refused or failed message goes out the way it did before this plugin (recommended). Off: it fails and the sending plugin is told."
+msgstr "开启:被拒绝或失败的消息将按照安装本插件之前的方式发出(推荐)。关闭:消息发送失败,并通知发送插件。"
+
+#. translators: %s: the offending value
+#: includes/settings.php:288
+#, php-format
+msgid "\"%s\" is not a SendBeam form ID. It looks like 8f3c1a2e-…, and is shown under Forms in SendBeam."
+msgstr "“%s”不是 SendBeam 表单 ID。表单 ID 形如 8f3c1a2e-…,可在 SendBeam 的“表单”下查看。"
+
+#: includes/settings.php:350
+msgid "That does not look like a SendBeam API key. Copy it from Settings → API keys in SendBeam."
+msgstr "这看起来不是 SendBeam API 密钥。请从 SendBeam 的“设置 → API 密钥”中复制。"
+
+#. translators: %s: link to the SendBeam forms page
+#: includes/settings.php:428
+#, php-format
+msgid "Form IDs are under %s in SendBeam: open a form and copy the ID from its Embed panel. Forms load from sendbeam.io, so any change you make there shows on your site straight away."
+msgstr "表单 ID 位于 SendBeam 的 %s 下:打开表单,从其嵌入面板中复制 ID。表单从 sendbeam.io 加载,因此您在那里所做的任何更改都会立即显示在您的站点上。"
+
+#: includes/settings.php:443
+msgid "Optional. Routes the email this site sends to its own users — password resets, receipts, comment and form notifications — through your verified SendBeam domain, without SMTP. The key above needs the \"Send site email\" permission. Messages with attachments are left to the server's mailer."
+msgstr "可选。通过您已验证的 SendBeam 域名(无需 SMTP)发送本站向其用户发出的邮件——密码重置、收据、评论和表单通知。上方的密钥需要“发送站点邮件”权限。带附件的邮件仍由服务器的邮件程序处理。"
+
+#: includes/settings.php:465
+msgid "This site has no SendBeam API key, so its email is still going out through the web server's own mailer. Connect the site on the Overview to start using this."
+msgstr "此站点没有 SendBeam API 密钥,因此其邮件仍通过网络服务器自带的邮件程序发送。请在概览页连接站点后再使用此功能。"
+
+#: includes/settings.php:478
+msgid "is defined in wp-config.php and is being used."
+msgstr "已在 wp-config.php 中定义并正在使用。"
+
+#: includes/settings.php:488
+msgid "Remove the saved key"
+msgstr "移除已保存的密钥"
+
+#: includes/settings.php:489
+msgid "A key is saved. Paste a new one to replace it, or leave this empty to keep it."
+msgstr "已保存密钥。粘贴新密钥可替换它,留空则保留当前密钥。"
+
+#: includes/settings.php:493
+msgid "Stored in this site's options table. For a key that never touches the database, define SENDBEAM_API_KEY in wp-config.php."
+msgstr "存储在此站点的选项表中。如需密钥完全不进入数据库,请在 wp-config.php 中定义 SENDBEAM_API_KEY。"
+
+#: includes/settings.php:510
+msgid "This site was connected with the Connect button, so removing the key also revokes it in SendBeam — the same as Disconnect on the Overview."
+msgstr "此站点是通过“连接”按钮连接的,因此移除密钥时也会在 SendBeam 中撤销该密钥——与概览页的“断开连接”效果相同。"
+
+#: includes/settings.php:511
+msgid "This key was pasted in, so it is only forgotten here. It stays live in SendBeam, where anything else using it keeps working."
+msgstr "此密钥是手动粘贴的,因此只会在此处被清除。它在 SendBeam 中仍然有效,其他使用该密钥的程序可继续正常工作。"
+
+#. translators: %s: link to create a form in SendBeam
+#: includes/settings.php:550
+#, php-format
+msgid "This workspace has no contact form yet. %s, or create one here."
+msgstr "此工作区尚无联系表单。%s,或在此处创建一个。"
+
+#. translators: %s: link to create a form in SendBeam
+#: includes/settings.php:552
+#, php-format
+msgid "This workspace has no contact form yet. %s, then come back and refresh."
+msgstr "此工作区尚无联系表单。%s,然后返回并刷新页面。"
+
+#. translators: %s: link to create a form in SendBeam
+#: includes/settings.php:556
+#, php-format
+msgid "This workspace has no sign-up form yet. %s, or create one here."
+msgstr "此工作区尚无注册表单。%s,或在此处创建一个。"
+
+#. translators: %s: link to create a form in SendBeam
+#: includes/settings.php:558
+#, php-format
+msgid "This workspace has no sign-up form yet. %s, then come back and refresh."
+msgstr "此工作区尚无注册表单。%s,然后返回并刷新页面。"
+
+#. translators: %s: link to create a form in SendBeam
+#: includes/settings.php:562
+#, php-format
+msgid "This workspace has no forms yet. %s, or create one here."
+msgstr "此工作区尚无表单。%s,或在此处创建一个。"
+
+#. translators: %s: link to create a form in SendBeam
+#: includes/settings.php:564
+#, php-format
+msgid "This workspace has no forms yet. %s, then come back and refresh."
+msgstr "此工作区尚无表单。%s,然后返回并刷新页面。"
+
+#: includes/settings.php:569
+msgid "Create one in SendBeam"
+msgstr "在 SendBeam 中创建"
+
+#: includes/settings.php:589
+msgid "— none —"
+msgstr "— 无 —"
+
+#: includes/settings.php:614
+msgid "The form saved here is not in the connected workspace, so nothing shows where it is used. Choose another."
+msgstr "此处保存的表单不在已连接的工作区中,因此不会显示其使用位置。请选择其他表单。"
+
+#: includes/settings.php:686
+msgid "Placing forms"
+msgstr "放置表单"
+
+#: includes/settings.php:688
+msgid "Add the <strong>SendBeam Form</strong> block to any post or page and pick the form from its dropdown — search \"SendBeam\" in the block inserter."
+msgstr "将 <strong>SendBeam 表单</strong>区块添加到任意文章或页面,然后从其下拉菜单中选择表单——在区块插入器中搜索“SendBeam”。"
+
+#: includes/settings.php:689
+msgid "<code>[sendbeam_form id=\"…\"]</code> places any form, as often as you like. <code>height=\"600\"</code> sets a different height."
+msgstr "<code>[sendbeam_form id=\"…\"]</code> 可放置任意表单,次数不限。<code>height=\"600\"</code> 可设置不同的高度。"
+
+#: includes/settings.php:690
+msgid "<code>[sendbeam_contact]</code> shows the contact form chosen above."
+msgstr "<code>[sendbeam_contact]</code> 显示上方选定的联系表单。"
+
+#: includes/settings.php:691
+msgid "<code>[sendbeam_popup_button label=\"Subscribe\"]</code> opens the pop-up on click, on pages where it is not shown by itself."
+msgstr "<code>[sendbeam_popup_button label=\"订阅\"]</code> 点击时打开弹窗,适用于弹窗不会自动显示的页面。"
+
+#. translators: %s: link to the API keys page
+#: includes/settings.php:703
+#, php-format
+msgid "One key connects this site to a SendBeam workspace. Make one under %s. Give it <strong>Forms (read)</strong> so this page can list your forms, and <strong>Send site email</strong> if you want WordPress email to go through SendBeam."
+msgstr "一个密钥即可将此站点连接到 SendBeam 工作区。请在 %s 下创建。授予 <strong>表单(读取)</strong>权限,以便此页面列出您的表单;如果希望 WordPress 邮件通过 SendBeam 发送,还需授予<strong>发送站点邮件</strong>权限。"
+
+#: includes/settings.php:704
+msgid "Settings → API keys"
+msgstr "设置 → API 密钥"
+
+#. translators: %d: number of forms
+#: includes/settings.php:725
+#, php-format
+msgid "Connected. %d form found in this workspace."
+msgid_plural "Connected. %d forms found in this workspace."
+msgstr[0] "已连接。在此工作区中找到 %d 个表单。"
+
+#: includes/site-health.php:39
+msgid "SendBeam connection"
+msgstr "SendBeam 连接"
+
+#: includes/site-health.php:43
+msgid "SendBeam sending domain"
+msgstr "SendBeam 发信域名"
+
+#: includes/site-health.php:47
+msgid "SendBeam site email"
+msgstr "SendBeam 站点邮件"
+
+#: includes/site-health.php:101
+msgid "Open SendBeam settings"
+msgstr "打开 SendBeam 设置"
+
+#: includes/site-health.php:105
+msgid "SendBeam is not connected"
+msgstr "SendBeam 未连接"
+
+#: includes/site-health.php:108
+msgid "The SendBeam plugin is active but this site has no API key, so its forms, lists and site email are not available. Nothing is broken by this — the plugin simply does nothing until it is connected."
+msgstr "SendBeam 插件已启用，但此站点没有 API 密钥，因此其表单、列表和站点邮件均不可用。这不会造成任何故障——在连接之前，插件只是不执行任何操作。"
+
+#: includes/site-health.php:116
+msgid "SendBeam rejected this site's key"
+msgstr "SendBeam 拒绝了此站点的密钥"
+
+#: includes/site-health.php:119
+msgid "SendBeam will not accept the key this site is using. Any form, list or email that depends on it has stopped working. The usual causes are a key that was revoked in SendBeam and a key copied only in part."
+msgstr "SendBeam 不接受此站点正在使用的密钥。所有依赖该密钥的表单、列表或邮件均已停止工作。常见原因是密钥已在 SendBeam 中被撤销，或密钥只复制了一部分。"
+
+#: includes/site-health.php:127
+msgid "SendBeam could not be reached from this server"
+msgstr "此服务器无法连接到 SendBeam"
+
+#. translators: %s: the error this server reported
+#: includes/site-health.php:133
+#, php-format
+msgid "The last attempt to reach sendbeam.io failed: %s. That is usually the host blocking outbound requests, or a temporary outage. Stored settings are unaffected."
+msgstr "最近一次连接 sendbeam.io 的尝试失败：%s。这通常是主机屏蔽了出站请求，或是临时故障。已保存的设置不受影响。"
+
+#: includes/site-health.php:144
+msgid "SendBeam is connected with a limited key"
+msgstr "SendBeam 已使用受限密钥连接"
+
+#: includes/site-health.php:147
+msgid "The key works, but it was not given permission to read this workspace's forms, so they cannot be listed in wp-admin. Everything the key was given permission for still works."
+msgstr "该密钥可以使用，但未被授予读取此工作区表单的权限，因此无法在 wp-admin 中列出这些表单。该密钥已获授权的其他功能仍可正常使用。"
+
+#: includes/site-health.php:154
+msgid "SendBeam is connected"
+msgstr "SendBeam 已连接"
+
+#: includes/site-health.php:157
+msgid "This site's API key works and SendBeam is answering to it."
+msgstr "此站点的 API 密钥有效，SendBeam 正在响应。"
+
+#: includes/site-health.php:173
+#: includes/site-health.php:204
+msgid "SendBeam has no sending domain yet"
+msgstr "SendBeam 尚无发信域名"
+
+#: includes/site-health.php:176
+msgid "This site is not connected to SendBeam, so there is no sending domain to check."
+msgstr "此站点尚未连接到 SendBeam，因此没有可检查的发信域名。"
+
+#: includes/site-health.php:187
+msgid "The SendBeam sending domain is verified"
+msgstr "SendBeam 发信域名已验证"
+
+#. translators: %s: the sending domain
+#: includes/site-health.php:193
+#, php-format
+msgid "SendBeam has found the DNS records for %s, so email can be sent as that domain."
+msgstr "SendBeam 已找到 %s 的 DNS 记录，因此可以以该域名发送邮件。"
+
+#: includes/site-health.php:214
+msgid "The SendBeam sending domain is not verified"
+msgstr "SendBeam 发信域名未验证"
+
+#. translators: %s: the sending domain
+#: includes/site-health.php:220
+#, php-format
+msgid "SendBeam has not yet found the DNS records for %s. Until it does, email cannot be sent as that domain. The records, and a button to check again, are on the SendBeam settings screen."
+msgstr "SendBeam 尚未找到 %s 的 DNS 记录。在找到之前，无法以该域名发送邮件。相关记录以及重新检查的按钮位于 SendBeam 设置页面。"
+
+#: includes/site-health.php:236
+msgid "Nothing — this site has no key"
+msgstr "无——此站点没有密钥"
+
+#: includes/site-health.php:239
+msgid "The Connect button"
+msgstr "“连接”按钮"
+
+#: includes/site-health.php:240
+msgid "A pasted key"
+msgstr "粘贴的密钥"
+
+#: includes/site-health.php:258
+msgid "Not asked — this site has no key"
+msgstr "未询问——此站点没有密钥"
+
+#: includes/site-health.php:259
+#: includes/site-health.php:388
+msgid "Not reported"
+msgstr "未报告"
+
+#: includes/site-health.php:273
+msgid "Open the site email settings"
+msgstr "打开站点邮件设置"
+
+#: includes/site-health.php:279
+msgid "This site's email does not go through SendBeam"
+msgstr "此站点的邮件未通过 SendBeam 发送"
+
+#: includes/site-health.php:282
+msgid "Site email is switched off, so WordPress sends its own email the way it did before this plugin was installed. This is not a fault; it is optional."
+msgstr "站点邮件已关闭，因此 WordPress 会像安装此插件之前一样发送自己的邮件。这不是故障，该功能是可选的。"
+
+#: includes/site-health.php:298
+msgid "This site's email does not go through SendBeam yet"
+msgstr "此站点的邮件尚未通过 SendBeam 发送"
+
+#: includes/site-health.php:301
+msgid "Site email is switched on, but this site has no SendBeam API key, so WordPress is still sending its own email the way it did before. Connect the site and it will start going through SendBeam."
+msgstr "站点邮件已开启，但此站点没有 SendBeam API 密钥，因此 WordPress 仍像以前一样发送自己的邮件。连接站点后，邮件将开始通过 SendBeam 发送。"
+
+#: includes/site-health.php:311
+msgid "This site's email is being sent from an unverified domain"
+msgstr "此站点的邮件正从未验证的域名发送"
+
+#: includes/site-health.php:314
+msgid "Site email is switched on, but SendBeam has not verified the sending domain. Messages this site sends — password resets included — are likely to be refused or filed as spam. Either finish verifying the domain or switch site email off until it is done."
+msgstr "站点邮件已开启，但 SendBeam 尚未验证发信域名。此站点发送的邮件（包括密码重置邮件）很可能被拒收或被归为垃圾邮件。请完成域名验证，或在完成之前关闭站点邮件。"
+
+#: includes/site-health.php:321
+msgid "A message SendBeam cannot take falls back to the server's own mailer, so nothing is lost."
+msgstr "SendBeam 无法接收的邮件将回退到服务器自带的邮件程序，因此不会丢失任何邮件。"
+
+#: includes/site-health.php:322
+msgid "The fallback to the server's own mailer is off, so a message SendBeam cannot take is not sent at all and the plugin that tried is told."
+msgstr "回退到服务器自带邮件程序的功能已关闭，因此 SendBeam 无法接收的邮件将完全不会发送，并会通知尝试发送的插件。"
+
+#: includes/site-health.php:325
+msgid "This site's email goes through SendBeam"
+msgstr "此站点的邮件通过 SendBeam 发送"
+
+#: includes/site-health.php:328
+msgid "Site email is on and the sending domain is verified."
+msgstr "站点邮件已开启，且发信域名已验证。"
+
+#: includes/site-health.php:351
+msgid "Not set"
+msgstr "未设置"
+
+#: includes/site-health.php:354
+msgid "wp-config.php constant"
+msgstr "wp-config.php 常量"
+
+#: includes/site-health.php:355
+msgid "Stored in the options table"
+msgstr "存储在选项表中"
+
+#: includes/site-health.php:363
+msgid "Plugin version"
+msgstr "插件版本"
+
+#: includes/site-health.php:367
+msgid "SendBeam address"
+msgstr "SendBeam 地址"
+
+#: includes/site-health.php:375
+msgid "Connected by"
+msgstr "连接方式"
+
+#: includes/site-health.php:383
+msgid "Connection state"
+msgstr "连接状态"
+
+#: includes/site-health.php:391
+msgid "Permissions granted"
+msgstr "已授予的权限"
+
+#: includes/site-health.php:392
+msgid "Not recorded"
+msgstr "未记录"
+
+#: includes/site-health.php:396
+msgid "None"
+msgstr "无"
+
+#: includes/site-health.php:399
+msgid "Sending domain state"
+msgstr "发信域名状态"
+
+#: includes/site-health.php:405
+msgid "Sending domain last checked"
+msgstr "发信域名上次检查时间"
+
+#: includes/site-health.php:406
+msgid "Never"
+msgstr "从未"
+
+#: includes/site-health.php:410
+#: includes/site-health.php:418
+msgid "Off"
+msgstr "关闭"
+
+#: includes/site-health.php:413
+msgid "Site email From address"
+msgstr "站点邮件发件人地址"
+
+#: includes/site-health.php:414
+msgid "The workspace sender"
+msgstr "工作区发件人"
+
+#: includes/site-health.php:417
+msgid "Site email fallback"
+msgstr "站点邮件备用方案"
+
+#: includes/site-health.php:421
+msgid "A SendBeam form on the site"
+msgstr "站点上的 SendBeam 表单"
+
+#: includes/site-health.php:425
+msgid "Hourly domain re-check"
+msgstr "每小时域名复查"
+
+#: includes/site-health.php:426
+msgid "Not scheduled"
+msgstr "未计划"
+
+#: includes/site-health.php:429
+msgid "WordPress cron"
+msgstr "WordPress 定时任务"
+
+#: includes/site-health.php:430
+msgid "Disabled in wp-config.php"
+msgstr "已在 wp-config.php 中禁用"
+
+#: includes/site-health.php:430
+msgid "Enabled"
+msgstr "已启用"
+
+#: includes/site-health.php:436
+msgid "What this site holds about its SendBeam connection. None of it is a secret: the API key is reported only as where it is kept and its last four characters."
+msgstr "本站保存的有关其 SendBeam 连接的信息。其中没有任何机密:API 密钥仅显示其保存位置和最后四个字符。"
+
+#: includes/sync.php:99
+msgid "Email me occasional updates. You can unsubscribe at any time."
+msgstr "偶尔给我发送更新邮件。您可以随时退订。"
+
+#: includes/sync.php:388
+msgid "The tag could not be found or created. The key needs the Tags (read and write) permission."
+msgstr "无法找到或创建该标签。该密钥需要“标签(读取和写入)”权限。"
+
+#: includes/wizard.php:41
+msgid "Connect"
+msgstr "连接"
+
+#: includes/wizard.php:53
+msgid "Place a form"
+msgstr "放置表单"
+
+#. translators: 1: step number, 2: total steps, 3: the step's name
+#: includes/wizard.php:208
+#, php-format
+msgid "Set up SendBeam — step %1$d of %2$d, %3$s"
+msgstr "设置 SendBeam — 第 %1$d 步(共 %2$d 步):%3$s"
+
+#. translators: 1: step number, 2: total steps
+#: includes/wizard.php:230
+#, php-format
+msgid "Step %1$d of %2$d"
+msgstr "第 %1$d 步(共 %2$d 步)"
+
+#: includes/wizard.php:305
+msgid "Verify the domain your email is sent from"
+msgstr "验证发送邮件所用的域名"
+
+#: includes/wizard.php:331
+msgid "Finish"
+msgstr "完成"
+
+#: includes/wizard.php:337
+msgid "Skip this step"
+msgstr "跳过此步骤"
+
+#: includes/wizard.php:343
+msgid "Go back to the Dashboard"
+msgstr "返回仪表盘"
+
+#: includes/wizard.php:346
+msgid "Nothing here has to be done now. Every step is also on the Overview, and skipping one leaves it there for later."
+msgstr "现在无需完成任何操作。每个步骤也都在“概览”中,跳过的步骤会保留在那里,供以后处理。"
+
+#. translators: %s: the SendBeam workspace name
+#: includes/wizard.php:362
+#, php-format
+msgid "Connected to %s. Nothing more to do here."
+msgstr "已连接到 %s。此处无需再做任何操作。"
+
+#: includes/wizard.php:363
+msgid "This site is connected. Nothing more to do here."
+msgstr "此站点已连接。此处无需再做任何操作。"
+
+#: includes/wizard.php:376
+#: includes/wizard.php:387
+#: includes/wizard.php:407
+msgid "This step needs a connected site. Go back to step 1, or skip this one and come back to it from the Overview."
+msgstr "此步骤需要已连接的站点。请返回第 1 步,或跳过此步骤,稍后在“概览”中再进行。"
+
+#: includes/wizard.php:392
+msgid "Optional, and easy to change later. With this on, the email WordPress already sends — password resets, receipts, comment and form notifications — goes out through your verified SendBeam domain instead of the web server's own mailer."
+msgstr "可选,且以后可轻松更改。开启后,WordPress 已在发送的邮件(密码重置、收据、评论和表单通知)将通过您已验证的 SendBeam 域名发出,而不是通过网络服务器自带的邮件程序。"
+
+#: includes/wizard.php:398
+msgid "Site email waits on step 2: a site must never have its password resets routed through a domain nothing has verified yet."
+msgstr "站点邮箱需等待第 2 步:站点的密码重置邮件绝不能通过尚未经过验证的域名发送。"
+
+#: includes/wizard.php:416
+msgid "In the editor, press the <strong>+</strong> button and search for \"SendBeam\", or type <code>/sendbeam</code> on a new line."
+msgstr "在编辑器中,点击 <strong>+</strong> 按钮并搜索“SendBeam”,或在新的一行输入 <code>/sendbeam</code>。"
+
+#: assets/connect-native.js:35
+msgid "Choose one (optional)"
+msgstr "请选择一项(可选)"
+
+#: assets/connect-native.js:36
+msgid "Shop or e-commerce"
+msgstr "商店或电子商务"
+
+#: assets/connect-native.js:37
+msgid "Professional services"
+msgstr "专业服务"
+
+#: assets/connect-native.js:38
+msgid "Agency or freelancer"
+msgstr "机构或自由职业者"
+
+#: assets/connect-native.js:39
+msgid "Software or app"
+msgstr "软件或应用"
+
+#: assets/connect-native.js:40
+msgid "Media, blog or newsletter"
+msgstr "媒体、博客或时事通讯"
+
+#: assets/connect-native.js:41
+msgid "Education or training"
+msgstr "教育或培训"
+
+#: assets/connect-native.js:42
+msgid "Health and wellbeing"
+msgstr "健康与保健"
+
+#: assets/connect-native.js:43
+msgid "Food, travel or hospitality"
+msgstr "餐饮、旅游或酒店"
+
+#: assets/connect-native.js:44
+msgid "Property"
+msgstr "房产"
+
+#: assets/connect-native.js:45
+msgid "Charity or non-profit"
+msgstr "慈善或非营利组织"
+
+#: assets/connect-native.js:46
+msgid "Club or community"
+msgstr "俱乐部或社区"
+
+#: assets/connect-native.js:47
+msgid "Something else"
+msgstr "其他"
+
+#: assets/connect-native.js:126
+msgid "Something went wrong. Try again."
+msgstr "出了点问题。请重试。"
+
+#: assets/connect-native.js:163
+msgid "SendBeam could not be reached. Check your connection and try again."
+msgstr "无法连接到 SendBeam。请检查您的网络连接后重试。"
+
+#: assets/connect-native.js:189
+msgid "This site could not be reached. Try again."
+msgstr "无法访问此站点。请重试。"
+
+#: assets/connect-native.js:211
+msgid "Security check"
+msgstr "安全检查"
+
+#: assets/connect-native.js:249
+msgid "Create an account"
+msgstr "创建账户"
+
+#: assets/connect-native.js:250
+msgid "I have an account"
+msgstr "我已有账户"
+
+#: assets/connect-native.js:266
+msgid "Please complete the security check first."
+msgstr "请先完成安全检查。"
+
+#: assets/connect-native.js:275
+msgid "Create your SendBeam account"
+msgstr "创建您的 SendBeam 账户"
+
+#: assets/connect-native.js:275
+msgid "Free to start. We will email you a code to confirm your address."
+msgstr "免费开始使用。我们会向您发送一个验证码邮件,以确认您的邮箱地址。"
+
+#: assets/connect-native.js:278
+#: assets/connect-native.js:405
+msgid "Email address"
+msgstr "邮箱地址"
+
+#: assets/connect-native.js:302
+msgid "Check your email"
+msgstr "请查收邮件"
+
+#. translators: %s: the email address the code was sent to
+#: assets/connect-native.js:304
+#, js-format
+msgid "We sent a 6-digit code to %s. It can take a minute to arrive."
+msgstr "我们已向 %s 发送了一个 6 位验证码，可能需要一分钟才能收到。"
+
+#: assets/connect-native.js:309
+#: assets/connect-native.js:437
+msgid "Code"
+msgstr "验证码"
+
+#: assets/connect-native.js:310
+#: assets/connect-native.js:437
+msgid "Confirm"
+msgstr "确认"
+
+#: assets/connect-native.js:311
+msgid "Use a different email address"
+msgstr "使用其他邮箱地址"
+
+#: assets/connect-native.js:354
+msgid "Your name"
+msgstr "您的姓名"
+
+#: assets/connect-native.js:355
+msgid "Choose a password"
+msgstr "设置密码"
+
+#: assets/connect-native.js:355
+msgid "At least 12 characters."
+msgstr "至少 12 个字符。"
+
+#: assets/connect-native.js:356
+msgid "Business name"
+msgstr "企业名称"
+
+#: assets/connect-native.js:356
+msgid "Shown as who your emails are from."
+msgstr "将显示为您的邮件发件人。"
+
+#: assets/connect-native.js:357
+msgid "Website"
+msgstr "网站"
+
+#: assets/connect-native.js:359
+msgid "Business address"
+msgstr "企业地址"
+
+#: assets/connect-native.js:360
+msgid "The law requires marketing email to show a postal address. It goes in your email footer."
+msgstr "法律要求营销邮件必须显示邮寄地址，该地址将显示在邮件页脚中。"
+
+#: assets/connect-native.js:361
+msgid "Street address"
+msgstr "街道地址"
+
+#: assets/connect-native.js:362
+msgid "Town or city"
+msgstr "城市"
+
+#: assets/connect-native.js:362
+msgid "Postcode"
+msgstr "邮政编码"
+
+#: assets/connect-native.js:363
+msgid "Country"
+msgstr "国家/地区"
+
+#: assets/connect-native.js:365
+msgid "What kind of business is it?"
+msgstr "您的企业属于哪种类型？"
+
+#: assets/connect-native.js:366
+msgid "Send email from"
+msgstr "发件域名"
+
+#: assets/connect-native.js:366
+msgid "The domain your emails come from. We add it to your account and show you the DNS records here."
+msgstr "您的邮件发送所使用的域名。我们会将其添加到您的账户，并在此处显示 DNS 记录。"
+
+#: assets/connect-native.js:367
+msgid "Create account and connect"
+msgstr "创建账户并连接"
+
+#: assets/connect-native.js:369
+msgid "About your business"
+msgstr "关于您的企业"
+
+#: assets/connect-native.js:369
+msgid "Almost done. We filled in what we could from this site."
+msgstr "即将完成。我们已根据本站点尽可能填写了相关信息。"
+
+#: assets/connect-native.js:402
+msgid "Sign in to SendBeam"
+msgstr "登录 SendBeam"
+
+#: assets/connect-native.js:402
+msgid "Connect this site to your existing account."
+msgstr "将本站点连接到您现有的账户。"
+
+#: assets/connect-native.js:405
+msgid "Password"
+msgstr "密码"
+
+#: assets/connect-native.js:405
+msgid "Sign in"
+msgstr "登录"
+
+#: assets/connect-native.js:436
+msgid "Two-step verification"
+msgstr "两步验证"
+
+#: assets/connect-native.js:436
+msgid "Enter the 6-digit code from your authenticator app."
+msgstr "请输入验证器应用中的 6 位验证码。"
+
+#: assets/connect-native.js:469
+msgid "Choose a workspace"
+msgstr "选择工作区"
+
+#: assets/connect-native.js:469
+msgid "Which SendBeam workspace should this site use?"
+msgstr "本站点应使用哪个 SendBeam 工作区？"
+
+#: assets/connect-native.js:480
+msgid "Connecting this site…"
+msgstr "正在连接本站点…"
+
+#: assets/connect-native.js:503
+msgid "Finishing the connection…"
+msgstr "正在完成连接…"
+
+#: assets/connect-native.js:506
+msgid "This site is connected."
+msgstr "本站点已连接。"
+
+#. translators: %s: the SendBeam workspace's name
+#: assets/connect-native.js:509
+#, js-format
+msgid "This site is connected to %s."
+msgstr "本站点已连接到 %s。"
+
+#: assets/connect-native.js:515
+msgid "The connection could not be finished."
+msgstr "无法完成连接。"
+
+#: assets/connect-native.js:515
+msgid "Start again"
+msgstr "重新开始"
+
+#: assets/connect-native.js:520
+msgid "Finish in the SendBeam window"
+msgstr "请在 SendBeam 窗口中完成"
+
+#: assets/connect-native.js:520
+msgid "Your account signs in with a method that needs SendBeam’s own window (a passkey, single sign-on, or your organisation’s sign-in rules). It opens on top of this page and closes when you are done."
+msgstr "您的账户使用的登录方式需要通过 SendBeam 自己的窗口完成（通行密钥、单点登录或您所在组织的登录规则）。该窗口会在此页面上方打开，完成后自动关闭。"
+
+#: assets/connect-native.js:521
+msgid "Open the SendBeam window"
+msgstr "打开 SendBeam 窗口"
+
+#: assets/connect-native.js:550
+msgid "Getting ready…"
+msgstr "正在准备…"
+
+#: assets/connect-native.js:573
+msgid "Use the SendBeam window instead"
+msgstr "改用 SendBeam 窗口"
+
+#: blocks/form/index.js:46
+#: blocks/form/index.js:72
+msgid "Default form (from Settings → SendBeam)"
+msgstr "默认表单(来自“设置”→“SendBeam”)"
+
+#. translators: %s: the form's name
+#: blocks/form/index.js:53
+#, js-format
+msgid "%s — contact"
+msgstr "%s — 联系"
+
+#: blocks/form/index.js:62
+#: blocks/form/index.js:134
+#: blocks/form/index.js:149
+msgid "SendBeam form"
+msgstr "SendBeam 表单"
+
+#: blocks/form/index.js:70
+msgid "Form ID"
+msgstr "表单 ID"
+
+#: blocks/form/index.js:74
+msgid "From SendBeam → Forms → your form → Embed. Leave empty to use the default form."
+msgstr "可在 SendBeam → 表单 → 您的表单 → 嵌入 中找到。留空则使用默认表单。"
+
+#. translators: %s: the form's name
+#: blocks/form/index.js:98
+#, js-format
+msgid "%s — contact form"
+msgstr "%s — 联系表单"
+
+#. translators: %s: the form's name
+#: blocks/form/index.js:101
+#, js-format
+msgid "%s — signup form"
+msgstr "%s — 订阅表单"
+
+#: blocks/form/index.js:137
+msgid "Your default form"
+msgstr "您的默认表单"
+
+#: blocks/form/index.js:140
+msgid "The form appears here on the published page."
+msgstr "表单将显示在已发布页面的此处。"
+
+#: blocks/form/index.js:150
+msgid "Paste a form ID, or set a default form under Settings → SendBeam."
+msgstr "请粘贴表单 ID,或在“设置”→“SendBeam”下设置默认表单。"
+
+#: blocks/form/index.js:151
+msgid "Open your forms in SendBeam"
+msgstr "在 SendBeam 中打开您的表单"
+
+#: blocks/form/index.js:158
+msgid "Height (px)"
+msgstr "高度(px)"
+
+#: blocks/form/index.js:164
+msgid "Enough to show every field without a scrollbar inside the form."
+msgstr "高度应足以显示所有字段,且表单内部不出现滚动条。"
+
+#: blocks/form/block.json
+msgctxt "block title"
+msgid "SendBeam Form"
+msgstr "SendBeam 表单"
+
+#: blocks/form/block.json
+msgctxt "block description"
+msgid "A newsletter signup or contact form from your SendBeam account."
+msgstr "来自您的 SendBeam 账户的时事通讯订阅表单或联系表单。"
+
+#: blocks/form/block.json
+msgctxt "block keyword"
+msgid "newsletter"
+msgstr "电子邮件简报"
+
+#: blocks/form/block.json
+msgctxt "block keyword"
+msgid "signup"
+msgstr "注册"
+
+#: blocks/form/block.json
+msgctxt "block keyword"
+msgid "subscribe"
+msgstr "订阅"
+
+#: blocks/form/block.json
+msgctxt "block keyword"
+msgid "contact"
+msgstr "联系"
+
+#: blocks/form/block.json
+msgctxt "block keyword"
+msgid "email"
+msgstr "邮箱"

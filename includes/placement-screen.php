@@ -142,7 +142,7 @@ function sendbeam_category_checklist( $by_parent, $parent_id, $depth, $name, $ch
 	}
 	foreach ( $by_parent[ $parent_id ] as $cat ) {
 		printf(
-			'<label class="sb-cat" style="padding-left:%1$dpx"><input type="checkbox" name="%2$s[cats][]" value="%3$d" %4$s /> %5$s</label>',
+			'<label class="sb-cat" style="padding-inline-start:%1$dpx"><input type="checkbox" name="%2$s[cats][]" value="%3$d" %4$s /> %5$s</label>',
 			(int) ( $depth * 18 ),
 			esc_attr( $name ),
 			(int) $cat->term_id,

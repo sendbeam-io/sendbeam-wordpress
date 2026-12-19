@@ -142,7 +142,7 @@ class SendBeam_Lists_Table extends WP_List_Table {
 	 * @return string
 	 */
 	public function column_count( $item ) {
-		return '<span class="sb-mono">' . ( null === $item['count'] ? '&mdash;' : esc_html( number_format_i18n( $item['count'] ) ) ) . '</span>';
+		return '<span class="sb-mono">' . ( null === $item['count'] ? '&mdash;' : esc_html( sendbeam_number( $item['count'] ) ) ) . '</span>';
 	}
 
 	/**

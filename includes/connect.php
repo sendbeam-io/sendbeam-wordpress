@@ -68,7 +68,7 @@ function sendbeam_connect_scopes() {
 			'always' => false,
 		),
 		'domain'             => array(
-			/* translators: %s: this site's domain, e.g. harbourlane.co.uk */
+			/* translators: %s: a domain name, e.g. harbourlane.co.uk */
 			'label'  => sprintf( __( "Set up this site's sending domain (%s) in SendBeam", 'sendbeam' ), sendbeam_connect_site_host() ),
 			'always' => false,
 		),
@@ -1093,6 +1093,8 @@ function sendbeam_connect_panel() {
 		echo esc_html( $meta['label'] );
 		if ( $meta['always'] ) {
 			echo ' <span class="sb-note">' . esc_html__( '(always)', 'sendbeam' ) . '</span>';
+			// What the always-on scope reads, in one line (#10): the Overview's numbers, and nothing it can change.
+			echo '<br /><span class="sb-note">' . esc_html__( 'Also reads your form, list, subscriber and sending domain numbers for the Overview. It cannot change anything.', 'sendbeam' ) . '</span>';
 		}
 		echo '</label></li>';
 	}

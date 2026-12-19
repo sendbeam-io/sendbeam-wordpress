@@ -329,7 +329,17 @@ function sendbeam_domain_missing_sentence( $status = null ) {
 	$note = isset( $status['domain_note'] ) ? trim( (string) $status['domain_note'] ) : '';
 	$out  = __( 'No sending domain is set up for this site.', 'sendbeam' );
 
-	if ( '' !== $note && sendbeam_connect_status_is_live( $status ) ) {
+	/*
+	 * SendBeam's standing sentence for a domain that has gone says what the
+	 * line below says, but only in English. Any other note (a plan limit, a
+	 * domain already registered) carries a reason this site does not have, so
+	 * it is shown as it came.
+	 */
+	$standing = 'not_found' === ( isset( $status['domain_state'] ) ? $status['domain_state'] : '' )
+		&& false !== strpos( $note, 'sending domain is no longer in the workspace' )
+		&& 0 !== strpos( determine_locale(), 'en' );
+
+	if ( '' !== $note && ! $standing && sendbeam_connect_status_is_live( $status ) ) {
 		return $out . ' ' . rtrim( $note, '.' ) . '.';
 	}
 	return $out . ' ' . __( 'Add one under Settings → Domains in SendBeam.', 'sendbeam' );
@@ -384,7 +394,7 @@ function sendbeam_setup_steps() {
 		$domain_reconnect = true;
 	} elseif ( 'no_permission' === $state ) {
 		$domain_detail    = sendbeam_connected_via_connect()
-			? __( 'This connection was made before domains could be read, so this site cannot see its sending domain.', 'sendbeam' )
+			? __( 'This site was connected without access to sending domains.', 'sendbeam' )
 			: __( 'The key this site is using cannot read sending domains, so this step has nothing to show.', 'sendbeam' );
 		$domain_reconnect = true;
 	} elseif ( 'managed_host' === $state ) {

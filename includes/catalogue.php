@@ -930,8 +930,8 @@ function sendbeam_catalogue_status_json() {
 			'label'  => sprintf(
 				/* translators: 1: products sent so far, 2: products in the shop */
 				__( 'Syncing: %1$s of %2$s products sent.', 'sendbeam' ),
-				number_format_i18n( (int) $state['sent'] ),
-				number_format_i18n( $total )
+				sendbeam_number( (int) $state['sent'] ),
+				sendbeam_number( $total )
 			),
 		)
 	);
@@ -1024,8 +1024,8 @@ function sendbeam_catalogue_card() {
 				sprintf(
 					/* translators: 1: products sent so far, 2: products in the shop */
 					__( 'Syncing: %1$s of %2$s products sent.', 'sendbeam' ),
-					number_format_i18n( (int) $state['sent'] ),
-					number_format_i18n( $total )
+					sendbeam_number( (int) $state['sent'] ),
+					sendbeam_number( $total )
 				)
 			),
 			(int) max( 1, $total ),
@@ -1038,7 +1038,7 @@ function sendbeam_catalogue_card() {
 			sprintf(
 				/* translators: 1: number of products, 2: date and time */
 				_n( 'Last full sync: %1$s product, finished %2$s.', 'Last full sync: %1$s products, finished %2$s.', (int) $state['sent'], 'sendbeam' ),
-				number_format_i18n( (int) $state['sent'] ),
+				sendbeam_number( (int) $state['sent'] ),
 				$when( $state['finished_at'] )
 			)
 		) . '</p>';
@@ -1047,8 +1047,8 @@ function sendbeam_catalogue_card() {
 			sprintf(
 				/* translators: 1: products sent, 2: products in the shop */
 				__( 'The last full sync stopped after %1$s of %2$s products.', 'sendbeam' ),
-				number_format_i18n( (int) $state['sent'] ),
-				number_format_i18n( (int) $state['total'] )
+				sendbeam_number( (int) $state['sent'] ),
+				sendbeam_number( (int) $state['total'] )
 			)
 		) . '</p>';
 	} else {
@@ -1060,7 +1060,7 @@ function sendbeam_catalogue_card() {
 			sprintf(
 				/* translators: %s: number of products */
 				_n( '%s product was refused by SendBeam and left out.', '%s products were refused by SendBeam and left out.', (int) $state['skipped'], 'sendbeam' ),
-				number_format_i18n( (int) $state['skipped'] )
+				sendbeam_number( (int) $state['skipped'] )
 			)
 		) . '</p>';
 	}

@@ -4,7 +4,7 @@ Tags: newsletter, email marketing, signup form, popup, contact form
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.7
+Stable tag: 1.8.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,27 +12,52 @@ Newsletter signup forms, pop-ups, opt-ins at registration and checkout, and your
 
 == Description ==
 
-[SendBeam](https://sendbeam.io) is email marketing for people who run more than one website: one account, a workspace per site, and a plan that counts subscribers across all of them. Every signup this plugin collects joins a list in SendBeam, where campaigns and automations pick it up — the forms and pop-ups are the front door, not the whole house.
+[SendBeam](https://sendbeam.io/?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing) is email marketing for people who run more than one website: one account, a workspace per site, and a plan that counts subscribers across all of them. Every signup this plugin collects joins a list in SendBeam, where campaigns and automations pick it up — the forms and pop-ups are the front door, not the whole house.
 
-This plugin puts your SendBeam forms on a WordPress site without copying embed code around:
+This plugin puts your SendBeam forms on a WordPress site without copying embed code around. Each feature below links to its own guide in the [SendBeam documentation](https://sendbeam.io/docs/wordpress?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing).
 
-* **SendBeam Form block** — pick a form, set a height, done. Works in posts, pages, templates and the site editor.
-* **Shortcodes** — `[sendbeam_form id="…"]`, `[sendbeam_contact id="…"]` and `[sendbeam_popup_button]` for widgets, page builders and the classic editor.
-* **Pop-up** — show a signup form in a modal after a delay or from a floating button, on every page, posts only, pages only or the home page; hidden for a day, a week or for good once a visitor closes it.
-* **Pop-up styles** — four looks for the modal: split with image, editorial, bold colour and slide-in, each with its own image, eyebrow, button label and optional subscriber count, chosen per pop-up.
-* **Forms inside posts** — add a sign-up form to every post, or to the posts in chosen categories, after a paragraph you pick, in the middle or at the end. No post is edited, the rule for a post's own category wins, and a post that already has a SendBeam form, or that you mark "Do not add a sign-up form", is left alone.
-* **Interest tags from categories** — people who sign up on a post can be tagged with that post's category (or the primary category Yoast SEO or Rank Math set), so you can email the people who read about one subject.
-* **Email new posts** — SendBeam emails each new post to your subscribers as it is published, or sends a daily or weekly round-up, to everyone or to one list. It starts with your next post; nothing already published is sent.
-* **Bring your subscribers** — move confirmed subscribers over from MailPoet, The Newsletter Plugin or Email Subscribers & Newsletters, with when and where each one signed up. People who unsubscribed come over unsubscribed; anyone unconfirmed is left behind; nobody is emailed by the move.
-* **Form numbers** — views, sign-ups and the sign-up rate of each form on the Forms screen, and the busiest forms on the WordPress Dashboard.
+= Quick actions =
+
+* **Set up a goal by answering a few questions** — collect sign-ups, show a pop-up, add a contact form, add sign-ups from your other form plugins, turn shoppers into subscribers, send your site's email, or bring in the people you already have. The recommended answer is already picked at every step. [How Quick actions work](https://sendbeam.io/docs/wordpress/quick-actions?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing).
+
+= Forms and pop-ups =
+
+* **SendBeam Form block** — pick a form, set a height, done. Works in posts, pages, templates and the site editor. [Forms on a page](https://sendbeam.io/docs/wordpress/forms?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing).
+* **Shortcodes** — `[sendbeam_form id="…"]`, `[sendbeam_contact id="…"]` and `[sendbeam_popup_button]` for widgets, page builders and the classic editor. [Shortcode reference](https://sendbeam.io/docs/wordpress/forms?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing#shortcodes).
 * **A default form** — set it once under SendBeam → Forms and every block and shortcode without an ID uses it.
-* **Form plugins** — send the people who fill in forms built with Contact Form 7, Elementor Pro, WPForms, Gravity Forms or Fluent Forms to SendBeam, onto the list and with the tag you choose. Switched on form by form, and only for people who ticked your consent field or filled in a form you marked as a signup form.
-* **Site email** — send everything WordPress sends with `wp_mail()` (WooCommerce order confirmations, password resets, form and comment notifications, plugin alerts) through your verified SendBeam domain. No SMTP host, port or password: one API key, one switch, a test button, and a searchable log of every message with what became of it and which plugin asked for it.
-* **E-commerce events** (WooCommerce) — feed SendBeam's native Cart Abandoned, Product Viewed and Order Placed automation triggers. Order placed fires once, when the order is paid, and keeps a running lifetime-value total on the contact. Each event has its own switch, off by default. Works with both the classic checkout and the block checkout WooCommerce installs.
+* **Pop-up** — show a signup form in a modal after a delay or from a floating button, on every page, posts only, pages only or the home page; hidden for a day, a week or for good once a visitor closes it. [How to add a pop-up form in WordPress](https://sendbeam.io/docs/wordpress/popups?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing).
+* **Pop-up styles** — four looks for the modal: split with image, editorial, bold colour and slide-in, each with its own image, eyebrow, button label and optional subscriber count, chosen per pop-up. [Pop-up styles](https://sendbeam.io/docs/wordpress/popups?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing#styles).
+* **Form numbers** — views, sign-ups and the sign-up rate of each form on the Forms screen, and the busiest forms on the WordPress Dashboard.
+
+= Forms inside posts =
+
+* **A form in every post, or in chosen categories** — after a paragraph you pick, in the middle or at the end. No post is edited, the rule for a post's own category wins, and a post that already has a SendBeam form, or that you mark "Do not add a sign-up form", is left alone. [How to add a signup form to WordPress posts by category](https://sendbeam.io/docs/wordpress/forms-in-posts?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing).
+* **Interest tags from categories** — people who sign up on a post can be tagged with that post's category (or the primary category Yoast SEO or Rank Math set), so you can email the people who read about one subject. [Tagging people by category](https://sendbeam.io/docs/wordpress/forms-in-posts?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing#tagging).
+
+= Grow your list =
+
+* **Opt-in boxes** — a subscribe box on registration, comment forms and WooCommerce checkout, never pre-ticked. [How to collect opt-ins from WordPress](https://sendbeam.io/docs/wordpress/audience?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing).
+* **Form plugins** — send the people who fill in forms built with Contact Form 7, Elementor Pro, WPForms, Gravity Forms or Fluent Forms to SendBeam, onto the list and with the tag you choose. Switched on form by form, and only for people who ticked your consent field or filled in a form you marked as a signup form. [How to connect WordPress form plugins](https://sendbeam.io/docs/wordpress/form-plugins?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing).
+* **Contact Form 7 consent box** — name the consent field on a form's SendBeam tab and only the people who tick it join your list. [Contact Form 7 set-up](https://sendbeam.io/docs/wordpress/form-plugins?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing#consent).
+* **Bring your subscribers** — move confirmed subscribers over from MailPoet, The Newsletter Plugin or Email Subscribers & Newsletters, with when and where each one signed up. People who unsubscribed come over unsubscribed; anyone unconfirmed is left behind; nobody is emailed by the move. [How to import subscribers from a WordPress newsletter plugin](https://sendbeam.io/docs/wordpress/import-subscribers?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing).
+
+= Email new posts =
+
+* **Your posts, emailed** — SendBeam emails each new post to your subscribers as it is published, or sends a daily or weekly round-up, to everyone or to one list. It starts with your next post; nothing already published is sent. [How to email new WordPress posts to subscribers](https://sendbeam.io/docs/wordpress/email-new-posts?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing).
+
+= Site email =
+
+* **Everything `wp_mail()` sends, from your own domain** — WooCommerce order confirmations, password resets, form and comment notifications and plugin alerts go through your verified SendBeam domain. No SMTP host, port or password: one API key, one switch, a test button, and a searchable log of every message with what became of it and which plugin asked for it. [How to send WordPress site email](https://sendbeam.io/docs/wordpress/site-email?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing).
+
+= E-commerce (WooCommerce) =
+
+* **Events for automations** — feed SendBeam's native Cart Abandoned, Product Viewed and Order Placed automation triggers. Order placed fires once, when the order is paid, and keeps a running lifetime-value total on the contact. Each event has its own switch, off by default. Works with both the classic checkout and the block checkout. [E-commerce events](https://sendbeam.io/docs/ecommerce?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing).
+
+= Connecting =
 
 It has its own menu in wp-admin, with a page per section — Overview, Forms, Pop-ups, Audience, Site email, E-commerce, Settings and Help — and walks a new site through connecting, verifying its sending domain, switching on site email and placing a form the first time it is activated. That guide can be skipped a step at a time or left entirely; every step is also on the Overview.
 
-**Connecting** is one button: tick what this site may do, sign in or create your account in the window that opens, and the key arrives on its own. You choose the domain you send from — this site's, or a brand domain you own — and the plugin shows you its DNS records, checks them again on its own for a day afterwards, and switches your site email on once they are live. If you did not give a permission, the step that needs it offers to reconnect; disconnecting revokes this site's key and leaves everything in your workspace where it is.
+Connecting is one button: tick what this site may do, sign in or create your account in the window that opens, and the key arrives on its own. You choose the domain you send from — this site's, or a brand domain you own — and the plugin shows you its DNS records, checks them again on its own for a day afterwards, and switches your site email on once they are live. If you did not give a permission, the step that needs it offers to reconnect; disconnecting revokes this site's key and leaves everything in your workspace where it is. [Connecting the plugin](https://sendbeam.io/docs/wordpress/connecting?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing).
 
 Forms are shown exactly as configured in SendBeam (fields, double opt-in, the thank-you message, the list they join), so changing a form there changes it on your site straight away. Displaying a form makes no request from your server — the visitor's browser fetches it. Site email, when you switch it on, is one HTTPS call per message to SendBeam's API.
 
@@ -70,23 +95,57 @@ What SendBeam does at that moment, in your workspace, is decided by the boxes yo
 
 **Product catalogue** (WooCommerce only, once e-commerce is switched on) posts your published products to `https://sendbeam.io/api/v1/ecommerce/products` with your API key — each product's id, name, SKU, price and currency, page address, main image address, categories and variations (id, name, price) — so emails can show them. It sends them all once, then each product again when it is saved, and asks SendBeam to remove one when it is trashed or deleted. Pressing **Sync products now** sends them all again. Nothing about your customers is sent.
 
-Full setup documentation: [sendbeam.io/docs/wordpress](https://sendbeam.io/docs/wordpress). See also the [SendBeam privacy policy](https://sendbeam.io/legal/privacy) and [terms](https://sendbeam.io/legal/terms).
+Full setup documentation: [sendbeam.io/docs/wordpress](https://sendbeam.io/docs/wordpress?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing). See also the [SendBeam privacy policy](https://sendbeam.io/legal/privacy?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing) and [terms](https://sendbeam.io/legal/terms?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing).
 
 = Requirements =
 
-A SendBeam account (the Free plan is enough) with at least one form. Form IDs are shown under Forms → your form → Embed.
+WordPress 6.1 or later, PHP 7.4 or later, and a SendBeam account. The [Free plan](https://sendbeam.io/pricing?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing) is enough, and Connect creates the account and a first form for you if you do not have one.
 
 == Installation ==
 
-1. Install and activate the plugin. Activating it once takes you to **SendBeam → Set up**, a four-step guide. Every step can be skipped, and **Go back to the Dashboard** leaves it — nothing has to be done now, and everything on it is also on the Overview.
+**Automatic:** in wp-admin go to Plugins → Add New, search for "SendBeam", then Install Now and Activate.
+
+**Manual:** download the zip from this page, upload it under Plugins → Add New → Upload Plugin, and activate it.
+
+Then follow the guide that opens, or read [getting started with SendBeam](https://sendbeam.io/docs/getting-started?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing):
+
+1. Activate the plugin. Activating it once takes you to **SendBeam → Set up**, a four-step guide. Every step can be skipped, and **Go back to the Dashboard** leaves it — nothing has to be done now, and everything on it is also on the Overview.
 2. **Connect.** Press **Connect SendBeam**. Create your account or sign in in the window that opens, tick what this site may do, and the key arrives on its own — there is nothing to copy. If you already have an API key, "I already have an API key" on the same screen still takes one, and so does **SendBeam → Settings → Advanced**.
-3. **Verify your sending domain.** The plugin shows the records as a table of Type, Host and Value, each value a field that copies when you click it, with a column saying which are live yet — or it sets them up for you where your registrar supports that, and brings you back here when it has. DNS changes can take up to 24 hours to spread, so the site checks again every hour for a day and you can close the tab. Nothing SendBeam sends for you leaves your own domain until this is done.
-4. **Site email**, if you want it: one switch, and a test email that tells you in the page whether it worked — and, if it did not, what went wrong, what it means, what to do about it, and a block of detail you can copy into a support message.
-5. **Put a form on the site.** Add the **SendBeam Form** block to a post or page, or use `[sendbeam_form]` anywhere shortcodes work. Pick which form is the default under **SendBeam → Forms**.
+3. **Verify your sending domain.** The plugin shows the records as a table of Type, Host and Value, each value a field that copies when you click it, with a column saying which are live yet — or it sets them up for you where your registrar supports that, and brings you back here when it has. DNS changes can take up to 24 hours to spread, so the site checks again every hour for a day and you can close the tab. Nothing SendBeam sends for you leaves your own domain until this is done. [Setting up your sending domain](https://sendbeam.io/docs/getting-started/sending-domain?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing).
+4. **Site email**, if you want it: one switch, and a test email that tells you in the page whether it worked — and, if it did not, what went wrong, what it means, what to do about it, and a block of detail you can copy into a support message. [Site email](https://sendbeam.io/docs/wordpress/site-email?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing).
+5. **Put a form on the site.** Add the **SendBeam Form** block to a post or page, or use `[sendbeam_form]` anywhere shortcodes work. Pick which form is the default under **SendBeam → Forms**. [Forms on a page](https://sendbeam.io/docs/wordpress/forms?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing).
 
 Hosts and agencies who set the plugin up themselves can switch the first-run guide off entirely with `add_filter( 'sendbeam_setup_wizard', '__return_false' );`.
 
 == Frequently Asked Questions ==
+
+= Is SendBeam free? =
+
+There is a Free plan with 500 contacts and 2,000 emails a month, and paid plans for more. See [SendBeam pricing](https://sendbeam.io/pricing?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing).
+
+= How do I connect the plugin to SendBeam? =
+
+Press **Connect SendBeam**, sign in or create an account, and tick what this site may do. The key arrives on its own. See [connecting the plugin](https://sendbeam.io/docs/wordpress/connecting?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing).
+
+= I already use another email provider. Can I move? =
+
+Yes. See [moving in to SendBeam](https://sendbeam.io/docs/getting-started/moving-in?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing). If your subscribers are in MailPoet, The Newsletter Plugin or Email Subscribers & Newsletters on this site, the plugin can [import them with their consent records](https://sendbeam.io/docs/wordpress/import-subscribers?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing).
+
+= How do I set up my sending domain? =
+
+Connect adds it for you and shows the DNS records to add. See [setting up your sending domain](https://sendbeam.io/docs/getting-started/sending-domain?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing).
+
+= Is there an API? =
+
+Yes. See the [SendBeam API documentation](https://sendbeam.io/docs/api?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing).
+
+= How is my subscribers' data handled? =
+
+The External service section above lists everything the plugin sends. See also the [SendBeam privacy policy](https://sendbeam.io/legal/privacy?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing) and [how SendBeam keeps your account secure](https://sendbeam.io/security?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing).
+
+= Where can I get help? =
+
+**SendBeam → Help** has the documentation links and a status block to copy into a message. You can also [contact SendBeam support](https://sendbeam.io/contact?s=support&utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing).
 
 = Where did Settings → SendBeam go? =
 
@@ -110,7 +169,7 @@ Thirty days by default; **SendBeam → Site email → Keep log entries for** off
 
 = The test email says it failed. What now? =
 
-The failure card on **SendBeam → Site email** says what went wrong, what it means and what to do, and has a **Details for support** block underneath it — the WordPress and PHP versions, where this site's key is kept (never the key itself), the sending domain and its state, the HTTP status and the raw error, all captured at the moment the send failed rather than whenever you get round to writing. Press **Copy these details** and paste them into an email to support@sendbeam.io.
+The failure card on **SendBeam → Site email** says what went wrong, what it means and what to do, and has a **Details for support** block underneath it — the WordPress and PHP versions, where this site's key is kept (never the key itself), the sending domain and its state, the HTTP status and the raw error, all captured at the moment the send failed rather than whenever you get round to writing. Press **Copy these details** and paste them into a message to [SendBeam support](https://sendbeam.io/contact?s=support&utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing).
 
 = Where do I find a form ID? =
 
@@ -122,7 +181,7 @@ Raise the height: in the block's settings sidebar, or with `[sendbeam_form id="�
 
 = Can I open the pop-up from my own link or button? =
 
-Yes. Give any element `data-sendbeam-open="<the pop-up form's ID>"`, or use `[sendbeam_popup_button label="Subscribe"]`. Pages where the pop-up is not shown automatically still get the loader when the button is on them.
+Yes. Give any element `data-sendbeam-open="<the pop-up form's ID>"`, or use `[sendbeam_popup_button label="Subscribe"]`. Pages where the pop-up is not shown automatically still get the loader when the button is on them. See [opening a pop-up from a button](https://sendbeam.io/docs/wordpress/popups?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing#from-a-button).
 
 = Does this replace my site's own email sending? =
 
@@ -130,7 +189,7 @@ No. WordPress keeps sending its own mail. SendBeam only receives what visitors s
 
 = What does Site email change? =
 
-With it on, every email WordPress sends goes through SendBeam's API instead of the server's `mail()` function, from your verified domain, so it stops landing in spam. WooCommerce, membership, booking and form plugins all use `wp_mail()`, so they are covered without any setting of their own. Turn it off and everything goes back to how it was.
+With it on, every email WordPress sends goes through SendBeam's API instead of the server's `mail()` function, from your verified domain, so it stops landing in spam. WooCommerce, membership, booking and form plugins all use `wp_mail()`, so they are covered without any setting of their own. Turn it off and everything goes back to how it was. See [how to send WordPress site email](https://sendbeam.io/docs/wordpress/site-email?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing).
 
 = Does the plugin tell me if something is wrong? =
 
@@ -146,7 +205,7 @@ Only what you actually use, and the plugin works with less:
 * **Tags (read and write)** — only if a connected form adds a tag.
 * **Send site email** (`transactional:send`) — only if you switch on Site email.
 
-Placing a form or a pop-up needs no key at all. Make a separate key for each site under Settings → API keys in SendBeam, and you can define `SENDBEAM_API_KEY` in `wp-config.php` instead of saving it in the database.
+Placing a form or a pop-up needs no key at all. Make a separate key for each site under Settings → API keys in SendBeam, and you can define `SENDBEAM_API_KEY` in `wp-config.php` instead of saving it in the database. See [what each permission allows](https://sendbeam.io/docs/wordpress/connecting?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing#permissions).
 
 = Can I send from a domain that is not this site's? =
 
@@ -170,7 +229,7 @@ Yes. Each is set up where that plugin keeps its own settings, and SendBeam → A
 * **Gravity Forms** — open **Settings → SendBeam** on a form and add a feed. Map the fields, and use conditional logic if you like.
 * **Fluent Forms** — choose the forms on **SendBeam → Audience**.
 
-A form sends someone only when they ticked the consent field you named, or when you have marked it as a signup form that people fill in to subscribe. The subscription happens straight after the form is submitted, so the visitor's form is never slowed down, and each attempt appears under Recent subscriptions.
+A form sends someone only when they ticked the consent field you named, or when you have marked it as a signup form that people fill in to subscribe. The subscription happens straight after the form is submitted, so the visitor's form is never slowed down, and each attempt appears under Recent subscriptions. See [how to connect WordPress form plugins](https://sendbeam.io/docs/wordpress/form-plugins?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wp_org_repo_listing).
 
 = What about emails with attachments? =
 
@@ -179,6 +238,10 @@ They are left to the server's own mailer for now, and the email log on SendBeam 
 = Does it work with caching plugins? =
 
 Yes. The form is an iframe and the pop-up is a script tag, both cache-safe.
+
+= Is the plugin available in my language? =
+
+Yes, in 39 languages as well as English: Arabic, Bulgarian, Chinese (Simplified and Traditional), Croatian, Czech, Danish, Dutch, Estonian, Finnish, French, German (both the informal du and the formal Sie), Greek, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Latvian, Lithuanian, Maltese, Norwegian, Polish, Portuguese (Brazil and Portugal), Romanian, Russian, Slovak, Slovenian, Spanish, Swedish, Thai, Turkish, Ukrainian, Vietnamese and Welsh. The plugin's screens, the block and the sign-up and sign-in steps follow the language chosen under Settings → General, or in your own profile. To help translate it into another language, visit [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/sendbeam/).
 
 == Screenshots ==
 
@@ -195,6 +258,15 @@ Yes. The form is an iframe and the pop-up is a script tag, both cache-safe.
 11. Help: documentation, the set-up guide and a system-status block to copy for support.
 
 == Changelog ==
+
+= 1.8.8 =
+* The plugin now speaks 39 languages, up from English only: every screen, the block in the editor, the sign-up and sign-in steps, and the words visitors see around a form. Right-to-left languages are laid out right to left.
+* A form you delete or pause in SendBeam disappears from your site straight away, with no empty box left behind. A paused form comes back when you publish it again.
+* Far fewer requests to SendBeam: visitors' pages check the list of forms once an hour instead of every five minutes, with one request instead of two. The plugin's own screens still show changes at once.
+* Overview: the subscriber and list figures are shown for sites connected only to show forms, and a figure that cannot be shown says why.
+* Quick actions: no PHP warning on a Contact Form 7 form that already has SendBeam settings.
+* Forms inside posts: saving your rules no longer says a pop-up was saved, and the forms list shows when a rule already places a form in posts.
+* Deleting the plugin now also removes its saved copies of your forms, lists and plan figures, and each person's screen settings.
 
 = 1.8.7 =
 * Connecting to SendBeam now starts only when you press Connect: before, opening the plugin's screens on a site not yet connected already told SendBeam the site's address and the administrator's email address. The readme's list of what is sent to SendBeam now also covers the product catalogue and the items in an order.

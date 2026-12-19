@@ -69,6 +69,27 @@ function sendbeam_usage_meters( $usage ) {
 }
 
 /**
+ * A meter's name in the site's language. SendBeam sends an English label;
+ * the four meters shown here are named by the plugin, anything else keeps it.
+ *
+ * @param array $m A meter.
+ * @return string
+ */
+function sendbeam_meter_label( $m ) {
+	switch ( isset( $m['key'] ) ? $m['key'] : '' ) {
+		case 'emails':
+			return __( 'Emails this month', 'sendbeam' );
+		case 'contacts':
+			return __( 'Contacts', 'sendbeam' );
+		case 'domains':
+			return __( 'Sending domains', 'sendbeam' );
+		case 'automations':
+			return __( 'Live automations', 'sendbeam' );
+	}
+	return isset( $m['label'] ) ? (string) $m['label'] : '';
+}
+
+/**
  * A meter's share of its limit, 0–100.
  *
  * @param array $m A meter.
@@ -142,22 +163,23 @@ function sendbeam_usage_section() {
 		return;
 	}
 	$resets = ! empty( $usage['period']['resets_at'] ) ? strtotime( (string) $usage['period']['resets_at'] ) : false;
-	$when   = $resets ? wp_date( 'j F', $resets ) : '';
-	$press  = sendbeam_usage_pressing( $usage );
+	/* translators: Day and month, e.g. 13 December. See https://www.php.net/manual/datetime.format.php */
+	$when  = $resets ? wp_date( __( 'j F', 'sendbeam' ), $resets ) : '';
+	$press = sendbeam_usage_pressing( $usage );
 
 	if ( $press ) {
 		$share = sendbeam_meter_share( $press );
 		echo '<section class="sb-usage-warn" aria-label="' . esc_attr__( 'Plan usage warning', 'sendbeam' ) . '">';
 		echo '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 2 21h20L12 3zM12 10v5M12 18v.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-		echo '<p><b>' . esc_html(
-			sprintf(
-				/* translators: 1: percentage used, 2: limit, 3: what is counted, e.g. Emails this month */
-				__( 'You have used %1$d%% of your %2$s %3$s.', 'sendbeam' ),
-				$share,
-				number_format_i18n( (int) $press['limit'] ),
-				strtolower( (string) $press['label'] )
-			)
-		) . '</b> ';
+		$limit = sendbeam_number( (int) $press['limit'] );
+		if ( 'emails' === $press['key'] ) {
+			/* translators: 1: percentage used, 2: the monthly email limit, a number */
+			$used = sprintf( __( 'You have used %1$d%% of your %2$s emails this month.', 'sendbeam' ), $share, $limit );
+		} else {
+			/* translators: 1: percentage used, 2: the contact limit, a number */
+			$used = sprintf( __( 'You have used %1$d%% of your %2$s contacts.', 'sendbeam' ), $share, $limit );
+		}
+		echo '<p><b>' . esc_html( $used ) . '</b> ';
 		if ( '' !== $when && 'emails' === $press['key'] ) {
 			/* translators: %s: the date the monthly count starts again */
 			echo '<span>' . esc_html( sprintf( __( 'At the limit, sending waits until %s. Upgrade for more, with nothing to set up again.', 'sendbeam' ), $when ) ) . '</span>';
@@ -186,13 +208,13 @@ function sendbeam_usage_section() {
 			'<div class="sb-meter"><div class="sb-meter__top"><span>%1$s</span><span>%2$s</span></div>' .
 			'<div class="sb-meter__bar" role="meter" aria-valuemin="0" aria-valuemax="%3$d" aria-valuenow="%4$d" aria-label="%1$s">' .
 			'<span class="sb-meter__fill sb-meter__fill--%5$s" style="width:%6$d%%"></span></div></div>',
-			esc_html( (string) $m['label'] ),
+			esc_html( sendbeam_meter_label( $m ) ),
 			wp_kses(
 				sprintf(
 					/* translators: 1: amount used, 2: the limit */
 					__( '<b>%1$s</b> of %2$s', 'sendbeam' ),
-					number_format_i18n( (int) $m['used'] ),
-					number_format_i18n( (int) $m['limit'] )
+					sendbeam_number( (int) $m['used'] ),
+					sendbeam_number( (int) $m['limit'] )
 				),
 				array( 'b' => array() )
 			),
@@ -230,6 +252,23 @@ function sendbeam_look_icon( $name, $size = 20 ) {
 }
 
 /**
+ * Why a tile has no figure, and the one action that fixes it: this site's key
+ * was not given read access to it. Escaped HTML.
+ *
+ * @return string
+ */
+function sendbeam_tile_missing_note() {
+	if ( function_exists( 'sendbeam_connected_via_connect' ) && sendbeam_connected_via_connect() && function_exists( 'sendbeam_connect_start_url' ) ) {
+		return sprintf(
+			'<a href="%s">%s</a>',
+			esc_url( sendbeam_connect_start_url( true ) ),
+			esc_html__( 'Reconnect to show it', 'sendbeam' )
+		);
+	}
+	return esc_html__( 'This site\'s key cannot read it', 'sendbeam' );
+}
+
+/**
  * The figures across the top of the Overview, each with its icon.
  *
  * @param array<int,mixed>|null $forms       The workspace's forms.
@@ -252,14 +291,18 @@ function sendbeam_overview_tiles( $forms, $lists, $subscribers ) {
 	);
 	echo '<section class="sb-tiles" aria-label="' . esc_attr__( 'This workspace', 'sendbeam' ) . '">';
 	foreach ( $tiles as $t ) {
+		// A figure the key cannot read says so, with the one action that fixes it, never a bare dash (#10).
+		$missing = null === $t[3];
+		$note    = $missing ? sendbeam_tile_missing_note() : esc_html( $t[4] );
 		printf(
 			'<div class="sb-tile"><div class="sb-tile__head"><span class="sb-badge-icon sb-badge-icon--%1$s">%2$s</span><span>%3$s</span></div>' .
-			'<span class="sb-tile__fig">%4$s</span><span class="sb-note">%5$s</span></div>',
+			'<span class="sb-tile__fig%6$s">%4$s</span><span class="sb-note">%5$s</span></div>',
 			esc_attr( $t[1] ),
 			sendbeam_look_icon( $t[0], 18 ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG, attribute escaped inside.
 			esc_html( $t[2] ),
-			null === $t[3] ? '&mdash;' : esc_html( number_format_i18n( (int) $t[3] ) ),
-			esc_html( $t[4] )
+			$missing ? esc_html__( 'Not shared', 'sendbeam' ) : esc_html( sendbeam_number( (int) $t[3] ) ),
+			$note, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where it is built.
+			$missing ? ' sb-tile__fig--missing' : ''
 		);
 	}
 	echo '</section>';

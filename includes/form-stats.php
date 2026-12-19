@@ -24,7 +24,7 @@ function sendbeam_form_rate( $form ) {
 	if ( ! isset( $form['conversion_rate'] ) || null === $form['conversion_rate'] || ! is_numeric( $form['conversion_rate'] ) ) {
 		return '—';
 	}
-	return number_format_i18n( 100 * (float) $form['conversion_rate'], 1 ) . '%';
+	return sendbeam_number( 100 * (float) $form['conversion_rate'], 1, '%' );
 }
 
 /** Only for people who manage the site, and only once a key is saved. */
@@ -60,9 +60,9 @@ function sendbeam_dashboard_widget() {
 	);
 	printf(
 		'<p><strong>%1$s</strong> %2$s &middot; <strong>%3$s</strong> %4$s</p>',
-		esc_html( number_format_i18n( $signups ) ),
+		esc_html( sendbeam_number( $signups ) ),
 		esc_html( _n( 'sign-up', 'sign-ups', $signups, 'sendbeam' ) ),
-		esc_html( number_format_i18n( $views ) ),
+		esc_html( sendbeam_number( $views ) ),
 		esc_html( _n( 'view', 'views', $views, 'sendbeam' ) )
 	);
 	echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Form', 'sendbeam' ) . '</th><th>' . esc_html__( 'Views', 'sendbeam' ) . '</th><th>' . esc_html__( 'Sign-ups', 'sendbeam' ) . '</th><th>' . esc_html__( 'Rate', 'sendbeam' ) . '</th></tr></thead><tbody>';
@@ -70,8 +70,8 @@ function sendbeam_dashboard_widget() {
 		printf(
 			'<tr><td>%1$s</td><td>%2$s</td><td>%3$s</td><td>%4$s</td></tr>',
 			esc_html( isset( $form['name'] ) && '' !== $form['name'] ? (string) $form['name'] : __( '(untitled form)', 'sendbeam' ) ),
-			esc_html( number_format_i18n( (int) ( $form['views'] ?? 0 ) ) ),
-			esc_html( number_format_i18n( (int) ( $form['submissions'] ?? 0 ) ) ),
+			esc_html( sendbeam_number( (int) ( $form['views'] ?? 0 ) ) ),
+			esc_html( sendbeam_number( (int) ( $form['submissions'] ?? 0 ) ) ),
 			esc_html( sendbeam_form_rate( $form ) )
 		);
 	}

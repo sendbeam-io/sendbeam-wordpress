@@ -150,7 +150,8 @@ function sendbeam_workspace_recent() {
 		$long  = wp_date( get_option( 'date_format' ), $at );
 		$short = wp_date( 'Y-m-d', $at ) === $today
 			? wp_date( get_option( 'time_format' ), $at )
-			: wp_date( 'j M', $at );
+			/* translators: Short day and month, e.g. 13 Dec. See https://www.php.net/manual/datetime.format.php */
+			: wp_date( __( 'j M', 'sendbeam' ), $at );
 
 		printf(
 			'<li><span class="sb-recent__when"><span class="sb-recent__long">%1$s</span>' .
@@ -1011,7 +1012,7 @@ function sendbeam_connect_granted_list() {
 			continue;
 		}
 		if ( 'domain' === $scope && '' !== $domain ) {
-			/* translators: %s: the sending domain actually set up, e.g. mail.harbourlane.co.uk */
+			/* translators: %s: a domain name, e.g. harbourlane.co.uk */
 			$out[] = sprintf( __( "Set up this site's sending domain (%s) in SendBeam", 'sendbeam' ), $domain );
 			continue;
 		}
@@ -1028,7 +1029,8 @@ function sendbeam_connect_granted_list() {
  */
 function sendbeam_stat( $label, $value ) {
 	echo '<div><span class="sb-label">' . esc_html( $label ) . '</span>';
-	echo '<span class="sb-fig">' . ( null === $value ? '&mdash;' : esc_html( number_format_i18n( $value ) ) ) . '</span></div>';
+	// A figure the key cannot read says so in words, never a bare dash (#10).
+	echo '<span class="sb-fig">' . ( null === $value ? esc_html__( 'Not shared', 'sendbeam' ) : esc_html( sendbeam_number( $value ) ) ) . '</span></div>';
 }
 
 /* ----------------------------------------------------------------- Forms */
@@ -1286,7 +1288,7 @@ function sendbeam_screen_sync( $lists ) {
 			checked( ! empty( $sync[ $key ] ), true, false ),
 			$meta[1] ? '' : 'disabled',
 			esc_html( $meta[0] ),
-			$meta[1] ? '' : ' <span class="sb-note" style="margin-left:8px">' . esc_html__( 'WooCommerce is not active on this site.', 'sendbeam' ) . '</span>'
+			$meta[1] ? '' : ' <span class="sb-note" style="margin-inline-start:8px">' . esc_html__( 'WooCommerce is not active on this site.', 'sendbeam' ) . '</span>'
 		);
 	}
 
@@ -1411,7 +1413,7 @@ function sendbeam_popup_row( $i, $rule ) {
 							<option value="<?php echo esc_attr( $id ); ?>" <?php selected( $rule['form'], $id ); ?>><?php echo esc_html( $label ); ?></option>
 						<?php endforeach; ?>
 						<?php if ( '' !== $rule['form'] && ! isset( $choices[ $rule['form'] ] ) ) : ?>
-							<option value="<?php echo esc_attr( $rule['form'] ); ?>" selected><?php echo esc_html( sendbeam_form_gone( $rule['form'] ) ? __( 'A form that is not in your workspace any more', 'sendbeam' ) : sprintf( /* translators: %s: id */ __( 'Saved form %s', 'sendbeam' ), substr( $rule['form'], 0, 8 ) ) ); ?></option>
+							<option value="<?php echo esc_attr( $rule['form'] ); ?>" selected><?php echo esc_html( sendbeam_form_gone( $rule['form'] ) ? __( 'A form that is not in your workspace any more', 'sendbeam' ) : sprintf( /* translators: %s: the first characters of the form ID */ __( 'Saved form %s', 'sendbeam' ), substr( $rule['form'], 0, 8 ) ) ); ?></option>
 						<?php endif; ?>
 					</select>
 					<?php if ( '' !== $rule['form'] && sendbeam_form_gone( $rule['form'] ) ) : ?>

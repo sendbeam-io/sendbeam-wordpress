@@ -178,8 +178,8 @@ function sendbeam_remote_forms( $force = false ) {
 /**
  * Is this form known NOT to be in the connected workspace any more?
  *
- * Read from the cached list only, never the network, so it is cheap enough
- * for the front end. True only when the list is known and the form is not on
+ * Read from the cached list only, so a visitor's page never waits for it. An
+ * old list is refreshed after the page is sent (cache-refresh.php). True only when the list is known and the form is not on
  * it: a form this site cannot check (no cache yet, SendBeam unreachable) is
  * given the benefit of the doubt, as before.
  *
@@ -200,6 +200,7 @@ function sendbeam_form_gone( $id ) {
 			return false;
 		}
 	}
+	sendbeam_refresh_held_forms();
 	return true;
 }
 
@@ -286,7 +287,8 @@ function sendbeam_lists( $force = false ) {
 	// contact count instead of its own. One request per list, all at once.
 	$paths = array();
 	foreach ( $rows as $row ) {
-		if ( isset( $row['id'] ) ) {
+		// SendBeam sends each list's member_count with the list (lists:read); ask the list only when it did not.
+		if ( isset( $row['id'] ) && ! ( isset( $row['member_count'] ) && is_numeric( $row['member_count'] ) ) ) {
 			$paths[ (string) $row['id'] ] = '/api/v1/lists/' . rawurlencode( (string) $row['id'] ) . '/contacts?limit=1';
 		}
 	}
@@ -296,10 +298,14 @@ function sendbeam_lists( $force = false ) {
 		if ( ! isset( $row['id'] ) ) {
 			continue;
 		}
-		$count   = null;
-		$counted = $counts[ (string) $row['id'] ];
-		if ( $counted['ok'] && isset( $counted['data']['pagination']['total'] ) ) {
-			$count = (int) $counted['data']['pagination']['total'];
+		$count = null;
+		if ( isset( $row['member_count'] ) && is_numeric( $row['member_count'] ) ) {
+			$count = (int) $row['member_count'];
+		} elseif ( isset( $counts[ (string) $row['id'] ] ) ) {
+			$counted = $counts[ (string) $row['id'] ];
+			if ( $counted['ok'] && isset( $counted['data']['pagination']['total'] ) ) {
+				$count = (int) $counted['data']['pagination']['total'];
+			}
 		}
 		$out[] = array(
 			'id'           => (string) $row['id'],
@@ -448,6 +454,15 @@ function sendbeam_subscriber_count( $force = false ) {
 		}
 	}
 
+	// GET /lists carries the workspace's distinct subscribed total, a count with no contact details, so a site
+	// that only shows forms can read it. Older SendBeam answers without it: then ask /contacts, as before.
+	$lists = sendbeam_api_get( '/api/v1/lists' );
+	if ( $lists['ok'] && isset( $lists['data']['total_subscribers'] ) && is_numeric( $lists['data']['total_subscribers'] ) ) {
+		$total = (int) $lists['data']['total_subscribers'];
+		set_transient( SENDBEAM_CACHE_SUBS, $total, SENDBEAM_CACHE_TTL );
+		return $total;
+	}
+
 	$result = sendbeam_api_get( '/api/v1/contacts?limit=1&status=subscribed' );
 	if ( ! $result['ok'] || ! isset( $result['data']['pagination']['total'] ) ) {
 		set_transient( SENDBEAM_CACHE_SUBS, 'missing', SENDBEAM_CACHE_TTL );
@@ -511,11 +526,10 @@ function sendbeam_overview_prefetch() {
 		return;
 	}
 	$want = array(
-		'/api/v1/forms'                              => false === get_transient( SENDBEAM_CACHE_CONN ) || false === get_transient( SENDBEAM_CACHE_FORMS ),
-		'/api/v1/lists'                              => false === get_transient( SENDBEAM_CACHE_LISTS ),
-		'/api/v1/contacts?limit=1&status=subscribed' => false === get_transient( SENDBEAM_CACHE_SUBS ),
-		'/api/v1/plan'                               => false === get_transient( SENDBEAM_CACHE_PLAN ),
-		'/api/v1/connect/status'                     => false === get_transient( sendbeam_connect_status_key() ),
+		'/api/v1/forms'          => false === get_transient( SENDBEAM_CACHE_CONN ) || false === get_transient( SENDBEAM_CACHE_FORMS ),
+		'/api/v1/lists'          => false === get_transient( SENDBEAM_CACHE_LISTS ) || false === get_transient( SENDBEAM_CACHE_SUBS ),
+		'/api/v1/plan'           => false === get_transient( SENDBEAM_CACHE_PLAN ),
+		'/api/v1/connect/status' => false === get_transient( sendbeam_connect_status_key() ),
 	);
 	sendbeam_prefetch( array_keys( array_filter( $want ) ) );
 }

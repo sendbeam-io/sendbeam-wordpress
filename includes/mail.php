@@ -1054,14 +1054,10 @@ function sendbeam_shared_sender_hosts() {
 /**
  * Is this address on one of those hosts?
  *
- * An exact match, never "somewhere under the app's domain". A customer whose
- * site is a subdomain of SendBeam's own — which every site on the staging
- * host is, and which any customer using a `*.sendbeam.io` address would be —
- * was being told that their own verified domain was SendBeam's shared
- * address. `post.` and `mail.` are the two hosts the platform actually sends
- * shared mail from; nothing else under that domain is shared, and a domain
- * that is the site's own verified sending domain is never reached by this at
- * all, because the caller settles that first.
+ * An exact match, never "somewhere under the app's domain". A site whose own
+ * verified domain is a subdomain of SendBeam's sends as itself, not from a
+ * shared address. A domain that is the site's own verified sending domain
+ * never reaches this: the caller settles that first.
  *
  * @param string $host The From address's host.
  * @return bool

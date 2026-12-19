@@ -254,7 +254,7 @@ function sendbeam_quick_lists() {
 			$out[ (string) $list['id'] ] = null === $count
 				? (string) $list['name']
 				/* translators: 1: list name, 2: number of people */
-				: sprintf( _n( '%1$s (%2$s person)', '%1$s (%2$s people)', $count, 'sendbeam' ), (string) $list['name'], number_format_i18n( $count ) );
+				: sprintf( _n( '%1$s (%2$s person)', '%1$s (%2$s people)', $count, 'sendbeam' ), (string) $list['name'], sendbeam_number( $count ) );
 		}
 	}
 	return $out;
@@ -1202,7 +1202,7 @@ function sendbeam_quick_steps( $goal, $context = array() ) {
 				$sources[ $key ] = array(
 					'label' => $src['label'],
 					/* translators: 1: people who confirmed, 2: people who unsubscribed or bounced */
-					'hint'  => sprintf( __( '%1$s confirmed subscribers come in as subscribed; %2$s who said no come in as unsubscribed, so they are never emailed.', 'sendbeam' ), number_format_i18n( $src['yes'] ), number_format_i18n( $src['no'] ) ),
+					'hint'  => sprintf( __( '%1$s confirmed subscribers come in as subscribed; %2$s who said no come in as unsubscribed, so they are never emailed.', 'sendbeam' ), sendbeam_number( $src['yes'] ), sendbeam_number( $src['no'] ) ),
 					'rec'   => $first,
 				);
 				$first           = false;
@@ -1319,7 +1319,7 @@ function sendbeam_quick_plugin_form_list() {
 				'id'           => (int) $post->ID,
 				'title'        => get_the_title( $post ),
 				'fields'       => $fields,
-				'on'           => ! empty( $config['enabled'] ) && '' !== (string) get_post_meta( $post->ID, SENDBEAM_CF7_META, true ),
+				'on'           => ! empty( $config['enabled'] ) && ! empty( get_post_meta( $post->ID, SENDBEAM_CF7_META, true ) ),
 			);
 		}
 	}
@@ -2124,7 +2124,7 @@ function sendbeam_quick_plan( $goal, $answers ) {
 				$plan[] = array(
 					'id'   => 'page',
 					'text' => 'new' === $answers['page']
-						/* translators: %s: the page title */
+						/* translators: %s: page title */
 						? sprintf( __( 'Publish a page called "%s" with the form on it', 'sendbeam' ), $answers['page_title'] )
 						/* translators: %s: the page title */
 						: sprintf( __( 'Add the form to the end of "%s"', 'sendbeam' ), get_the_title( (int) $answers['page_id'] ) ),
@@ -2352,7 +2352,7 @@ function sendbeam_quick_plan( $goal, $answers ) {
 			$plan[] = array(
 				'id'   => 'import',
 				/* translators: 1: number of people, 2: plugin name */
-				'text' => sprintf( __( 'Bring in %1$s people from %2$s, unsubscribed people first', 'sendbeam' ), number_format_i18n( $src['yes'] + $src['no'] ), $src['label'] ),
+				'text' => sprintf( __( 'Bring in %1$s people from %2$s, unsubscribed people first', 'sendbeam' ), sendbeam_number( $src['yes'] + $src['no'] ), $src['label'] ),
 				'run'  => function ( $a, &$made ) {
 					$list = sendbeam_quick_ensure_list( $a, $made );
 					if ( true !== $list ) {

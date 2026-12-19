@@ -19,6 +19,15 @@ const SENDBEAM_REFRESH_LOCK     = 'sendbeam_refreshing';
 const SENDBEAM_REFRESH_EVENT    = 'sendbeam_refresh_caches';
 
 /**
+ * Set for an hour each time SendBeam answers about the connection and forms.
+ *
+ * Public pages read both to check that a form still exists. While this is set
+ * a visitor's page uses the kept copy and asks for nothing, so a busy site
+ * asks once an hour rather than every five minutes. wp-admin does not wait.
+ */
+const SENDBEAM_PUBLIC_FRESH = 'sendbeam_public_fresh';
+
+/**
  * Each cache that can be served stale, and what fills it again.
  *
  * @return array<string,callable>
@@ -26,7 +35,7 @@ const SENDBEAM_REFRESH_EVENT    = 'sendbeam_refresh_caches';
 function sendbeam_refreshable_caches() {
 	return array(
 		SENDBEAM_CACHE_CONN  => 'sendbeam_connection',
-		SENDBEAM_CACHE_FORMS => 'sendbeam_remote_forms',
+		SENDBEAM_CACHE_FORMS => 'sendbeam_connection', // The same request answers both.
 		SENDBEAM_CACHE_LISTS => 'sendbeam_lists',
 		SENDBEAM_CACHE_SUBS  => 'sendbeam_subscriber_count',
 		SENDBEAM_CACHE_PLAN  => 'sendbeam_plan_usage',
@@ -83,6 +92,16 @@ function sendbeam_refresh_queue( $add = null ) {
 function sendbeam_keep_last_good( $value, $expiration, $transient ) {
 	unset( $expiration );
 	update_option( SENDBEAM_LAST_GOOD_PREFIX . $transient, $value, false );
+	if ( SENDBEAM_CACHE_CONN !== $transient ) {
+		return;
+	}
+	// An answer is good for an hour on public pages. No answer is not: the
+	// site should notice within minutes that SendBeam is back.
+	if ( is_array( $value ) && isset( $value['state'] ) && 'unreachable' !== $value['state'] ) {
+		set_transient( SENDBEAM_PUBLIC_FRESH, 1, HOUR_IN_SECONDS );
+	} else {
+		delete_transient( SENDBEAM_PUBLIC_FRESH );
+	}
 }
 
 /**
@@ -92,6 +111,51 @@ function sendbeam_keep_last_good( $value, $expiration, $transient ) {
  */
 function sendbeam_forget_last_good( $transient ) {
 	delete_option( SENDBEAM_LAST_GOOD_PREFIX . $transient );
+	if ( SENDBEAM_CACHE_CONN === $transient || SENDBEAM_CACHE_FORMS === $transient ) {
+		delete_transient( SENDBEAM_PUBLIC_FRESH );
+	}
+}
+
+/**
+ * Can this read wait, because it is for a visitor's page and SendBeam
+ * answered within the hour?
+ *
+ * @param string $transient The cache name.
+ * @return bool
+ */
+function sendbeam_public_read_can_wait( $transient ) {
+	if ( SENDBEAM_CACHE_CONN !== $transient && SENDBEAM_CACHE_FORMS !== $transient ) {
+		return false;
+	}
+	if ( is_admin() || wp_doing_cron() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+		return false;
+	}
+	return (bool) get_transient( SENDBEAM_PUBLIC_FRESH );
+}
+
+/**
+ * The kept copies this page was given without asking for a refresh.
+ *
+ * @param string|null $add A cache name to add.
+ * @return array<string,bool>
+ */
+function sendbeam_reads_held( $add = null ) {
+	static $held = array();
+	if ( null !== $add ) {
+		$held[ $add ] = true;
+	}
+	return $held;
+}
+
+/**
+ * The kept forms list does not have a form this page wants, so it may be out
+ * of date: refresh it after the page, if it has run out, without waiting for
+ * the hour. A form made in SendBeam a moment ago then shows as soon as ever.
+ */
+function sendbeam_refresh_held_forms() {
+	if ( isset( sendbeam_reads_held()[ SENDBEAM_CACHE_FORMS ] ) ) {
+		sendbeam_queue_refresh( SENDBEAM_CACHE_FORMS );
+	}
 }
 
 /**
@@ -109,6 +173,10 @@ function sendbeam_serve_last_good( $value, $transient ) {
 	$last = get_option( SENDBEAM_LAST_GOOD_PREFIX . $transient, null );
 	if ( null === $last ) {
 		return $value;
+	}
+	if ( sendbeam_public_read_can_wait( $transient ) ) {
+		sendbeam_reads_held( $transient );
+		return $last;
 	}
 	sendbeam_queue_refresh( $transient );
 	return $last;
@@ -160,6 +228,7 @@ function sendbeam_run_refresh( $names ) {
 
 	$map  = sendbeam_refreshable_caches();
 	$done = array();
+	$ran  = array(); // One request can fill more than one cache: make it once.
 	foreach ( (array) $names as $name ) {
 		sendbeam_refresh_queue( (string) $name );
 	}
@@ -168,7 +237,8 @@ function sendbeam_run_refresh( $names ) {
 	while ( $pending ) {
 		foreach ( array_keys( $pending ) as $name ) {
 			$done[ $name ] = true;
-			if ( isset( $map[ $name ] ) && is_callable( $map[ $name ] ) ) {
+			if ( isset( $map[ $name ] ) && is_callable( $map[ $name ] ) && ! in_array( $map[ $name ], $ran, true ) ) {
+				$ran[] = $map[ $name ];
 				call_user_func( $map[ $name ], true );
 			}
 		}
